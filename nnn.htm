@@ -222,7 +222,7 @@ Enter command:
 
 <hr>
 
-<h2>元素生成器</h2>
+<a id="generators"></a><h2>元素生成器</h2>
 
 <p>
 许多命令（如 <a href="#set">set</a>、<a href="#delete">delete</a>、<a href="#refine">refine</a>、<a href="#fix">fix</a> 等）作用于元素集。指定元素集的表达式称为"生成器"。生成器可以是以下之一：</p>
@@ -423,14 +423,14 @@ Enter command:
 
 <hr>
 <a name="abort"></a><h2 class="kw">ABORT</h2>
-<a href="#command-language">主提示命令</a>。如果在脚本中运行，<code>ABORT</code> 命令会停止执行。在运行时使用 <a href="single.htm#q" class="keyword">q</a> 命令或 Ctrl-C 也能达到相同的效果，但在脚本中，<code>ABORT</code> 能确保在特定点停止。退出循环命令（<code>break</code>）也可以用于此目的。
+<a href="commands.htm#command-language">主提示命令</a>。如果在脚本中运行，<code>ABORT</code> 命令会停止执行。在运行时使用 <a href="single.htm#q" class="keyword">q</a> 命令或 Ctrl-C 也能达到相同的效果，但在脚本中，<code>ABORT</code> 能确保在特定点停止。退出循环命令（<code>break</code>）也可以用于此目的。
 <pre>
   abort
 </pre>
 
 <hr>
 <a name="addload"></a><h2 class="kw">ADDLOAD</h2>
-<a href="#command-language">主提示命令</a>。用于将另一个表面添加到当前表面。在不删除当前表面的情况下加载新数据文件，从而可以同时加载同一数据文件的多份副本或不同的数据文件。
+<a href="commands.htm#command-language">主提示命令</a>。用于将另一个表面添加到当前表面。在不删除当前表面的情况下加载新数据文件，从而可以同时加载同一数据文件的多份副本或不同的数据文件。
 <pre>
   ADDLOAD <i>filenamestring</i>
 </pre>
@@ -441,7 +441,7 @@ Enter command:
 
 <hr>
 <a name="areaweed"></a><h2 class="kw">AREAWEED</h2>
-<a href="#command-language">主提示命令</a>。删除面积小于给定值的面片。
+<a href="commands.htm#command-language">主提示命令</a>。删除面积小于给定值的面片。
 <pre>
   AREAWEED <i>expr</i>
 </pre>
@@ -449,7 +449,7 @@ Enter command:
 
 <hr>
 <a name="binary_printf"></a><h2 class="kw">BINARY_PRINTF</h2>
-<a href="#command-language">主提示命令</a>。用于以二进制格式输出数据。
+<a href="commands.htm#command-language">主提示命令</a>。用于以二进制格式输出数据。
 <pre>
   BINARY_PRINTF <i>string,expr,expr,...</i>
 </pre>
@@ -457,7 +457,7 @@ Enter command:
 
 <hr>
 <a name="body_metis"></a><h2 class="kw">BODY_METIS</h2>
-<a href="#command-language">主提示命令</a>。使用 METIS 库对体进行分区。
+<a href="commands.htm#command-language">主提示命令</a>。使用 METIS 库对体进行分区。
 <pre>
   BODY_METIS <i>n</i>
 </pre>
@@ -472,7 +472,7 @@ Enter command:
 <hr>
 <a name="breakpoint"></a><h2 class="kw">BREAKPOINT</h2>
 <p>
-<a href="#command-language">主提示命令</a>。
+<a href="commands.htm#command-language">主提示命令</a>。
 用户可以在已加载的脚本或函数或过程的给定行号处设置断点。语法是
 </p>
 <pre>
@@ -503,7 +503,7 @@ Enter command:
 </p>
 <hr>
 <a name="chdir"></a><h2 class="kw">CHDIR</h2>
-<a href="#command-language">主提示命令</a>。更改当前工作目录。
+<a href="commands.htm#command-language">主提示命令</a>。更改当前工作目录。
 <pre>
   CHDIR <i>stringexpr</i>
 </pre>
@@ -513,14 +513,14 @@ Enter command:
 <hr>
 <a name="close_show"></a><h2 class="kw">CLOSE_SHOW</h2>
 <p>
-<a href="#command-language">主提示命令</a>。
+<a href="commands.htm#command-language">主提示命令</a>。
 关闭由 `<a href="single.htm#s" class="keyword">s</a>' 或
 <a href="commands.htm#show" class="keyword">show</a> 命令启动的原生图形
 窗口。不影响 geomview 版本。同义：<code>show_off</code>。
 </p>
 <hr>
 <a name="convert_to_quantities"></a><h2 class="kw">CONVERT_TO_QUANTITIES</h2>
-<a href="#command-language">主提示命令</a>。将表面从旧式的固定约束转换为使用命名量和方法实例。
+<a href="commands.htm#command-language">主提示命令</a>。将表面从旧式的固定约束转换为使用命名量和方法实例。
 <pre>
   CONVERT_TO_QUANTITIES
 </pre>
@@ -529,7 +529,7 @@ Enter command:
 <hr>
 <a name="define"></a><h2 class="kw">DEFINE</h2>
 <p>
-<a href="#command-language">主提示命令</a>。
+<a href="commands.htm#command-language">主提示命令</a>。
 用于在运行时定义
 <a href="syntax.htm#variables">变量</a>、
 <a href="syntax.htm#arrays">数组</a>、
@@ -580,7 +580,7 @@ Enter command:
 <hr>
 <a name="delete"></a><h2 class="kw">DELETE</h2>
 <p>
-<a href="#command-language">主提示命令</a>。
+<a href="commands.htm#command-language">主提示命令</a>。
 用于折叠边或面片。语法：
 </p>
 <pre>
@@ -605,7 +605,7 @@ Enter command:
 </pre>
 <hr>
 <a name="delete_text"></a><h2 class="kw">DELETE_TEXT</h2>
-<a href="#command-language">主提示命令</a>。删除文本显示。
+<a href="commands.htm#command-language">主提示命令</a>。删除文本显示。
 <pre>
   DELETE_TEXT <i>expr</i>
 </pre>
@@ -613,7 +613,7 @@ Enter command:
 
 <hr>
 <a name="detorus"></a><h2 class="kw">DETORUS</h2>
-<a href="#command-language">主提示命令</a>。将环面模型中的表面转换为普通表面。
+<a href="commands.htm#command-language">主提示命令</a>。将环面模型中的表面转换为普通表面。
 <pre>
   DETORUS
 </pre>
@@ -621,7 +621,7 @@ Enter command:
 
 <hr>
 <a name="dirichlet"></a><h2 class="kw">DIRICHLET</h2>
-<a href="#command-language">主提示命令</a>。执行一步 Dirichlet 能量最小化。
+<a href="commands.htm#command-language">主提示命令</a>。执行一步 Dirichlet 能量最小化。
 <pre>
   DIRICHLET
 </pre>
@@ -629,7 +629,7 @@ Enter command:
 
 <hr>
 <a name="dirichlet_seek"></a><h2 class="kw">DIRICHLET_SEEK</h2>
-<a href="#command-language">主提示命令</a>。沿最速下降方向执行能量最小化搜索。
+<a href="commands.htm#command-language">主提示命令</a>。沿最速下降方向执行能量最小化搜索。
 <pre>
   DIRICHLET_SEEK
 </pre>
@@ -637,7 +637,7 @@ Enter command:
 
 <hr>
 <a name="display_text"></a><h2 class="kw">DISPLAY_TEXT</h2>
-<a href="#command-language">主提示命令</a>。在图形显示上显示文本。
+<a href="commands.htm#command-language">主提示命令</a>。在图形显示上显示文本。
 <pre>
   DISPLAY_TEXT <i>stringexpr</i>
 </pre>
@@ -646,7 +646,7 @@ Enter command:
 
 <hr>
 <a name="dissolve"></a><h2 class="kw">DISSOLVE</h2>
-<a href="#command-language">主提示命令</a>。溶解（删除）元素集。
+<a href="commands.htm#command-language">主提示命令</a>。溶解（删除）元素集。
 <pre>
   DISSOLVE <i>generator</i>
 </pre>
@@ -659,7 +659,7 @@ Enter command:
 
 <hr>
 <a name="dump"></a><h2 class="kw">DUMP</h2>
-<a href="#command-language">主提示命令</a>。将当前表面保存到数据文件。
+<a href="commands.htm#command-language">主提示命令</a>。将当前表面保存到数据文件。
 <pre>
   DUMP <i>stringexpr</i>
 </pre>
@@ -671,7 +671,7 @@ Enter command:
 
 <hr>
 <a name="dump_memlist"></a><h2 class="kw">DUMP_MEMLIST</h2>
-<a href="#command-language">主提示命令</a>。转储内存分配列表以供调试。
+<a href="commands.htm#command-language">主提示命令</a>。转储内存分配列表以供调试。
 <pre>
   DUMP_MEMLIST
 </pre>
@@ -679,7 +679,7 @@ Enter command:
 
 <hr>
 <a name="edge_merge"></a><h2 class="kw">EDGE_MERGE</h2>
-<a href="#command-language">主提示命令</a>。合并边。
+<a href="commands.htm#command-language">主提示命令</a>。合并边。
 <pre>
   EDGE_MERGE <i>expr</i>
 </pre>
@@ -688,7 +688,7 @@ Enter command:
 <hr>
 <a name="edgeswap"></a><h2 class="kw">EDGESWAP</h2>
 <p>
-<a href="#command-language">主提示命令</a>。
+<a href="commands.htm#command-language">主提示命令</a>。
 用于交换边的端点，即强制进行
 <a href="single.htm#equiangulation">equiangulation</a> 类型的移动。语法：
 </p>
@@ -729,7 +729,7 @@ Enter command:
 </pre>
 <hr>
 <a name="edgeweed"></a><h2 class="kw">EDGEWEED</h2>
-<a href="#command-language">主提示命令</a>。删除长度小于给定值的边。
+<a href="commands.htm#command-language">主提示命令</a>。删除长度小于给定值的边。
 <pre>
   EDGEWEED <i>expr</i>
 </pre>
@@ -741,7 +741,7 @@ Enter command:
 
 <hr>
 <a name="eigenprobe"></a><h2 class="kw">EIGENPROBE</h2>
-<a href="#command-language">主提示命令</a>。
+<a href="commands.htm#command-language">主提示命令</a>。
 用于求能量 <a href="eigentut.htm">Hessian</a> 的特征值中小于、等于和大于给定值的个数。
 语法：
 <pre>
@@ -760,7 +760,7 @@ Enter command:
 特征向量的方向被选为能量下降的方向。
 <hr>
 <a name="eprint"></a><h2 class="kw">EPRINT</h2>
-<a href="#command-language">主提示命令</a>。打印表达式及其值。
+<a href="commands.htm#command-language">主提示命令</a>。打印表达式及其值。
 <pre>
   EPRINT <i>expr</i>
 </pre>
@@ -768,7 +768,7 @@ Enter command:
 
 <hr>
 <a name="equiangulate"></a><h2 class="kw">EQUIANGULATE</h2>
-<a href="#command-language">主提示命令</a>。对三角形进行等角化细分。
+<a href="commands.htm#command-language">主提示命令</a>。对三角形进行等角化细分。
 <pre>
   EQUIANGULATE
 </pre>
@@ -777,7 +777,7 @@ Enter command:
 
 <hr>
 <a name="errprintf"></a><h2 class="kw">ERRPRINTF</h2>
-<a href="#command-language">主提示命令</a>。向错误输出打印格式化文本。
+<a href="commands.htm#command-language">主提示命令</a>。向错误输出打印格式化文本。
 <pre>
   ERRPRINTF <i>formatstring,args...</i>
 </pre>
@@ -785,7 +785,7 @@ Enter command:
 
 <hr>
 <a name="exec"></a><h2 class="kw">EXEC</h2>
-<a href="#command-language">主提示命令</a>。执行命令文件。
+<a href="commands.htm#command-language">主提示命令</a>。执行命令文件。
 <pre>
   EXEC <i>filenamestring</i>
 </pre>
@@ -793,7 +793,7 @@ Enter command:
 
 <hr>
 <a name="exprint"></a><h2 class="kw">EXPRINT</h2>
-<a href="#command-language">主提示命令</a>。打印表达式及其值。
+<a href="commands.htm#command-language">主提示命令</a>。打印表达式及其值。
 <pre>
   EXPRINT <i>expr</i>
 </pre>
@@ -801,7 +801,7 @@ Enter command:
 
 <hr>
 <a name="facet_crosscut"></a><h2 class="kw">FACET_CROSSCUT</h2>
-<a href="#command-language">主提示命令</a>。用一条线切割面片。
+<a href="commands.htm#command-language">主提示命令</a>。用一条线切割面片。
 <pre>
   FACET_CROSSCUT <i>f_id,x1,y1,z1,x2,y2,z2</i>
 </pre>
@@ -810,7 +810,7 @@ Enter command:
 <hr>
 <a name="facet_merge"></a><h2 class="kw">FACET_MERGE</h2>
 <p>
-<a href="#command-language">主提示命令</a>。
+<a href="commands.htm#command-language">主提示命令</a>。
 以面对面方式把两个<a href="model.htm#soapfilm-model">soapfilm 模型</a>
 面片合并为一个。用于把相互碰撞的表面连接在一起。要合并的顶点对的选择
 方式是在给定朝向下使合并对之间的距离最小化，因此算法有三种选择。
@@ -834,7 +834,7 @@ Enter command:
 </pre>
 <hr>
 <a name="fix"></a><h2 class="kw">FIX</h2>
-<a href="#command-language">主提示命令</a>。固定元素集。
+<a href="commands.htm#command-language">主提示命令</a>。固定元素集。
 <pre>
   FIX <i>generator</i>
 </pre>
@@ -848,7 +848,7 @@ Enter command:
 
 <hr>
 <a name="flush_counts"></a><h2 class="kw">FLUSH_COUNTS</h2>
-<a href="#command-language">主提示命令</a>。刷新操作计数器。
+<a href="commands.htm#command-language">主提示命令</a>。刷新操作计数器。
 <pre>
   FLUSH_COUNTS
 </pre>
@@ -856,7 +856,7 @@ Enter command:
 
 <hr>
 <a name="free_discards"></a><h2 class="kw">FREE_DISCARDS</h2>
-<a href="#command-language">主提示命令</a>。释放已删除元素占用的内存。
+<a href="commands.htm#command-language">主提示命令</a>。释放已删除元素占用的内存。
 <pre>
   FREE_DISCARDS
 </pre>
@@ -864,7 +864,7 @@ Enter command:
 
 <hr>
 <a name="geompip"></a><h2 class="kw">GEOMPIPE</h2>
-<a href="#command-language">主提示命令</a>。设置图形管道。
+<a href="commands.htm#command-language">主提示命令</a>。设置图形管道。
 <pre>
   GEOMPIPE <i>stringexpr</i>
 </pre>
@@ -876,7 +876,7 @@ Enter command:
 
 <hr>
 <a name="geomview"></a><h2 class="kw">GEOMVIEW</h2>
-<a href="#command-language">主提示命令</a>。启动 Geomview 图形显示。
+<a href="commands.htm#command-language">主提示命令</a>。启动 Geomview 图形显示。
 <pre>
   GEOMVIEW <i>stringexpr</i>
 </pre>
@@ -889,7 +889,7 @@ Enter command:
 
 <hr>
 <a name="help"></a><h2 class="kw">HELP</h2>
-<a href="#command-language">主提示命令</a>。提供帮助信息。
+<a href="commands.htm#command-language">主提示命令</a>。提供帮助信息。
 <pre>
   HELP
   HELP <i>topic</i>
@@ -899,7 +899,7 @@ Enter command:
 <hr>
 <a name="hessian-command"></a><h2 class="kw">HESSIAN</h2>
 <p>
-<a href="#command-language">主提示命令</a>。
+<a href="commands.htm#command-language">主提示命令</a>。
 使用能量的<a href="eigentut.htm">Hessian 矩阵</a>执行一步牛顿法。
 如果 Hessian 不是正定的，会打印警告，但移动仍会执行。如果
 <a href="toggle.htm#check_increase" class="keyword">check_increase</a>
@@ -911,7 +911,7 @@ Enter command:
 </p>
 <hr>
 <a name="hessian_menu"></a><h2 class="kw">HESSIAN_MENU</h2>
-<a href="#command-language">主提示命令</a>。进入 Hessian 菜单。
+<a href="commands.htm#command-language">主提示命令</a>。进入 Hessian 菜单。
 <pre>
   HESSIAN_MENU
 </pre>
@@ -919,7 +919,7 @@ Enter command:
 
 <hr>
 <a name="hessian_seek"></a><h2 class="kw">HESSIAN_SEEK</h2>
-<a href="#command-language">主提示命令</a>。沿最速下降方向执行 Hessian 能量最小化搜索。
+<a href="commands.htm#command-language">主提示命令</a>。沿最速下降方向执行 Hessian 能量最小化搜索。
 <pre>
   HESSIAN_SEEK
   HESSIAN_SEEK <i>expr</i>
@@ -930,7 +930,7 @@ Enter command:
 
 <hr>
 <a name="histogram"></a><h2 class="kw">HISTOGRAM</h2>
-<a href="#command-language">主提示命令</a>。生成元素属性的直方图。
+<a href="commands.htm#command-language">主提示命令</a>。生成元素属性的直方图。
 <pre>
   HISTOGRAM <i>generator,expr</i>
 </pre>
@@ -943,7 +943,7 @@ Enter command:
 
 <hr>
 <a name="history"></a><h2 class="kw">HISTORY</h2>
-<a href="#command-language">主提示命令</a>。显示命令历史记录。
+<a href="commands.htm#command-language">主提示命令</a>。显示命令历史记录。
 <pre>
   HISTORY
 </pre>
@@ -951,7 +951,7 @@ Enter command:
 
 <hr>
 <a name="lagrange"></a><h2 class="kw">LAGRANGE</h2>
-<a href="#command-language">主提示命令</a>。将边设置为 Lagrange 模式。
+<a href="commands.htm#command-language">主提示命令</a>。将边设置为 Lagrange 模式。
 <pre>
   LAGRANGE <i>expr</i>
 </pre>
@@ -965,7 +965,7 @@ Enter command:
 
 <hr>
 <a name="lanczos"></a><h2 class="kw">LANCZOS</h2>
-<a href="#command-language">主提示命令</a>。使用 Lanczos 方法计算 Hessian 矩阵的特征值。
+<a href="commands.htm#command-language">主提示命令</a>。使用 Lanczos 方法计算 Hessian 矩阵的特征值。
 <pre>
   LANCZOS
   LANCZOS <i>expr</i>
@@ -976,7 +976,7 @@ Enter command:
 
 <hr>
 <a name="linear"></a><h2 class="kw">LINEAR</h2>
-<a href="#command-language">主提示命令</a>。将边设置为线性模式。
+<a href="commands.htm#command-language">主提示命令</a>。将边设置为线性模式。
 <pre>
   LINEAR
 </pre>
@@ -985,7 +985,7 @@ Enter command:
 
 <hr>
 <a name="list"></a><h2 class="kw">LIST</h2>
-<a href="#command-language">主提示命令</a>。列出元素。
+<a href="commands.htm#command-language">主提示命令</a>。列出元素。
 <pre>
   LIST <i>generator</i>
 </pre>
@@ -1028,7 +1028,7 @@ Enter command:
 
 <hr>
 <a name="load"></a><h2 class="kw">LOAD</h2>
-<a href="#command-language">主提示命令</a>。加载数据文件。
+<a href="commands.htm#command-language">主提示命令</a>。加载数据文件。
 <pre>
   LOAD <i>filenamestring</i>
 </pre>
@@ -1037,7 +1037,7 @@ Enter command:
 
 <hr>
 <a name="logfile"></a><h2 class="kw">LOGFILE</h2>
-<a href="#command-language">主提示命令</a>。
+<a href="commands.htm#command-language">主提示命令</a>。
 语法：
 <pre>
    LOGFILE <i>filenamestring</i>
@@ -1050,7 +1050,7 @@ Enter command:
 <a href="#keylogfile" class="keyword">keylogfile</a>。
 <hr>
 <a name="keylogfile"></a><h2 class="kw">KEYLOGFILE</h2>
-<a href="#command-language">主提示命令</a>。设置按键日志文件。
+<a href="commands.htm#command-language">主提示命令</a>。设置按键日志文件。
 <pre>
   KEYLOGFILE <i>stringexpr</i>
 </pre>
@@ -1063,7 +1063,7 @@ Enter command:
 
 <hr>
 <a name="longj"></a><h2 class="kw">LONGJ</h2>
-<a href="#command-language">主提示命令</a>。
+<a href="commands.htm#command-language">主提示命令</a>。
 用于扰动表面。这执行一次"长跳转"（long jiggle），
 它提供长波
 扰动，可用于测试表面的稳定性。
@@ -1085,7 +1085,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 对扰动有更多控制。
 <hr>
 <a name="matrix_inverse"></a><h2 class="kw">MATRIX_INVERSE</h2>
-<a href="#command-language">主提示函数</a>。用于计算
+<a href="commands.htm#command-language">主提示函数</a>。用于计算
 方阵的逆。目前仅适用于全局
 矩阵，不适用于元素属性矩阵。若
 求逆成功返回值为 1，若矩阵奇异则为 0。
@@ -1104,7 +1104,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 </pre>
 <hr>
 <a name="matrix_multiply"></a><h2 class="kw">MATRIX_MULTIPLY</h2>
-<a href="#command-language">主提示命令</a>。用于计算
+<a href="commands.htm#command-language">主提示命令</a>。用于计算
 矩阵的积。目前仅适用于独立
 矩阵，不适用于元素属性矩阵。
  语法：
@@ -1130,7 +1130,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 属性的矩阵。
 <hr>
 <a name="metis"></a><h2 class="kw">METIS</h2>
-<a href="#command-language">主提示命令</a>。使用 METIS 对面片进行分区。
+<a href="commands.htm#command-language">主提示命令</a>。使用 METIS 对面片进行分区。
 <pre>
   METIS <i>n</i>
 </pre>
@@ -1145,7 +1145,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 
 <hr>
 <a name="move"></a><h2 class="kw">MOVE</h2>
-<a href="#command-language">主提示命令</a>。移动顶点。
+<a href="commands.htm#command-language">主提示命令</a>。移动顶点。
 <pre>
   MOVE <i>generator</i> <i>dx,dy,[dz]</i>
 </pre>
@@ -1158,7 +1158,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 
 <hr>
 <a name="new_vertex"></a><h2 class="kw">NEW_VERTEX</h2>
-<a href="#command-language">主提示命令</a>。创建一个新顶点。
+<a href="commands.htm#command-language">主提示命令</a>。创建一个新顶点。
 <pre>
   NEW_VERTEX <i>x,y,[z]</i>
 </pre>
@@ -1171,7 +1171,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 
 <hr>
 <a name="new_edge"></a><h2 class="kw">NEW_EDGE</h2>
-<a href="#command-language">主提示命令</a>。创建一个新边。
+<a href="commands.htm#command-language">主提示命令</a>。创建一个新边。
 <pre>
   NEW_EDGE <i>v1_id,v2_id</i>
 </pre>
@@ -1184,7 +1184,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 
 <hr>
 <a name="new_facet"></a><h2 class="kw">NEW_FACET</h2>
-<a href="#command-language">主提示命令</a>。创建一个新面片。
+<a href="commands.htm#command-language">主提示命令</a>。创建一个新面片。
 <pre>
   NEW_FACET <i>e1_id,e2_id,e3_id,...</i>
 </pre>
@@ -1196,7 +1196,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 
 <hr>
 <a name="new_body"></a><h2 class="kw">NEW_BODY</h2>
-<a href="#command-language">主提示命令</a>。创建一个新体。
+<a href="commands.htm#command-language">主提示命令</a>。创建一个新体。
 <pre>
   NEW_BODY
   NEW_BODY <i>f1_id,f2_id,...</i>
@@ -1209,7 +1209,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 
 <hr>
 <a name="notch"></a><h2 class="kw">NOTCH</h2>
-<a href="#command-language">主提示命令</a>。执行凹口操作。
+<a href="commands.htm#command-language">主提示命令</a>。执行凹口操作。
 <pre>
   NOTCH <i>expr</i>
 </pre>
@@ -1217,7 +1217,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 
 <hr>
 <a name="ometis"></a><h2 class="kw">OMETIS</h2>
-<a href="#command-language">主提示命令</a>。使用有序 METIS 对面片进行分区。
+<a href="commands.htm#command-language">主提示命令</a>。使用有序 METIS 对面片进行分区。
 <pre>
   OMETIS <i>n</i>
 </pre>
@@ -1225,7 +1225,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 
 <hr>
 <a name="ooglfile"></a><h2 class="kw">OOGLFILE</h2>
-<a href="#command-language">主提示命令</a>。设置 OOGL 输出文件。
+<a href="commands.htm#command-language">主提示命令</a>。设置 OOGL 输出文件。
 <pre>
   OOGLFILE <i>stringexpr</i>
 </pre>
@@ -1238,7 +1238,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 
 <hr>
 <a name="optimize"></a><h2 class="kw">OPTIMIZE</h2>
-<a href="#command-language">主提示命令</a>。执行一步能量最小化优化。
+<a href="commands.htm#command-language">主提示命令</a>。执行一步能量最小化优化。
 <pre>
   OPTIMIZE
 </pre>
@@ -1250,7 +1250,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 
 <hr>
 <a name="pause"></a><h2 class="kw">PAUSE</h2>
-<a href="#command-language">主提示命令</a>。暂停执行。
+<a href="commands.htm#command-language">主提示命令</a>。暂停执行。
 <pre>
   PAUSE
 </pre>
@@ -1258,7 +1258,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 
 <hr>
 <a name="permload"></a><h2 class="kw">PERMLOAD</h2>
-<a href="#command-language">主提示命令</a>。永久加载数据文件。
+<a href="commands.htm#command-language">主提示命令</a>。永久加载数据文件。
 <pre>
   PERMLOAD <i>filenamestring</i>
 </pre>
@@ -1266,7 +1266,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 
 <hr>
 <a name="pop"></a><h2 class="kw">POP</h2>
-<a href="#command-language">主提示命令</a>。弹出（删除）三角形的边。
+<a href="commands.htm#command-language">主提示命令</a>。弹出（删除）三角形的边。
 <pre>
   POP <i>generator</i>
 </pre>
@@ -1275,7 +1275,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 
 <hr>
 <a name="pop_edge_to_tri"></a><h2 class="kw">POP_EDGE_TO_TRI</h2>
-<a href="#command-language">主提示命令</a>。将边弹出为三角形。
+<a href="commands.htm#command-language">主提示命令</a>。将边弹出为三角形。
 <pre>
   POP_EDGE_TO_TRI <i>generator</i>
 </pre>
@@ -1283,7 +1283,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 
 <hr>
 <a name="pop_quad_to_quad"></a><h2 class="kw">POP_QUAD_TO_QUAD</h2>
-<a href="#command-language">主提示命令</a>。将四边形弹出为四边形。
+<a href="commands.htm#command-language">主提示命令</a>。将四边形弹出为四边形。
 <pre>
   POP_QUAD_TO_QUAD <i>generator</i>
 </pre>
@@ -1291,7 +1291,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 
 <hr>
 <a name="pop_tri_to_edge"></a><h2 class="kw">POP_TRI_TO_EDGE</h2>
-<a href="#command-language">主提示命令</a>。将三角形弹出为边。
+<a href="commands.htm#command-language">主提示命令</a>。将三角形弹出为边。
 <pre>
   POP_TRI_TO_EDGE <i>generator</i>
 </pre>
@@ -1299,7 +1299,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 
 <hr>
 <a name="postscript-command"></a><h2 class="kw">POSTSCRIPT</h2>
-<a href="#command-language">主提示命令</a>。生成 PostScript 输出。
+<a href="commands.htm#command-language">主提示命令</a>。生成 PostScript 输出。
 <pre>
   POSTSCRIPT <i>filenamestring</i>
 </pre>
@@ -1311,7 +1311,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 
 <hr>
 <a name="print"></a><h2 class="kw">PRINT</h2>
-<a href="#command-language">主提示命令</a>。打印表达式的值。
+<a href="commands.htm#command-language">主提示命令</a>。打印表达式的值。
 <pre>
   PRINT <i>expr</i>
 </pre>
@@ -1325,7 +1325,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 
 <hr>
 <a name="printf"></a><h2 class="kw">PRINTF</h2>
-<a href="#command-language">主提示命令</a>。格式化打印。
+<a href="commands.htm#command-language">主提示命令</a>。格式化打印。
 <pre>
   PRINTF <i>formatstring, args...</i>
 </pre>
@@ -1349,7 +1349,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 
 <hr>
 <a name="quadratic"></a><h2 class="kw">QUADRATIC</h2>
-<a href="#command-language">主提示命令</a>。将边设置为二次模式。
+<a href="commands.htm#command-language">主提示命令</a>。将边设置为二次模式。
 <pre>
   QUADRATIC
 </pre>
@@ -1358,7 +1358,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 
 <hr>
 <a name="quit"></a><h2 class="kw">QUIT</h2>
-<a href="#command-language">主提示命令</a>。退出 Surface Evolver。
+<a href="commands.htm#command-language">主提示命令</a>。退出 Surface Evolver。
 <pre>
   QUIT
 </pre>
@@ -1366,7 +1366,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 
 <hr>
 <a name="rawv"></a><h2 class="kw">RAWV</h2>
-<a href="#command-language">主提示命令</a>。原始顶点平均。
+<a href="commands.htm#command-language">主提示命令</a>。原始顶点平均。
 <pre>
   RAWV
 </pre>
@@ -1375,7 +1375,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 
 <hr>
 <a name="rawestv"></a><h2 class="kw">RAWESTV</h2>
-<a href="#command-language">主提示命令</a>。最原始的顶点平均。
+<a href="commands.htm#command-language">主提示命令</a>。最原始的顶点平均。
 <pre>
   RAWESTV
 </pre>
@@ -1383,7 +1383,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 
 <hr>
 <a name="raw_vertex_average"></a><h2 class="kw">RAW_VERTEX_AVERAGE</h2>
-<a href="#command-language">主提示命令</a>。原始顶点平均。
+<a href="commands.htm#command-language">主提示命令</a>。原始顶点平均。
 <pre>
   RAW_VERTEX_AVERAGE
 </pre>
@@ -1391,7 +1391,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 
 <hr>
 <a name="rawest_vertex_average"></a><h2 class="kw">RAWEST_VERTEX_AVERAGE</h2>
-<a href="#command-language">主提示命令</a>。最原始的顶点平均。
+<a href="commands.htm#command-language">主提示命令</a>。最原始的顶点平均。
 <pre>
   RAWEST_VERTEX_AVERAGE
 </pre>
@@ -1399,7 +1399,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 
 <hr>
 <a name="read"></a><h2 class="kw">READ</h2>
-<a href="#command-language">主提示命令</a>。从文件读取命令。
+<a href="commands.htm#command-language">主提示命令</a>。从文件读取命令。
 <pre>
   READ <i>filenamestring</i>
 </pre>
@@ -1411,7 +1411,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 
 <hr>
 <a name="rebody"></a><h2 class="kw">REBODY</h2>
-<a href="#command-language">主提示命令</a>。重新分配面片到体。
+<a href="commands.htm#command-language">主提示命令</a>。重新分配面片到体。
 <pre>
   REBODY
 </pre>
@@ -1419,7 +1419,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 
 <hr>
 <a name="recalc"></a><h2 class="kw">RECALC</h2>
-<a href="#command-language">主提示命令</a>。重新计算所有量。
+<a href="commands.htm#command-language">主提示命令</a>。重新计算所有量。
 <pre>
   RECALC
 </pre>
@@ -1427,7 +1427,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 
 <hr>
 <a name="refine"></a><h2 class="kw">REFINE</h2>
-<a href="#command-language">主提示命令</a>。细化元素集。
+<a href="commands.htm#command-language">主提示命令</a>。细化元素集。
 <pre>
   REFINE <i>generator</i>
 </pre>
@@ -1442,7 +1442,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 
 <hr>
 <a name="replace_load"></a><h2 class="kw">REPLACE_LOAD</h2>
-<a href="#command-language">主提示命令</a>。替换当前表面。
+<a href="commands.htm#command-language">主提示命令</a>。替换当前表面。
 <pre>
   REPLACE_LOAD <i>filenamestring</i>
 </pre>
@@ -1450,7 +1450,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 
 <hr>
 <a name="renumber_all"></a><h2 class="kw">RENUMBER_ALL</h2>
-<a href="#command-language">主提示命令</a>。重新编号所有元素。
+<a href="commands.htm#command-language">主提示命令</a>。重新编号所有元素。
 <pre>
   RENUMBER_ALL
 </pre>
@@ -1458,7 +1458,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 
 <hr>
 <a name="reorder_storage"></a><h2 class="kw">REORDER_STORAGE</h2>
-<a href="#command-language">主提示命令</a>。重新排列存储顺序。
+<a href="commands.htm#command-language">主提示命令</a>。重新排列存储顺序。
 <pre>
   REORDER_STORAGE
 </pre>
@@ -1466,7 +1466,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 
 <hr>
 <a name="reset_counts"></a><h2 class="kw">RESET_COUNTS</h2>
-<a href="#command-language">主提示命令</a>。重置计数器。
+<a href="commands.htm#command-language">主提示命令</a>。重置计数器。
 <pre>
   RESET_COUNTS
 </pre>
@@ -1474,7 +1474,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 
 <hr>
 <a name="reverse_orientation"></a><h2 class="kw">REVERSE_ORIENTATION</h2>
-<a href="#command-language">主提示命令</a>。反转面片的方向。
+<a href="commands.htm#command-language">主提示命令</a>。反转面片的方向。
 <pre>
   REVERSE_ORIENTATION <i>generator</i>
 </pre>
@@ -1482,7 +1482,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 
 <hr>
 <a name="ritz"></a><h2 class="kw">RITZ</h2>
-<a href="#command-language">主提示命令</a>。
+<a href="commands.htm#command-language">主提示命令</a>。
 用于求能量 Hessian 在给定值附近的特征值。
 语法：
 <pre>
@@ -1513,7 +1513,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 </pre>
 <hr>
 <a name="saddle"></a><h2 class="kw">SADDLE</h2>
-<a href="#command-language">主提示命令</a>。
+<a href="commands.htm#command-language">主提示命令</a>。
 沿 <a href="eigentut.htm">Hessian</a> 的最低负特征值
 对应的特征向量方向寻找能量最小值。
 如果没有负特征值，
@@ -1525,7 +1525,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 之后可通过 <a href="#move" class="keyword">move</a> 命令取得。
 <hr>
 <a name="set"></a><h2 class="kw">SET</h2>
-<a href="#command-language">主提示命令</a>。设置元素的属性值。
+<a href="commands.htm#command-language">主提示命令</a>。设置元素的属性值。
 <pre>
   SET <i>generator attribute value</i>
 </pre>
@@ -1541,7 +1541,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 
 <hr>
 <a name="shell"></a><h2 class="kw">SHELL</h2>
-<a href="#command-language">主提示命令</a>。
+<a href="commands.htm#command-language">主提示命令</a>。
    在可能的系统上为用户启动一个系统子 shell。无参数。语法：
 <pre>
    SHELL
@@ -1550,7 +1550,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 命令。
 <hr>
 <a name="show"></a><h2 class="kw">SHOW</h2>
-<a href="#command-language">主提示命令</a>。显示元素的详细信息。
+<a href="commands.htm#command-language">主提示命令</a>。显示元素的详细信息。
 <pre>
   SHOW <i>generator</i>
 </pre>
@@ -1563,7 +1563,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 
 <hr>
 <a name="show_expr"></a><h2 class="kw">SHOW_EXPR</h2>
-<a href="#command-language">主提示命令</a>。显示表达式的值。
+<a href="commands.htm#command-language">主提示命令</a>。显示表达式的值。
 <pre>
   SHOW_EXPR <i>generator expr</i>
 </pre>
@@ -1576,7 +1576,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 
 <hr>
 <a name="show_trans"></a><h2 class="kw">SHOW_TRANS</h2>
-<a href="#command-language">主提示命令</a>。
+<a href="commands.htm#command-language">主提示命令</a>。
   将一串图形命令应用于图像变换矩阵而不
  进行任何图形显示。语法：
 <pre>
@@ -1590,7 +1590,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 </pre>
 <hr>
 <a name="showq"></a><h2 class="kw">SHOWQ</h2>
-<a href="#command-language">主提示命令</a>。
+<a href="commands.htm#command-language">主提示命令</a>。
 显示 <a href="graphics.htm#screen-graphics">屏幕图形</a>，
  但立即返回主提示符并且
  不进入图形命令模式。语法：
@@ -1602,7 +1602,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
  以自动启动图形。
 <hr>
 <a name="simplex_to_fe"></a><h2 class="kw">SIMPLEX_TO_FE</h2>
-<a href="#command-language">主提示命令</a>。将单纯形网格转换为有限元网格。
+<a href="commands.htm#command-language">主提示命令</a>。将单纯形网格转换为有限元网格。
 <pre>
   SIMPLEX_TO_FE
 </pre>
@@ -1610,7 +1610,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 
 <hr>
 <a name="sobolev"></a><h2 class="kw">SOBOLEV</h2>
-<a href="#command-language">主提示命令</a>。执行一步 Sobolev 梯度流最小化。
+<a href="commands.htm#command-language">主提示命令</a>。执行一步 Sobolev 梯度流最小化。
 <pre>
   SOBOLEV
 </pre>
@@ -1618,7 +1618,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 
 <hr>
 <a name="sprintf"></a><h2 class="kw">SPRINTF</h2>
-<a href="#command-language">主提示命令</a>。格式化字符串。
+<a href="commands.htm#command-language">主提示命令</a>。格式化字符串。
 <pre>
   SPRINTF <i>var,formatstring,args...</i>
 </pre>
@@ -1631,7 +1631,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 
 <hr>
 <a name="subcommand"></a><h2 class="kw">SUBCOMMAND</h2>
-<a href="#command-language">主提示命令</a>。
+<a href="commands.htm#command-language">主提示命令</a>。
 调用一个辅助命令解释器。语法：
 <pre>
    SUBCOMMAND
@@ -1648,7 +1648,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 子命令层级的提示符。
 <hr>
 <a name="system"></a><h2 class="kw">SYSTEM</h2>
-<a href="#command-language">主提示命令</a>。执行系统命令。
+<a href="commands.htm#command-language">主提示命令</a>。执行系统命令。
 <pre>
   SYSTEM <i>stringexpr</i>
 </pre>
@@ -1662,7 +1662,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 
 <hr>
 <a name="transform_depth"></a><h2 class="kw">TRANSFORM_DEPTH</h2>
-<a href="#command-language">主提示命令</a>。设置变换显示深度。
+<a href="commands.htm#command-language">主提示命令</a>。设置变换显示深度。
 <pre>
   TRANSFORM_DEPTH <i>expr</i>
 </pre>
@@ -1675,7 +1675,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 
 <hr>
 <a name="transform_expr"></a><h2 class="kw">TRANSFORM_EXPR</h2>
-<a href="#command-language">主提示命令</a>。设置变换表达式。
+<a href="commands.htm#command-language">主提示命令</a>。设置变换表达式。
 <pre>
   TRANSFORM_EXPR <i>stringexpr</i>
 </pre>
@@ -1684,7 +1684,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 
 <hr>
 <a name="t1_edgeswap"></a><h2 class="kw">T1_EDGESWAP</h2>
-<a href="#command-language">主提示命令</a>。执行 T1 边交换。
+<a href="commands.htm#command-language">主提示命令</a>。执行 T1 边交换。
 <pre>
   T1_EDGESWAP <i>generator</i>
 </pre>
@@ -1698,7 +1698,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 
 <hr>
 <a name="unfix"></a><h2 class="kw">UNFIX</h2>
-<a href="#command-language">主提示命令</a>。取消固定元素集。
+<a href="commands.htm#command-language">主提示命令</a>。取消固定元素集。
 <pre>
   UNFIX <i>generator</i>
 </pre>
@@ -1712,7 +1712,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 
 <hr>
 <a name="unset"></a><h2 class="kw">UNSET</h2>
-<a href="#command-language">主提示命令</a>。取消设置元素的属性。
+<a href="commands.htm#command-language">主提示命令</a>。取消设置元素的属性。
 <pre>
   UNSET <i>generator attribute</i>
 </pre>
@@ -1726,7 +1726,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 
 <hr>
 <a name="vertex_average"></a><h2 class="kw">VERTEX_AVERAGE</h2>
-<a href="#command-language">主提示命令</a>。执行顶点平均。
+<a href="commands.htm#command-language">主提示命令</a>。执行顶点平均。
 <pre>
   VERTEX_AVERAGE
 </pre>
@@ -1735,7 +1735,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 
 <hr>
 <a name="vertex_merge"></a><h2 class="kw">VERTEX_MERGE</h2>
-<a href="#command-language">主提示命令</a>。
+<a href="commands.htm#command-language">主提示命令</a>。
 将两个 soapfilm 模型的顶点合并为一个。
 用于连接相互接触的表面。
 不应用于已经由一条边连接的顶点。
@@ -1751,7 +1751,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 </pre>
 <hr>
 <a name="whereami"></a><h2 class="kw">WHEREAMI</h2>
-<a href="#command-language">主提示命令</a>。
+<a href="commands.htm#command-language">主提示命令</a>。
 如果 Evolver 处于调试断点，
 那么 <code>whereami</code> 将打印
 为到达当前断点而调用的命令序列的堆栈跟踪。
@@ -1761,7 +1761,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 </pre>
 <hr>
 <a name="wrap_vertex"></a><h2 class="kw">WRAP_VERTEX</h2>
-<a href="#command-language">主提示命令</a>。包裹顶点。
+<a href="commands.htm#command-language">主提示命令</a>。包裹顶点。
 <pre>
   WRAP_VERTEX <i>v_id,transform</i>
 </pre>
@@ -1773,7 +1773,7 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
 
 <hr>
 <a name="zoom"></a><h2 class="kw">ZOOM</h2>
-<a href="#command-language">主提示命令</a>。
+<a href="commands.htm#command-language">主提示命令</a>。
 用于隔离表面的一个区域。语法：
 <pre>
    ZOOM <em>integer expr</em>
