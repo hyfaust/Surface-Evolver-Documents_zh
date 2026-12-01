@@ -65,9 +65,9 @@ Evolver可在64位系统和32位系统上编译。
 <p>
 
 2. 使用以下命令解压缩归档文件：<pre>
-      gunzip evolver-2.70.tar.gz </pre>
+gunzip evolver-2.70.tar.gz </pre>
    提取文件：<pre>
-      tar xvf evolver.tar  </pre>
+tar xvf evolver.tar  </pre>
    这将解压到三个子目录：<code>src</code>（源代码）、
    <code>doc</code>（手册的html版本）和<code>fe</code>（示例数据文件和脚本）。
    工作目录还将包含手册的PDF版本和手册页evolver.1。
@@ -79,16 +79,16 @@ Evolver可在64位系统和32位系统上编译。
 
 <a   id="EVOLVERPATH"></a>
 4. 设置<code>EVOLVERPATH</code>环境变量：
-   Evolver需要找到初始数据文件，有时还需要其他文件（例如 <a href="commands.htm#read" class="keyword">read</a> 命令的命令文件和帮助文档文件）。如果指定的文件不在当前目录中，则会查询名为<code>EVOLVERPATH</code>的环境变量以获取目录搜索列表。数据文件目录和包含HTML文档文件的目录应 definitely 包含在内。格式与通常的<code>PATH</code>环境变量相同。像往常一样在您的系统中设置它，在<code>.profile</code>或<code>.login</code>或<code>.cshrc</code>或其他地方：
+   Evolver需要找到初始数据文件，有时还需要其他文件（例如 <a href="commands.htm#read" class="keyword">read</a> 命令的命令文件和帮助文档文件）。如果指定的文件不在当前目录中，则会查询名为<code>EVOLVERPATH</code>的环境变量以获取目录搜索列表。数据文件目录和包含HTML文档文件的目录务必包含在内。格式与通常的<code>PATH</code>环境变量相同。像往常一样在您的系统中设置它，在<code>.profile</code>或<code>.login</code>或<code>.cshrc</code>或其他地方：
 <p>
 
    Unix C shell：<pre>
-     setenv EVOLVERPATH /usr/you/evolver/fe:/usr/you/evolver/doc
+setenv EVOLVERPATH /usr/you/evolver/fe:/usr/you/evolver/doc
 </pre>
 <p>
    Bourne shell：  <pre>
-     EVOLVERPATH=/usr/you/evolver/fe:/usr/you/evolver/doc
-     export EVOLVERPATH
+EVOLVERPATH=/usr/you/evolver/fe:/usr/you/evolver/doc
+export EVOLVERPATH
 </pre>
 <p>
 
@@ -124,4 +124,148 @@ Evolver可在64位系统和32位系统上编译。
 <p>
 <a   id="metis-install"></a>
 13. 如果您希望使用基于METIS分区软件的命令（<a href="commands.htm#metis" class="keyword">metis</a>、<a href="commands.htm#metis" class="keyword">kmetis</a>、<a href="commands.htm#metis" class="keyword">body_metis</a>和<a href="toggle.htm#metis_factor" class="keyword">metis_factor</a>），那么您应该从<code><a href="http://www-users.cs.umn.edu/~karypis/metis/">
-      http://www-users.cs.umn.edu/~karypis/metis/</a></code>下载METIS包并"make"库<code>libmetis.a</code>（在某些系统上，make会抱怨找不到ranlib，但生成的<code>libmetis.a</code>仍然有效）。在Evolver的<code>Makefile</code>中，将<code class="shortcode">-DMETIS</code>添加到<code>CFLAGS</code>，并将<code class="shortcode">-lmetis</code>添加到<code>GRAPHLIB</code>。您可能还需要将<code class="shortcode">-L metispath</code>添加到<code>GRAPHLIB</code>以告诉链接器在哪里找到libmetis.a。请注意，METIS已包含在Windows可执行文件中。如果您在非常大的表面上使用<a href="commands.htm#hessian-command" class="keyword">hessian</a>
+      http://www-users.cs.umn.edu/~karypis/metis/</a></code>下载METIS包并"make"库<code>libmetis.a</code>（在某些系统上，make会抱怨找不到ranlib，但生成的<code>libmetis.a</code>仍然有效）。在Evolver的<code>Makefile</code>中，将<code class="shortcode">-DMETIS</code>添加到<code>CFLAGS</code>，并将<code class="shortcode">-lmetis</code>添加到<code>GRAPHLIB</code>。您可能还需要将<code class="shortcode">-L metispath</code>添加到<code>GRAPHLIB</code>以告诉链接器在哪里找到libmetis.a。请注意，METIS已包含在Windows可执行文件中。如果您在非常大的表面上使用<a href="commands.htm#hessian-command" class="keyword">hessian</a> 命令，那么 <a href="toggle.htm#metis_factor" class="keyword">metis_factor</a> 可能比 Evolver 中其他稀疏矩阵分解方案快得多，我强烈推荐使用它。
+<p>
+
+14. 在 <code>src</code> 目录下的 shell 命令提示符中运行 "make"。这将在 <code>src</code> 目录中生成名为 "evolver" 的 Evolver 可执行文件。如果出现错误，希望您只需要修改 Makefile 和 include.h 中与系统相关的部分就能解决问题。如果需要对其他文件进行重大修改，请通过 brakke@susqu.edu 告诉我。
+<p>
+
+15. 将 evolver 可执行文件复制到您 <code>PATH</code> 中的某个位置，例如
+    <code class="shortcode">$HOME/bin</code>
+    或 <code class="shortcode">/usr/local/bin</code>，
+    或者在您 <code>PATH</code> 中的某个位置为 evolver 可执行文件创建一个链接。
+<p>
+ 
+16. 通过打开一个新 shell 并运行 "evolver cube" 进行测试。现在您应该可以按照 HTML 手册或印刷版手册中的教程进行操作。
+
+<p>
+
+<p>
+<a   id="geomview-install"></a><h4>安装 geomview</h4>
+如果您的系统没有 OpenGL/GLUT，我建议您获取它（例如 freeglut 开发包）。
+否则您可以从几何中心获取
+<a href="http://www.geomview.org/download/">
+geomview 软件包</a>。这里有许多 unix 系统的预编译二进制文件。
+请按照 geomview 的安装说明操作，并确保 geomview 可以通过您的 <code>PATH</code> 访问。注意：geomview 的 X windows 版本在加载新数据文件后似乎需要窗口中发生某个事件才会重绘。因此，如果 geomview 看起来卡住了，只需让鼠标在窗口上移动，给它一个事件来唤醒它。
+
+
+<hr><a   id="windows-version"></a>
+<h2>Microsoft Windows 版本</h2>
+
+ 此处提供的发行包同时包含 32 位版本的 Evolver
+ (evolver.exe) 和 64 位版本 (evolver64.exe)。64 位版本
+ 适用于非常大的模型（数十万个面片）。除非
+ 您有这样大的表面，否则请使用 32 位版本，因为它需要移动的数据更少，速度快 10 到 20
+ 个百分点。
+<p>
+ 现在有两种替代方式安装 Evolver：
+ 
+ <h3>I. 下载 <a href="http://www.susqu.edu/brakke/aux/downloads/Evolver-2.70-Win32.msi">
+ <code>Evolver-2.70-Win32.msi</code></a> 并运行它。</h3>
+ 这是一个安装程序，将引导您完成安装过程中的所有步骤
+ 和选项。它会
+ 自动设置下面描述的环境变量并
+ 将文件复制到文件夹。将 Evolver 可执行文件放到您的 PATH 上，并
+ 将 .fe 扩展名与 Evolver 关联，因此点击数据文件
+ 就会启动它。同时包含 32 位版本 (evolver.exe) 和
+ 64 位版本 (evolver64.exe)。
+ <p>
+ <h3>II. 下载 
+ <a href="http://www.susqu.edu/brakke/aux/downloads/evolver2.70-Win32.zip">
+ <code>evolver2.70-Win32.zip</code></a>。</h3> 
+ 对于老式的自己动手安装，此文件
+ 包含可执行文件 evolver.exe 和 evolver64.exe
+ 以及文档和示例
+ 数据文件子目录。下载后要遵循的步骤：
+ <ol>
+ <li> 创建一个目录（例如 <code>C:\evolver</code>），
+ 并将发行包解压到那里。
+ <li> 将您的安装目录添加到您的 <code>PATH</code>
+ 中（控制面板/系统/高级系统设置/环境
+ 变量/系统变量/PATH/编辑）
+ 或者您可以将 evolver.exe
+ 复制到您 <code>PATH</code> 中的某个位置，例如 <code>C:\windows\system32</code>。
+ <li>
+ <a   id="EVOLVERPATH-(Windows)"></a>
+ 您还应该
+ 创建一个环境变量 <code>EVOLVERPATH</code>，告诉 Evolver 在哪里
+ 搜索各种文件。方法是打开
+ 控制面板/系统/高级/环境变量，在系统变量下单击新建，
+ 在变量名中输入 <code>EVOLVERPATH</code>，
+ 在变量值中输入 <code>c:\evolver\fe;c:\evolver\doc</code>。如果您愿意，
+ 可以在此列表中添加您自己的更多路径。
+ <li>要使 Evolver 在您点击 *.fe 文件时自动启动，
+ 您可以通过打开
+ 我的电脑/工具/文件夹选项/文件类型/新建，输入
+ 文件扩展名 fe，单击确定，单击更改，然后浏览
+ 查找 evolver.exe 程序，将 Evolver 与文件扩展名 .fe 关联。（此操作序列在
+ 不同的 Windows 版本上可能有所不同。）
+</ol>
+<p>
+ Windows 版本
+ 使用 OpenGL/GLUT 图形。OpenGL 是 Windows 的标准配置，并且
+ 所有必要的 GLUT 组件都包含在可执行文件中，
+ 因此您无需安装任何东西。
+
+<hr>
+<a   id="macOSX-version"></a>
+<h2>Macintosh OSX 版本</h2>
+
+ 我不是 Mac 用户，Mac OSX 版本只是 unix 版本的移植，
+ 因此没有 Mac 的花哨功能。
+<p>
+ 快速开始：<br>
+ 1. 下载
+ <a href="http://www.susqu.edu/brakke/aux/downloads/Evolver270-OSX.tar.gz">
+ Evolver270-OSX.tar.gz</a>。
+ <br>
+ 2. 打开 Evolver270-OSX 文件夹并双击 evolver 文件。
+ <br>
+ 3. Evolver 会提示输入文件；告诉它 fe/cube
+ <br>
+ 4. 现在您应该可以按照手册中的教程进行操作。
+ <br>
+ <p>
+ 详细说明：<p>
+ 1. 下载
+ <a href="http://www.susqu.edu/brakke/aux/downloads/Evolver270-OSX.tar.gz">
+ Evolver270-OSX.tar.gz</a>。
+ <p>
+ 2. 下载可能会在您的桌面上创建一个文件夹 Evolver270-OSX。此文件夹实际上有一个类似
+ /Users/yourname/Evolver270-OSX 的 unix 路径。这些说明大多会提到
+ 终端命令行，因此您应该能够打开
+ 终端并使用命令行提示符。
+<p>
+ 3. Evolver270-OSX 文件夹包含可执行文件 evolver、
+ 示例文件夹 fe、文档文件夹 doc、手册的 PDF 版本
+ 以及手册页 evolver.1。
+<p>
+ 4. 将可执行文件移动到您 <code>PATH</code> 中的某个位置，例如
+ <pre>   cp evolver /Users/yourname/bin </pre>
+ 或将 Evolver 文件夹添加到您的 <code>PATH</code>。
+ <p>
+ 5.
+ 您还应该创建一个环境变量 <code>EVOLVERPATH</code>，
+ 其中包含指向 <code>fe</code> 和 <code>doc</code> 文件夹的路径，方法是将下面一行放入您的 shell 初始化文件，
+ 并进行适当的修改。您可以通过在命令提示符下运行 ps 命令
+ 来判断您正在运行哪个 shell。
+ <p> C Shell (csh, tcsh)：将以下内容放入 /Users/yourname/.cshrc 或
+  /Users/yourname/.tcshrc：
+ <pre> setenv EVOLVERPATH /Users/yourname/Evolver270-OSX/fe:/Users/yourname/Evolver270-OSX/doc </pre>
+   Bourne shell (sh,bash)：将以下内容放入 /Users/yourname/.profile
+  或 /Users/yourname/.bashrc：<pre>
+     EVOLVERPATH=/usr/you/evolver/fe:/usr/you/evolver/doc
+     export EVOLVERPATH </pre>
+<p>
+  6. 通过将 evolver.1 复制到您 manpath 上的某个位置来安装手册页，例如<pre>
+     cp evolver.1 /usr/share/man/man1 </pre>
+  您可能需要成为 root 才能获得执行此操作的权限。
+<p>
+  7. 通过打开一个新 shell 并运行 "evolver cube" 进行测试。现在您
+应该可以按照 HTML 手册或印刷版手册中的教程进行操作。
+<p>
+  8. 如果您希望编译自己的 Evolver 版本，并且有
+  C 编译器，那么请按照 <a href="#unix-version">unix 说明</a> 操作。
+
+  <script src="nav-panel.js"></script>
+

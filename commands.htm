@@ -10,7 +10,7 @@
 Evolver 有一个用于输入命令的提示符。大多数工作由 <a href="single.htm">交互式图形命令</a>
 和 <a href="command-language">主提示命令</a> 的组合完成。Evolver 提示符为：
 <pre>
-   Enter command:
+Enter command:
 </pre>
 命令可以是：
 <ul>
@@ -19,13 +19,7 @@ Evolver 有一个用于输入命令的提示符。大多数工作由 <a href="si
 <li> 用户定义的命令/过程。
 </ul>
 在命令提示符处可使用许多通用功能。
-<a id="cmd_input"></a>
-<h2>命令输入</h2>
-在 Evolver 运行时，通常可以从键盘输入命令。但在某些情况下（如在读取文件中的命令时），键盘输入不可用。为了在这些情况下也能获取输入，Evolver 使用了 <a href="#read">read</a> 命令。
-
-<p>
-<hr>
-<a id="cmd_separator"></a>
+<a id="command-separator"></a>
 <h2>命令分隔符</h2>
 命令可以用分号 <code>;</code> 分隔。
 这允许多个命令出现在一行上。
@@ -33,222 +27,38 @@ Evolver 有一个用于输入命令的提示符。大多数工作由 <a href="si
 分号后的空格不是必需的，但可以提高可读性。
 例如：
 <pre>
-   g 5; r; g 5
+g 5; r; g 5
 </pre>
+<a id="input"></a>
+<h2>命令输入</h2>
+在 Evolver 运行时，通常可以从键盘输入命令。但在某些情况下（如在读取文件中的命令时），键盘输入不可用。为了在这些情况下也能获取输入，Evolver 使用了 <a href="#read">read</a> 命令。
+
+<p>
+<hr>
 <a id="compound_commands"></a>
 <h2>复合命令</h2>
-用户可以在大括号内定义复合命令：
-<pre>
-   define name command_body
-   name ::= command_body
-</pre>
-其中 <code>command_body</code> 是用分号分隔的一系列命令。
-<code>define</code> 形式将命令体作为字面字符串，
-而 <code>::=</code> 形式会立即扩展所有变量。
-在 <code>define</code> 中，展开变量要使用 <code>$</code> 前缀。
+<a href="#command-language">主提示命令</a>。
+花括号把一系列命令组合成一条命令。命令之间用分号分隔。若复合命令内部还有复合命令，需要在它后面加一个分号，以便把它与后面的命令分开（注意这与 C 语言不同）。不要在 <code>if then else</code> 命令的第一条命令之后使用分号。空的复合命令 <code>{}</code> 是合法的。
 例如：
 <pre>
-   define evolve "r;g 5;r;g 5;hessian"
-   height ::= 2.3
-   evolve
-   evolve2 ::= { r; g 5; r; g $height }
+  if ( foo &gt; 4 ) then { g;g;u; } else print 4;
+  while ( xx &lt; 2 ) do { g; xx := xx + 1 }
+  aa := { g 5; 
+          foreach vertex vv do {
+              printf "id: %g  coord: %f %f %f\n",id,x,y,z;
+              count := count + 1;
+              };  // 注意这里的分号！
+          printf "done.\n"
+        }
 </pre>
-<a id="cmd_repetition"></a>
-<h2>命令重复</h2>
-数字后跟命令将命令重复执行指定次数：
-<pre>
-   5 r
-</pre>
-将执行五次 <code>r</code> 命令。
-<p>
+永久赋值运算符 <code>::=</code> 可用于给变量和命令赋值，这些赋值在加载新数据文件时不会被遗忘。这样的命令只能引用永久变量、永久命令和内部变量。用法示例见 <a href="#permload" class="keyword">permload</a> 命令。
 <hr>
-<a id="assignment_commands"></a>
-<h2>赋值命令</h2>
-有多种类型的赋值命令可用。它们的一般形式是：
-<pre>
-   element attrib expr
-</pre>
-或者
-<pre>
-   element attrib := expr
-</pre>
-例如：
-<pre>
-   vertex[3] x 0.5
-   vertex[3].x := 0.5
-</pre>
-<h2>永久赋值</h2>
-<code>::=</code> 运算符用于"永久"赋值。普通 <code>:=</code> 赋值的值在重新加载数据文件时会丢失，
-而 <code>::=</code> 赋值的值会被保留。这对于保持脚本和过程很有用。
-
-<h2>用户定义的命令/过程/函数</h2>
-用户可以在 Evolver 中定义自己的命令。请参阅 <a href="procs.htm">过程</a>。
-
-<h2>变量赋值</h2>
-数值变量赋值使用 <code>:=</code> 运算符：
-<pre>
-   variable := expr
-</pre>
-例如：
-<pre>
-   total := 0
-   for ( i := 1 ; i <= 10 ; i++ ) do total += i
-</pre>
-<a id="local_scope"></a>
-<h2>局部作用域</h2>
-使用 <code>local</code> 关键字声明局部变量。局部变量仅在其声明的命令或过程块内可见。
-例如：
-<pre>
-   local i,j,x
-   for ( i := 1; i <= 10 ; i++ ) do
-   { x := i*i;
-     printf "%d squared is %d\n",i,x;
-   }
-</pre>
-
-<p>
-<hr>
-<a id="redirection"></a>
-<h2>重定向和管道输出</h2>
-输出可以重定向到文件，类似于 Unix shell 重定向。使用 <code>>></code> 追加到文件，
-使用 <code>>></code> 创建新文件（或覆盖现有文件）。
-语法：
-<pre>
-   command >> filename
-   command >>> filename
-</pre>
-其中 <code>></code> 表示写入（覆盖），<code>>></code> 表示追加。
-例如：
-<pre>
-   list vertex >> "vertices.txt"
-   printf "%f\n",total_energy >>> "energy.log"
-</pre>
-<a id="if"></a>
-<h2>控制结构</h2>
-Evolver 有几种控制结构，语法类似 C 语言。
-
-<p>
-<b>if-then-else 语句</b>
-<pre>
-   if ( condition ) then command
-   if ( condition ) then command else command
-   if ( condition ) then { commands } else { commands }
-</pre>
-注意 <code>then</code> 和 <code>else</code> 是必需的关键字。
-例如：
-<pre>
-   if ( total_area > 10 ) then refine edges where length > 0.1
-   if ( pressure > 0 ) then g 5 else hessian
-</pre>
-
-<p>
-<a id="while"></a>
-<b>while 循环</b>
-<pre>
-   while ( condition ) do command
-   while ( condition ) do { commands }
-</pre>
-当条件为真时重复执行命令。
-例如：
-<pre>
-   while ( max(vertex,abs(z)) > 0.001 ) do { r; g 10; r }
-</pre>
-<a id="do"></a>
-<b>do-while 循环</b>
-<pre>
-   do { commands } while ( condition )
-</pre>
-类似于 while 循环，但至少执行一次命令块。
-例如：
-<pre>
-   do { g 10; r } while ( max(vertex,abs(z)) > 0.001 )
-</pre>
-
-<p>
-<a id="for"></a>
-<b>for 循环</b>
-<pre>
-   for ( init ; condition ; increment ) do command
-   for ( init ; condition ; increment ) do { commands }
-</pre>
-标准的 C 风格 for 循环。循环变量必须在循环外声明。
-例如：
-<pre>
-   for ( i := 1 ; i <= 10 ; i++ ) do
-   { body[i].target := body[i].target + 1;
-     printf "Body %d target: %f\n",i,body[i].target;
-   }
-</pre>
-<a id="foreach"></a>
-<b>FOREACH 循环</b>
-<pre>
-   foreach element_type variable do command
-   foreach element_type variable where condition do command
-</pre>
-遍历指定类型的元素。可选的 <code>where</code> 子句可以过滤元素。
-例如：
-<pre>
-   foreach vertex v do v.x := 2*v.x
-   foreach facet ff where color == red do dissolve ff
-   foreach edge ee where ee.valence == 5 do refine ee
-</pre>
-
-<p>
-<a id="break"></a>
-<b>BREAK</b>
-<pre>
-   break
-</pre>
-跳出当前的 while、for 或 foreach 循环。
-
-<p>
-<a id="continue"></a>
-<b>CONTINUE</b>
-<pre>
-   continue
-</pre>
-跳过当前迭代的剩余部分，继续循环的下一次迭代。
-
-<p>
-<a id="return"></a>
-<b>RETURN</b>
-<pre>
-   return expr
-   return
-</pre>
-从过程中返回一个值。如果没有表达式，则不返回值。
-<p>
-<a id="generators"></a>
-<h2>元素生成器</h2>
-元素生成器用于指定一组元素（顶点、边、面或体）。
-生成器的语法：
-<pre>
-   element_type id
-   element_type id_list
-   element_type [ array ]
-   element_type where condition
-   element_type generator attribute
-</pre>
-例如：
-<pre>
-   vertex 3
-   vertex {1,3,5,7}
-   vertex [some_array]
-   vertex where x > 0
-   edge where color == red
-   facet where not fixed
-   body where target > 0
-</pre>
-
-<p>
-<hr>
-<h2>一般命令</h2>
+<a id="command-language"></a><h2>一般命令</h2>
 以下是按字母顺序列出的 Evolver 主提示命令的简要说明。
 每个命令更详细的说明在下面的部分中。
 <table>
 <tr><td><a href="#abort">ABORT</a></td><td> - 中止数据文件读取</td></tr>
 <tr><td><a href="#addload">ADDLOAD</a></td><td> - 从文件加载额外的表面</td></tr>
-<tr><td><a href="#area">AREA</a></td><td> - 计算并显示当前面积/能量</td></tr>
 <tr><td><a href="#areaweed">AREAWEED</a></td><td> - 删除小面积面</td></tr>
 <tr><td><a href="#binary_printf">BINARY_PRINTF</a></td><td> - 二进制格式输出</td></tr>
 <tr><td><a href="#body_metis">BODY_METIS</a></td><td> - 使用 METIS 分区体</td></tr>
@@ -281,7 +91,6 @@ Evolver 有几种控制结构，语法类似 C 语言。
 <tr><td><a href="#flush_counts">FLUSH_COUNTS</a></td><td> - 刷新计数器</td></tr>
 <tr><td><a href="#free_discards">FREE_DISCARDS</a></td><td> - 释放丢弃的内存</td></tr>
 <tr><td><a href="#geompipe">GEOMPIPE</a></td><td> - 几何管道</td></tr>
-<tr><td><a href="#geomview">GEOMVIEW</a></td><td> - Geomview 图形</td></tr>
 <tr><td><a href="#help">HELP</a></td><td> - 显示帮助</td></tr>
 <tr><td><a href="#hessian-command">HESSIAN</a></td><td> - 执行 Hessian 迭代</td></tr>
 <tr><td><a href="#hessian_menu">HESSIAN_MENU</a></td><td> - Hessian 菜单</td></tr>
@@ -359,55 +168,89 @@ Evolver 有几种控制结构，语法类似 C 语言。
 </table>
 <p>
 <hr>
+<a id="assignment"></a>
+<h2>赋值命令</h2>
+有多种类型的赋值命令可用。它们的一般形式是：
+<pre>
+element attrib expr
+</pre>
+或者
+<pre>
+element attrib := expr
+</pre>
+例如：
+<pre>
+vertex[3] x 0.5
+vertex[3].x := 0.5
+</pre>
+<h2>永久赋值</h2>
+<code>::=</code> 运算符用于"永久"赋值。普通 <code>:=</code> 赋值的值在重新加载数据文件时会丢失，
+而 <code>::=</code> 赋值的值会被保留。这对于保持脚本和过程很有用。
+
+<h2>用户定义的命令/过程/函数</h2>
+用户可以在 Evolver 中定义自己的命令。请参阅 <a href="procs.htm">过程</a>。
+
+<h2>变量赋值</h2>
+数值变量赋值使用 <code>:=</code> 运算符：
+<pre>
+variable := expr
+</pre>
+例如：
+<pre>
+total := 0
+for ( i := 1 ; i <= 10 ; i++ ) do total += i
+</pre>
+<a id="command-repetition"></a>
+<h2>命令重复</h2>
+数字后跟命令将命令重复执行指定次数：
+<pre>
+5 r
+</pre>
+将执行五次 <code>r</code> 命令。
+<p>
+<hr>
 <a id="abort"></a><h2 class="kw">ABORT</h2>
 <a href="#command-language">主提示命令</a>。
-中止读取数据文件。
+立即终止当前执行的命令及其所有外层命令，并返回命令提示符。
 <pre>
-   ABORT
+ABORT
 </pre>
-中止读取数据文件，但保留当前已加载的表面。通常用于调试数据文件中的错误。
+用于在发现错误条件时停止命令执行。会输出错误信息，给出中止发生的文件和行号。
 
 <hr>
 <a id="addload"></a><h2 class="kw">ADDLOAD</h2>
 <a href="#command-language">主提示命令</a>。
 从文件加载额外的表面元素。
 <pre>
-   ADDLOAD <em>filename</em>
+ADDLOAD <em>filename</em>
 </pre>
 将指定数据文件中的元素添加到当前表面。不执行新数据文件的读取部分。有关完整说明，请参阅 <a href="datafile.htm#read-section">数据文件读取部分</a>。
 
 <hr>
-<a id="area"></a><h2 class="kw">AREA</h2>
-<a href="#command-language">主提示命令</a>。
-计算并显示当前面积/能量。
-<pre>
-   AREA
-</pre>
-显示当前表面的总面积和能量值。
-<hr>
 <a id="areaweed"></a><h2 class="kw">AREAWEED</h2>
 <a href="#command-language">主提示命令</a>。
-删除面积小于给定值的面。
-<pre>
-   AREAWEED <em>expr</em>
+用于删除面积小于给定值的面。语法：
+<pre>   AREAWEED <em>expr</em></pre>
+与 '<a href="single.htm#w" class="keyword">w</a>' 命令相同，只是不需要交互式响应。也等同于 "<code class="code">delete facets where area &lt;  <em>expr</em></code>"。
+例如：
+<pre>   areaweed 0.001
+   areaweed 2*min(facet,area)
 </pre>
-删除所有面积小于 <em>expr</em> 的面及其未使用的边和顶点。
-
 <hr>
 <a id="binary_printf"></a><h2 class="kw">BINARY_PRINTF</h2>
 <a href="#command-language">主提示命令</a>。
 以二进制格式输出。
 <pre>
-   BINARY_PRINTF <em>string,expr,expr,...</em>
+BINARY_PRINTF <em>string,expr,expr,...</em>
 </pre>
-使用标准 C fwrite 函数以二进制格式写入数据。格式字符串指定每个参数的数据类型。
+使用标准 C 格式的二进制解释写入数据。格式字符串指定每个参数的数据类型。
 
 <hr>
 <a id="body_metis"></a><h2 class="kw">BODY_METIS</h2>
 <a href="#command-language">主提示命令</a>。
 使用 METIS 库对体进行分区。
 <pre>
-   BODY_METIS <em>expr</em>
+BODY_METIS <em>expr</em>
 </pre>
 将体分区为 <em>expr</em> 个部分，使用 METIS 图分区库。
 <hr>
@@ -415,7 +258,7 @@ Evolver 有几种控制结构，语法类似 C 语言。
 <a href="#command-language">主提示命令</a>。
 设置调试断点。
 <pre>
-   BREAKPOINT <em>expr</em>
+BREAKPOINT <em>expr</em>
 </pre>
 在指定行号设置断点。当执行到达该行时，Evolver 将暂停并显示调试提示符。
 
@@ -424,7 +267,7 @@ Evolver 有几种控制结构，语法类似 C 语言。
 <a href="#command-language">主提示命令</a>。
 更改当前工作目录。
 <pre>
-   CHDIR <em>stringexpr</em>
+CHDIR <em>stringexpr</em>
 </pre>
 将当前工作目录更改为指定的路径。类似于 Unix 的 cd 命令。
 
@@ -433,54 +276,47 @@ Evolver 有几种控制结构，语法类似 C 语言。
 <a href="#command-language">主提示命令</a>。
 关闭图形显示窗口。
 <pre>
-   CLOSE_SHOW
+CLOSE_SHOW
 </pre>
 关闭当前打开的图形显示窗口。
 <hr>
 <a id="convert_to_quantities"></a><h2 class="kw">CONVERT_TO_QUANTITIES</h2>
 <a href="#command-language">主提示命令</a>。
-将旧式能量和体积约束转换为量形式。
-<pre>
-   CONVERT_TO_QUANTITIES
-</pre>
-将数据文件中的旧式能量和体积约束转换为命名量和方法实例。这允许更灵活地使用高级优化技术。
-
+这将自动把旧式能量转换为新式命名量。其效果与 <a href="general.htm#options">-q</a> 命令行选项相同，但可以在 Evolver 命令提示符下完成。当 <a href="#hessian-command" class="keyword">hessian</a> 抱怨无法处理某种类型的能量时很有用。少数能量尚未能转换。我的意图是在不久的将来把它作为默认行为，只要它能足够快、足够可靠。如果一切都已通过某种方式转换为量，则内部变量 everything_quantities 被置为 1。convert_to_quantities 无法撤销。当 hessian 抱怨无法处理某种类型的能量时它很有用。在建立数据文件时它也有用，因为 'Q' 命令会逐个显示所有内部量（当 show_all_quantities 开关打开时），这样你就能说出每个约束积分是什么等等。
 <hr>
 <a id="define"></a><h2 class="kw">DEFINE</h2>
 <a href="#command-language">主提示命令</a>。
 定义属性、数组、命令等。
 <pre>
-   DEFINE element_type attribute type
-   DEFINE array_name type[size]
-   DEFINE command_name "command_string"
+DEFINE element_type attribute type
+DEFINE array_name type[size]
+DEFINE command_name "command_string"
 </pre>
 定义新的元素属性、数组或用户命令。例如：
 <pre>
-   define vertex attribute weight real
-   define edge attribute my_attr real[3]
-   define my_array real[10][10]
-   define evolve "r; g 5; r; g 5"
+define vertex attribute weight real
+define edge attribute my_attr real[3]
+define my_array real[10][10]
+define evolve "r; g 5; r; g 5"
 </pre>
 <hr>
 <a id="delete"></a><h2 class="kw">DELETE</h2>
 <a href="#command-language">主提示命令</a>。
-删除元素。
+用于折叠边或面。语法：
 <pre>
-   DELETE <em>generator</em>
+   DELETE  <em><a href="nnn.htm#generators">generator</a></em>
 </pre>
-删除指定的元素及其依赖元素。例如：
+通过把边收缩到零长度来删除边（如同 <a href="single.htm#t" class="keyword">t</a> 或 <a href="#edgeweed" class="keyword">edgeweed</a> 命令），通过去掉面的一条边来删除面（如同 <a href="single.htm#w" class="keyword">t</a> 或 <a href="#areaweed" class="keyword">edgeweed</a> 命令）。面的各边会按从最短到最长的顺序尝试消除。如果边的两个端点都是<a href="elements.htm#fixed,-vertex" class="keyword">固定</a>的，或者两个端点具有与该边不同的<a href="constrnt.htm#level-set-constraints">约束</a>或<a href="constrnt.htm#parametric-boundaries">边界</a>，则该边不会被删除。与 <a href="#dissolve" class="keyword">dissolve</a> 不同，<code>Delete</code> 保持表面的连续性和连通性。
+例如：
 <pre>
-   delete vertex where x < 0
-   delete edge where color == red
-   delete facet where id > 100
+      delete facets where area &lt; 0.0001
 </pre>
-
 <hr>
 <a id="delete_text"></a><h2 class="kw">DELETE_TEXT</h2>
 <a href="#command-language">主提示命令</a>。
 删除显示的文本。
 <pre>
-   DELETE_TEXT <em>expr</em>
+DELETE_TEXT <em>expr</em>
 </pre>
 删除指定编号的显示文本。
 
@@ -489,25 +325,19 @@ Evolver 有几种控制结构，语法类似 C 语言。
 <a href="#command-language">主提示命令</a>。
 将环面模型转换为普通模型。
 <pre>
-   DETORUS
+DETORUS
 </pre>
 将环面周期性模型中的表面展开为普通表面。用于可视化或进一步分析。
 <hr>
 <a id="dirichlet"></a><h2 class="kw">DIRICHLET</h2>
 <a href="#command-language">主提示命令</a>。
-使用 Dirichlet 能量进行最小化迭代。
-<pre>
-   DIRICHLET
-   DIRICHLET <em>expr</em>
-</pre>
-使用 Dirichlet 能量（梯度的平方积分）进行一步 Newton 迭代。可选参数限制步长大小。适用于具有固定边界的共形映射。
-
+对表面做一次最小化 Dirichlet 积分的迭代。当前表面是定义域，Dirichlet 积分取的是从当前表面到下一个表面的映射的积分。这依据 Konrad Polthier 和 Ulrich Pinkall 的方案 <a href="biblio.htm#refPP">[PP]</a>。在 Dirichlet 积分取最小值时，面积同时也取最小值。仅适用于具有固定边界的面积；没有体积约束或其他任何约束。在最小值附近似乎收敛得非常慢，因此不能替代其他迭代方法。但是，如果你只有一个远离最小值、再远不过的简单肥皂膜，那么这种方法可以迈出很大的第一步。<a href="#dirichlet_seek" class="keyword">dirichlet_seek</a> 将沿该方向进行最小化能量的搜索。
 <hr>
 <a id="dirichlet_seek"></a><h2 class="kw">DIRICHLET_SEEK</h2>
 <a href="#command-language">主提示命令</a>。
 沿 Dirichlet 能量的下降方向搜索。
 <pre>
-   DIRICHLET_SEEK
+DIRICHLET_SEEK
 </pre>
 在 Dirichlet 能量的负梯度方向上进行线搜索以最小化能量。
 
@@ -516,8 +346,8 @@ Evolver 有几种控制结构，语法类似 C 语言。
 <a href="#command-language">主提示命令</a>。
 在图形窗口中显示文本。
 <pre>
-   DISPLAY_TEXT <em>stringexpr</em>
-   DISPLAY_TEXT <em>expr,expr,stringexpr</em>
+DISPLAY_TEXT <em>stringexpr</em>
+DISPLAY_TEXT <em>expr,expr,stringexpr</em>
 </pre>
 在图形窗口中显示文本。可以指定位置坐标。
 <hr>
@@ -525,13 +355,13 @@ Evolver 有几种控制结构，语法类似 C 语言。
 <a href="#command-language">主提示命令</a>。
 溶解元素。
 <pre>
-   DISSOLVE <em>generator</em>
+DISSOLVE <em>generator</em>
 </pre>
-溶解指定的顶点、边或面。溶解顶点会删除该顶点及其相邻的边和面。溶解边会删除该边及其相邻的面。溶解面会删除该面。例如：
+从表面移除元素，但不闭合留下的空隙。被更高维元素使用的元素不会被溶解。例如：
 <pre>
-   dissolve vertex where valence == 2
-   dissolve edge where length < 0.001
-   dissolve facet where color == red
+dissolve vertex where valence == 2
+dissolve edge where length < 0.001
+dissolve facet where color == red
 </pre>
 
 <hr>
@@ -539,7 +369,7 @@ Evolver 有几种控制结构，语法类似 C 语言。
 <a href="#command-language">主提示命令</a>。
 将当前表面转储到数据文件。
 <pre>
-   DUMP <em>stringexpr</em>
+DUMP <em>stringexpr</em>
 </pre>
 将当前表面状态保存到指定的数据文件中。文件可以稍后加载以继续演化。
 
@@ -548,33 +378,51 @@ Evolver 有几种控制结构，语法类似 C 语言。
 <a href="#command-language">主提示命令</a>。
 转储内存分配列表。
 <pre>
-   DUMP_MEMLIST
+DUMP_MEMLIST
 </pre>
 打印所有当前内存分配的列表。用于调试内存问题。
 <hr>
 <a id="edge_merge"></a><h2 class="kw">EDGE_MERGE</h2>
 <a href="#command-language">主提示命令</a>。
-合并两条边。
+以并排方式把两条边合并为一条。用于把相互碰撞的表面连接在一起。不应用于已经由面连接的边，但合并已经有公共端点的边是可以的。语法：
 <pre>
-   EDGE_MERGE <em>expr,expr</em>
+  EDGE_MERGE(integer,integer)
 </pre>
-合并两条指定的边为一条边。用于简化表面拓扑。
-
+注意参数是元素的带符号整数 id，而不是元素生成器。边的尾与尾合并，头与头合并。方向很重要。
+例如：
+<pre>
+   edge_merge(3,-12)
+</pre>
 <hr>
 <a id="edgeswap"></a><h2 class="kw">EDGESWAP</h2>
 <a href="#command-language">主提示命令</a>。
-交换边的对角线。
+用于交换边的端点，也就是说，强制进行<a href="single.htm#equiangulation">等角化</a>类型的移动。语法：
 <pre>
-   EDGESWAP <em>generator</em>
+ EDGESWAP <em><a href="nnn.htm#generators">edgegenerator</a></em>
 </pre>
-在两个三角形之间交换对角线边。用于改善三角形质量。等同于图形命令 <a href="single.htm#u" class="keyword">u</a>。
+如果符合条件的边中有任何一条是四边形的对角线，则它们会以与<a href="single.htm#u">等角化</a>相同的方式翻转，无论等角性是否得到改善。"<code class="code">edgeswap edge</code>" 会尝试交换所有边，不推荐这样做，除非你喜欢古怪的东西。各种条件会阻止一条边被交换：
+<ul>
+<li> 该边是<a href="elements.htm#fixed,-edge" class="keyword">固定</a>的。
+<li> 与该边相邻的面不恰好是两个。
+<li> 相邻的面不具有相等的<a href="elements.htm#density,-facet" class="keyword">张力</a>。
+<li> 相邻的面不位于与该边相同的<a href="constrnt.htm#level-set-constraints">水平集约束</a>上。
+<li> 相邻的面不位于与该边相同的<a href="constrnt.htm#parametric-boundaries">参数边界</a>上。
+<li> 交换会创建一条两个端点相同的边（一个环）。
+<li> 交换会创建两条具有相同端点的边（一个"耳"）。
+</ul>
+除前两个原因外，其余原因都会打印消息。这是在告知用户边为何未被交换与避免消息成串刷屏之间的一种折中。当通过 '<a href="single.htm#u" class="keyword">u</a>' 命令调用边交换时，这些消息一条也不会打印。
+例如：
+<pre>
+   edgeswap edge[22] 
 
+   edgeswap edge where color == red
+</pre>
 <hr>
 <a id="edgeweed"></a><h2 class="kw">EDGEWEED</h2>
 <a href="#command-language">主提示命令</a>。
 删除短边。
 <pre>
-   EDGEWEED <em>expr</em>
+EDGEWEED <em>expr</em>
 </pre>
 删除长度小于给定值的边及其相邻的面。
 <hr>
@@ -582,25 +430,27 @@ Evolver 有几种控制结构，语法类似 C 语言。
 <a href="#command-language">主提示命令</a>。
 探测 Hessian 的特征值。
 <pre>
-   EIGENPROBE <em>expr</em>
+EIGENPROBE <em>expr</em>
 </pre>
 计算 Hessian 矩阵在给定值附近的特征值数量。打印小于、等于和大于给定值的特征值数量。用于检查 Hessian 的正定性。
 
 <hr>
 <a id="eprint"></a><h2 class="kw">EPRINT</h2>
-<a href="#command-language">主提示命令</a>。
-打印边信息。
+<a href="#command-language">主提示函数</a>。
+与 <a href="#print" class="keyword">print</a> 相同，但它作为一个函数起作用，并求值为所打印表达式的值。语法：
 <pre>
-   EPRINT <em>generator</em>
+   EPRINT <em>expr</em>
 </pre>
-打印指定边的详细信息，包括端点、长度、相邻面等。
-
+例如：
+<pre>
+     print max(vertex, eprint (x^2+y^2+z^2) );
+</pre>
 <hr>
 <a id="equiangulate"></a><h2 class="kw">EQUIANGULATE</h2>
 <a href="#command-language">主提示命令</a>。
 对三角形进行等角化。
 <pre>
-   EQUIANGULATE
+EQUIANGULATE
 </pre>
 交换对角线以改善三角形质量。等同于图形命令 <a href="single.htm#u" class="keyword">u</a>。
 <hr>
@@ -608,7 +458,7 @@ Evolver 有几种控制结构，语法类似 C 语言。
 <a href="#command-language">主提示命令</a>。
 格式化错误输出。
 <pre>
-   ERRPRINTF <em>string,expr,expr,...</em>
+ERRPRINTF <em>string,expr,expr,...</em>
 </pre>
 类似于 <a href="#printf" class="keyword">printf</a>，但输出到标准错误流。
 
@@ -617,66 +467,70 @@ Evolver 有几种控制结构，语法类似 C 语言。
 <a href="#command-language">主提示命令</a>。
 执行外部程序。
 <pre>
-   EXEC <em>stringexpr</em>
+EXEC <em>stringexpr</em>
 </pre>
-执行指定的外部程序。类似于 <a href="#system" class="keyword">system</a> 命令。
+执行字符串形式的命令。适合在运行时生成命令。
 
 <hr>
 <a id="exprint"></a><h2 class="kw">EXPRINT</h2>
 <a href="#command-language">主提示命令</a>。
-打印表达式值。
+打印命令定义。
 <pre>
-   EXPRINT <em>expr</em>
+EXPRINT <em>commandname</em>
 </pre>
-打印表达式的值。类似于 <a href="#print" class="keyword">print</a>，但可以用于复杂表达式。
+打印定义用户定义命令的原始输入字符串，包括注释。
 <hr>
 <a id="facet_crosscut"></a><h2 class="kw">FACET_CROSSCUT</h2>
 <a href="#command-language">主提示命令</a>。
 在面上进行横切。
 <pre>
-   FACET_CROSSCUT <em>expr,expr,expr</em>
+FACET_CROSSCUT <em>expr,expr,expr</em>
 </pre>
 在指定面上插入一条横切边，将面分成两部分。
 
 <hr>
 <a id="facet_merge"></a><h2 class="kw">FACET_MERGE</h2>
 <a href="#command-language">主提示命令</a>。
-合并两个面。
+以面对面方式把两个<a href="model.htm#soapfilm-model">肥皂膜模型</a>面合并为一个。用于把相互碰撞的表面连接在一起。待合并的顶点对的选择方式是在给定方向下使合并后的顶点对之间的距离最小，因此算法有三种选择。合并已经有部分端点或边合并过的面是合法的。语法：
 <pre>
-   FACET_MERGE <em>expr,expr</em>
+  FACET_MERGE(integer,integer)
 </pre>
-合并两个指定的面为一个面。用于简化表面拓扑。
-
+注意语法是一个过程，接受带符号整数面 id 参数，而不是元素生成器。
+重要：第一个面的<a href="elements.htm#frontbody,-facet" class="keyword">frontbody</a>应等于第二个面的<a href="elements.htm#backbody,-facet" class="keyword">backbody</a>（包括两者都没有体的情况）；这就是面合并时被挤出的体。如果情况不是这样，那么 <code>facet_merge</code> 会尝试翻转面的方向，直到找到合法的匹配。
+例如：
+<pre>
+   facet_merge(3,-12)
+</pre>
 <hr>
 <a id="fix"></a><h2 class="kw">FIX</h2>
 <a href="#command-language">主提示命令</a>。
 固定元素。
 <pre>
-   FIX <em>generator</em>
+FIX <em>generator</em>
 </pre>
 固定指定的顶点、边或面。固定元素在演化过程中不会移动。也可以固定参数或量。例如：
 <pre>
-   fix vertex where on_constraint 1
-   fix edge where color == red
-   fix facet where id < 10
-   fix radius
-   fix my_quantity
+fix vertex where on_constraint 1
+fix edge where color == red
+fix facet where id < 10
+fix radius
+fix my_quantity
 </pre>
 <hr>
 <a id="flush_counts"></a><h2 class="kw">FLUSH_COUNTS</h2>
 <a href="#command-language">主提示命令</a>。
 刷新操作计数器。
 <pre>
-   FLUSH_COUNTS
+FLUSH_COUNTS
 </pre>
-重置所有操作计数器（如细化、溶解、弹出等）。用于重新开始计数。
+打印所有变为非零的内部计数器。
 
 <hr>
 <a id="free_discards"></a><h2 class="kw">FREE_DISCARDS</h2>
 <a href="#command-language">主提示命令</a>。
 释放丢弃的内存。
 <pre>
-   FREE_DISCARDS
+FREE_DISCARDS
 </pre>
 释放被丢弃元素占用的内存。通常 Evolver 会自动管理内存，但此命令可用于强制释放。
 
@@ -685,15 +539,15 @@ Evolver 有几种控制结构，语法类似 C 语言。
 <a href="#command-language">主提示命令</a>。
 通过管道发送几何数据。
 <pre>
-   GEOMPIPE <em>stringexpr</em>
+GEOMPIPE <em>stringexpr</em>
 </pre>
 将几何数据通过管道发送到外部程序。用于与其他可视化工具集成。
 <hr>
-<a id="geomview"></a><h2 class="kw">GEOMVIEW</h2>
+<a id="geomview-command"></a><h2 class="kw">GEOMVIEW</h2>
 <a href="#command-language">主提示命令</a>。
 启动 Geomview 图形显示。
 <pre>
-   GEOMVIEW
+GEOMVIEW
 </pre>
 启动 Geomview 几何查看器显示当前表面。需要系统安装 Geomview。
 
@@ -702,57 +556,51 @@ Evolver 有几种控制结构，语法类似 C 语言。
 <a href="#command-language">主提示命令</a>。
 显示帮助信息。
 <pre>
-   HELP
-   HELP <em>topic</em>
+HELP
+HELP <em>topic</em>
 </pre>
 显示 Evolver 的帮助信息。可以指定主题获取特定帮助。
 
 <hr>
 <a id="hessian-command"></a><h2 class="kw">HESSIAN</h2>
 <a href="#command-language">主提示命令</a>。
-执行 Hessian 迭代。
-<pre>
-   HESSIAN
-   HESSIAN <em>expr</em>
-</pre>
-使用 Hessian 矩阵进行一步 Newton 迭代以最小化能量。可选参数限制步长大小。对于面积最小化问题，Hessian 迭代通常比梯度下降收敛更快。
+使用能量的 <a href="eigentut.htm">Hessian 矩阵</a>做一步 Newton 方法的迭代。如果 Hessian 不是正定的，会打印警告，但移动仍会照常进行。如果 <a href="toggle.htm#check_increase" class="keyword">check_increase</a> 开关打开，则当移动会增大能量时不做移动。<a href="#hessian_seek" class="keyword">Hessian_seek</a> 会使用可变的步长沿运动方向寻找最小能量。运动向量会被保存，可以用 <a href="#move" class="keyword">move</a> 命令访问它。并非所有能量和约束都已有 Hessian 计算。更多内容见 <a href="eigentut.htm">Hessian 教程</a>。
 <hr>
 <a id="hessian_menu"></a><h2 class="kw">HESSIAN_MENU</h2>
 <a href="#command-language">主提示命令</a>。
 Hessian 交互式菜单。
 <pre>
-   HESSIAN_MENU
+HESSIAN_MENU
 </pre>
 显示 Hessian 操作的交互式菜单。菜单选项包括：
 <ol>
-<li> 执行 Hessian 迭代
-<li> 显示 Hessian 信息
-<li> 计算特征值
-<li> 沿特征向量移动
-<li> 设置 Hessian 选项
-<li> 退出菜单
+<li> 填充 Hessian 矩阵。
+<li> 填充右端项（先做 1）。
+<li> 求解（先做 2）。
+<li> 移动（先做 3、A、B、C、E、K 或 L）。
+<li> 恢复原始坐标。
+<li> 切换调试输出（不要使用）。
 </ol>
 <hr>
 <a id="hessian_seek"></a><h2 class="kw">HESSIAN_SEEK</h2>
 <a href="#command-language">主提示命令</a>。
-沿 Hessian 下降方向搜索。
-<pre>
-   HESSIAN_SEEK
+沿用 Hessian 的 Newton 方法找到的方向寻找最小能量。其他方面与 <a href="#hessian-command" class="keyword">hessian</a> 命令相同。语法：
+<pre> 
+  HESSIAN_SEEK <em>maxscale</em>
 </pre>
-在 Hessian 的负梯度方向上进行线搜索以最小化能量。类似于 <a href="#saddle" class="keyword">saddle</a> 命令。
-
+其中 <em>maxscale</em> 是可选的、寻找距离的上界。默认 maxscale 为 1，相当于一次普通的 <a href="#hessian-command" class="keyword">hessian</a> 步。寻找会沿该方向两个方向都试探，并在放弃并返回比例 0 之前一直测试到 maxscale 的 1e-6。当表面离平衡足够远、普通的 <a href="#hessian-command" class="keyword">hessian</a> 命令不可靠时，应使用本命令，因为 <code>hessian_seek</code> 保证能量下降（只要它确实移动了）。
 <hr>
 <a id="histogram"></a><h2 class="kw">HISTOGRAM</h2>
 <a href="#command-language">主提示命令</a>。
 显示元素属性的直方图。
 <pre>
-   HISTOGRAM <em>element_type attribute</em>
+HISTOGRAM <em>element_type attribute</em>
 </pre>
 显示指定元素属性的分布直方图。例如：
 <pre>
-   histogram edge length
-   histogram facet area
-   histogram vertex x
+histogram edge length
+histogram facet area
+histogram vertex x
 </pre>
 
 <hr>
@@ -760,7 +608,7 @@ Hessian 交互式菜单。
 <a href="#command-language">主提示命令</a>。
 显示命令历史。
 <pre>
-   HISTORY
+HISTORY
 </pre>
 显示最近输入的命令历史。
 <hr>
@@ -768,26 +616,26 @@ Hessian 交互式菜单。
 <a href="#command-language">主提示命令</a>。
 切换到 Lagrange 模型。
 <pre>
-   LAGRANGE
-   LAGRANGE <em>expr</em>
+LAGRANGE
+LAGRANGE <em>expr</em>
 </pre>
-切换到 Lagrange 有限元模型。可选参数指定多项式的阶数。等同于图形命令 <a href="single.htm#M" class="keyword">M 3</a> 或更高。
+切换到 Lagrange 模型。可选参数 n 指定 lagrange_order，取值在 1 到内置最大值（目前为 8）之间。也可在不同阶数的 Lagrange 模型之间转换。
 
 <hr>
 <a id="lanczos"></a><h2 class="kw">LANCZOS</h2>
 <a href="#command-language">主提示命令</a>。
 使用 Lanczos 算法计算特征值。
 <pre>
-   LANCZOS <em>expr</em>
+LANCZOS <em>expr</em>
 </pre>
-使用 Lanczos 算法计算 Hessian 矩阵的 <em>expr</em> 个最小特征值。用于分析 Hessian 的谱性质。
+使用 Lanczos 算法计算能量 Hessian 在给定探测值附近的近似特征值。第一种形式中 <em>expr</em> 是探测值。
 
 <hr>
 <a id="linear"></a><h2 class="kw">LINEAR</h2>
 <a href="#command-language">主提示命令</a>。
 切换到线性模型。
 <pre>
-   LINEAR
+LINEAR
 </pre>
 切换到线性有限元模型。等同于图形命令 <a href="single.htm#M" class="keyword">M 1</a>。
 <hr>
@@ -795,28 +643,28 @@ Hessian 交互式菜单。
 <a href="#command-language">主提示命令</a>。
 列出元素信息。
 <pre>
-   LIST <em>element_type</em>
-   LIST <em>element_type generator</em>
-   LIST ATTRIBUTES
-   LIST BOTTOMINFO
-   LIST PROCEDURES
-   LIST TOPINFO
+LIST <em>element_type</em>
+LIST <em>element_type generator</em>
+LIST ATTRIBUTES
+LIST BOTTOMINFO
+LIST PROCEDURES
+LIST TOPINFO
 </pre>
 列出指定类型元素的信息。例如：
 <pre>
-   list vertex
-   list edge where length > 0.1
-   list facet where color == red
-   list body
-   list attributes
-   list procedures
+list vertex
+list edge where length > 0.1
+list facet where color == red
+list body
+list attributes
+list procedures
 </pre>
 <hr>
 <a id="load"></a><h2 class="kw">LOAD</h2>
 <a href="#command-language">主提示命令</a>。
 加载新数据文件。
 <pre>
-   LOAD <em>stringexpr</em>
+LOAD <em>stringexpr</em>
 </pre>
 加载新的数据文件，替换当前表面。所有当前状态将丢失。用于开始新的演化。
 
@@ -825,7 +673,7 @@ Hessian 交互式菜单。
 <a href="#command-language">主提示命令</a>。
 设置日志文件。
 <pre>
-   LOGFILE <em>stringexpr</em>
+LOGFILE <em>stringexpr</em>
 </pre>
 将所有输入和输出记录到指定文件。用于记录会话。
 
@@ -834,33 +682,41 @@ Hessian 交互式菜单。
 <a href="#command-language">主提示命令</a>。
 设置键盘日志文件。
 <pre>
-   KEYLOGFILE <em>stringexpr</em>
+KEYLOGFILE <em>stringexpr</em>
 </pre>
 仅记录键盘输入到指定文件。用于重放会话。
 <hr>
 <a id="metis"></a><h2 class="kw">METIS</h2>
 <a href="#command-language">主提示命令</a>。
-使用 METIS 进行分区。
+使用 Karypis 和 Kumar 的 <a href="http://www.cs.umn.edu/~karypis/metis/metis/index.html">METIS</a> 库（如果该库已被编译进 Evolver，Windows 版本中就有），把面（在<a href="model.htm#string-model">弦模型</a>中为边）的集合划分为 n 个部分。用于试验为多处理器划分表面。语法：
 <pre>
-   METIS <em>expr</em>
+  <code>METIS</code> <i>n</i>
 </pre>
-使用 METIS 图分区库将表面分区为 <em>expr</em> 个部分。用于并行计算或减少 Hessian 填充。
-
+面的分区编号留在面的额外属性 <code>fpart</code> 中（弦模型中为边的 <code>epart</code>），如果该属性尚不存在则会被创建。METIS 使用 PMETIS 算法，KMETIS 使用 KMETIS 算法。
+例如：
+<pre>  metis 20;
+  set facet color (fpart imod 15) + 1;
+</pre>
+关于体的划分，见 <a href="#body_metis" class="keyword">body_metis</a>。
 <hr>
 <a id="kmetis"></a><h2 class="kw">KMETIS</h2>
 <a href="#command-language">主提示命令</a>。
-使用 K-way METIS 进行分区。
+使用 Karypis 和 Kumar 的 <a href="http://www.cs.umn.edu/~karypis/metis/metis/index.html">METIS</a> 库（如果该库已被编译进 Evolver，Windows 版本中就有），把面（在<a href="model.htm#string-model">弦模型</a>中为边）的集合划分为 n 个部分。用于试验为多处理器划分表面。语法：
 <pre>
-   KMETIS <em>expr</em>
+  <code>KMETIS</code> <i>n</i>
 </pre>
-使用 METIS 的 K-way 分区算法将表面分区为 <em>expr</em> 个部分。通常比普通 METIS 产生更好的分区。
-
+面的分区编号留在面的额外属性 <code>fpart</code> 中（弦模型中为边的 <code>epart</code>），如果该属性尚不存在则会被创建。METIS 使用 PMETIS 算法，KMETIS 使用 KMETIS 算法。
+例如：
+<pre>  metis 20;
+  set facet color (fpart imod 15) + 1;
+</pre>
+关于体的划分，见 <a href="#body_metis" class="keyword">body_metis</a>。
 <hr>
 <a id="longj"></a><h2 class="kw">LONGJ</h2>
 <a href="#command-language">主提示命令</a>。
 执行长波长扰动。
 <pre>
-   LONGJ
+LONGJ
 </pre>
 对表面进行长波长正弦扰动，用于测试表面的稳定性。会提示输入波矢量、相位和振幅。
 <hr>
@@ -868,7 +724,7 @@ Hessian 交互式菜单。
 <a href="#command-language">主提示函数</a>。
 计算矩阵的逆。
 <pre>
-   retval := MATRIX_INVERSE(<em>matrix1</em>, <em>matrix2</em>)
+retval := MATRIX_INVERSE(<em>matrix1</em>, <em>matrix2</em>)
 </pre>
 计算 <em>matrix1</em> 的逆矩阵并存储到 <em>matrix2</em>。如果矩阵奇异则返回 0，否则返回 1。
 
@@ -877,7 +733,7 @@ Hessian 交互式菜单。
 <a href="#command-language">主提示命令</a>。
 计算矩阵乘积。
 <pre>
-   MATRIX_MULTIPLY(<em>matrix1</em>, <em>matrix2</em>, <em>matrix3</em>)
+MATRIX_MULTIPLY(<em>matrix1</em>, <em>matrix2</em>, <em>matrix3</em>)
 </pre>
 计算 <em>matrix1</em> 和 <em>matrix2</em> 的乘积并存储到 <em>matrix3</em>。
 
@@ -886,7 +742,7 @@ Hessian 交互式菜单。
 <a href="#command-language">主提示命令</a>。
 沿当前运动方向移动。
 <pre>
-   MOVE <em>expr</em>
+MOVE <em>expr</em>
 </pre>
 沿之前的运动方向移动表面，步长由 <em>expr</em> 给定。之前的运动方向可以来自梯度步进（<a href="single.htm#g" class="keyword">g</a> 命令）或 Hessian 步进。
 <hr>
@@ -894,7 +750,7 @@ Hessian 交互式菜单。
 <a href="#command-language">主提示函数</a>。
 创建新顶点。
 <pre>
-   newid := NEW_VERTEX(<em>expr</em>, <em>expr</em>,...)
+newid := NEW_VERTEX(<em>expr</em>, <em>expr</em>,...)
 </pre>
 创建一个新顶点，坐标由参数指定。返回新顶点的 ID。新顶点未连接到任何其他元素。
 
@@ -903,7 +759,7 @@ Hessian 交互式菜单。
 <a href="#command-language">主提示函数</a>。
 创建新边。
 <pre>
-   newid := NEW_EDGE(<em>expr</em>, <em>expr</em>)
+newid := NEW_EDGE(<em>expr</em>, <em>expr</em>)
 </pre>
 创建一条新边，连接两个指定的顶点。返回新边的 ID。
 
@@ -912,7 +768,7 @@ Hessian 交互式菜单。
 <a href="#command-language">主提示函数</a>。
 创建新面。
 <pre>
-   newid := NEW_FACET(<em>expr</em>, <em>expr</em>,...)
+newid := NEW_FACET(<em>expr</em>, <em>expr</em>,...)
 </pre>
 创建一个新面，边界由指定的边定义。返回新面的 ID。
 <hr>
@@ -920,7 +776,7 @@ Hessian 交互式菜单。
 <a href="#command-language">主提示函数</a>。
 创建新体。
 <pre>
-   newid := NEW_BODY
+newid := NEW_BODY
 </pre>
 创建一个新体。返回新体的 ID。体最初没有面，需要使用 <code>set facet frontbody</code> 和 <code>set facet backbody</code> 命令分配面。
 
@@ -929,7 +785,7 @@ Hessian 交互式菜单。
 <a href="#command-language">主提示命令</a>。
 细分高曲率区域。
 <pre>
-   NOTCH <em>expr</em>
+NOTCH <em>expr</em>
 </pre>
 细分所有二面角大于给定值的边。等同于图形命令 <a href="single.htm#n" class="keyword">n</a>。
 
@@ -938,7 +794,7 @@ Hessian 交互式菜单。
 <a href="#command-language">主提示命令</a>。
 使用 METIS 计算排序。
 <pre>
-   OMETIS <em>expr</em>
+OMETIS <em>expr</em>
 </pre>
 使用 METIS 库计算 Hessian 分解的排序。已过时，建议使用 <a href="toggle.htm#metis_factor" class="keyword">metis_factor</a> 开关。
 <hr>
@@ -946,25 +802,22 @@ Hessian 交互式菜单。
 <a href="#command-language">主提示命令</a>。
 输出 OOGL 格式文件。
 <pre>
-   OOGLFILE <em>stringexpr</em>
+OOGLFILE <em>stringexpr</em>
 </pre>
 将当前表面以 OOGL 格式写入文件。文件名自动添加 <code>.quad</code> 扩展名。
 
 <hr>
 <a id="optimize"></a><h2 class="kw">OPTIMIZE</h2>
 <a href="#command-language">主提示命令</a>。
-设置优化模式。
-<pre>
-   OPTIMIZE <em>expr</em>
+把梯度下降迭代设置为<a href="iterate.htm#optimizing-scale">优化模式</a>，并给<a href="iterate.htm#scale-factor">比例因子</a>设一个上界。<code>Optimise</code> 是同义词。语法：
+<pre>  OPTIMIZE <i>expr</i>
 </pre>
-将梯度下降迭代设置为优化模式，并设置比例因子的上限。在优化模式下，Evolver 会自动调整比例因子以最小化能量。
-
 <hr>
 <a id="pause"></a><h2 class="kw">PAUSE</h2>
 <a href="#command-language">主提示命令</a>。
 暂停执行。
 <pre>
-   PAUSE
+PAUSE
 </pre>
 暂停脚本执行直到用户按 Enter 键。用于在脚本中给用户查看输出的机会。
 <hr>
@@ -972,7 +825,7 @@ Hessian 交互式菜单。
 <a href="#command-language">主提示命令</a>。
 永久加载新数据文件。
 <pre>
-   PERMLOAD <em>stringexpr</em>
+PERMLOAD <em>stringexpr</em>
 </pre>
 加载新数据文件，但继续执行当前命令。用于在脚本中重复演化不同参数的表面。
 
@@ -981,12 +834,12 @@ Hessian 交互式菜单。
 <a href="#command-language">主提示命令</a>。
 弹出元素。
 <pre>
-   POP <em>generator</em>
+POP <em>generator</em>
 </pre>
 弹出指定的顶点或边。弹出操作会改变表面拓扑以消除非最小配置。例如：
 <pre>
-   pop vertex where valence > 4
-   pop edge where valence > 3
+pop vertex where valence > 4
+pop edge where valence > 3
 </pre>
 
 <hr>
@@ -994,7 +847,7 @@ Hessian 交互式菜单。
 <a href="#command-language">主提示命令</a>。
 将边转换为三角形。
 <pre>
-   POP_EDGE_TO_TRI <em>generator</em>
+POP_EDGE_TO_TRI <em>generator</em>
 </pre>
 将具有四面体端点的边转换为单个面。用于三维泡沫演化中的拓扑变换。
 <hr>
@@ -1002,7 +855,7 @@ Hessian 交互式菜单。
 <a href="#command-language">主提示命令</a>。
 四边形拓扑变换。
 <pre>
-   POP_QUAD_TO_QUAD <em>generator</em>
+POP_QUAD_TO_QUAD <em>generator</em>
 </pre>
 将由四条三重边界的四边形转换为方向相反的四边形。用于三维泡沫演化。
 
@@ -1011,7 +864,7 @@ Hessian 交互式菜单。
 <a href="#command-language">主提示命令</a>。
 将三角形转换为边。
 <pre>
-   POP_TRI_TO_EDGE <em>generator</em>
+POP_TRI_TO_EDGE <em>generator</em>
 </pre>
 将具有三个四面体顶点的面转换为单条边。用于三维泡沫演化中的拓扑变换。
 
@@ -1020,7 +873,7 @@ Hessian 交互式菜单。
 <a href="#command-language">主提示命令</a>。
 输出 PostScript 文件。
 <pre>
-   POSTSCRIPT <em>stringexpr</em>
+POSTSCRIPT <em>stringexpr</em>
 </pre>
 将当前表面以 PostScript 格式写入文件。文件名自动添加 <code>.ps</code> 扩展名。用于生成高质量的打印输出。
 <hr>
@@ -1028,18 +881,18 @@ Hessian 交互式菜单。
 <a href="#command-language">主提示命令</a>。
 打印值。
 <pre>
-   PRINT <em>expr</em>
-   PRINT <em>stringexpr</em>
-   PRINT <em>commandname</em>
-   PRINT <em>arrayslice</em>
-   PRINT WARNING_MESSAGES
+PRINT <em>expr</em>
+PRINT <em>stringexpr</em>
+PRINT <em>commandname</em>
+PRINT <em>arrayslice</em>
+PRINT WARNING_MESSAGES
 </pre>
 打印表达式、字符串、命令、数组或警告消息。例如：
 <pre>
-   print total_energy
-   print "The area is ", total_area
-   print datafilename
-   print max(edge,length)
+print total_energy
+print "The area is ", total_area
+print datafilename
+print max(edge,length)
 </pre>
 
 <hr>
@@ -1047,18 +900,18 @@ Hessian 交互式菜单。
 <a href="#command-language">主提示命令</a>。
 格式化打印。
 <pre>
-   PRINTF <em>string,expr,expr,...</em>
+PRINTF <em>string,expr,expr,...</em>
 </pre>
 使用标准 C sprintf 函数格式化打印。所有字符串、整数和浮点格式都有效。例如：
 <pre>
-   printf "Energy: %f, Area: %f\n", total_energy, total_area
+printf "Energy: %f, Area: %f\n", total_energy, total_area
 </pre>
 <hr>
 <a id="quadratic"></a><h2 class="kw">QUADRATIC</h2>
 <a href="#command-language">主提示命令</a>。
 切换到二次模型。
 <pre>
-   QUADRATIC
+QUADRATIC
 </pre>
 切换到二次有限元模型。等同于图形命令 <a href="single.htm#M" class="keyword">M 2</a>。
 
@@ -1067,8 +920,8 @@ Hessian 交互式菜单。
 <a href="#command-language">主提示命令</a>。
 退出 Evolver。
 <pre>
-   quit
-   quit <em>expr</em>
+quit
+quit <em>expr</em>
 </pre>
 不带参数时，提示输入新数据文件。按 Enter 返回当前表面，输入 'q' 退出 Evolver，输入其他内容作为新数据文件名。带参数时，立即退出并使用该值作为退出代码。
 
@@ -1077,7 +930,7 @@ Hessian 交互式菜单。
 <a href="#command-language">主提示命令</a>。
 最原始的顶点平均。
 <pre>
-   RAWESTV
+RAWESTV
 </pre>
 对所有顶点进行平均，不考虑体积守恒或约束。不移动边界上的顶点。
 <hr>
@@ -1085,7 +938,7 @@ Hessian 交互式菜单。
 <a href="#command-language">主提示命令</a>。
 原始顶点平均。
 <pre>
-   RAWV
+RAWV
 </pre>
 对所有顶点进行平均，不考虑体积守恒，但只平均具有相同约束类型的顶点。不移动边界上的顶点。
 
@@ -1094,7 +947,7 @@ Hessian 交互式菜单。
 <a href="#command-language">主提示命令</a>。
 读取命令文件。
 <pre>
-   READ <em>stringexpr</em>
+READ <em>stringexpr</em>
 </pre>
 从文件读取命令，就像在键盘上输入一样。命令可以嵌套。
 
@@ -1103,7 +956,7 @@ Hessian 交互式菜单。
 <a href="#command-language">主提示命令</a>。
 重新计算体。
 <pre>
-   REBODY
+REBODY
 </pre>
 在体被颈部夹断断开后，重新计算连接的体。旧体的面被分成边连接的集合，每个集合定义一个新体。
 <hr>
@@ -1111,7 +964,7 @@ Hessian 交互式菜单。
 <a href="#command-language">主提示命令</a>。
 重新计算并重新显示。
 <pre>
-   RECALC
+RECALC
 </pre>
 在更改某些变量或内容后重新计算所有内容。Evolver 尝试在做出重大更改时自动重新计算，但并不总是知道。
 
@@ -1120,7 +973,7 @@ Hessian 交互式菜单。
 <a href="#command-language">主提示命令</a>。
 细分元素。
 <pre>
-   REFINE <em>generator</em>
+REFINE <em>generator</em>
 </pre>
 细分指定的边或面。通过在每条边的中点插入顶点来细分边，在肥皂膜模型中将相邻的面分成两部分。等同于长边细分命令 <a href="single.htm#l" class="keyword">l</a>。强烈建议之后进行 <a href="single.htm#u" class="keyword">等角化</a>。
 
@@ -1129,7 +982,7 @@ Hessian 交互式菜单。
 <a href="#command-language">主提示命令</a>。
 替换加载数据文件。
 <pre>
-   REPLACE_LOAD <em>stringexpr</em>
+REPLACE_LOAD <em>stringexpr</em>
 </pre>
 用新数据文件替换当前表面，而不进行完全重新初始化。用于在不同条件下重复演化表面。
 <hr>
@@ -1137,7 +990,7 @@ Hessian 交互式菜单。
 <a href="#command-language">主提示命令</a>。
 重置计数器。
 <pre>
-   RESET_COUNTS
+RESET_COUNTS
 </pre>
 将各种内部计数器重置为 0。计数器包括：fix_count、unfix_count、where_count、equi_count、edge_delete_count、facet_delete_count 等。
 
@@ -1146,7 +999,7 @@ Hessian 交互式菜单。
 <a href="#command-language">主提示命令</a>。
 反转方向。
 <pre>
-   REVERSE_ORIENTATION <em>generator</em>
+REVERSE_ORIENTATION <em>generator</em>
 </pre>
 反转指定边或面的内部方向。用于使边或面与约束对齐。
 
@@ -1155,7 +1008,7 @@ Hessian 交互式菜单。
 <a href="#command-language">主提示命令</a>。
 Ritz 特征值计算。
 <pre>
-   RITZ(<em>expr</em>,<em>expr</em>)
+RITZ(<em>expr</em>,<em>expr</em>)
 </pre>
 计算给定值附近的 Hessian 特征值。第一个参数是移位值，第二个参数是子空间维度（所需特征值数量）。
 <hr>
@@ -1163,7 +1016,7 @@ Ritz 特征值计算。
 <a href="#command-language">主提示命令</a>。
 重新编号所有元素。
 <pre>
-   RENUMBER_ALL
+RENUMBER_ALL
 </pre>
 根据存储顺序重新分配所有类型元素的 ID 编号。不要在元素生成器循环内使用此命令！
 
@@ -1172,7 +1025,7 @@ Ritz 特征值计算。
 <a href="#command-language">主提示命令</a>。
 重新排序存储。
 <pre>
-   REORDER_STORAGE
+REORDER_STORAGE
 </pre>
 根据额外属性（如 vertex_order_key、edge_order_key 等）重新排序元素数据结构的存储。用于测试执行速度对存储顺序的依赖性。
 
@@ -1181,75 +1034,108 @@ Ritz 特征值计算。
 <a href="#command-language">主提示命令</a>。
 鞍点搜索。
 <pre>
-   SADDLE
-   SADDLE <em>expr</em>
+SADDLE
+SADDLE <em>expr</em>
 </pre>
 沿 Hessian 最低负特征值的特征向量寻找最小能量。如果没有负特征值，则表面不变。可选参数限制步长大小。
 <hr>
 <a id="set"></a><h2 class="kw">SET</h2>
 <a href="#command-language">主提示命令</a>。
-设置属性。
+用于把<a href="elements.htm#attributes">元素属性</a>设置为值，或把布尔属性设置为真。语法：
 <pre>
-   SET <em>target</em> <em>attribute</em> <em>expr</em>
-</pre>
-设置指定元素的属性。目标必须是单个元素或元素编号。属性包括：
-</p>
-<ul>
-<li><b>EDGE 属性：</b>color、length、no_display、no_dump、noncontent、wrap、bare、fixed</li>
-<li><b>FACET 属性：</b>color、opacity、no_display、no_dump、noncontent、frontbody、backbody、positive_var、negative_var、orientation、boundaries、constraints</li>
-<li><b>VERTEX 属性：</b>color、no_display、no_dump、no_transform、fixed、constraints</li>
-<li><b>BODY 属性：</b>color、no_dump、noncontent、fixed</li>
-</ul>
+   SET <a href="nnn.htm#generators"><em>generator</em></a> <em>attrib expr1</em> [ WHERE <em>expr2</em> ]
+ 
+   SET <em>generator attrib</em> [ WHERE <em>expr</em> ]
 
+   SET <em>quantityname attrib expr</em>
+
+   SET <em>quantityname attrib </em>
+
+   SET <em>instancename attrib expr</em>
+</pre>
+这里 <em>generator</em> 指不带 <code>where</code> 子句的<a href="nnn.htm#generators">元素生成器</a>；我认为把 <code>where</code> 子句放在最后读起来更自然。第一种形式把属性 <i>attrib</i> 的值设置为 <i>expr1</i>，作用于给定类型中满足 <i>expr2</i> 的所有元素。第二种形式用于把布尔属性设置为真。SET 可以更改以下属性：constraint、coordinates、density、orientation、用户自定义的额外属性、body 目标体积、body volconst、fixed、frontbody、backbody、pressure、color、frontcolor、backcolor 等。布尔属性包括 fixed、bare、no_refine、命名量、命名方法实例等。
+设置体的 pressure 会自动取消固定其目标体积，反之亦然。对于 constraint，<i>expr</i> 是约束编号。如果要使用 set 把顶点放到参数边界上，请先设置该顶点的边界参数 p1、p2 等。
+例如：
+<pre>
+  set facets density 0.3 where original == 2
+  set vertices x 3*x where id &lt; 5  // 把 x 坐标乘以 3
+  set body target 5 where id == 1   // 把体 1 的目标体积设为 5
+  set vertices constraint 1 where id == 4
+  set facet color clear where original &lt; 5
+  foreach facet ff do set ff color red
+  define vertex attribute weight real; set vertex weight 3
+  set vertex quantity my_quantity
+  set vertex[1].facet color red
+  set facet no_refine where color==red
+</pre>
+<p>
+最后两种形式设置命名量或命名方法实例属性的值。对于命名量，可设置的属性有 target、modulus、volconst 和 tolerance。对于命名方法实例，只有 modulus。表达式中没有对量的隐式引用，所以要写
+<pre>
+   set myquant target myquant.value 
+</pre>
+而不是 <code class="code">set myquant target value</code>。大概使用普通赋值语法更容易，例如
+<pre>
+  myquant.target := myquant.value
+</pre>
+但 <code>set</code> 对于设置量的布尔属性<a href="quants.htm#fixed-quantity" class="keyword">fixed</a>、<a href="quants.htm#energy-quantity" class="keyword">energy</a>、<a href="quants.htm#info_only-quantity" class="keyword">info_only</a> 和<a href="quants.htm#conserved-quantity" class="keyword">conserved</a> 很有用。
+例如：
+<pre>
+   set myquant info_only
+   set myquant fixed
+   set myquant energy
+   set myquant conserved
+</pre>
+<p>
+另见 <a href="#unset">unset</a>。
 <hr>
 <a id="shell"></a><h2 class="kw">SHELL</h2>
 <a href="#command-language">主提示命令</a>。
 执行系统命令。
 <pre>
-   SHELL <em>stringexpr</em>
+SHELL <em>stringexpr</em>
 </pre>
-将命令发送到操作系统命令处理器。无参数时启动交互式 shell。
+调用系统子 shell。无参数。
 <hr>
 <a id="show"></a><h2 class="kw">SHOW</h2>
 <a href="#command-language">主提示命令</a>。
 显示元素信息。
 <pre>
-   SHOW <em>target</em>
+SHOW <em>target</em>
 </pre>
-显示指定元素的详细信息。目标可以是单个元素或元素编号。显示的信息包括坐标、拓扑关系、约束、边界等。
+通过定义边或面必须满足的布尔表达式来控制图形显示中实际显示哪些边和面。内部有两个表达式：一个用于边，一个用于面。
 
 <hr>
 <a id="show_expr"></a><h2 class="kw">SHOW_EXPR</h2>
 <a href="#command-language">主提示命令</a>。
 显示表达式。
 <pre>
-   SHOW_EXPR <em>expr</em>
+SHOW_EXPR <em>expr</em>
 </pre>
-显示表达式的值和类型。
+与 <a href="#show" class="keyword">show</a> 相同，但不启动或重绘图形；它只设置一个 show 表达式。
 
 <hr>
 <a id="show_trans"></a><h2 class="kw">SHOW_TRANS</h2>
 <a href="#command-language">主提示命令</a>。
 显示变换。
 <pre>
-   SHOW_TRANS <em>body_id</em>
+SHOW_TRANS <em>body_id</em>
 </pre>
-显示指定 body 的变换信息。
+将一串图形命令应用到图像变换矩阵，而不进行任何图形显示。
 
 <hr>
 <a id="showq"></a><h2 class="kw">SHOWQ</h2>
 <a href="#command-language">主提示命令</a>。
-显示量化量信息。
+显示屏幕图形。
 <pre>
-   SHOWQ <em>quantity_name</em>
+SHOWQ
 </pre>
-显示指定量化量的详细信息，包括方法实例、值、梯度等。
+显示屏幕图形，但立即返回主提示符，不进入图形命令模式。
 <hr>
 <a id="simplex_to_fe"></a><h2 class="kw">SIMPLEX_TO_FE</h2>
 <a href="#command-language">主提示命令</a>。
 转换单纯形到有限元。
 <pre>
-   SIMPLEX_TO_FE
+SIMPLEX_TO_FE
 </pre>
 将表面从单纯形表示转换为有限元表示。用于将从复杂数据文件导入的简单三角形表面转换为标准 Evolver 格式。
 
@@ -1258,16 +1144,16 @@ Ritz 特征值计算。
 <a href="#command-language">主提示命令</a>。
 Sobolev 梯度。
 <pre>
-   SOBOLEV <em>element_type</em>
+SOBOLEV <em>element_type</em>
 </pre>
-计算 Sobolev 梯度并存储在速度属性中。比单纯梯度更适合优化问题。
+使用面积 Hessian 的正定近似进行一步 Newton 迭代。仅适用于具有固定边界的面积，无体积约束或其他约束。
 
 <hr>
 <a id="sprintf"></a><h2 class="kw">SPRINTF</h2>
 <a href="#command-language">主提示命令</a>。
 格式化字符串。
 <pre>
-   SPRINTF(<em>string</em>,<em>args...</em>)
+SPRINTF(<em>string</em>,<em>args...</em>)
 </pre>
 创建格式化字符串。语法与 C 的 sprintf 完全相同。
 <hr>
@@ -1275,25 +1161,25 @@ Sobolev 梯度。
 <a href="#command-language">主提示命令</a>。
 子命令。
 <pre>
-   SUBCOMMAND <em>stringexpr</em>
+SUBCOMMAND <em>stringexpr</em>
 </pre>
-将命令字符串发送到 graphics 子进程。如需要返回信息，使用 <a href="single.htm#send" class="keyword">send</a>。
+调用辅助命令解释器。提示符为 <code>Subcommand:</code> 而不是 <code>Enter command:</code>。
 
 <hr>
 <a id="system"></a><h2 class="kw">SYSTEM</h2>
 <a href="#command-language">主提示命令</a>。
 执行系统命令。
 <pre>
-   SYSTEM <em>stringexpr</em>
+SYSTEM <em>stringexpr</em>
 </pre>
-将命令发送到操作系统命令处理器。无参数时启动交互式 shell。
+调用子 shell 执行给定的命令。命令必须是带引号的字符串或字符串变量。会等待命令执行完毕后再继续。
 
 <hr>
 <a id="transform_depth"></a><h2 class="kw">TRANSFORM_DEPTH</h2>
 <a href="#command-language">主提示命令</a>。
 变换深度。
 <pre>
-   TRANSFORM_DEPTH <em>expr</em>
+TRANSFORM_DEPTH <em>expr</em>
 </pre>
 设置变换链的深度限制。
 
@@ -1302,7 +1188,7 @@ Sobolev 梯度。
 <a href="#command-language">主提示命令</a>。
 变换表达式。
 <pre>
-   TRANSFORM_EXPR <em>stringexpr</em>
+TRANSFORM_EXPR <em>stringexpr</em>
 </pre>
 设置变换表达式。用于定义非线性变换。
 <hr>
@@ -1310,7 +1196,7 @@ Sobolev 梯度。
 <a href="#command-language">主提示命令</a>。
 T1 边交换。
 <pre>
-   T1_EDGESWAP <em>generator</em>
+T1_EDGESWAP <em>generator</em>
 </pre>
 执行 T1 边交换操作。用于泡沫演化中的拓扑变换。
 
@@ -1319,7 +1205,7 @@ T1 边交换。
 <a href="#command-language">主提示命令</a>。
 取消固定。
 <pre>
-   UNFIX <em>element_gen</em>
+UNFIX <em>element_gen</em>
 </pre>
 取消指定元素的固定状态。等同于 <a href="#set">SET ... fixed 0</a>。
 
@@ -1328,7 +1214,7 @@ T1 边交换。
 <a href="#command-language">主提示命令</a>。
 取消设置。
 <pre>
-   UNSET <em>target</em> <em>attribute</em>
+UNSET <em>target</em> <em>attribute</em>
 </pre>
 取消指定元素的属性设置。
 
@@ -1337,47 +1223,48 @@ T1 边交换。
 <a href="#command-language">主提示命令</a>。
 顶点平均。
 <pre>
-   VERTEX_AVERAGE
+VERTEX_AVERAGE
 </pre>
 将每个自由顶点移动到其相邻顶点的平均位置。用于平滑表面。
 <hr>
 <a id="vertex_merge"></a><h2 class="kw">VERTEX_MERGE</h2>
 <a href="#command-language">主提示命令</a>。
-顶点合并。
+把两个肥皂膜模型顶点合并为一个。用于把相互碰撞的表面连接在一起。不应用于已经由边连接的顶点。语法：
 <pre>
-   VERTEX_MERGE <em>vertex_gen</em>
+  VERTEX_MERGE(expr,expr)
 </pre>
-将指定的顶点合并到一个顶点中。用于简化表面拓扑。
-
+注意语法是一个函数，接受整数顶点 id 参数，而不是元素生成器。执行后第一个顶点仍然存在。
+例如：
+<pre>
+   vertex_merge(3,12)
+</pre>
 <hr>
 <a id="whereami"></a><h2 class="kw">WHEREAMI</h2>
 <a href="#command-language">主提示命令</a>。
 当前位置。
 <pre>
-   WHEREAMI
+WHEREAMI
 </pre>
-显示当前执行位置，包括文件名和行号。用于调试。
+如果 Evolver 处于调试断点，则打印到达当前断点的命令调用栈跟踪。
 
 <hr>
 <a id="wrap_vertex"></a><h2 class="kw">WRAP_VERTEX</h2>
 <a href="#command-language">主提示命令</a>。
 环绕顶点。
 <pre>
-   WRAP_VERTEX <em>vertex_expr</em> <em>wrap_expr</em>
+WRAP_VERTEX <em>vertex_expr</em> <em>wrap_expr</em>
 </pre>
-应用环绕因子到顶点。环绕必须是当前活动组之一。
+在对称群模型（通常是环面模型）中，用对称群元素变换指定顶点的坐标，并相应调整相邻边的环绕。
 
 <hr>
 <a id="zoom"></a><h2 class="kw">ZOOM</h2>
 <a href="#command-language">主提示命令</a>。
 缩放。
 <pre>
-   ZOOM <em>expr</em>
-   ZOOM <em>expr</em>,<em>expr</em>,<em>expr</em>,<em>expr</em>,<em>expr</em>,<em>expr</em>
+ZOOM <em>expr</em>
+ZOOM <em>expr</em>,<em>expr</em>,<em>expr</em>,<em>expr</em>,<em>expr</em>,<em>expr</em>
 </pre>
-设置图形子进程的观察中心和视图范围。一个参数时，视图缩小并增加额外空间；六个参数时指定 x、y、z 范围。
+放大到 ID 为给定整数的顶点，半径为给定的 <em>expr</em>。与 '<a href="single.htm#Z" class="keyword">Z</a>' 命令相同，但不是交互式的。
 <br><br>
-<a href="evolver.htm#doc-top">返回 Surface Evolver 文档顶部。</a><br>
-<a href="index.htm">索引。</a>
-</body>
-</html>
+<br><script src="nav-panel.js"></script>
+

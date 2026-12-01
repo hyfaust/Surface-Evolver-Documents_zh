@@ -169,7 +169,7 @@ Surface Evolver</a> 文档</h1>
 </table>
 
 
-  <hr> <h3>    <a   id="3ds.cmd" class="name">3ds.cmd</a></h3>
+<a   id="3ds.cmd" class="name">3ds.cmd</a></h3>
 
 生成 Autodesk 3DS 格式文件的脚本。
 <p>
@@ -186,7 +186,7 @@ Surface Evolver</a> 文档</h1>
 
   <hr> <h3>    <a   id="adjoint.cmd" class="name">adjoint.cmd</a></h3>
 
-   使用 Konrad Polthier 的离散共轭方法进行 Bonnet 旋转来计算伴随最小曲面（adjoint minimal surface）的脚本。参见
+   使用 Konrad Polthier 的离散共轭方法进行 Bonnet 旋转来计算伴随最小表面（adjoint minimal surface）的脚本。参见
 <p class="indent">
       Ulrich Pinkall and Konrad Polthier,
    <a href="http://page.mi.fu-berlin.de/polthier/articles/diri/diri_jem.pdf">
@@ -199,14 +199,14 @@ Konrad Polthier,
 <a href="http://page.mi.fu-berlin.de/polthier/articles/harmonic/Harmonic_preprint.pdf">
 Conjugate Harmonic Maps and Minimal Surfaces</a>.
 </p>
-   光滑最小曲面的"伴随"（adjoint）是另一个与之等距的最小曲面，
+   光滑最小表面的"伴随"（adjoint）是另一个与之等距的最小表面，
    在每个点处法线方向相同，但无穷小面元绕法线旋转了 90 度。
-   Schwartz 的 P 曲面和 D 曲面互为伴随。
+   Schwartz 的 P 表面和 D 表面互为伴随。
 <p>
-   "离散最小曲面"由平面三角形组成。如果相邻三角形的顶点重合，
+   "离散最小表面"由平面三角形组成。如果相邻三角形的顶点重合，
    则称为"协调的"（conforming）；如果相邻三角形仅在其中点处相交，
    则称为"非协调的"（nonconforming）。Polthier 证明了如果一个协调的
-   离散最小曲面最小化面积，那么它有一个精确的非协调伴随。
+   离散最小表面最小化面积，那么它有一个精确的非协调伴随。
 <p>
   本文件中的 <code>adjoint</code> 命令接收一个协调表面，计算非协调伴随，
   然后调整顶点使其协调，从而成为一个合法的 Surface Evolver 表面。
@@ -248,14 +248,14 @@ Conjugate Harmonic Maps and Minimal Surfaces</a>.
    因此可以同时加载。
 <p>
    参见我关于<a href="http://www.susqu.edu/brakke/evolver/examples/periodic/periodic.html">
-三周期最小曲面</a>的页面，了解使用 <code>adjoint</code> 创建的示例。
+三周期最小表面</a>的页面，了解使用 <code>adjoint</code> 创建的示例。
 
 <!--========================== adjointc.cmd ==============================-->
 
   <hr> <h3>    <a   id="adjointc.cmd" class="name">adjointc.cmd</a></h3>
 
    另一个使用 Konrad Polthier 的离散共轭方法进行 Bonnet 旋转来计算
-   伴随最小曲面的脚本。参见
+   伴随最小表面的脚本。参见
 <p class="indent">
       Ulrich Pinkall and Konrad Polthier,
    <a href="http://page.mi.fu-berlin.de/polthier/articles/diri/diri_jem.pdf">
@@ -268,13 +268,13 @@ Konrad Polthier,
 <a href="http://page.mi.fu-berlin.de/polthier/articles/harmonic/Harmonic_preprint.pdf">
 Conjugate Harmonic Maps and Minimal Surfaces</a>.
 </p>
-   光滑最小曲面的"伴随"是另一个与之等距的最小曲面，
+   光滑最小表面的"伴随"是另一个与之等距的最小表面，
    在每个点处法线方向相同，但无穷小面元绕法线旋转了 90 度。
-   Schwartz 的 P 曲面和 D 曲面互为伴随。
+   Schwartz 的 P 表面和 D 表面互为伴随。
 <p>
-   "离散最小曲面"由平面三角形组成。如果相邻三角形的顶点重合，
+   "离散最小表面"由平面三角形组成。如果相邻三角形的顶点重合，
    则称为"协调的"；如果相邻三角形仅在其中点处相交，
-   则称为"非协调的"。Polthier 证明了如果一个协调的离散最小曲面
+   则称为"非协调的"。Polthier 证明了如果一个协调的离散最小表面
    最小化面积，那么它有一个精确的非协调伴随。
 <p>
   本文件中的 <code>adjointc</code> 过程接收一个协调表面，计算非协调伴随，
@@ -320,7 +320,7 @@ Conjugate Harmonic Maps and Minimal Surfaces</a>.
 
 <p>
    参见我关于<a href="http://www.susqu.edu/brakke/evolver/examples/periodic/periodic.html">
-三周期最小曲面</a>的页面，了解可以使用 <code>adjointc</code> 的文件示例。<!--========================== ansys.cmd  =============================-->
+三周期最小表面</a>的页面，了解可以使用 <code>adjointc</code> 的文件示例。<!--========================== ansys.cmd  =============================-->
 
   <hr> <h3>    <a   id="ansys.cmd" class="name">ansys.cmd</a></h3>
 
@@ -365,33 +365,31 @@ Conjugate Harmonic Maps and Minimal Surfaces</a>.
 </ol>
 示例：
 <pre>
-   read "band.cmd";
-   bandwidth := 0.003;
-   bandcolor := black;
-   set edge inband on_constraint topcon;
-   makeband
-   set edge inband on_constraint leftcon;
-   makeband
-   set edge inband original==1;
-   makeband
+read "band.cmd";
+bandwidth := 0.003;
+bandcolor := black;
+set edge inband on_constraint topcon;
+makeband
+set edge inband on_constraint leftcon;
+makeband
+set edge inband original==1;
+makeband
 </pre>
 注意：如果 <code>makeband</code> 在角落和其他棘手位置出现问题，
 请对不同的边集多次运行 <code>makeband</code>。
 在为后续运行设置 <code>inband</code> 时，请确保将前一次运行的边的
 <code>inband</code> 清零。注意示例中的条件是布尔值，应用于所有边。
 
-
 <!--========================== bonnet_movie.cmd  =============================-->
 
   <hr> <h3>    <a   id="bonnet_movie.cmd" class="name">bonnet_movie.cmd</a></h3>
 
-
-在内存中创建最小曲面 Bonnet 旋转的电影，每度一帧，共 360 度。
+在内存中创建最小表面 Bonnet 旋转的电影，每度一帧，共 360 度。
 使用 <a href="#adjoint.cmd">adjoint.cmd</a>，因此具有相同的假设条件。
 <p>
 用法：
 <ol>
-<li>演化初始最小曲面，移除所有水平集约束和边界，在图形窗口中获得良好的视图。
+<li>演化初始最小表面，移除所有水平集约束和边界，在图形窗口中获得良好的视图。
 <li>   运行 <code>make_movie</code> 计算旋转。
 <li>   运行 <code>show_movie</code> 查看 Bonnet 旋转的屏幕显示。
 <li>   运行 <code>movie</code> 查看无限循环的 Bonnet 旋转显示。
@@ -404,7 +402,7 @@ Conjugate Harmonic Maps and Minimal Surfaces</a>.
   <hr> <h3>    <a   id="cmccousin.cmd" class="name">cmccousin.cmd</a></h3>
 
 R^3 中的常平均曲率（CMC，Constant Mean Curvature）表面在 S^3 中有一个"表亲"
-（cousin）最小曲面，它与之等距且切平面旋转了 90 度。
+（cousin）最小表面，它与之等距且切平面旋转了 90 度。
 在 S^3 中，平移通过四元数群完成。
 <p>
 此表示使用第 4 个坐标作为四元数标量分量，以获得 R^3 和 S^3 之间在四元数单位处的更好映射。
@@ -417,13 +415,13 @@ R^3 中的常平均曲率（CMC，Constant Mean Curvature）表面在 S^3 中有
 <dl>
 <dt>
 <code>s3_to_r3</code>:
-          <dd> 将 S^3 中的最小曲面转换为 R^3 中的 CMC 1 表面。
-          调用前请移除所有约束和边界。</dd>
+          <p>将 S^3 中的最小表面转换为 R^3 中的 CMC 1 表面。
+          调用前请移除所有约束和边界。</p>
 <dt>
-<code>r3_to_s3</code>: <dd> 将 R^3 中的 CMC 1 表面转换为 S^3 中的最小曲面。
-          调用前请移除所有约束和边界。 </dd>
+<code>r3_to_s3</code>: <p>将 R^3 中的 CMC 1 表面转换为 S^3 中的最小表面。
+          调用前请移除所有约束和边界。 </p>
 <dt>
-<code>centralize(integer v_id)</code>: <dd> 将 S^3 平移使给定顶点位于 (0,0,0,1) 的过程。 </dd>
+<code>centralize(integer v_id)</code>: <p>将 S^3 平移使给定顶点位于 (0,0,0,1) 的过程。 </p>
 </dl>
 
 <!--========================== coff.cmd  =============================-->
@@ -454,9 +452,9 @@ R^3 中的常平均曲率（CMC，Constant Mean Curvature）表面在 S^3 中有
 </ol>
 示例：
 <pre>
-  Enter command: read "coff.cmd"
-  Enter command: show facet where not fixed
-  Enter command: coff >>> "filename.coff"
+Enter command: read "coff.cmd"
+Enter command: show facet where not fixed
+Enter command: coff >>> "filename.coff"
 </pre>
 
 <!--========================== collada.cmd  =============================-->
@@ -487,14 +485,14 @@ R^3 中的常平均曲率（CMC，Constant Mean Curvature）表面在 S^3 中有
 </ol>
 示例：
 <pre>
-  Enter command: read "collada.cmd"
-  Enter command: show facet where not fixed
-  Enter command: collada >>> "filename.col"
+Enter command: read "collada.cmd"
+Enter command: show facet where not fixed
+Enter command: collada >>> "filename.col"
 </pre><!--==========================   =============================-->
 
   <hr> <h3>    <a   id="complex.cmd" class="name">complex.cmd</a></h3>
 
-一些复数参数的复函数，主要用于最小曲面的 Weierstrass 表示。
+一些复数参数的复函数，主要用于最小表面的 Weierstrass 表示。
 每个函数有两个版本，分别返回实部和虚部。
 <p>
    内容：
@@ -516,7 +514,6 @@ R^3 中的常平均曲率（CMC，Constant Mean Curvature）表面在 S^3 中有
 如果为 0，则选择主分支。分支值相差 2*ellipticK(m)。
 <code>nbr_test</code> 是一个布尔标志，表示是否应用上述连续性测试。<br>
 参考：Abramowitz and Stegun 17.4.11
-
 
 <!--========================== dirichlet_to_disk.cmd========================-->
 
@@ -556,7 +553,6 @@ R^3 中的常平均曲率（CMC，Constant Mean Curvature）表面在 S^3 中有
 
   <hr> <h3>    <a   id="dxf_thick.cmd" class="name">dxf_thick.cmd</a></h3>
 
-
 生成具有分离面片 frontcolor 和 backcolor 的 AutoCad DXF 文件的命令脚本。
 <p>
 假设条件和功能：
@@ -574,7 +570,6 @@ R^3 中的常平均曲率（CMC，Constant Mean Curvature）表面在 S^3 中有
 <!--==========================   =============================-->
 
   <hr> <h3>    <a   id="embox.cmd" class="name">embox.cmd</a></h3>
-
 
  创建包围泡沫截面外部的体包围面片的命令脚本，
 通过使用 <a href="commands.htm#detorus">detorus</a> 命令
@@ -598,18 +593,17 @@ R^3 中的常平均曲率（CMC，Constant Mean Curvature）表面在 S^3 中有
  警告：embox 不能很好地处理恰好位于边界框壁上的面片，
 因此如果存在此类面片，建议在执行 detorus 之前移动表面，即：
 <pre>
-     clipped;
-     set vertex x x+0.1;
-     set vertex y y+0.1;
-     set vertex z z+0.1;
-     detorus;
-     embox;
+clipped;
+set vertex x x+0.1;
+set vertex y y+0.1;
+set vertex z z+0.1;
+detorus;
+embox;
 </pre>
 
 <!--========================== foamface.cmd  =============================-->
 
   <hr> <h3>    <a   id="foamface.cmd" class="name">foamface.cmd</a></h3>
-
 
  本文件包含几个命令脚本，用于以完整泡沫面（而非 Evolver 面片）的形式分析 3D 泡沫。
 <p>
@@ -633,19 +627,18 @@ R^3 中的常平均曲率（CMC，Constant Mean Curvature）表面在 S^3 中有
     完成后，数组 <code>body_poly_counts</code> 保存每个体的给定边数的面数。
     foam_signature 之后，您可以执行
 <pre>
-       print body_poly_counts
+print body_poly_counts
 </pre>
     来查看结果。例如，对于有两个体的 twointor.fe，结果为：
 <pre>
-       {{0,0,0,6,0,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
-        {0,0,0,6,0,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0}}
+{{0,0,0,6,0,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
+ {0,0,0,6,0,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0}}
 </pre>
 </ul>
 
 <!--========================== foamface_jvx.cmd  =============================-->
 
   <hr> <h3>    <a   id="foamface_jvx.cmd" class="name">foamface_jvx.cmd</a></h3>
-
 
  生成 JavaView jvx 文件，泡沫单元面作为单个 jvx 面。
 <p>
@@ -739,12 +732,11 @@ R^3 中的常平均曲率（CMC，Constant Mean Curvature）表面在 S^3 中有
 用法：<code>gaussequi(real maxarc)</code>
 <br> 其中 <code>maxarc</code> 是细化的截断弧长（弧度）。
 
-
 <!--========================== iges.cmd  =============================-->
 
   <hr> <h3>    <a   id="iges.cmd" class="name">iges.cmd</a></h3>
 
-使用 IGES 参数化曲面片实体（类型 114）为表面写入 IGES 文件的命令脚本。
+使用 IGES 参数化表面片实体（类型 114）为表面写入 IGES 文件的命令脚本。
 <p>
 假设条件和功能：
 <ul>
@@ -762,7 +754,7 @@ R^3 中的常平均曲率（CMC，Constant Mean Curvature）表面在 S^3 中有
 
   <hr> <h3>    <a   id="iges114.cmd" class="name">iges114.cmd</a></h3>
 
-使用 IGES 参数化曲面片实体（类型 114）为表面写入 IGES 文件的命令脚本。
+使用 IGES 参数化表面片实体（类型 114）为表面写入 IGES 文件的命令脚本。
 与 <a href="#iges.cmd">iges.cmd</a> 的不同之处在于它遵循
 <a href="commands.htm#show">show facets</a> 准则，
 并且还处理二次和三次模型。
@@ -803,7 +795,7 @@ R^3 中的常平均曲率（CMC，Constant Mean Curvature）表面在 S^3 中有
 
   <hr> <h3>    <a   id="iges144.cmd" class="name">iges144.cmd</a></h3>
 
-使用 IGES 修剪参数化曲面实体（类型 144）为表面写入 IGES 文件的命令脚本。
+使用 IGES 修剪参数化表面实体（类型 144）为表面写入 IGES 文件的命令脚本。
 <p>
 假设条件和功能：
 <ul>
@@ -817,7 +809,6 @@ R^3 中的常平均曲率（CMC，Constant Mean Curvature）表面在 S^3 中有
 </ul>
 <p>
 用法：<code>iges144 >>> "filename.igs"</code>
-
 
 <!--========================== intersect.cmd  =============================-->
 
@@ -858,11 +849,9 @@ R^3 中的常平均曲率（CMC，Constant Mean Curvature）表面在 S^3 中有
 <p>
 用法：<code>jvx >>> "filename.jvx"</code>
 
-
 <!--========================== maya.cmd  =============================-->
 
   <hr> <h3>    <a   id="maya.cmd" class="name">maya.cmd</a></h3>
-
 
 使用整个表面的一个网格创建 Maya ASCII 文件的命令脚本。
 参考：http://caad.arch.ethz.ch/info/maya/manual/FileFormats/index.html
@@ -877,8 +866,7 @@ Maya ASCII f format > Organizationof Maya Ascii files
 <li> 无环面或对称群；如有必要，请先使用 <a href="commands.htm#detorus">
      detorus</a>。
 <li> 面片颜色仅作为 frontcolor。
-<li> 不遵循 <a href="commands.htm#show">show facets</a> 准则。
-<li> <a href="commands.htm#show">show edges</a> 准则。
+<li> 按 <a href="commands.htm#show">show</a> 准则显示边和面。
 <li> 不需要元素编号连续。
 </ul>
 <p>
@@ -888,8 +876,8 @@ Maya ASCII f format > Organizationof Maya Ascii files
 请在加载 maya.cmd 之后、运行 <code>maya</code> 命令之前将 <code>maya_length_unit</code>
 变量设置为相应的字符串，例如：
 <pre>
-   maya_length_unit := "in"
-   maya >>> "filename.ma"
+maya_length_unit := "in"
+maya >>> "filename.ma"
 </pre>
 有效的长度单位字符串为：
  "mm"、"millimeter"、"cm"、"centimeter"、"m"、"meter"、"km"、"kilometer"、
@@ -918,8 +906,7 @@ Maya ASCII f format > Organizationof Maya Ascii files
 <li> 无环面或对称群；如有必要，请先使用 <a href="commands.htm#detorus">
      detorus</a>。
 <li> 面片颜色仅作为 frontcolor。
-<li> 不遵循 <a href="commands.htm#show">show facets</a> 准则。
-<li> <a href="commands.htm#show">show edges</a> 准则。
+<li> 按 <a href="commands.htm#show">show</a> 准则显示边和面。
 <li> 不需要元素编号连续。
 </ul>
 <p>
@@ -929,8 +916,8 @@ Maya ASCII f format > Organizationof Maya Ascii files
 请在加载 maya.cmd 之后、运行 <code>maya</code> 命令之前将 <code>maya_length_unit</code>
 变量设置为相应的字符串，例如：
 <pre>
-   maya_length_unit := "in"
-   maya >>> "filename.ma"
+maya_length_unit := "in"
+maya >>> "filename.ma"
 </pre>
 有效的长度单位字符串为：
  "mm"、"millimeter"、"cm"、"centimeter"、"m"、"meter"、"km"、"kilometer"、
@@ -957,10 +944,10 @@ Maya ASCII f format > Organizationof Maya Ascii files
 neville1 的用法：
 全局数组 <code>neville1_data</code> 应由调用者设置，必要时重新调整维度。
 <pre>
-  define neville1_data real[order+1][dim];
-  // 在 neville1_data 中填充节点数据
-  ...
-  neville1(order,dim,u);
+define neville1_data real[order+1][dim];
+// 在 neville1_data 中填充节点数据
+...
+neville1(order,dim,u);
 </pre>
 其中 <code>u</code> 是需要插值的 0 到 1 之间的值。
 输入数组 neville1_data 不会被修改。插值值和
@@ -970,13 +957,13 @@ neville1 的用法：
 neville2 的用法：
 全局数组 <code>neville2_data</code> 应由调用者设置，必要时重新调整维度。
 <pre>
-  define neville2_data real[order+1][order+1][dim];
-  // 在 neville2_data 中填充节点数据
-  ...
-  // 用插值点的坐标填充数组 nevill2_u[2]
-  neville2_u[1] := 0.3;
-  neville2_u[2] := 0.56;
-  neville2(order,dim);
+define neville2_data real[order+1][order+1][dim];
+// 在 neville2_data 中填充节点数据
+...
+// 用插值点的坐标填充数组 nevill2_u[2]
+neville2_u[1] := 0.3;
+neville2_u[2] := 0.56;
+neville2(order,dim);
 </pre>
 输入数组 neville2_data 不会被修改。插值值和关于 <code>u</code> 的偏导数
 返回在一维数组 <code>neville1_value[dim]</code> 和二维数组
@@ -1057,7 +1044,6 @@ neville2 的用法：
 <p>
 用法：<code> offn >>> "filename.off"</code>
 
-
 <!--========================== off_show.cmd  =============================-->
 
   <hr> <h3>    <a   id="off_show.cmd" class="name">off_show.cmd</a></h3>
@@ -1098,72 +1084,25 @@ neville2 的用法：
 以及 <a href="commands.htm#renumber_all">renumber_all</a> 使 <code>id</code>
 编号围绕环连续的示例：
 <pre>
+define vertex attribute vertex_order_key real;
+define edge attribute edge_order_key real;
+define facet attribute facet_order_key real;
+define body attribute body_order_key real;
+define facetedge attribute facetedge_order_key real;
 
-   define vertex attribute vertex_order_key real;
-   define edge attribute edge_order_key real;
-   define facet attribute facet_order_key real;
-   define body attribute body_order_key real;
-   define facetedge attribute facetedge_order_key real;
+read "order.cmd";
 
-   read "order.cmd";
-
-   renumber := {
-     order;
-     set vertex vertex_order_key order_number;
-     set edge ee edge_order_key ee.vertex[1].vertex_order_key;
-     set facetedge fe facetedge_order_key fe.edge[1].edge_order_key;
-     set facet ff facet_order_key min(ff.vertex,vertex_order_key);
-     set body bb body_order_key min(bb.facet,facet_order_key);
-     reorder_storage;
-     renumber_all;
-     }
+renumber := {
+  order;
+  set vertex vertex_order_key order_number;
+  set edge ee edge_order_key ee.vertex[1].vertex_order_key;
+  set facetedge fe facetedge_order_key fe.edge[1].edge_order_key;
+  set facet ff facet_order_key min(ff.vertex,vertex_order_key);
+  set body bb body_order_key min(bb.facet,facet_order_key);
+  reorder_storage;
+  renumber_all;
+  }
 </pre><!--========================== ovito.cmd  =============================-->
-
-  <hr> <h3>    <a   id="ovito.cmd" class="name">ovito.cmd</a></h3>
-
-以面向行的格式写入 poly（PolyData）文件的命令脚本。
-<p>
-假设条件和功能：
-<ul>
-<li> 3D 肥皂膜线性模型。
-<li> 无环面或对称群；如有必要，请先使用 <a href="commands.htm#detorus">
-     detorus</a>。
-<li> 面片颜色仅作为 frontcolor。
-<li> 不处理边。
-<li> 遵循 <a href="commands.htm#show">show facets</a> 准则。
-</ul>
-<p>
-
-用法：poly >>> "filename.poly"
-
-<p>
-注意：在 Visual Studio 中使用 make 编译时，添加 -D_ENABLE_EXTENDED_ALIGNED_STORAGE 选项。
-<!--========================== parameters.cmd  =============================-->
-
-  <hr> <h3>    <a   id="parameters.cmd" class="name">parameters.cmd</a></h3>
-
-以适合读回 Surface Evolver 的格式打印曲率或压力参数的命令脚本。
-（即使参数名本身被加引号也可以工作。）
-<p>
-假设条件：无。
-<p>
-用法：  <code>list_constraints_and_bodies</code>
-
-<!--========================== perimeter.cmd  =============================-->
-
-  <hr> <h3>    <a   id="perimeter.cmd" class="name">perimeter.cmd</a></h3>
-
- 计算闭合曲线弧长的命令脚本。
-假设曲线形成闭合环。
-假设条件：
-<ul>
-<li> 弦模型或有界线性（string or bond linear）。
-<li> 3D（目前不支持 2D）。
-</ul>
-<p>
-用法：<code>find_perimeters()</code>
-
-<!--========================== ply.cmd  =============================-->
 
   <hr> <h3>    <a   id="ply.cmd" class="name">ply.cmd</a></h3>
 
@@ -1179,388 +1118,6 @@ neville2 的用法：
 
 <!--========================== poisson.cmd  =============================-->
 
-  <hr> <h3>    <a   id="poisson.cmd" class="name">poisson.cmd</a></h3>
-
-使用 Galerkin 有限元方法在某些约束上求解泊松方程（Poisson equation）
-的命令脚本。特别地，适用于使用电阻阵列和储液器的 Appollonius 问题。
-特定约束由字符串变量 <code>poisson_constraint</code> 给出，例如
-<pre>
-   poisson_constraint := "copper"
-</pre>
-<p>
-假设条件：
-<ul>
-<li> 线性三角形面片。
-<li> 约束的顶点有固定值。
-</ul>
-<p>
-用法：  <code>poisson</code>
-<br>结果存储在顶点额外属性 <code>potential</code> 中，
-其梯度存储在边额外属性 <code>flux</code> 中。
-
-<!--========================== pp.cmd  =============================-->
-
-  <hr> <h3>    <a   id="pp.cmd" class="name">pp.cmd</a></h3>
-
- 预处理器命令脚本。
-<p>
-这组命令脚本用于生成管道内表面的网格。给定
-表面约束，它生成一个表面并细化到给定精度。
-假设：
-<ul>
-<li> 所有约束都是线性的。
-<li> 任何约束都不会相互交叉。
-<li> 管道可以是周期性的。
-</ul>
-<p>
-包含文件：<code>met.cmd</code>、<code>bracket.cmd</code>。
-<p>
-用法：参见 <a href="http://oldsite.wesleyan.edu/~mschwartz/sfe">http://oldsite.wesleyan.edu/~mschwartz/sfe</a>。
-<p>
-<!--========================== procs27.cmd  =============================-->
-
-  <hr> <h3>    <a   id="procs27.cmd" class="name">procs27.cmd</a></h3>
-
- 这是 UMass 的一些旧例程的集合。我已将其完整保留在这里，
-以防用户觉得有用。
-<ol>
-<li><code>component(i)</code>：查找并列出组件 <code>i</code> 的所有边和顶点。
-<li><code>autonumber</code>：通过实际编号所有新元素来避免已知问题的 hack。
-<li><code>resetnormals</code>：由于组合法线（combinatorial normals）
-对细化不起作用而使用的。
-<li><code>findnormals</code>：在非约束上找到组合法线。
-<li><code>find_normals_c</code>：找到约束 c 上的法线。
-<li><code>midface</code>：查找面 <code>i</code> 的"中心"。
-<li><code>midedge</code>：查找边 <code>i</code> 的中心。
-<li><code>findxy(j)</code>：使用
-  <i>log(z)</i> 映射查找边 <code>j</code> 中点的复坐标。
-<li><code>findz</code>：查找所有边中点的 <i>z</i> 坐标。
-<li><code>vertices</code>：查找所有边的顶点坐标，作为复数。
-<li><code>edges</code>：查找边的坐标。
-<li><code>findt</code>：查找边中点的 <i>t</i> 坐标。
-<li><code>findw</code>：查找边中点的 <i>w</i> 坐标。
-<li><code>normalize</code>：规范化，即移动一个面片使其具有最大面积。
-<li><code>midpointrr</code>：用于计算对称域上的中点插值。
-<li><code>addmid</code>：将边标记为待细化。
-<li><code>doit</code>：细化 addmid 找到的所有边。
-</ol>
-
-<!--========================== pscolor.cmd  =============================-->
-
-  <hr> <h3>    <a   id="pscolor.cmd" class="name">pscolor.cmd</a></h3>
-
-打印带有隐藏面消除和面片颜色的 PostScript 文件的命令脚本。
-<p>
- 假设条件：
-<ul>
-<li>   3D 肥皂膜模型。
-<li>   线性模型（linear model）。
-<li>   无环面或对称群。如有必要，请先使用 <a href="commands.htm#detorus">detorus</a>。
-</ul>
-<p>
-用法：<code> psff >>> "filename.ps"</code>
-
-<!--========================== psgraph.cmd  =============================-->
-
-  <hr> <h3>    <a   id="psgraph.cmd" class="name">psgraph.cmd</a></h3>
-
-打印灰度 PostScript 文件的命令脚本。
-<p>
- 假设条件：
-<ul>
-<li>   3D 肥皂膜模型。
-<li>   线性模型。
-<li>   无环面或对称群。如有必要，请先使用 <a href="commands.htm#detorus">detorus</a>。
-</ul>
-<p>
-用法：<code> psff >>> "filename.ps"</code><!--========================== quad_be.cmd  =============================-->
-
-  <hr> <h3>    <a   id="quad_be.cmd" class="name">quad_be.cmd</a></h3>
-
-过程 <code>quad_to_be</code> 将线性模型转换为具有二次样条或
-Bezier 三角形面片的二次模型。原始线性面片成为二次或 Bezier 三角形面片的子面片。
-<p>
-假设条件：
-<ul>
-<li> 3D 肥皂膜线性模型。
-<li> 顶点可能固定或位于约束上。
-<li> 不能是环面或对称模型。
-</ul>
-
-<p>
-注意：必须使用约束的贝塞尔形式（Bezier form）而不是三次样条形式（cubic spline form）。
-数据文件中约束的形式由其 <code>cubic</code> 关键字确定。
-如果需要，通过在 constraint 定义中添加 <code>cubic</code> 关键字
-将三次约束转换为贝塞尔形式。
-如果您的约束已经是三次的，您可以使用<code>cubic_to_bezier</code> 命令进行转换，
-它会同时更改约束的内部形式并将曲线型边（curved edges）转换为二次边（quadratic edges）。
-此命令仅适用于将曲面型边（curved edges）转换为贝塞尔形式（Bezier form）；不能处理样条形式（spline form）。
-
-<p>
-用法：<code>quad_to_bezier</code>
-
-<!--========================== quad_loop.cmd  =============================-->
-
-  <hr> <h3>    <a   id="quad_loop.cmd" class="name">quad_loop.cmd</a></h3>
-
-创建二次样条面片的命令脚本，以每个内部顶点为中心有四个面片。
-它通过四重化线性面片创建（quadruples the linear facets）。然后将内部顶点从
-初始位置调整到样条面片曲线交点的平均位置。
-
-<p>
-假设条件：
-<ul>
-<li> 3D 肥皂膜线性模型。
-<li> 不能是环面或对称模型。
-</ul>
-
-<p>
-用法：<code>loop_quad</code>
-
-
-<!--========================== quad_s.cmd  =============================-->
-
-  <hr> <h3>    <a   id="quad_s.cmd" class="name">quad_s.cmd</a></h3>
-
-创建二次样条面片的命令脚本，每个原始面片周围有四个面片。
-原始面片由样条面片围绕。然后将顶点调整到样条面片曲线交点的
-平均位置。
-
-<p>
-假设条件：
-<ul>
-<li> 3D 肥皂膜线性模型。
-<li> 不能是环面或对称模型。
-</ul>
-
-<p>
-用法：<code>spline_quad</code>
-
-<!--========================== radii.cmd  =============================-->
-
-  <hr> <h3>    <a   id="radii.cmd" class="name">radii.cmd</a></h3>
-
-用于获取 3D 顶点球体和 3D 边管的命令脚本。
-这是为了实现 Hales 猜想证明中的"飞碟"（flying saucer）配置。
-实际上，它在顶点放置指定半径的球体，在边放置圆柱形管。
-顶点球体和边管的形状用额外的体来表示，
-并使用 <a href="constraints.htm#content">content</a>
-约束来设置正确的体积。
-
-<p>
-假设条件：
-<ul>
-<li> 3D 肥皂膜线性模型。
-<li> 顶点和边具有名为 radius 的额外属性。
-<li> 不能是环面模型。
-</ul>
-
-<p>
-用法：<code>add_radii</code>
-
-<p>
-撤销：<code>remove_radii</code>
-
-<!--========================== randpert.cmd  =============================-->
-
-  <hr> <h3>    <a   id="randpert.cmd" class="name">randpert.cmd</a></h3>
-
-产生随机扰动（random perturbation）的命令脚本。
-在出现错误收敛（false convergence）的情况下很有用。
-扰动幅度由 <code>randamp</code> 给出。它会立即改变坐标。
-
-<p>
- 假设条件：
-<ul>
-<li>  无环面或对称群。
-</ul>
-<p>
-用法：<code>randpert(real amplitude)</code>
-
-<!--========================== rft.cmd  =============================-->
-
-  <hr> <h3>    <a   id="rft.cmd" class="name">rft.cmd</a></h3>
-
- 正向（正）和反向快速离散傅里叶变换（Fourier transform）。
-数组索引从 0 到 n-1。 n 必须是 2 的幂。
-使用迭代版本的快速傅里叶变换（Fast Fourier Transform），
-因此不需要递归。
-<p>
-过程：
-<ol>
-<li> <code>rft(a[],n,dir)</code>，其中 <code>a[]</code> 是要变换的数组（原地修改），
-  <code>n</code> 是元素数量，<code>dir</code> 是变换方向
-  （正向为 1，反向为 -1）。
-  数组可以是 1D 或 2D。如果是一维的，它被当作长度为 n 的向量处理。
-  如果是二维的，它被当作 2D 实数数组处理，对每一行单独进行变换。
-</ol>
-
-<!--========================== ringeval.cmd  =============================-->
-
-  <hr> <h3>    <a   id="ringeval.cmd" class="name">ringeval.cmd</a></h3>
-
-将环面单元（torus cells）评估为几何体的命令脚本。
-将环面单元值设置为物理坐标中的多边形，以便可以使用 <code>Volume</code>
-和 <code>print vertex where...</code> 等命令。它还打印单元面积。
-<p>
-假设条件：
-<ul>
-<li> 环面模型，3D 弦模型（3D string model）。
-<li> 仅 2D 周期。
-</ul>
-<p>
-用法：<code>ringeval</code>
-
-<!--========================== rms.cmd  =============================-->
-
-  <hr> <h3>    <a   id="rms.cmd" class="name">rms.cmd</a></h3>
-
-一个查找表面均方根（rms）不规则性的命令脚本。
-<p>
-假设条件：
-<ul>
-<li> 3D 肥皂膜线性模型，弦或有界（string or bond）。
-</ul>
-<p>
-用法：<code> rms()</code>
-<p>
- <!--========================== rmsgraph.cmd  =============================-->
-
-  <hr> <h3>    <a   id="rmsgraph.cmd" class="name">rmsgraph.cmd</a></h3>
-
-一个生成 GnuPlot 文件以绘制不规则性历史记录的命令脚本。
-假设数据在名为 <code>rmslog</code> 的文件中（由 <code>rms.cmd</code> 生成），
-并写入 <code>grmslog</code> 以便 GnuPlot 可以读取。
-<p>
-假设条件：
-<ul>
-<li> rms.log 必须存在。
-</ul>
-<p>
-用法：<code> rms_graph()</code><!--========================== rmshort.cmd  =============================-->
-
-  <hr> <h3>    <a   id="rmshort.cmd" class="name">rmshort.cmd</a></h3>
-
- 删除小于给定长度的边的命令脚本。
-<p>
-假设条件：
-<ul>
-<li> 3D 肥皂膜线性模型。
-<li> 无对称群。允许环面。
-</ul>
-<p>
-用法：<code>rmshort(real length)</code>
-
-
-<!--========================== rmxfe.cmd  =============================-->
-
-  <hr> <h3>    <a   id="rmxfe.cmd" class="name">rmxfe.cmd</a></h3>
-
- 删除 X-Windows 图形窗口中的面片的命令脚本。
-它使用 XFree86 鼠标协议，其中三次鼠标点击表示您希望从显示中删除的面片的顶点。
-这不会影响实际表面。要影响表面本身，请使用 <code>remove</code>。
-<p>
- 假设条件：
-<ul>
-<li>   必须在 X-Windows 下运行。
-<li>   仅适用于线性模型。
-</ul>
-<p>
-用法：<code> rmxfe</code>
-
-
-<!--========================== sbcc.cmd  =============================-->
-
-  <hr> <h3>    <a   id="sbcc.cmd" class="name">sbcc.cmd</a></h3>
-
-创建体心立方（simple body-centered cubic）晶胞（unit cell）的过程。
-<p>
-假设条件：无。
-<p>
-用法：<code>sbcc(real side)</code>
-<p>
-<!--========================== shew.cmd  =============================-->
-
-  <hr> <h3>    <a   id="shew.cmd" class="name">shew.cmd</a></h3>
-
-通过倾斜边来防止面片变平的命令脚本。它适用于二维模型。
-<p>
-假设条件：
-<ul>
-<li> 二维模型（2D model）。
-<li> 肥皂膜或线性线模型（soapfilm or linear string model）。
-</ul>
-<p>
-用法：<code>skew(real amt)</code>
-
-
-<!--========================== skew.cmd  =============================-->
-
-  <hr> <h3>    <a   id="skew.cmd" class="name">skew.cmd</a></h3>
-
-用于倾斜表面使其具有零平均曲率的命令脚本。
-用于阿波罗尼乌斯电阻阵列建模（Appollonius resistance array modeling）。
-<p>
-假设条件：
-<ul>
-<li> 3D 肥皂膜线性模型。
-</ul>
-<p>
-用法：<code>skew(real tilt)</code>
-
-
-<!--========================== skewflip.cmd  =============================-->
-
-  <hr> <h3>    <a   id="skewflip.cmd" class="name">skewflip.cmd</a></h3>
-
- 用于旋转表面使其具有零平均曲率的命令脚本。
-用于阿波罗尼乌斯电阻阵列建模。与 <a href="#skew.cmd">skew.cmd</a> 类似，
-但采用旋转方法而不是简单的倾斜。生成的平均曲率更准确。
-<p>
-假设条件：
-<ul>
-<li> 3D 肥皂膜线性模型。
-</ul>
-<p>
-用法：<code>skewflip(real tilt)</code>
-
-<!--========================== sphi.cmd  =============================-->
-
-  <hr> <h3>    <a   id="sphi.cmd" class="name">sphi.cmd</a></h3>
-
-创建具有立方对称性的一般球体命令脚本。
-<p>
-假设条件：无。
-<p>
-用法：<code>sphi(integer N)</code>
-
-
-<!--========================== spoly.cmd  =============================-->
-
-  <hr> <h3>    <a   id="spoly.cmd" class="name">spoly.cmd</a></h3>
-
- 正多边形柱体（regular polygon prisms）命令脚本。
-<p>
-假设条件：无。
-<p>
-用法：<code>spoly(integer n, real r, real h)</code>
-<p>
-<!--========================== ssi.cmd  =============================-->
-
-  <hr> <h3>    <a   id="ssi.cmd" class="name">ssi.cmd</a></h3>
-
-用于阿波罗尼乌斯电阻阵列建模的命令脚本。
-它计算控制方程，即 f 的梯度等于 0。
-<p>
-假设条件：
-<ul>
-<li> 3D 肥皂膜线性模型。
-</ul>
-<p>
-用法：<code>ssi()</code>
-<p>
-<!--========================== stl.cmd  =============================-->
-
   <hr> <h3>    <a   id="stl.cmd" class="name">stl.cmd</a></h3>
 
 以 ASCII 格式打印 STL 文件的命令脚本。
@@ -1573,228 +1130,6 @@ Bezier 三角形面片的二次模型。原始线性面片成为二次或 Bezier
 用法：<code> stl >>> "filename.stl"</code>
 
 <!--========================== stl_binary.cmd  =============================-->
-
-  <hr> <h3>    <a   id="stl_binary.cmd" class="name">stl_binary.cmd</a></h3>
-
- 以二进制格式打印 STL 文件的命令脚本。使用 C 语言风格的二进制 I/O。
-比 ASCII 格式写入速度快且文件更小，但不太易读。
-<p>
-假设条件：
-<ul>
-<li> 3D 肥皂膜线性模型。
-<li> 无环面或对称群；如有必要，请先使用 <a href="commands.htm#detorus">
-     detorus</a>。
-<li> 不需要元素编号连续。
-</ul>
-<p>
-用法：<code> stl_binary >>> "filename.stl"</code>
-
-<!--========================== stl_binary_vcolor.cmd  =============================-->
-
-  <hr> <h3>    <a   id="stl_binary_vcolor.cmd" class="name">stl_binary_vcolor.cmd</a></h3>
-
- 以二进制格式打印 STL 文件的命令脚本，
-每个顶点都有颜色，使用 C 语言风格的二进制 I/O。
-<p>
-假设条件和功能：
-<ul>
-<li> 3D 肥皂膜线性模型。
-<li> 无环面或对称群；如有必要，请先使用 <a href="commands.htm#detorus">
-     detorus</a>。
-<li> 面片颜色仅作为 frontcolor。
-<li> 遵循 <a href="commands.htm#show">show facets</a> 准则。
-<li> 不需要元素编号连续。
-</ul>
-<p>
-用法：<code> stl_binary_vcolor >>> "filename.stl"</code>
-
-<!--========================== stl_vcolor.cmd  =============================-->
-
-  <hr> <h3>    <a   id="stl_vcolor.cmd" class="name">stl_vcolor.cmd</a></h3>
-
- 以 ASCII 格式打印 STL 文件的命令脚本，每个顶点都有颜色。
-<p>
-假设条件和功能：
-<ul>
-<li> 3D 肥皂膜线性模型。
-<li> 无环面或对称群；如有必要，请先使用 <a href="commands.htm#detorus">
-     detorus</a>。
-<li> 面片颜色仅作为 frontcolor。
-<li> 遵循 <a href="commands.htm#show">show facets</a> 准则。
-<li> 不需要元素编号连续。
-</ul>
-<p>
-用法：<code> stl_vcolor >>> "filename.stl"</code>
-
-<!--========================== sv.cmd  =============================-->
-
-  <hr> <h3>    <a   id="sv.cmd" class="name">sv.cmd</a></h3>
-
-为没有 Delaunay 对偶（Delaunay duals）的表面创建对偶。
-它生成一个单独的文件并使用 Mathematica 读取它。
-<p>
-假设条件：
-<ul>
-<li> 3D 肥皂膜线性模型。
-<li> 不能有对称群。
-</ul>
-<p>
-用法：<code>sv(integer flag)</code>
-
-<!--========================== svg.cmd  =============================-->
-
-  <hr> <h3>    <a   id="svg.cmd" class="name">svg.cmd</a></h3>
-
-用于创建 SVG 文件的命令脚本。将 3D 点投影到 2D 平面，
-平面法线为变量 <code>svg_normal</code>（默认值 [0,0,1]，即 xy 平面）。
-变量 <code>svg_background</code> 设置背景颜色（默认白色）。
-<p>
-假设条件和功能：
-<ul>
-<li> 3D 肥皂膜线性模型。
-<li> 无环面或对称群。
-<li> 面片颜色仅作为 frontcolor。
-<li> 显示遵循 <a href="commands.htm#show">show facets</a> 准则的面片。
-<li> 显示遵循 <a href="commands.htm#show">show edges</a> 准则的边。
-<li> 不处理隐藏面或透明度。
-<li> 不需要元素编号连续。
-</ul>
-<p>
-用法：<code> svg >>> "filename.svg"</code><!--========================== svg2d.cmd  =============================-->
-
-  <hr> <h3>    <a   id="svg2d.cmd" class="name">svg2d.cmd</a></h3>
-
-用于创建 SVG 文件的命令脚本，用于 2D 模型。
-变量 <code>svg_background</code> 设置背景颜色（默认白色）。
-<p>
-假设条件和功能：
-<ul>
-<li> 2D 肥皂膜线性模型。
-<li> 无环面或对称群。
-<li> 面片颜色仅作为 frontcolor。
-<li> 显示遵循 <a href="commands.htm#show">show facets</a> 准则的面片。
-<li> 显示遵循 <a href="commands.htm#show">show edges</a> 准则的边。
-<li> 不处理隐藏面或透明度。
-<li> 不需要元素编号连续。
-</ul>
-<p>
-用法：<code> svg2d >>> "filename.svg"</code>
-
-<!--========================== sweep.cmd  =============================-->
-
-  <hr> <h3>    <a   id="sweep.cmd" class="name">sweep.cmd</a></h3>
-
- 沿路径扫描 2D 模型的命令脚本。将现有的 2D 模型转换为 3D，
-使其横截面由现有模型给出，路径由包含脚本的函数的参数给出。
-路径函数 <code>sweep_path</code> 应返回 3D 点。
-目前仅适用于线性模型和开曲线。
-<p>
- 假设条件：
-<ul>
-<li>   2D 肥皂膜模型。
-<li>   线性模型。
-<li>   开曲线（open curve）。
-</ul>
-<p>
-用法：<code>sweep(integer nslices)</code>
-<p>
-<!--========================== tanjutangen.cmd  =============================-->
-
-  <hr> <h3>    <a   id="tanjutangen.cmd" class="name">tanjutangen.cmd</a></h3>
-
-使用 Tan Jutangen 的重新配置方法（Tan Jutangen reconfiguration method）
-来修改表面的命令脚本。它通过添加或减去楔形物（wedges）来改变表面
-使其具有所需的体积。楔形物在表面的中间添加。
-<p>
-假设条件：
-<ul>
-<li> 3D 肥皂膜线性模型。
-<li> 不能是环面或对称模型。
-</ul>
-<p>
-用法：<code>tangutangen(integer n, real delta)</code>
-
-
-<!--========================== teapot.cmd  =============================-->
-
-  <hr> <h3>    <a   id="teapot.cmd" class="name">teapot.cmd</a></h3>
-
-犹他茶壶（Utah teapot）命令脚本。基于经典犹他茶壶数据生成表面。
-数据以条带形式读取（与附带的 teapot 数据文件一起使用）。
-<p>
-假设条件：
-<ul>
-<li> 3D 肥皂膜线性模型。
-<li> 不能是环面或对称模型。
-</ul>
-<p>
-用法：<code>teapot()</code>
-
-<!--========================== tetra.cmd  =============================-->
-
-  <hr> <h3>    <a   id="tetra.cmd" class="name">tetra.cmd</a></h3>
-
-创建正二十面体（regular icosahedron）命令脚本。
-<p>
-假设条件：无。
-<p>
-用法：<code>icosahed</code>
-
-<!--========================== tilings.cmd  =============================-->
-
-  <hr> <h3>    <a   id="tilings.cmd" class="name">tilings.cmd</a></h3>
-
-用于创建某些镶嵌（tilings）的命令脚本。
-<p>
-假设条件：
-<ul>
-<li> 3D 肥皂膜线性模型。
-</ul>
-<p>
-用法：<code>tilings(integer n)</code>
-
-<!--========================== tordup.cmd  =============================-->
-
-  <hr> <h3>    <a   id="tordup.cmd" class="name">tordup.cmd</a></h3>
-
-复制周期区域的命令脚本，以便可以
-使用更多副本。它修改周期性变换矩阵和所有相关的变换矩阵。
-新旧变换矩阵存储在全局数组 <code>tordup_old</code> 和 <code>tordup_new</code> 中，
-以供外部进一步操作。
-<p>
- 假设条件：
-<ul>
-<li>  必须有 <a href="periodic.htm">环面模型</a>。
-<li>  3D 肥皂膜模型。
-</ul>
-<p>
-用法：<code>tordup(integer count)</code>
-<p>
-例如：
-<pre>
- read "tordup.cmd"
- tordup(3)
-</pre>
-将产生 3 个环面副本的版本。
-
-<!--========================== toStl.cmd  =============================-->
-
-  <hr> <h3>    <a   id="toStl.cmd" class="name">toStl.cmd</a></h3>
-
- 以二进制格式打印 STL 文件的命令脚本。使用 C 语言风格的二进制 I/O。
-比 ASCII 格式写入速度快且文件更小，但不太易读。
-<p>
-假设条件：
-<ul>
-<li> 3D 肥皂膜线性模型。
-<li> 无环面或对称群；如有必要，请先使用 <a href="commands.htm#detorus">
-     detorus</a>。
-<li> 不需要元素编号连续。
-</ul>
-<p>
-用法：<code> stl_binary >>> "filename.stl"</code>
-
-<!--========================== tovtk.cmd  =============================-->
 
   <hr> <h3>    <a   id="tovtk.cmd" class="name">tovtk.cmd</a></h3>
 
@@ -1810,94 +1145,7 @@ Bezier 三角形面片的二次模型。原始线性面片成为二次或 Bezier
 <p>
 用法：<code> vtk >>> "filename.vtk"</code>
 
-
 <!--========================== translat.cmd  =============================-->
-
-  <hr> <h3>    <a   id="translat.cmd" class="name">translat.cmd</a></h3>
-
-用于三角形顶点的随机排列（random permutation）的命令脚本。
-用于改变三角形的角以避免某种锁定。
-<p>
-假设条件：
-<ul>
-<li> 3D 肥皂膜线性模型。
-</ul>
-<p>
-用法：<code>translat(integer n)</code>
-<p>
-<!--========================== transform.cmd  =============================-->
-
-  <hr> <h3>    <a   id="transform.cmd" class="name">transform.cmd</a></h3>
-
- 将变换矩阵应用于表面的命令脚本。
-<p>
- 假设条件：
-<ul>
-<li>   3D 肥皂膜模型。
-<li>   线性模型。
-</ul>
-<p>
-用法：<code>transform(real t[3][3])</code>
-
-<!--========================== trip.cmd  =============================-->
-
-  <hr> <h3>    <a   id="trip.cmd" class="name">trip.cmd</a></h3>
-
-计算不规则度（irregularity）的命令脚本。
-该计算基于最大角度。
-<p>
-假设条件：
-<ul>
-<li> 3D 肥皂膜线性模型。
-<li> 无对称群。
-</ul>
-<p>
-用法：<code>tripler()</code>
-<p>
-<!--========================== unsymmetrize.cmd  =============================-->
-
-  <hr> <h3>    <a   id="unsymmetrize.cmd" class="name">unsymmetrize.cmd</a></h3>
-
-删除当前对称群的命令脚本。如果存在对称群，则删除它并使用群的各个变换创建几何体的独立副本。
-所有元素被重新编号，并存储旧 id 和新 id 之间的映射。
-<p>
-假设条件：
-<ul>
-<li> 3D 肥皂膜线性模型。
-<li> 不能是环面模型。
-</ul>
-<p>
-用法：<code>unsymmetrize</code>
-<p>
-
-<!--========================== utils.cmd  =============================-->
-
-  <hr> <h3>    <a   id="utils.cmd" class="name">utils.cmd</a></h3>
-
-包含来自 A. Kusner 的许多有用过程的命令脚本。
-<p>
-假设条件：
-<ul>
-<li> 3D 肥皂膜线性模型。
-</ul>
-<p>
-用法：参见文件头部的注释。
-<p>
-<!--========================== voronoi.cmd  =============================-->
-
-  <hr> <h3>    <a   id="voronoi.cmd" class="name">voronoi.cmd</a></h3>
-
- 从 3D 肥皂膜表面生成 2D Voronoi 图的命令脚本。通过与表面相交的
-平面的切片产生 2D 轮廓，然后对轮廓执行 Voronoi 转换。
-<p>
-假设条件：
-<ul>
-<li> 3D 肥皂膜线性模型。
-</ul>
-<p>
-用法：<code> voronoi(real z)</code>
-
-<!--========================== vrml.cmd  =============================-->
 
   <hr> <h3>    <a   id="vrml.cmd" class="name">vrml.cmd</a></h3>
 
@@ -1917,137 +1165,12 @@ Bezier 三角形面片的二次模型。原始线性面片成为二次或 Bezier
 
 <!--========================== vrml1.cmd  =============================-->
 
-  <hr> <h3>    <a   id="vrml1.cmd" class="name">vrml1.cmd</a></h3>
-
-创建 VRML 1.0 文件的命令脚本。
-<p>
-假设条件和功能：
-<ul>
-<li> 3D 肥皂膜线性模型。
-<li> 无环面或对称群；如有必要，请先使用 <a href="commands.htm#detorus">
-     detorus</a>。
-<li> 面片颜色仅作为 frontcolor。
-<li> 遵循 <a href="commands.htm#show">show facets</a> 准则。
-<li> 遵循 <a href="commands.htm#show">show edges</a> 准则。
-<li> 不需要元素编号连续。
-</ul>
-<p>
-用法：<code> vrml1 >>> "filename.wrl"</code><!--========================== wireframe.cmd  =============================-->
-
-  <hr> <h3>    <a   id="wireframe.cmd" class="name">wireframe.cmd</a></h3>
-
-创建 VRML 线框文件（VRML wireframe file）的命令脚本。
-<p>
-假设条件和功能：
-<ul>
-<li> 3D 肥皂膜线性模型。
-<li> 无环面或对称群；如有必要，请先使用 <a href="commands.htm#detorus">
-     detorus</a>。
-<li> 面片颜色仅作为 frontcolor。
-<li> 不遵循 <a href="commands.htm#show">show facets</a> 准则。
-<li> <a href="commands.htm#show">show edges</a> 准则。
-<li> 不需要元素编号连续。
-</ul>
-<p>
-用法：<code> wireframe >>> "filename.wrl"</code>
-
-<!--========================== wrl.cmd  =============================-->
-
-  <hr> <h3>    <a   id="wrl.cmd" class="name">wrl.cmd</a></h3>
-
-创建 VRML 2.0 文件的命令脚本。在三角形中使用面片颜色，边使用灰色线。
-<p>
-假设条件和功能：
-<ul>
-<li> 3D 肥皂膜线性模型。
-<li> 无环面或对称群；如有必要，请先使用 <a href="commands.htm#detorus">
-     detorus</a>。
-<li> 面片颜色仅作为 frontcolor。
-<li> 遵循 <a href="commands.htm#show">show facets</a> 准则。
-<li> 遵循 <a href="commands.htm#show">show edges</a> 准则。
-<li> 不需要元素编号连续。
-</ul>
-<p>
-用法：<code> wrl >>> "filename.wrl"</code>
-
-
-<!--========================== wuwe.cmd  =============================-->
-
-  <hr> <h3>    <a   id="wuwe.cmd" class="name">wuwe.cmd</a></h3>
-
- <code>wuwe.cmd</code> 文件提供了 Surface Evolver 内置极小化算法的替代方案。
-它使用一种新的 BFGS（quasi-Newton）算法。
-当前形式仅适用于标准面积和体积，但应该可以
-很容易地推广到其他物理量。
-<p>
-<u>数据文件</u>：wuwe.txt
-
-<p>
-用法：在 Surface Evolver 数据文件或命令行中，
-<pre>
-       read "wuwe.cmd"
-       wuwe
-</pre>
-<p>
-（可选）在读取 wuwe.cmd 之前，
-您可以定义以下变量来自定义算法：
-<pre>
-   wuwe_eps :  the (small) epsilon for the numerical gradient.  Default: 1e-6.
-   wuwe_max :  the maximum number of energy evaluations.  Default: 1000.
-   wuwe_tol :  the tolerance for the stopping criterion.  Default: 1e-4.
-</pre>
-
-<p>
- 王百炼提出了一种带有线搜索的 BFGS 算法，并在
- Surface Evolver 中实施，尽管还没有完全自动化，也没有达到标准 Evolver 的效率。
-不过，通过适当地使用，它应该可以在更少的
-迭代步骤中实现可比的精度。它使用有限差分（finite differencing）而不是自动微分（automatic differentiation），
-因为它不知道何时梯度被修改。
-<p>
-要使用 <code>wuwe</code>，在 Surface Evolver 数据文件或命令行中，键入
-<pre>
-       read "wuwe.cmd"
-       wuwe
-</pre>
-（您需要在 Surface Evolver 可执行文件所在目录中运行 Evolver，
-或者修改 wuwe.cmd 中的 <code>read "wuwe.txt"</code> 行。）
-有关更多详细信息，请参见文件 <code>wuwe.cmd</code>。
-<!--========================== xyz.cmd  =============================-->
-
-  <hr> <h3>    <a   id="xyz.cmd" class="name">xyz.cmd</a></h3>
-
-打印 XYZ 格式 3D 图形文件的命令脚本。每个面片都是一个 VRML 多边形。
-<p>
-假设条件和功能：
-<ul>
-<li> 3D 肥皂膜线性模型。
-<li> 无环面或对称群；如有必要，请先使用 <a href="commands.htm#detorus">
-     detorus</a>。
-<li> 面片颜色仅作为 frontcolor。
-<li> 遵循 <a href="commands.htm#show">show facets</a> 准则。
-<li> 遵循 <a href="commands.htm#show">show edges</a> 准则。
-<li> 不需要元素编号连续。
-</ul>
-<p>
-用法：<code> xyz >>> "filename.xyz"</code>
-
-<!--========================== zebra.cmd  =============================-->
-
   <hr> <h3>    <a   id="zebra.cmd" class="name">zebra.cmd</a></h3>
 
-使用交替颜色（alternating colors）突出显示面片，以便轻松看到表面的连通性。
-通过设置 frontcolor 来实现。它对每个连续面片使用交替的黑白色。
+该命令脚本以黑白交替的方式给弦模型的边着色。
+用法：如果默认的黑白两色不合适，可将 color1 和 color2 设为所需的两种颜色。
 <p>
-假设条件：
-<ul>
-<li> 3D 肥皂膜线性模型。
-<li> 无对称群。允许环面。
-</ul>
-<p>
-用法：<code> zebra()</code>
+用法：<code>zebra</code>
 <hr>
+  <script src="nav-panel.js"></script>
 
-
-
-</body>
-</html>

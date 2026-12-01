@@ -16,20 +16,20 @@ Surface Evolver</a> 文档</h1>
 <a href="index.htm">索引。</a>
 
 <a   id="models"></a>
-<h1> 曲面模型 </h1>
+<h1> 表面模型 </h1>
 
-Surface Evolver 可以处理多种不同的曲面模型。
+Surface Evolver 可以处理多种不同的表面模型。
 实际上，有几种不同类别的模型涉及不同特征，
 因此每个类别的一种变体处于活动状态。然而，某些组合是<a href="#incompatible-models">不兼容的</a>。
 <h3>模型类别：</h3>
 <ul>
-<li><a href="#combinatorics">曲面表示</a>
+<li><a href="#combinatorics">表面表示</a>
 <ul>
 <li><a href="#string-model">弦模型</a>
 <li><a href="#soapfilm-model">皂膜模型</a>（默认）
 <li><a href="#simplex-model">单纯形模型</a>
 </ul>
-<li><a href="#element-representation">曲面元素的表示</a>
+<li><a href="#element-representation">表面元素的表示</a>
 <ul>
 <li><a href="#linear-model">线性模型</a>（默认）
 <li><a href="#quadratic-model">二次模型</a>
@@ -58,7 +58,7 @@ Surface Evolver 可以处理多种不同的曲面模型。
 </ul>
 <hr>
 <a   id="incompatible-models"></a><h2>不兼容的模型</h2>
-以下<a href="#models">曲面模型</a>的组合是不兼容的：
+以下<a href="#models">表面模型</a>的组合是不兼容的：
 <ul>
 <li> <a href="#simplex-model">单纯形模型</a>与
 <a href="#torus-model">环面模型</a>或其他<a href="#symmetry-groups">
@@ -66,21 +66,21 @@ Surface Evolver 可以处理多种不同的曲面模型。
 </ul>
 <hr>
 <hr>
-<a   id="combinatorics"></a><h2>曲面表示与组合数学</h2>
-所有曲面都是由基本元素组成的单纯复形：
+<a   id="combinatorics"></a><h2>表面表示与组合数学</h2>
+所有表面都是由基本元素组成的单纯复形：
 顶点、边和面。
-Evolver有三种不同的方式表示曲面的组合数学，
-取决于曲面的维度。任何这些方法都可以在
-至少与曲面维度一样大的任何环境空间维度中使用。
+Evolver有三种不同的方式表示表面的组合数学，
+取决于表面的维度。任何这些方法都可以在
+至少与表面维度一样大的任何环境空间维度中使用。
 <ul>
-<li><a href="#string-model">弦模型</a>，用于1维曲面。
-<li><a href="#soapfilm-model">皂膜模型</a>（默认），用于2维曲面。
-<li><a href="#simplex-model">单纯形模型</a>，用于3维或更高维曲面。
+<li><a href="#string-model">弦模型</a>，用于1维表面。
+<li><a href="#soapfilm-model">皂膜模型</a>（默认），用于2维表面。
+<li><a href="#simplex-model">单纯形模型</a>，用于3维或更高维表面。
 </ul>
 
 <hr>
 <a   id="string-model"></a><h2>弦模型</h2>
-术语"弦模型"意味着曲面是一维的。
+术语"弦模型"意味着表面是一维的。
 数据文件必须在其顶部包含关键字"STRING"或"SURFACE_DIMENSION 1"。
 边由其顶点定义，面由边界边的列表定义。
 面不被分成三角形，可以有任意数量的边。
@@ -90,18 +90,18 @@ Evolver有三种不同的方式表示曲面的组合数学，
 体的体积是面的面积。
 默认能量是边长度。
 <hr><a   id="soapfilm-model"></a><h2>皂膜模型</h2>
-术语"皂膜模型"意味着曲面的维度为2。
-这是默认模型。曲面被细分为三角形面，
+术语"皂膜模型"意味着表面的维度为2。
+这是默认模型。表面被细分为三角形面，
 默认能量是表面积。边由其顶点定义。
 面由三个边的定向列表定义，这些边必须形成一个闭合循环。
 然而，数据文件中的面可以有超过三个边，
 因为它们在加载时会自动细化为面。
 在官方Evolver术语中，"face"出现在数据文件中，
-而"facet"是Evolver内部曲面表示中的三角形。
+而"facet"是Evolver内部表面表示中的三角形。
 体由一组定向面定义，这些面不必形成体的完整边界，
 例如，如果部分边界在约束上。
 <p>
-在内部，曲面通过一组称为"面边"的结构连接在一起。
+在内部，表面通过一组称为"面边"的结构连接在一起。
 边在面上的每次关联都有一个这样的结构。
 围绕每个面有一个面边的双向链表，
 因此可以按顺序遍历边，并且围绕每条边有一个
@@ -112,10 +112,10 @@ Evolver从数据文件中的几何数据计算出几何顺序。
 <hr>
 <a   id="simplex-model"></a><h2>单纯形模型</h2>
 
-单纯形模型使得表示任意维度的曲面成为可能，
+单纯形模型使得表示任意维度的表面成为可能，
 但许多Evolver功能在其中不可用。
 这里每个面被表示为k+1个顶点的定向列表，其中k是
-曲面的维度。边可以指定为k-1维单纯形，
+表面的维度。边可以指定为k-1维单纯形，
 但它们仅用于计算约束和命名量积分；
 不需要完整的边列表。
 体被指定为定向面的列表。
@@ -137,7 +137,7 @@ k = 1和k = 2是允许的，但与<a href="#string-model">弦</a>或
 几种基本命名量方法有效。
 没有<a href="#torus-model">环面模型</a>或
 <a href="#symmetry-groups">对称群</a>。
-不允许改变曲面拓扑或组合数学，
+不允许改变表面拓扑或组合数学，
 除了使用<a href="single.htm#r">r</a>命令进行全局细化。
 细化将每个单纯形1-边细分，
 边中点继承边端点的共同属性。
@@ -145,11 +145,11 @@ k = 1和k = 2是允许的，但与<a href="#string-model">弦</a>或
 <hr>
 <hr>
 
-<a   id="element-representation"></a><h2>曲面元素的表示</h2>
-曲面通过有限元方法表示，其中每个元素
+<a   id="element-representation"></a><h2>表面元素的表示</h2>
+表面通过有限元方法表示，其中每个元素
 是一个单纯形。最简单的元素类型只是直线段
-和平面三角形。这些组合表示分段线性曲面，
-对于该曲面，计算量通常比理想光滑曲面具有h^2阶的误差，
+和平面三角形。这些组合表示分段线性表面，
+对于该表面，计算出的量相对于理想光滑表面通常有h^2阶的误差，
 其中h是元素的线性尺寸。
 存在各种表示更精确的弯曲元素的方法，
 Evolver实现了几种称为"拉格朗日元素"的版本。
@@ -178,7 +178,7 @@ Evolver实现了几种称为"拉格朗日元素"的版本。
 
 默认情况下，边和面是线性的。
 但可以通过使用二次模型将边表示为二次曲线，面表示为
-二次曲面。每条边被赋予一个中点顶点。
+二次表面。每条边被赋予一个中点顶点。
 大多数功能已为二次表示实现，
 但一些命名量方法不可用，例如
 涉及曲率的方法。
@@ -224,7 +224,7 @@ Evolver对高阶元素有非常有限的实现。
 <li> <a href="quants.htm#facet_scalar_integral">facet_scalar_integral</a>
 <li> <a href="quants.htm#facet_general_integral">facet_general_integral</a>
 </ul>
-曲面可以使用命令"lagrange n"转换为n阶
+表面可以使用命令"lagrange n"转换为n阶
 拉格朗日模型。这将转换
 <a href="model.htm#linear-model">线性</a>或
 <a href="model.htm#quadratic-model">二次模型</a>为拉格朗日，
@@ -263,7 +263,7 @@ toggle命令<a href="toggle.htm#bezier_basis">bezier_basis</a>
 <a   id="space-dimension"></a><h2>空间维度</h2>
 <a   id="MAXCOORD"></a>
 
-默认情况下，曲面存在于3维空间中。
+默认情况下，表面存在于3维空间中。
 然而，数据文件头中的短语"SPACE_DIMENSION n"将维度设置为n。
 这意味着所有坐标和向量具有n个分量。
 唯一的限制是Evolver必须使用在Makefile或model.h中
@@ -334,8 +334,8 @@ Evolver提供了几种选择，但请记住
 <hr>
 <hr>
 <a   id="symmetries"></a><h2>对称性</h2>
-有许多有趣的对称曲面问题。
-处理对称曲面的一种自然方式是
+有许多有趣的对称表面问题。
+处理对称表面的一种自然方式是
 仅计算对称的一个基本域，并使用特殊的边界条件。
 一些对称性，如镜像对称性，
 可以使用普通的Evolver功能来处理。
@@ -351,8 +351,8 @@ Evolver提供了几种选择，但请记住
 <hr>
 <a   id="default-symmetry"></a><h2>无对称性</h2>
 
-默认情况下，曲面的域是欧几里得空间。
-如果其基本域由镜像平面限定，则可以以这种方式完成对称曲面。
+默认情况下，表面的域是欧几里得空间。
+如果其基本域由镜像平面限定，则可以以这种方式完成对称表面。
 每个镜像平面应实现为线性水平集约束。
 <hr>
 <a   id="torus-model"></a> <h2>环面模型</h2>
@@ -371,7 +371,7 @@ Evolver可以取一个具有任意平行六面体作为其单位格的
 坐标不必位于平行六面体内，
 因为单位格的精确形状有些任意。
 <p>
-曲面在环面中环绕的方式通过说明边如何穿越单位格的面来给出。
+表面在环面中环绕的方式通过说明边如何穿越单位格的面来给出。
 在数据文件的<a href="datafile.htm#edges-section">边部分</a>中，
 每条边每个维度有一个符号，指示边向量如何穿越每对已识别的面，
 以及端点之间的向量需要如何调整以获得真实的边向量：
@@ -384,7 +384,7 @@ Evolver可以取一个具有任意平行六面体作为其单位格的
 环绕由各种三角剖分操作自动维护。
 <p>
 <a   id="torus-display"></a>
-有几种显示环面曲面的命令：<br>
+有几种显示环面表面的命令：<br>
 <a href="toggle.htm#raw_cells">raw_cells</a>
  - 原样绘制面，不进行裁剪。面的第一个顶点用作
 任何其他顶点展开所需的基础点。
@@ -414,7 +414,7 @@ Evolver在更改后调整体积，使其尽可能与先前的
 <a href="constrnt.htm#level-set-constraints">水平集约束</a>
 可以在环面模型中使用，
 但使用它们作为镜像对称平面与体积时要小心。
-环面体积算法不能很好地应对此类部分曲面。
+环面体积算法不能很好地应对此类部分表面。
 如果必须这样做，请使用y=const对称平面而不是x=const，
 并使用<a href="general.htm#options">-q选项</a>或执行
 <a href="commands.htm#convert_to_quantities">
@@ -426,14 +426,14 @@ Evolver在更改后调整体积，使其尽可能与先前的
 实际单位格不同，如果您在数据文件的顶部
 创建一个名为<code>display_periods</code>的数组（除了常规周期之外）。
 对于弦模型示例，
-<pre>   parameter shear = 1
-   torus_filled
-   periods
-   4  0
-   shear  4
-   display_periods
-   4 0
-   0 4 </pre>
+<pre>parameter shear = 1
+torus_filled
+periods
+4  0
+shear  4
+display_periods
+4 0
+0 4 </pre>
 无论实际单位格被剪切多少，这将始终显示正方形。
 此功能对于剪切效果良好；对于其他类型的变形，
 它可能不太好用。
@@ -444,15 +444,15 @@ display_periods对于弦模型比皂膜模型效果更好。
 <code>unshear</code>命令重置基本域为较少剪切。
 <p>
 <b><a   id="display_origin"> display_origin： </a></b>
-对于环面模式曲面，如果裁剪模式生效，
+对于环面模式表面，如果裁剪模式生效，
 裁剪框的中心使用<code>display_origin[]</code>数组设置，
 其维度是环境空间的维度。
 此数组默认不存在，必须由用户在数据文件的顶部使用以下语法创建
 <pre>
-  display_origin <em>x y z</em>
+display_origin <em>x y z</em>
 </pre>其中<em>x y z</em>是所需裁剪框中心的坐标。
 在运行时，可以正常更改数组元素：
-<pre>  display_origin[2] := 0.5
+<pre>display_origin[2] := 0.5
 </pre>
 更改display_origin将自动导致图形重新显示。
 
@@ -466,7 +466,7 @@ display_periods对于弦模型比皂膜模型效果更好。
 您定义群元素的整数表示。
 参见文件quotient.c作为示例。
 参见khyp.c和khyp.fe作为更复杂的示例，
-在克莱因双曲空间中建模八边形识别为亏格2曲面。
+在克莱因双曲空间中建模八边形识别为亏格2表面。
 <p>
 数据文件需要关键字
 <a href="datafile.htm#symmetry-decl">SYMMETRY_GROUP</a>
@@ -552,8 +552,8 @@ convert_to_quantities</a>"命令），
 并且必须具有零环绕。
 包括轴点的面必须将轴点放在面中第一条边的尾部。
 <p>
-<b>数据文件声明：</b><pre>  symmetry_group "rotate"
-  parameter rotation_order = 6 </pre>
+<b>数据文件声明：</b><pre>symmetry_group "rotate"
+parameter rotation_order = 6 </pre>
 <p>
 <b>群元素编码：</b>元素编码为群生成器的幂。
 
@@ -570,11 +570,10 @@ convert_to_quantities</a>"命令），
 并且必须具有零环绕。
 包括轴点的面必须将轴点放在面中第一条边的尾部。
 <p>
-<b>数据文件声明：</b><pre>  symmetry_group "flip_rotate"
-  parameter rotation_order = 6 </pre>
+<b>数据文件声明：</b><pre>symmetry_group "flip_rotate"
+parameter rotation_order = 6 </pre>
 <p>
 <b>群元素编码：</b>元素编码为群生成器的幂。
-
 
 <hr>
 <a   id="cubelat"></a>
@@ -613,8 +612,8 @@ wrap &amp; {1,2,4}分别给出x,y,z的符号变化；
 双曲空间上的对称群，其商群是亏格2双曲流形。
 基本域是八边形。
 <p><b>数据文件声明：</b><pre>
-   Klein_metric
-   symmetry_group "genus2" </pre>
+Klein_metric
+symmetry_group "genus2" </pre>
 
 <b>群元素编码：</b>
 有8个平移元素将基本域平移到其一个相邻域。
@@ -632,15 +631,15 @@ wrap &amp; {1,2,4}分别给出x,y,z的符号变化；
 如果您想使用此群，您必须检查dodecgroup.c中的源代码，
 因为其他人编写了此群，我现在不想全部弄清楚。
 <p><b>数据文件声明：</b><pre>
-   Klein_metric
-   symmetry_group "dodecahedron" </pre>
+Klein_metric
+symmetry_group "dodecahedron" </pre>
 
 <hr> <a   id="central_symmetry"></a><h3><code>CENTRAL_SYMMETRY</code>对称群</h3>
 这是通过原点反演的2阶
 <a href="#symmetry-groups">对称群</a>，
 X映射到-X。
 <p><b>数据文件声明：</b><pre>
-   symmetry_group "central_symmetry" </pre>
+symmetry_group "central_symmetry" </pre>
 <b>群元素编码：</b>0为单位元素，1为反演。
 
 <a   id="screw_height"></a><a   id="screw_angle"></a>
@@ -650,9 +649,9 @@ X映射到-X。
 全局参数<code>screw_height</code>是平移距离（默认为1），
 全局参数<code>screw_angle</code>是旋转角度（度）（默认为0）。
 <p><b>数据文件声明：</b><pre>
-  parameter screw_height = 4.0
-  parameter screw_angle  = 180.0
-  symmetry_group "screw_symmetry"
+parameter screw_height = 4.0
+parameter screw_angle  = 180.0
+symmetry_group "screw_symmetry"
 </pre>
 <b>群元素编码：</b>整数值是群生成器的幂。
 
@@ -671,110 +670,87 @@ z是具有四分之一转的垂直平移：(x,y,z)->(-y,x,z)。
 数值表示：与<a href="#torus-symmetry-group">环面对称群</a>中相同，
 用于x,y,z的幂，生成器按该顺序应用。<hr> <a   id="mobility"></a><h2>移动性</h2>
 
-移动性意味着顶点被移动多少。
-例如，考虑一个部分是管状、部分是板状的曲面。
-由于管状部分具有更高的曲率，它比板状部分
-贡献更多的能量变化。然而，管状部分的面积较小，
-因此对坐标中固定步长移动的面积变化贡献较小。
-因此，管状部分需要比板状部分更高的移动性。
-这有时是可行的。
-<p>
-默认情况下，Evolver使用两种移动性方法之一，
-取决于<a href="single.htm#V">V</a>命令或
-<a href="commands.htm#optimize">OPTIMIZE</a>命令
-是否在使用中：
+在将顶点上的力转换为顶点的速度时需要做出选择。
+从技术上讲，力是能量的梯度，因此是所有可能构形流形上的余向量。
+在Evolver对表面的表示中，该全局余向量
+可以表示为每个顶点处的一个余向量。
+速度是一个全局向量，表示为每个顶点处的一个向量。
+从全局余向量到全局向量的转换
+需要乘以一个度量张量，即在全局向量和余向量上
+选定一个特定的内积。
+把力转换为速度的张量是移动性
+张量，在某个坐标系中表示为移动性矩阵M。
+它的逆，把速度转换为力，是阻力张量
+S = M^{-1}。
+在将速度投影到约束的切向上时也必须使用同一个内积，
+无论这些约束是顶点上的水平集约束、
+体体积约束还是量积分约束。
+Evolver中实现了若干种选择，
+对应于介质阻碍表面在其中运动的几种不同物理图像：
 <ul>
-<li> <a href="#unit-mobility">单位移动性</a>（V模式）
-<li> <a href="#area-normalization">面积归一化</a>（optimize模式）
+<li> <a href="#unit-mobility">单位移动性</a>
+<li> <a href="#area-normalization">面积归一化</a>
+<li> 具有<a href="#effective-area">有效面积</a>的面积归一化
+<li> <a href="#polyhedral-curvature">近似多面体曲率</a>
+<li> <a href="#user-defined-mobility">用户定义的移动性</a>
 </ul>
-移动性可以使用<a href="toggle.htm#homothety">homothety</a>
-和<a href="toggle.htm#effective_area">effective_area</a>标志修改，
-或通过<a href="#user-defined-mobility">用户定义的移动性</a>函数。
-
-<a   id="homothety"></a><a   id="optimizing_scale"></a>
 <hr> <a   id="unit-mobility"></a><h3>单位移动性</h3>
-这是默认情况，当能量是表面积且<a href="single.htm#V">V命令</a>
-在使用中时。移动性（梯度下降速度）设置为单位向量
-指向下降方向。
-<p>
-优化比例因子不受支持（由homothety操作）
-当能量不是面积时。
-它可以使用<a href="toggle.htm#homothety">homothety</a>
-标志打开，并设置一个假设的单独势能
-函数导致梯度。
-<a   id="unit_mobility"></a>
-有一个未记录的函数<code>unit_mobility</code>
-<a href="constrnt.htm#method-integral">method integral</a>
-可用作命名量，
-在由<code>convert_to_quantities</code>创建的
-基本能量和约束下。
-在移动性中，它的行为就像欧几里得空间中的
-普通<code>edge_area</code>/<code>facet_area</code>
-能量，但在计算目标值和拉格朗日乘子时，
-它使用真正的面积。
-
-<a   id="non-wall-adjustment"></a>
-<hr> <a   id="area-normalization"></a><h3>面积归一化</h3>
-如果<a href="commands.htm#optimize">optimize</a>
-命令生效，或如果一个体的
-<a href="elements.htm#b_volfixed">volfixed</a>为真，
-则移动性通过整个曲面的面积归一化。
-这使得移动性在目标面积/体积不变的变形下
-保持不变。因此，能量最小化者从a=0到
-a=无穷大。
-<p>
-面积归一化调整梯度，使得对于尖锐角落移动，
-角落相对于整个曲面移动。
-
-<a   id="effective_area"></a><a   id="non-wall-adjustment"></a>
+这是默认的<a href="#mobility">移动性</a>，其中速度等于力。
+因此在标准坐标中M和S是单位矩阵。
+其物理解释是，每个顶点在介质中运动
+有一个与其速度成正比的阻力，但边没有。
+这并不近似于平均曲率运动，但它非常易于计算。<hr> <a   id="area-normalization"></a><h3>面积归一化</h3>
+一种<a href="#mobility">移动性</a>。
+在平均曲率运动中，对运动的阻力实际上来自
+面，而不是顶点。近似它的一种方式是
+说顶点运动的阻力与
+与该顶点相关的面积成正比。
+因此该方案把顶点的面积计为
+围绕它的面的星形面积的1/3
+（在弦模型中为边的星形面积的1/2）。
+这很容易计算，因为它是每个顶点的局部
+计算。S和M是对角矩阵
+（见<a href="#mobility">移动性</a>）。
+结果是运动 = 力/面积，这比默认的
+运动 = 力 是平均曲率运动的好得多的近似。
+面积归一化可以用
+<a href="single.htm#a">a</a>命令或
+<a href="toggle.htm#area_normalization">area_normalizaton</a>开关切换。
+<a   id="effective_area"></a>
 <hr> <a   id="effective-area"></a><h3>有效面积</h3>
-对于固定V约束，如果
-<a href="toggle.htm#effective_area">effective_area</a>
-标志开启，则归一化使用每个顶点处的"有效"面积，
-即实际面积投影到V约束梯度的补空间。
-这抵消了高曲率顶点的移动性
-被V约束梯度减小，因此
-产生更均匀的移动性。
-不幸的是，当高曲率点需要高移动性时，
-这也可能在某些情况下适得其反。
-effective_area标志不适用于无V约束的优化。
-
+一种<a href="#mobility">移动性</a>。
+上一段中描述的简单面积归一化
+在某些情况下并不是真正想要的。
+它在所有方向上对运动都有相同的阻力，
+包括平行和垂直于表面的方向。
+如果一个顶点是三重点并沿
+某条边的方向迁移，那么该边的长度
+不应有影响。因此，如果有效面积
+模式生效，与顶点相关的面积是
+其星形面积投影到该顶点处力的法向上的面积。
+这是一个稍微复杂一点的计算，但它仍然是
+局部的。S和M是分块对角矩阵，每个顶点
+一个块（见<a href="#mobility">移动性</a>）。
+在不在任何约束上的自由边上，力
+与表面相切，阻力为零，移动性
+无穷大。但这准确地描述了
+正在破裂的皂膜。
+有效面积可以用<a href="toggle.htm#effective_area">
+effective_area</a>开关切换。注意面积归一化本身仍必须
+用<a href="single.htm#a">a</a>或
+<a href="toggle.htm#area_normalization">area_normalizaton</a>切换。
 <a   id="polyhedral-curvature"></a>
-<hr> <a   id="polyhedral-curvature"></a><h3>多面体曲率</h3>
-命令<a href="toggle.htm#kusner">kusner</a>
-改变了移动性，使得移动性与顶点处的
-多面体曲率成比例，
-定义为2*pi减去所有包含给定边的
-面中该边的角度。目前仅适用于弦模型。
-
-<a   id="effective_area"></a><a   id="user-defined-mobility"></a>
-<hr> <a   id="user-defined-mobility"></a><h3>用户定义的移动性</h3>
-
-可以通过创建具有以下任何一种命名的量来定义自定义移动性函数：
-<table>
-<tr> <td><code>vertex_scalar_mobility</code></td> <td>每个顶点标量</td> </tr>
-<tr> <td><code>vertex_vector_mobility</code></td> <td>每个顶点向量</td> </tr>
-<tr> <td><code>edge_scalar_mobility</code></td> <td>每条边标量（弦模型）</td> </tr>
-<tr> <td><code>edge_vector_mobility</code></td> <td>每条边向量（弦模型）</td> </tr>
-<tr> <td><code>facet_scalar_mobility</code></td> <td>每个面标量（皂膜模型）</td> </tr>
-<tr> <td><code>facet_vector_mobility</code></td> <td>每个面向量（皂膜模型）</td> </tr>
-</table>
-这些被用作乘法因子。
-如果有矢量和标量移动性，则它们相乘。
-标量移动性乘以梯度向量（逐分量）。
-向量移动性被视为对角矩阵；
-其分量乘以梯度向量的对应分量。
-现有的标量移动性（<code>homothety</code>、<code>effective_area</code>、
-<code>kusner</code>、<code>optimize</code>）仍然适用，
-但可能被其他用户定义的移动性乘以。
-参见mobility.fe作为示例。
-<p>
-对于<a href="#Lagrange-model">拉格朗日模型</a>，
-也使用标量和向量移动性，
-但在命名中替换"vertex"或"facet"。
-这是为了与拉格朗日插值方案兼容。
-<hr>
-<b><a href="index.htm#toc">返回目录</a></b>
-<hr>
-<b><a href="index.htm#bigpicture">返回概览</a></b></body>
-</html>
+<hr> <a   id="effective-polyhedral"></a><h3>具有有效面积的近似多面体曲率</h3>
+<a href="#polyhedral-curvature">多面体曲率</a>
+不区分平行和垂直于表面的运动。更好的近似是
+只计算垂直于表面的运动。
+这可以通过在积分其标量积之前
+将插值向量场投影到面的法向上来实现。
+现在面积减少的速率等于几何体积被扫出的速率，
+而不是上一段中计算体积扫出的那种略显靠不住的方式。
+同样，S是一个稀疏矩阵，其条目对应于
+每条边连接的一对顶点，M是它的稠密逆矩阵。
+有效面积选项可以用
+<a href="toggle.htm#effective_area">effective_area</a>切换。
+<a   id="user-defined-mobility"></a>
+<hr> 

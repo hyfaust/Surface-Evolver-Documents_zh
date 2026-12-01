@@ -105,7 +105,7 @@ Surface Evolver</a> 文档</h1>
 <a   id="checking"></a>
 <h4>检查你的数据文件</h4>
 
-你应该始终检查你的初始数据文件，确保它完全按照你的意图运行。很容易出现被积函数符号错误，或者将量应用到错误的元素上。当你加载初始数据文件时，初始能量、体体积和量的值应该与你通过手工计算或你信任的另一个数据文件得到的预期值完全一致。特别是，当使用约束积分来替代省略的面片时，我建议你另外创建一个使用面片代替积分的独立数据文件，用于检查两者之间的一致性。
+你应该始终检查你的初始数据文件，确保它完全按照你的意图运行。很容易出现被积函数符号错误，或者将量应用到错误的元素上。当你加载初始数据文件时，初始能量、体积和量的值应该与你通过手工计算或你信任的另一个数据文件得到的预期值完全一致。特别是，当使用约束积分来替代省略的面片时，我建议你另外创建一个使用面片代替积分的独立数据文件，用于检查两者之间的一致性。
 <p>
 借助命名方法（named methods）和量（quantities）功能，可以获取非常详细的信息来了解数值的来源。如果你发出 "convert_to_quantities" 命令，每个能量、体积和约束被积函数都会在内部转换为命名方法和量（尽管所有用户界面保持不变）。这些内部量通常不会被 'v' 或 'Q' 命令显示，但如果你执行 "show_all_quantities"，它们就会被显示出来。此外，'Q' 还会显示所有组成的方法实例（method instances）。以下面的输出为例：
 <pre> Enter command: convert_to_quantities
@@ -157,51 +157,46 @@ Enter command: foreach edge where constraint_1_energy != 0 do print constraint_1
 
 <a   id="reasonable"></a>
 <h3> 合理的缩放因子。 </h3>
-演化中的困难通常由较小的缩放因子发出信号，这意味着演化遇到了某种障碍。当然，这意味着你需要知道什么是合理的缩放因子，这取决于你使用的能量类型以及表面的细化程度。在正常演化中，缩放因子的大小由表面小尺度粗糙度的发展决定。结合一点量纲分析（dimensional analysis），可以得出结论：缩放因子应与 L<sup>2-q</sup> 成正比，其中 L 是典型的边长度，能量的单位是 length<sup>q</sup>。量纲分析如下：设 D 为一个顶点偏离平衡表面的扰动。一般而言，能量在平衡点附近是二次的，因此：
-<pre>
-   E = D<sup>2</sup>L<sup>q-2</sup>
-</pre>
+演化中的困难通常由较小的缩放因子发出信号，这意味着演化遇到了某种障碍。当然，这意味着你需要知道什么是合理的缩放因子，这取决于你使用的能量类型以及表面的细化程度。在正常演化中，缩放因子的大小由表面小尺度粗糙度的发展决定。结合一点量纲分析（dimensional analysis），可以得出结论：缩放因子应与 $L^{2-q}$ 成正比，其中 L 是典型的边长度，能量的单位是 $length_q$。量纲分析如下：设 D 为一个顶点偏离平衡表面的扰动。一般而言，能量在平衡点附近是二次的，因此：
+$$
+E=D^{2}L^{q-2}
+$$
 
-因此该顶点处的能量梯度为：
-<pre>
-    grad E = 2<sup>D </sup>L<sup>q-2</sup>
-</pre>
+因此该顶点处的能量梯度为：	
+$$
+\nabla E=2D^{2}L^{q-2}
+$$
 
 运动是缩放因子乘以梯度，我们希望它与 D 成正比，所以：
-<pre>
-    scale * grad E = scale * 2 D L<sup>q-2</sup> = D
-</pre>
-因此缩放因子的量级为 L <sup>2-q</sup>。以下是一些示例：
-<table border="1" style="margin-left:auto;margin-right:auto">
+$$
+scale \times \nabla E=scale \times 2DL^{q-2}
+$$
+因此缩放因子的量级为$L^{2-q}$。以下是一些示例：
+<table border="1">
 <caption ><b>缩放因子的量纲依赖关系</b></caption>
 <tr><td><b>能量类型</b></td><td><b>能量量纲</b></td>
 <td><b>缩放因子</b> </td><td><b>示例文件</b></td></tr>
 <tr>
-<td>肥皂膜面积 </td><td style="text-align:center">L<sup>2</sup> </td>
-<td style="text-align:center"> L<sup>0</sup> </td><td>quad.fe</td></tr>
+<td>肥皂膜面积 </td><td>L<sup>2</sup> </td>
+<td> L<sup>0</sup> </td><td>quad.fe</td></tr>
 <tr>
-<td>弦长度 </td><td style="text-align:center">L<sup>1</sup>
- </td><td style="text-align:center"> L<sup>1</sup> </td><td>flower.fe</td></tr>
+<td>弦长度 </td><td>L<sup>1</sup>
+ </td><td> L<sup>1</sup> </td><td>flower.fe</td></tr>
 <tr>
-<td>弦曲率的平方 </td><td style="text-align:center">
+<td>弦曲率的平方 </td><td>
 L<sup>-1</sup> </td>
- <td style="text-align:center"> L<sup>3</sup></td>
+ <td> L<sup>3</sup></td>
    <td>elastic8.fe</td></tr>
 <tr>
 <td>肥皂膜平均曲率的平方 </td>
-<td style="text-align:center">L<sup>0</sup> </td>
-<td style="text-align:center"> L<sup>2</sup></td>
+<td>L<sup>0</sup> </td>
+<td> L<sup>2</sup></td>
  <td>sqcube.fe</td></tr>
 </table>
 特别是，面积演化的缩放因子与细化无关，但对于大多数其他能量，缩放因子会随细化而减小。
 <p>
 影响面积演化缩放因子的另一个常见因素是表面张力。在面片表面张力赋值为 470 的单位系统中进行液态焊料模拟，意味着所有计算得到的梯度都乘以 470，因此缩放因子需要减小 470 倍才能得到相同的几何运动。因此，你应该将 scale_limit 设置为表面张力的倒数。
 
-
 <hr>
-<a href="evolver.htm#doc-top">返回 Surface Evolver 文档顶部。</a>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-<a href="index.htm">索引。</a>
+<script src="nav-panel.js"></script>
 
-</body>
-</html>

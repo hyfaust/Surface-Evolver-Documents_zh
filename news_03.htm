@@ -7,10 +7,7 @@
 <BODY>
 <a   id="newsletter-3"></a>
 <h1>Surface Evolver 通讯第3期</h1>
-<a href="evolver.htm#doc-top">返回Surface Evolver文档顶部。</a>
 <hr><pre>
-
-
 		      Surface Evolver 通讯第3期
 			      1993年4月3日
 
@@ -114,7 +111,6 @@ PostScript输出现在可选地包含颜色。从P菜单制作PostScript文件�
 在NeXT版本中，命令行参数中添加了-t选项（即启动evolver时），
 以提供终端界面而不是菜单和对话框。
 
-
 使用新语言特性的一些示例
 
 Evolver命令语言通过累积持续增长，看起来它正在朝着完整的
@@ -139,18 +135,15 @@ Evolver命令语言通过累积持续增长，看起来它正在朝着完整的
 使用这些较长命令的最佳方法是将它们的定义放在数据文件末尾的
 "read"部分，或者将它们放在单独的文件中，您可以使用"read"命令读取。
 
-
 1. 一个演化并定期将转储保存在不同文件中的脚本：
 
 nn := 1
 while nn &lt; 100 do { g 100; ff := sprintf "stage%g.dmp",nn; dump ff; nn:=nn+2}
 
-
 2. 您自己的迭代命令来打印您想要的内容，例如每步的能量变化：
 
 olde := total_energy;
 gg := { g; printf "Change: %10.5g\n",total_energy-olde; olde:=total_energy}
-
 
 3. 一个打印顶点和边文件列表的命令（恰好是geomview的OFF格式）：
 
@@ -162,7 +155,6 @@ do_off:= {printf "OFF\n%g %g %g\n",vertex_count,facet_count,edge_count;aa;bb}
 这将打印到stdout，因此您需要使用重定向：
 
 Enter command: do_off | "cat &gt; test.off"
-
 
 4. 一个跨镜像对称平面复制对称表面基本区域的命令。
 
@@ -254,10 +246,8 @@ mm := { list topinfo; \
 	printf "\nFaces\n"; mg;mh;mi;\
 	}
 
-
 Surface Evolver 通讯3结束。
 
 </pre><hr>
-<a href="evolver.htm#doc-top">返回Surface Evolver文档顶部。</a>
-</body>
-</html>
+<script src="nav-panel.js"></script>
+

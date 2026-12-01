@@ -7,41 +7,6 @@ Surface Evolver</a> 文档</h1>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 <a href="index.htm">索引。</a>
 
-<a   id="quantity-top"></a>
-<a   id="quantity"></a>
-<H2> 命名量和方法 </H2>
-这是计算全局量（如面积、体积和表面积分）的系统化方案，
-替代了 Evolver 中原始的临时方案。简而言之，
-<a href="#named-methods">方法</a>是内置函数，
-而<a href="#named-quantities">命名量</a>是
-<a href="#method-instances">方法实例</a>的组合。
-参见 <a href="ringblob.htm">ringblob 数据文件</a>获取示例。
-原始的临时计算在存在的地方仍然是默认的，但所有新的量都以命名量方案添加。
-某些新功能仅适用于命名量。要将所有内容转换为命名量，
-请使用 <a href="general.htm#options">-q</a> 选项启动 Evolver，
-或使用 <a href="commands.htm#convert_to_quantities">
-convert_to_quantities</a> 命令。
-这尚未设为默认值，因为命名量可能比原始方法慢。
-<p>
-示例数据文件 <code>qcube.fe</code>、<code>qmound.fe</code> 和 
-<code>ringblob.fe</code>
-包含一些命名量和实例的示例。前两个是 <code>cube.fe</code> 和 <code>mound.fe</code> 的量版本。
-这些说明了最通用和有用的方法，即
-facet_vector_integral、facet_scalar_integral 和 edge_vector_integral，
-而不是更快但更专业的方法，如 facet_area。
-我的建议是，用户将旧的隐式方法用于面积、体积和重力能量，
-仅在特殊情况下使用命名量。
-
-<hr>
-<h3>本章内容：</h3>
-<ul>
-<li> <a href="#named-methods">命名方法</a>
-<li> <a href="#method-instances">方法实例</a>
-<li> <a href="#named-quantities">命名量</a>
-<li> <a href="#methods">已实现的方法</a>
-</ul>
-
-<hr>
 <a   id="method"></a><a   id="named-methods"></a>
 <H2>命名方法</H2>
 "方法"是一种从特定类型的元素（顶点、边、面、体）计算标量值的方式。
@@ -551,9 +516,7 @@ edge_k_vector_integral、gravity_method 和 full_gravity_method。
 但是为每条边设置一个约束是不切实际的，
 因为投影到 n 个约束需要求逆 n x n 矩阵。
 相反，可以使用胡克定律能量来鼓励边具有相等的长度。每条边的形式为
-<pre>
-   E =  | L - L_0| ^p 
-</pre>
+$$E = |L - L_0|^p$$
 其中 L 是边长，
 L_0 是平衡长度，体现为可调参数 `hooke_length'，
 幂 p 是可调参数 `hooke_power'。默认幂为 p = 2，
@@ -563,7 +526,7 @@ L_0 是平衡长度，体现为可调参数 `hooke_length'，
 因为恢复力与位移成线性关系，而能量是二次的（当 p=2 时）。
 作为额外奖励，
 `hooke_power' 为 0 将给出
-<pre>   E = -\log|L-L_0|。</pre>
+$$E = -\log|L-L_0|$$
 参见 <a href="#hooke2_energy">hooke2_energy</a> 获取单个边平衡长度。
 <br>元素：边。
 <br>参数：无。
@@ -616,7 +579,7 @@ Hooke_size 不会通过细化自动调整。
 <a href="#quantity-top">命名方法。</a>
 描述：与 <a href="#hooke2_energy">hooke2_energy</a> 相同，
 但使用弹性模型而不是弹簧。能量为
-<pre>energy = 0.5*(length-hooke_size)^2/hooke_size。</pre>
+$$\text{energy} = 0.5*(length-hooke\_size)^2/hooke\_size$$
 指数可以通过设置参数 hooke3_power 从 2 改变。
 如果内部变量 frickenhaus_flag 非零，则如果长度小于平衡长度，能量被视为 0。
 <br>元素：边。
@@ -639,8 +602,7 @@ Hooke_size 不会通过细化自动调整。
 边作为弹簧的能量，
 平衡长度是相邻边长度的平均值。
 实际上，能量是按顶点计算的，
- <pre> E = ({L_1 - L_2 \over L_1 + L_2})^2 
- </pre>
+$$E = \left(\frac{L_1 - L_2}{L_1 + L_2}\right)^2$$
 其中 L_1 和 L_2 是顶点相邻边的长度。用于字符串循环。（John Sullivan 提供）
 如果设置变量 local_hooke_flag 非零，则
 local_hooke_energy 不会在价数不等于 2 的顶点处评估。
@@ -785,20 +747,12 @@ t 是外角，则值 = 2*(1 - cos(t))*(1/s1+1/s2)。
 <a href="#quantity-top">命名方法。</a>
 曲线的平方扭率积分。
 扭率通过查看相邻三条边的三元组来近似；如果 A,B,C 是边向量，则密切平面扭转角度的正弦（从 AxB 到 BxC）为
-<pre>
-       [A,B,C] |B|
-  S =  -----------
-       |AxB| |BxC|
-</pre>
+$$S = \frac{[A,B,C]|B|}{|A\times B||B\times C|}$$
 （这类似于切向量 T 和曲率 k 的 t = [T,T',T'']/k^2。
 我使用 [A,B,C] 作为三重积的符号。）然后扭率为
-<pre>
-   t = arcsin(S)/|B|
-</pre>
+$$t = \frac{\arcsin(S)}{|B|}$$
 平方扭率的积分为
-<pre>
-   t^2 |B| = arcsin(S)^2/|B|
-</pre>
+$$t^2|B| = \frac{\arcsin(S)^2}{|B|}$$
 此函数假设每个组件中的边一致定向。
 由于此方法用于表面的边界线，它使用边上的 "sq_torsion_mark" 属性来告知要包含哪些边。数据文件声明示例顶部：
 <pre>
@@ -1241,9 +1195,7 @@ Alexander Bobenko 的基于圆的离散 Willmore 能量，
 在每个顶点处，能量是（面外接圆之间角度之和）- 2*pi。
 更简单地说，作为边量，因为两端的角度相同。
 对于边 e，如果相邻面边循环是 a,e,d 和 b,c,-e，则边的圆角 beta 有
-<pre>
-   cos(beta) = (&lt;a,c&gt;&lt;b,c&gt;-&lt;a,b&gt;&lt;c,d&gt;-&lt;b,c&gt;&lt;d,a&gt;)/|a|/|b|/|c|/|d|
-</pre>
+$$\cos(\beta) = \frac{\langle a,c\rangle\langle b,c\rangle-\langle a,b\rangle\langle c,d\rangle-\langle b,c\rangle\langle d,a\rangle}{|a||b||c||d|}$$
 目前，假设所有顶点都是面的，并且完全星形。
 严重的数值困难：当角度 beta 为零时不平滑，
 这太常见了。零角度集应该是余维 2，
@@ -1430,10 +1382,10 @@ mean_curvature_integral 在数据文件顶部有一个过时的用法，
 由于表面张力作用在顶点上的力 F 是面积的梯度，
 由于每个面有 3 个顶点，与 v 相关的面积是
 A/3。因此顶点处的平均曲率是
-<blockquote><code>   h = (1/2)(F/(A/3)), </code></blockquote>
+$$h = \frac12\left(\frac{F}{A/3}\right)$$
 其中 1/2 因子来自"平均"部分的"平均曲率"。
 然后该顶点对总积分的贡献是
-<blockquote><code>  E = h<sup>2</sup>A/3 = (3/4)F<sup>2</sup>/A。</code> </blockquote>
+$$E = \frac{h^2A}{3} = \frac34 \frac{F^2}{A}.$$
 哲学说明：三角化表面上的平方平均曲率在技术上是无限的，
 因此需要某种近似方案。
 将曲率定位在顶点的替代方案是将其定位在边上，
@@ -1452,7 +1404,7 @@ A/3。因此顶点处的平均曲率是
 例如，悬链面和球冠底面周围的面环可能是相同的。
 因此曲率仅在内部顶点处计算，当进行表面积分时，
 边界上的面积被分配给最近的内部顶点。
-但是，在方法声明中包含 IGNORE_FIXED 或 IGNORE_CONSTRAINTS 将分别在固定点或忽略约束的情况下强制计算能量。<br> 
+但是，在方法声明中包含 IGNORE_FIXED 或 IGNORE_CONSTRAINTS 将分别强制在固定点处计算能量或忽略约束。<br> 
 
 如果定义了参数或顶点属性 <code>h_zero</code>，
 则每个顶点的值与以下方法 <a href="#eff_area_sq_mean_curvature">eff_area_sq_mean_curvature</a> 相同。
@@ -1476,16 +1428,15 @@ sq_mean_curvature</a> 或 <a href="#normal_sq_mean_curvature">
 normal_sq_mean_curvature</a> 略有不同。
 顶点周围的面积取为体积梯度的大小。这小于真实面积，因此产生更大的曲率。
 这也消除了尖峰不稳定性，因为尖峰具有更大的面积梯度但相同的体积梯度。设 N 为顶点 v 处的体积梯度，
-<blockquote><code>   h = (1/2)(F/N)), </code></blockquote>
+$$h = \frac12\left(\frac{F}{N}\right)$$
 和
-<blockquote><code>  E = h<sup>2</sup> A/3 =  (3/4)(F&middot;F/N&middot;N)A. </code>
-</blockquote>
+$$E = \frac{h^2A}{3} = \frac34 \frac{F\cdot F}{N\cdot N}A.$$
 为了使此方法有效，面的方向必须一致，
 因为 evolver 需要表面的"内部"和"外部"来计算体积梯度。仍然可能存在某些面以牺牲其他面为代价增长的不稳定性。
 <br>
 如果定义了参数或顶点属性
  <code>h_zero</code>，则每个顶点的值是
-<blockquote><code>  E = (h-h<sub>0</sub>)<sup>2</sup> A/3 = (3/4)(F&middot;N/N&middot;N-2h<sub>0</sub>)<sup>2</sup>A. </code></blockquote> 
+$$E = \frac{(h-h_0)^2A}{3} = \frac34\left(\frac{F\cdot N}{N\cdot N} - 2h_0\right)^2A.$$
   当 <code>h_zero</code> 具有零值时，这不会简化为非 <code>h_zero</code> 公式，
   但它实际上本身就是一个相当好的公式（参见 <a href="#star_perp_sq_mean_curvature">star_perp_sq_mean_curvature
 </a>。
@@ -1517,9 +1468,10 @@ eff_area_sq_mean_curvature</a> 略有不同。
 normal_sq_mean_curvature 将顶点周围的面积视为体积梯度平行于平均曲率向量的分量，
 而不是体积梯度的大小。
 因此
-<blockquote><code>  h = (1/2)(F&middot;F/N&middot;F) <br>
-
-  E = h<sup>2</sup>A/3 = (3/4)(F&middot;F/N&middot;F)<sup>2</sup> A. </code></blockquote>
+$$\begin{aligned}
+h &= \frac12\left(\frac{F\cdot F}{N\cdot F}\right) \\
+E &= \frac{h^2A}{3} = \frac34\left(\frac{F\cdot F}{N\cdot F}\right)^2A
+\end{aligned}$$
 这仍然不完美，但好多了。
 警告：对于某些极端形状，
 Evolver 可能难以检测一致的局部表面方向。
@@ -1527,7 +1479,7 @@ assume_oriented 切换允许 Evolver 假设面已定义为一致的局部方向�
 <br>
 如果定义了参数或顶点属性 <code>h_zero</code>，
 则每个顶点的值是
-<blockquote><code>  E = (h-h<sub>0</sub>)<sup>2</sup> A/3 = (3/4)(F&middot;F/N&middot;F - 2h<sub>0</sub>)<sup>2</sup>A </code></blockquote>
+$$E = \frac{(h-h_0)^2A}{3} = \frac34\left(\frac{F\cdot F}{N\cdot F} - 2h_0\right)^2A$$
 
   如果顶点在一个或多个约束上，F 和 N 将投影到约束上，
   本质上使约束充当镜像对称平面。
@@ -1546,9 +1498,10 @@ assume_oriented 切换允许 Evolver 假设面已定义为一致的局部方向�
 <a   id="sq_mean_mix"></a><a   id="mix_sq_mean_curvature"></a><h3>mix_sq_mean_curvature </h3>
 <a href="#quantity-top">命名方法。</a>
 描述：表面平方平均曲率的积分，结合了平均曲率的近似公式。
-<blockquote><code> h = ((F&middot;F/N&middot;F)*sq_mean_mix + (F&middot;N/N&middot;N))/2  <br>
-
-  E = h<sup>2</sup>A/3. </code></blockquote>
+$$\begin{aligned}
+h &= \frac12\left(\frac{F\cdot F}{N\cdot F}\,\text{sq\_mean\_mix} + \frac{F\cdot N}{N\cdot N}\right) \\
+E &= \frac{h^2A}{3}
+\end{aligned}$$
 其中 F 是顶点处的力或面积梯度，N 是由体积梯度确定的单位法向量，
 A 是相邻面的面积。sq_mean_mix 是用户定义的变量，控制组合；
 其默认版本为 0。
@@ -1556,7 +1509,7 @@ A 是相邻面的面积。sq_mean_mix 是用户定义的变量，控制组合；
 assume_oriented 切换允许 Evolver 假设面已定义为一致的局部方向。
 <br>
 如果定义了参数或顶点属性 <code>h_zero</code>，则每个顶点的值为
-<blockquote><code>  E = (h-h<sub>0</sub>)<sup>2</sup> A/3  </code></blockquote>
+$$E = \frac{(h-h_0)^2A}{3}$$
 
   如果顶点在一个或多个约束上，F 和 N 将投影到约束上，
   本质上使约束充当镜像对称平面。
@@ -1664,8 +1617,10 @@ normal_motion</a> 切换，或具有 <a href="toggle.htm#hessian_normal">hessian
 这通常是正确的。
 此方法可以使用 <code>h_zero</code> 参数或顶点属性进行规定平均曲率。
 顶点处能量的实际公式为
-<blockquote><code>  h = (1/2)(F&middot;N/N&middot;N) <br>
-  E = (h-h<sub>0</sub>)<sup>2</sup> A/3 = (3/4)(F&middot;N/N&middot;N - 2h<sub>0</sub>)<sup>2</sup>A </code></blockquote>
+$$\begin{aligned}
+h &= \frac12\left(\frac{F\cdot N}{N\cdot N}\right) \\
+E &= \frac{(h-h_0)^2A}{3} = \frac34\left(\frac{F\cdot N}{N\cdot N} - 2h_0\right)^2A
+\end{aligned}$$
 其中 F 是顶点处的面积梯度，N 是体积梯度，A 是相邻面的面积。
   如果顶点在一个或多个约束上，F 和 N 将投影到约束上，
   本质上使约束充当镜像对称平面。
@@ -1697,7 +1652,7 @@ normal_motion</a> 切换，或具有 <a href="toggle.htm#hessian_normal">hessian
 这就是这里所做的。
 总高斯曲率实现为沿表面边界的总测地曲率。
 边界顶点的贡献为
-<pre>E =  (\sum_i \theta_i) - pi.</pre>
+$$E = \left(\sum_i \theta_i\right) - \pi.$$
 由于 Evolver 内部架构的原因，求和实际上被分解为面的求和，
 添加边界上每个面顶点的顶点角度，并为每个边界边减去 pi。
 所有边界顶点的总和恰好等于所有内部顶点的总角度亏损加上 2*pi*chi，
@@ -1929,7 +1884,7 @@ uniform_knot_energy 或 edge_knot_energy </h3>
 			   method uniform_knot_energy_normalizer2 global
 </pre>
 
-<hr>>
+<hr>
 <a   id="edge_knot_energy"></a>
  <a   id="edge_edge_knot_energy"></a><h3>edge_edge_knot_energy </h3>
 <a href="#quantity-top">命名方法。</a>
@@ -2052,9 +2007,7 @@ parameter knot_power  2     // 默认值
 描述：
 这种能量由 Gregory Buck 提出。它试图通过将能量投影到曲线的法线
 来消除归一化项的需要。其形式为
-<pre>
-   E_{e_1e_2} = {L_1L_2 \cos^p\theta\over |x_1 - x_2|^p}
-</pre>
+$$E_{e_1e_2} = \frac{L_1L_2\cos^p\theta}{|x_1 - x_2|^p}$$
 其中 x_1,x_2 是边的中点，θ 是边 e_1 的法平面与向量 x_1 - x_2
 之间的角度。默认幂为 2。
 势能的幂定律可通过全局参数 `knot_power' 调整。
@@ -2073,9 +2026,7 @@ parameter knot_power  2     // 默认值
 <a href="#quantity-top">命名方法。</a>
 描述：这种能量由 Peter Doyle 提出，他说在连续情况下
 它等效于幂为 2 的绝缘导线。其形式为
-<pre>
-  E_{e_1e_2} = {L_1L_2 (1 - \cos\alpha)^2 \over |x_1 - x_2|^2},
-</pre>
+$$E_{e_1e_2} = \frac{L_1L_2(1-\cos\alpha)^2}{|x_1 - x_2|^2}$$
 其中 x_1,x_2 是边的中点，α 是边 1 与通过 x_1 且在 x_2 处
 与边 2 相切的圆之间的角度。仅实现了幂 2。
 <br>元素：边。
@@ -2094,9 +2045,7 @@ parameter knot_power  2     // 默认值
 描述：
 这是圆能量的 2D 表面版本。
 其最一般形式为
-<pre>
-  E_{f_1f_2} = { A_1A_2(1 - \cos\alpha)^p \over |x_1 - x_2|^q},
-</pre>
+$$E_{f_1f_2} = \frac{A_1A_2(1-\cos\alpha)^p}{|x_1-x_2|^q}$$
 其中 A_1,A_2 是面的面积，x_1,x_2 是面的重心，
 α 是 f_1 与通过 x_1 且在 x_2 处与 f2 相切的球面之间的角度。
 对于 p = 1 和 q = 4，能量是共形不变的。
@@ -2166,8 +2115,7 @@ surface_cos_power。
 <a href="#quantity-top">命名方法。</a>
 描述：
  在边对之间，能量是边最近点之间距离的平方反比。
-<pre>    Energy = 1/d^2 * |e1||e2|
-</pre>
+$$\text{Energy} = \frac{|e_1||e_2|}{d^2}$$
 这应该与 edge_edge_knot_energy 大致相同，但那里距离是从边中点计算的。
   这不是一个平滑函数，
 所以我们不尝试计算梯度。不要用作能量；
@@ -2231,8 +2179,7 @@ surface_cos_power。
 描述：  一种平均交叉数计算。这个确实有梯度。由 Hermann Gluck 建议。
 由 John Sullivan 编程。
 在边对之间，能量是边中点之间距离的立方反比，乘以边向量和距离向量的三重积。
-<pre>     E = 1/d^3 * (e1,e2,d)
-</pre>
+$$E = \frac{(e_1,e_2,d)}{d^3}$$
 <br>元素：边。
 <br>参数：无。
 <br>模型：线性。
@@ -2384,8 +2331,7 @@ surface_cos_power。
 	设 C = (FQ-I)/2，Cauchy-Green 应变张量。
 	    设 v 为泊松比。
 	则能量密度为
-<blockquote><code> (1/2/(1+v))(Tr(C^2) + v*(Tr C)^2/(1-(dim-1)*v))
-</code></blockquote>
+$$\frac{1}{2(1+v)}\left(\operatorname{Tr}(C^2) + \frac{v(\operatorname{Tr} C)^2}{1-(\dim-1)v}\right)$$
   每个面都有额外属性 poisson_ratio 和
    额外属性数组 form_factors[3] = {s11,s12,s22}，
    它们是 S 中的条目。也就是说，s11 = dot(v2-v1,v2-v1)，
@@ -2413,35 +2359,28 @@ surface_cos_power。
 C = (A<sup>T</sup>A - I)/2。设 S<sub>1</sub> 和 S<sub>2</sub> 为未应变面的边。
 设 W<sub>1</sub> 和 W<sub>2</sub> 为变换后的面边。设 F 为应变面的 Gram 矩阵。
 定义
-<blockquote>    S = [ S<sub>1</sub> S<sub>2</sub> ],  Q = S<sup>-1</sup>
-<br>
-    W = [ W<sub>1</sub> W<sub>2</sub> ] = AS
-<br>
-    F = W<sup>T</sup>W = S<sup>T</sup>A<sup>T</sup>AS
-</blockquote>
+$$\begin{aligned}
+S &= \begin{bmatrix} S_1 & S_2 \end{bmatrix}, \quad Q = S^{-1} \\
+W &= \begin{bmatrix} W_1 & W_2 \end{bmatrix} = AS \\
+F &= W^TW = S^TA^TAS
+\end{aligned}$$
 则
-<blockquote>
-    A<sup>T</sup>A = Q<sup>T</sup>FQ
-<br>
-    C = (Q<sup>T</sup>FQ - I)/2
-</blockquote>
+$$\begin{aligned}
+A^TA &= Q^TFQ \\
+C &= \frac{Q^TFQ-I}{2}
+\end{aligned}$$
     能量密度为
-<blockquote><code>    (1/2)C<sub>ij</sub> K<sub>ijkl</sub> C<sub>kl</sub>
-</code></blockquote>
+$$\frac12 C_{ij}K_{ijkl}C_{kl}$$
  其中 K<sub>ijkl</sub> 是弹性常数的完整张量。
   通过使用对称性，这可以简化为
-  <blockquote>
-  <table> <tr><td> (1/2) [ C<sub>11</sub> C<sub>22</sub> C<sub>12</sub> ] </td>
-    <td> [ E<sub>1</sub> E<sub>3</sub> E<sub>4</sub> ] [ C<sub>11</sub> ]
-    </td></tr>
-    <tr><td></td><td> 
-            [ E<sub>3</sub> E<sub>2</sub> E<sub>5</sub> ] [ C<sub>22</sub> ] 
-    </td></tr>
- <tr><td></td><td>
-            [ E<sub>4</sub> E<sub>5</sub> E<sub>6</sub> ] [ C<sub>12</sub> ]
-   </td></tr>
-   </table>
-  </blockquote>
+$$\frac12
+\begin{bmatrix} C_{11} & C_{22} & C_{12} \end{bmatrix}
+\begin{bmatrix}
+E_1 & E_3 & E_4 \\
+E_3 & E_2 & E_5 \\
+E_4 & E_5 & E_6
+\end{bmatrix}
+\begin{bmatrix} C_{11} \\ C_{22} \\ C_{12} \end{bmatrix}$$
   
   每个面都有大小为 6 的额外属性 elastic_coeff
  包含 { E<sub>1</sub>, E<sub>2</sub>, E<sub>3</sub>, 
@@ -2475,8 +2414,7 @@ C = (A<sup>T</sup>A - I)/2。设 S<sub>1</sub> 和 S<sub>2</sub> 为未应变面
 	设 C = (FQ-I)/2，Cauchy-Green 应变张量。
 	    设 v 为泊松比。
 	则能量密度为
-<pre> (1/2/(1+v))(Tr(C^2) + v*(Tr C)^2/(1-(dim-1)*v))
-</pre>
+$$\frac{1}{2(1+v)}\left(\operatorname{Tr}(C^2) + \frac{v(\operatorname{Tr} C)^2}{1-(\dim-1)v}\right)$$
   每个面都有额外属性 poisson_ratio 和
   每个顶点有两个额外坐标，未应变表面在平面中的坐标。
   因此表面必须设置为五维。
@@ -2510,8 +2448,7 @@ C = (A<sup>T</sup>A - I)/2。设 S<sub>1</sub> 和 S<sub>2</sub> 为未应变面
 	设 C = (FQ-I)/2，Cauchy-Green 应变张量。
 	    设 v 为泊松比。
 	则能量为
-<pre>    (1/2/(1+v))(Tr(C^2) + v*(Tr C)^2/(1-(dim-1)*v))
-</pre>
+$$\frac{1}{2(1+v)}\left(\operatorname{Tr}(C^2) + \frac{v(\operatorname{Tr} C)^2}{1-(\dim-1)v}\right)$$
   每个面都有额外属性 poisson_ratio 和
    额外属性数组 form_factors[3] = {s11,s12,s22}，
    它们是 S 中的条目。也就是说，s11 = dot(v2-v1,v2-v1)，
@@ -2552,8 +2489,7 @@ relaxed_elastic1、relaxed_elastic2</h3>
 	设 C = (FQ-I)/2，Cauchy-Green 应变张量。
 	    设 v 为泊松比。
 	则能量密度为
-<pre>   (1/2/(1+v))(Tr(C^2) + v*(Tr C)^2/(1-(dim-1)*v))
-</pre>
+$$\frac{1}{2(1+v)}\left(\operatorname{Tr}(C^2) + \frac{v(\operatorname{Tr} C)^2}{1-(\dim-1)v}\right)$$
   每个面都有额外属性 poisson_ratio 和
   每个顶点有两个额外坐标，未应变表面在平面中的坐标。
   因此表面必须设置为五维。
@@ -2589,8 +2525,7 @@ relaxed_elastic2_A（较高特征值）方法分别访问，这些方法用于
     设 F 为应变面的 Gram 矩阵。
 	设 C = FQ，线性变形矩阵。
 	则能量密度为
-<blockquote><code>  Tr(CC<sup>T</sup>)
-</code></blockquote>
+$$\operatorname{Tr}(CC^T)$$
   每个面都有额外属性数组 form_factors[3] = {s11,s12,s22}，
    它们是 S 中的条目。也就是说，s11 = dot(v2-v1,v2-v1)，
    s12 = dot(v2-v1,v3-v1)，s22 = dot(v3-v1,v3-v1)。
@@ -2614,9 +2549,7 @@ relaxed_elastic2_A（较高特征值）方法分别访问，这些方法用于
 <a href="#quantity-top">命名方法。</a>
 描述：      SVK（Saint-Venant - Kirchhoff）势能。
 面能量为
-<blockquote>
-    lambda/2*(tr(E))^2+mu*(E:E) - (3 lambda + 2 mu) * alpha*theta*tr(E)
-</blockquote>
+$$\frac{\lambda}{2}(\operatorname{tr}E)^2+\mu(E:E)-(3\lambda+2\mu)\alpha\theta\,\operatorname{tr}E$$
 
     其中 E=(C-I)/2 是 Green-Lagrange 应变张量，
     theta = T-T0 是温度偏差，
@@ -2707,19 +2640,16 @@ relaxed_elastic2_A（较高特征值）方法分别访问，这些方法用于
 <a href="#quantity-top">命名方法。</a>
 描述：
 Craig Carter 的能量。
-<pre>
-给定 R^3 中的体 B_1 和 B_2，定义能量
-    E = \int_{B_1}\int_{B_2} {1 \over |z_1 - z_2|^{p} } d^3 z_2 d^3 z_1
-这简化为
-E = {1\over (3-p)(2-p)}\sum_{F_2\in\partial B_2}\sum_{F_1\in\partial B_1}
-    N_1 \cdot N_2 \int_{F_2}\int_{F_1}{1\over |z_1 - z_2|^{p-2}}
-    d^2 z_1 d^2 z_2.
-如果我们用质心 \bar z_1 和 \bar z_2 粗略近似，
-E = {1\over (3-p)(2-p)}\sum_{F_2\in\partial B_2}\sum_{F_1\in\partial B_1}
-        {A_1 \cdot A_2 \over |\bar z_1 - \bar z_2|^{p-2}},
-其中 A_1 和 A_2 是面的非归一化面积向量。
-幂 p 由变量 carter_power 设置（默认 6）。
-</pre>
+$$
+\begin{aligned}
+\text{Given bodies } B_1 \text{ and } B_2 \text{ in } \mathbb{R}^3,\ \text{define } &E = \int_{B_1}\int_{B_2} \frac{1}{|z_1-z_2|^p}\, d^3z_2\, d^3z_1 \\
+\text{which reduces to } &E = \frac{1}{(3-p)(2-p)}\sum_{F_2\in\partial B_2}\sum_{F_1\in\partial B_1}
+N_1\cdot N_2 \int_{F_2}\int_{F_1}\frac{1}{|z_1-z_2|^{p-2}}\, d^2z_1\, d^2z_2 \\
+\text{and, with centroid approximation, } &E = \frac{1}{(3-p)(2-p)}\sum_{F_2\in\partial B_2}\sum_{F_1\in\partial B_1}
+\frac{A_1\cdot A_2}{|\bar z_1-\bar z_2|^{p-2}}
+\end{aligned}
+$$
+其中 A_1 和 A_2 是面的未归一化面积向量。幂 p 由变量 carter_power 设置（默认 6）。
 <br>元素：面。
 <br>参数：无。
 <br>模型：线性。
@@ -2750,8 +2680,7 @@ E = {1\over (3-p)(2-p)}\sum_{F_2\in\partial B_2}\sum_{F_1\in\partial B_1}
 <hr> <a   id="johndust"></a><h3>johndust</h3>
 <a href="#quantity-top">命名方法。</a>
 描述：  对于所有点对（应在球面上），
-<pre>       E = (pi - asin(d/2))/d, 
-</pre>
+$$E = \frac{\pi - \arcsin(d/2)}{d}$$
 其中 d 是弦距离。用于球面上的点堆积问题。
 <br>元素：顶点。
 <br>参数：无。
@@ -2845,4 +2774,3 @@ scalar_integrand 值设置为表示要计算哪个分量的整数（一个临时
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
   <script src="nav-panel.js"></script>
-  <script src="theme-toggle.js"></script>
