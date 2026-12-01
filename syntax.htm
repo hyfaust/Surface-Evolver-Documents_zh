@@ -552,14 +552,7 @@ foreach facet ff do print ff.something[3]
 <a href="elements.htm#geometric-elements">元素</a>）：
 <dl>
           <dt> X1,X2,...,X,Y,Z,W</dt><p>顶点的坐标、边向量或面法向的分量。
-		  也可以用 X,Y,Z 表示（如 x,y,z 一样）。
-		  X 与 X1 同义，Y 与 X2 同义，Z 与 X3 同义。
-		  W 用于四维空间的第四个坐标。
-		  X,Y,Z 和 W 仅在声明了适当的维数时才可用。
-		  注意：对于顶点，这些是顶点坐标。
-		  对于边，这些是边向量的分量（即终点减起点）。
-		  对于面，这些是面法向的分量。
-		  对于体，这些是体的重心坐标。
+		  也可以用索引形式 x[1]、x[2] 等表示。
 		  </p>
           <dt> P1,P2  </dt><p><a href="constrnt.htm#parametric-boundaries">参数化边界</a>的参数。</p>
           <dt> ID</dt><p>元素标识号。</p>
@@ -685,9 +678,9 @@ print vertex[1].__velocity * facet[3].__facet_normal
 
 <hr>
 <a   id="internal_variables"></a><h2>内部变量</h2>
-以下是内置的内部变量列表，按字母顺序排列。
-有关每个变量的更多详细信息，请参阅下面的单个条目。
-某些变量是只读的。某些在启动时根据初始化设置或默认值分配初始值。
+以下是 Evolver 某些内部变量的预定义名称。
+它们的使用方式与用户定义变量相同，
+但只读变量的值不能由用户更改。
 <table><tr><td><ul>
 <li><a href="#ambient_pressure_value"> ambient_pressure_value</a>
 <li><a href="#background"> background</a>
