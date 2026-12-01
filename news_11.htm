@@ -95,7 +95,7 @@
   和 integral_order_2d 控制，它们是精确积分的多项式阶数。
   但旧的 integral_order 语法仍保留以保持兼容性，尽管已过时。
 
-  无法通过管道传递到进程的 DOS 和 Mac 版本现在可以识别文件开头的
+  无法通过管道传递到进程、而是直接写入文件的 DOS 和 Mac 版本现在可以识别文件开头的
   "+" 表示追加。
 
   gravity_method 命名量现在考虑相邻物体的密度，而在早期版本中
@@ -104,7 +104,7 @@
   添加了物体体积的 "target" 属性，可设置和获取。即
   set body[1].target 3
 
-  添加了 maximum(x,y) 和 minimum(x,y) 到算术中。这些有两个
+  添加了 maximum(x,y) 和 minimum(x,y) 到算术中。这些函数有两个
   值作为参数，与接受迭代器的 min() 和 max() 函数形成对比。
 
   添加了 "set element orientation -1 where ... " 命令，用于否定

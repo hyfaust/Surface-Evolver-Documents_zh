@@ -8,10 +8,15 @@
 <a   id="doc-top"></a><h1>Surface Evolver 切换命令</h1>
 <p>
 这些是 <a href="command.htm#toggle-commands">切换命令</a>，它们改变某些标志的状态。
-其中许多标志会影响 <a href="single.htm#g">g</a> 命令在 <a href="iterate.htm#iteration-step">迭代</a> 时的行为。
 </p>
 <p>
-您也可以将它们用作编程上下文中的 <a href="booleans.htm#boolean-expressions">布尔表达式</a>。
+切换命令的一般语法是 "togglename ON" 或 "togglename OFF"，单独写 "togglename" 等同于 "togglename ON"。下面的切换名称附有对其 ON 状态动作的简要描述。切换命令通常会打印其先前状态。在算术表达式中使用的 togglename 是该切换的当前值，OFF 为 0，ON 为 1。切换的当前值可以通过 "print togglename" 找到。
+</p>
+<p>
+加载表面时几乎所有切换都会被重置。除非另有说明，默认值为 OFF。少数切换初始化为 "unset" 状态，打印为 -1。这些切换在需要时通常会提示输入值。
+</p>
+<p>
+这些全拼切换命令不应与各种单字母切换命令混淆，后者总是改变状态。所有单字母切换都有对应的全拼切换。
 </p>
 <table>
 <tr><th>切换命令<th>简要描述
@@ -138,7 +143,7 @@
 <a   id="approximate_curvature"></a><h2 class="keyword">APPROXIMATE_CURVATURE</h2>
 
 Evolver <a href="#toggle-commands">切换命令</a>。
-使用 <a href="model.htm#polyhedral-curvature">多面体曲率</a>（在面上对度量进行线性插值）计算平均曲率向量。实际上建立形式或向量的内积为在面上对顶点值线性插值的欧几里得内积的积分。同义词：<code>APPROX_CURV, APPROX_CURVATURE</code>。
+使用 <a href="model.htm#polyhedral-curvature">多面体曲率</a>（在面上对度量进行线性插值）计算平均曲率向量。实际上，它把形式或向量的内积定义为在面上对顶点值的线性插值的欧几里得内积的积分。同义词：<code>APPROX_CURV, APPROX_CURVATURE</code>。
 
 <hr>
 <a   id="area_normalization"></a><h2 class="keyword">AREA_NORMALIZATION</h2>

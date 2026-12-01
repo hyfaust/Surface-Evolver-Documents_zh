@@ -230,7 +230,7 @@ show_all_quantities</a>被切换为开，否则仅显示用户明确定义的命
 <h2>j</h2>
 <a href="#single-letter">单字母</a>主命令。
  抖动所有顶点一次。用于模拟退火。
- 适用于振荡陷入凹槽的表面，特别是晶体积分。如果未在命令中给出温度，将提示您输入 "temperature" 作为缩放因子。
+ 适用于打破陷入停滞的表面，特别是晶体积分。如果未在命令中给出温度，将提示您输入 "temperature" 作为缩放因子。
 默认温度为 <a href="syntax.htm#jiggle_temperature">jiggle_temperature</a> 内部变量的值，初始值为 0.05。
 实际抖动是每个顶点独立的随机位移，服从高斯分布，偏差为温度乘以平均边长。有关用户可定义的扰动，请参见
 <a href="commands.htm#longj">longj</a> 命令。<P>
@@ -385,7 +385,7 @@ q <em>expr</em>
 <h2>s</h2>
 <a href="#single-letter">单字母</a>主命令。
  使用<a href="graphics.htm#screen-graphics">屏幕图形</a>显示表面。进入图形命令模式。
-  <a href="model.htm#torus-model">环面模型</a>表面具有您第一次时会被询问的<a href="model.htm#torus-display">显示选项</a>。
+  <a href="model.htm#torus-model">环面模型</a>表面有<a href="model.htm#torus-display">显示选项</a>，首次运行时会询问您。
   图形窗口可以通过 <a href="commands.htm#close_show">close_show</a> 命令关闭。<P>
 
 <hr><a   id="t"> </a>

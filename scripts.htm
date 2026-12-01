@@ -1,161 +1,4 @@
-<!DOCTYPE html>
-<link rel="stylesheet" href="evdoc-style.css">
-<!--NewPage-->
-
-<h1>Surface Evolver 脚本示例</h1>
-
-本页列出了一些示例命令脚本文件。更详细的说明见下文。
-这些文件包含在 Evolver 发行版的 <code>fe</code> 文件夹中，
-因此应该位于 <a href="install.htm#evolverpath">EVOLVERPATH</a> 路径上，
-以便 Evolver 能够找到它们。
-<p>
-您可以使用 <a href="commands.htm#read" class="code">read</a> 命令将脚本文件读入 Evolver，例如：
-<pre>
-Enter command: read "3ds.cmd"
-</pre>
-一般来说，每个脚本包含一个主命令，其名称与文件名相同，
-例如 <code>adjoint.cmd</code> 包含 <code>adjoint</code> 命令，
-除非这会导致非法名称或与 Evolver 关键字冲突。
-每个文件的顶部注释中都有使用说明。
-
-<p>
-脚本文件列表：
-
-<table>
-<tr>
-<td>
-<ul>
-  <li>    <a href="#3ds.cmd">3ds.cmd</a>
-  <li>    <a href="#adjoint.cmd">adjoint.cmd</a>
-  <li>    <a href="#adjointc.cmd">adjointc.cmd</a>
-  <li>    <a href="#ansys.cmd">ansys.cmd</a>
-  <li>    <a href="#band.cmd">band.cmd</a>
-  <li>    <a href="#bonnet_movie.cmd">bonnet_movie.cmd</a>
-  <li>    <a href="#cmccousin.cmd">cmccousin.cmd</a>
-  <li>    <a href="#coff.cmd">coff.cmd</a>
-  <li>    <a href="#collada.cmd">collada.cmd</a>
-  <li>    <a href="#complex.cmd">complex.cmd</a>
-  <li>    <a href="#dirichlet_to_disk.cmd">dirichlet_to_disk.cmd</a>
-  <li>    <a href="#dxf.cmd">dxf.cmd</a>
-  <li>    <a href="#dxf_thick.cmd">dxf_thick.cmd</a>
-  <li>    <a href="#embox.cmd">embox.cmd</a>
-  <li>    <a href="#foamface.cmd">foamface.cmd</a>
-  <li>    <a href="#foamface_jvx.cmd">foamface_jvx.cmd</a>
-</ul>
-</td>
-<td>
-<ul>
-  <li>    <a href="#fourier.cmd">fourier.cmd</a>
-  <li>    <a href="#gaussequi.cmd">gaussequi.cmd</a>
-  <li>    <a href="#gaussmap.cmd">gaussmap.cmd</a>
-  <li>    <a href="#gaussref.cmd">gaussref.cmd</a>
-  <li>    <a href="#iges.cmd">iges.cmd</a>
-  <li>    <a href="#iges114.cmd">iges114.cmd</a>
-  <li>    <a href="#iges128.cmd">iges128.cmd</a>
-  <li>    <a href="#iges144.cmd">iges144.cmd</a>
-  <li>    <a href="#intersect.cmd">intersect.cmd</a>
-  <li>    <a href="#jvx.cmd">jvx.cmd</a>
-  <li>    <a href="#maya.cmd">maya.cmd</a>
-  <li>    <a href="#maya1.cmd">maya1.cmd</a>
-  <li>    <a href="#neville.cmd">neville.cmd</a>
-  <li>    <a href="#obj.cmd">obj.cmd</a>
-  <li>    <a href="#off.cmd">off.cmd</a>
-  <li>    <a href="#offn.cmd">offn.cmd</a>
-</ul>
-</td>
-<td>
-<ul>
-  <li>    <a href="#off_show.cmd">off_show.cmd</a>
-  <li>    <a href="#order.cmd">order.cmd</a>
-  <li>    <a href="#percolate.cmd">percolate.cmd</a>
-  <li>    <a href="#ply.cmd">ply.cmd</a>
-  <li>    <a href="#polyfilm.cmd">polyfilm.cmd</a>
-  <li>    <a href="#povray.cmd">povray.cmd</a>
-  <li>    <a href="#povrays.cmd">povrays.cmd</a>
-  <li>    <a href="#quadbbox.cmd">quadbbox.cmd</a>
-  <li>    <a href="#quadmeet.cmd">quadmeet.cmd</a>
-  <li>    <a href="#quadtbox.cmd">quadtbox.cmd</a>
-  <li>    <a href="#reorder.cmd">reorder.cmd</a>
-  <li>    <a href="#rewrap.cmd">rewrap.cmd</a>
-  <li>    <a href="#rgb.cmd">rgb.cmd</a>
-  <li>    <a href="#rib.cmd">rib.cmd</a>
-  <li>    <a href="#rotate.cmd">rotate.cmd</a>
-  <li>    <a href="#save_view.cmd">save_view.cmd</a>
-  <li>    <a href="#show_equi.cmd">show_equi.cmd</a>
-</ul>
-</td>
-<td>
-<ul>
-  <li>    <a href="#simply_connected.cmd">simply_connected.cmd</a>
-  <li>    <a href="#slice.cmd">slice.cmd</a>
-  <li>    <a href="#slice.cmd">slice2.cmd</a>
-  <li>    <a href="#slicer.cmd">slicer.cmd</a>
-  <li>    <a href="#stl.cmd">stl.cmd</a>
-  <li>    <a href="#strdup.cmd">strdup.cmd</a>
-  <li>    <a href="#strips.cmd">strips.cmd</a>
-  <li>    <a href="#tuber.cmd">tuber.cmd</a>
-  <li>    <a href="#unseam.cmd">unseam.cmd</a>
-  <li>    <a href="#unshear.cmd">unshear.cmd</a>
-  <li>    <a href="#vrml.cmd">vrml.cmd</a>
-  <li>    <a href="#vrml2.cmd">vrml2.cmd</a>
-  <li>    <a href="#wavefront.cmd">wavefront.cmd</a>
-  <li>    <a href="#wetfoam2.cmd">wetfoam2.cmd</a>
-  <li>    <a href="#x3d.cmd">x3d.cmd</a>
-  <li>    <a href="#xray.cmd">xray.cmd</a>
-  <li>    <a href="#zebra.cmd">zebra.cmd</a>
-</ul>
-</td>
-</tr>
-</table><p>
-其中，许多人对能够导出其他软件可读文件的脚本特别感兴趣，
-因此以下是文件导出脚本的列表。这些脚本通常通过将输出重定向到文件来运行，例如：
-<pre>
-Enter command: read "collada.cmd"
-Enter command: collada >>> "filename.cda"
-</pre>
-注意 <code>>>></code> 会覆盖同名的现有文件。
-<br>导出脚本文件：
-<table>
-<tr>
-<td>
-<ul>
-  <li>    <a href="#3ds.cmd">3ds.cmd</a>
-  <li>    <a href="#ansys.cmd">ansys.cmd</a>
-  <li>    <a href="#coff.cmd">coff.cmd</a>
-  <li>    <a href="#collada.cmd">collada.cmd</a>
-  <li>    <a href="#dxf.cmd">dxf.cmd</a>
-  <li>    <a href="#dxf_thick.cmd">dxf_thick.cmd</a>
-  <li>    <a href="#iges.cmd">iges.cmd</a>
-  <li>    <a href="#iges114.cmd">iges114.cmd</a>
-  <li>    <a href="#iges128.cmd">iges128.cmd</a>
-  <li>    <a href="#iges144.cmd">iges144.cmd</a>
-  <li>    <a href="#jvx.cmd">jvx.cmd</a>
-  <li>    <a href="#maya.cmd">maya.cmd</a>
-  <li>    <a href="#maya1.cmd">maya1.cmd</a>
-</ul>
-</td>
-<td>
-<ul>
-  <li>    <a href="#obj.cmd">obj.cmd</a>
-  <li>    <a href="#off.cmd">off.cmd</a>
-  <li>    <a href="#offn.cmd">offn.cmd</a>
-  <li>    <a href="#off_show.cmd">off_show.cmd</a>
-  <li>    <a href="#ply.cmd">ply.cmd</a>
-  <li>    <a href="#polyfilm.cmd">polyfilm.cmd</a>
-  <li>    <a href="#povray.cmd">povray.cmd</a>
-  <li>    <a href="#povrays.cmd">povrays.cmd</a>
-  <li>    <a href="#rib.cmd">rib.cmd</a>
-  <li>    <a href="#stl.cmd">stl.cmd</a>
-  <li>    <a href="#vrml.cmd">vrml.cmd</a>
-  <li>    <a href="#vrml2.cmd">vrml2.cmd</a>
-  <li>    <a href="#wavefront.cmd">wavefront.cmd</a>
-  <li>    <a href="#x3d.cmd">x3d.cmd</a>
-</ul>
-</td>
-</tr>
-</table>
-
-  <hr> <h3>    <a   id="3ds.cmd" class="name">3ds.cmd</a></h3>
+<a   id="3ds.cmd" class="name">3ds.cmd</a></h3>
 
 生成 Autodesk 3DS 格式文件的脚本。
 <p>
@@ -852,8 +695,7 @@ Maya ASCII f format > Organizationof Maya Ascii files
 <li> 无环面或对称群；如有必要，请先使用 <a href="commands.htm#detorus">
      detorus</a>。
 <li> 面片颜色仅作为 frontcolor。
-<li> 不遵循 <a href="commands.htm#show">show facets</a> 准则。
-<li> <a href="commands.htm#show">show edges</a> 准则。
+<li> 按 <a href="commands.htm#show">show</a> 准则显示边和面。
 <li> 不需要元素编号连续。
 </ul>
 <p>
@@ -893,8 +735,7 @@ Maya ASCII f format > Organizationof Maya Ascii files
 <li> 无环面或对称群；如有必要，请先使用 <a href="commands.htm#detorus">
      detorus</a>。
 <li> 面片颜色仅作为 frontcolor。
-<li> 不遵循 <a href="commands.htm#show">show facets</a> 准则。
-<li> <a href="commands.htm#show">show edges</a> 准则。
+<li> 按 <a href="commands.htm#show">show</a> 准则显示边和面。
 <li> 不需要元素编号连续。
 </ul>
 <p>
@@ -1999,16 +1840,10 @@ wuwe
 
   <hr> <h3>    <a   id="zebra.cmd" class="name">zebra.cmd</a></h3>
 
-使用交替颜色（alternating colors）突出显示面片，以便轻松看到表面的连通性。
-通过设置 frontcolor 来实现。它对每个连续面片使用交替的黑白色。
+该命令脚本以黑白交替的方式给弦模型的边着色。
+用法：如果默认的黑白两色不合适，可将 color1 和 color2 设为所需的两种颜色。
 <p>
-假设条件：
-<ul>
-<li> 3D 肥皂膜线性模型。
-<li> 无对称群。允许环面。
-</ul>
-<p>
-用法：<code> zebra()</code>
+用法：<code>zebra</code>
 <hr>
   <script src="nav-panel.js"></script>
 

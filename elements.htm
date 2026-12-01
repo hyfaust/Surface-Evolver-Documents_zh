@@ -1,7 +1,3 @@
-<!DOCTYPE html>
-<link rel="stylesheet" href="evdoc-style.css">
-<!--NewPage-->
-
 <a   id="attributes"></a>
 <a   id="geometric-elements"></a><h1>几何元素</h1>
 
@@ -249,7 +245,7 @@
 <hr>
 <a   id="facetedges"></a><h2>面边</h2>
 面边是面及其一条边的配对，其方向使得边的方向与面的方向一致。面边在Evolver内部使用，很少对用户感兴趣。它们不携带能量。
-'<a href="single.htm#C" class="keyword">C</a>'
+<a href="single.htm#C" class="keyword">C</a>
 完整性检查命令有时会引用面边，如果表面不一致。<code>Facetedge</code> 可以用作元素生成器。
 <p>
             面边属性：
@@ -715,19 +711,26 @@ refine edge where not no_refine
 <!--============================== Edge no_transform ============================-->
 
 <a   id="no_transform,-edge"></a><h2>边no_transform</h2>
-<a href="#edges">边</a>和<a href="#facets">面</a>
-可读写布尔属性。
-当边或面设置为on_transform时，表示
-在对称群模式下，对称变换不会应用于此边或面。
-对称组以基本域覆盖的外部区域开始。
-边界效应是基本域外没有对称变换。
-参见<a href="torus.htm">环面</a>文档。
-示例：
-<pre>set edge no_transform on boundary 1
-set facet no_transform on boundary 1
+<a href="#edges">边</a>和<a href="#facets">面</a>可读写布尔属性。带有"no_transform"属性的边或面不会被view_transform机制复制；只会出现原始元素。例如，您可能有一些边构成坐标轴的显示，而您不希望它们被复制。示例：<pre>   set edge no_transform where valence == 0
 </pre>
 <hr>
 <!--============================== Edge wrap ============================-->
+
+<a   id="wrap_list,-edge"></a><h2>边wrap_list</h2>
+<a href="#edges">边</a>可读写整数数组属性。
+当使用<a href="model.htm#symmetry-groups">对称群</a>时，
+此数组保存环绕列表：
+长度为适当群元素编号+1的数组，每个元素是
+边穿过基本域边界时从尾到头的穿越方向的群元素编号。
+对于给定索引i，显示的元素是列表中的第i个元素。
+非零值只有在基本域边缘有多个路径时才相关。
+此属性也可以作为"wrap"访问。
+示例：
+<pre>set edge[2] wrap_list 3
+set edge wrap_list 5 where on_constraint 1
+</pre>
+<hr>
+<!--============================== Edge show ============================-->
 
 <a   id="wrap,-edge"></a><h2>边wrap</h2>
 <a href="#edges">边</a>可读写属性。
@@ -751,45 +754,23 @@ set edge[2] wrap 3
 <hr>
 <!--============================== Edge wrap_list ============================-->
 
-<a   id="wrap_list,-edge"></a><h2>边wrap_list</h2>
-<a href="#edges">边</a>可读写整数数组属性。
-当使用<a href="model.htm#symmetry-groups">对称群</a>时，
-此数组保存环绕列表：
-长度为适当群元素编号+1的数组，每个元素是
-边穿过基本域边界时从尾到头的穿越方向的群元素编号。
-对于给定索引i，显示的元素是列表中的第i个元素。
-非零值只有在基本域边缘有多个路径时才相关。
-此属性也可以作为"wrap"访问。
-示例：
-<pre>set edge[2] wrap_list 3
-set edge wrap_list 5 where on_constraint 1
-</pre>
-<hr>
-<!--============================== Edge show ============================-->
-
 <a   id="show,-edge"></a><h2>边show</h2>
 <a href="#edges">边</a>和<a href="#facets">面</a>
 只读布尔属性。是否在图形中显示。参见
 <a href="commands.htm#show">show</a>命令。
 <br><a   id="color,-facet"></a>
-示例：
-<pre>show facet where color == green
-</pre>
 
+<a href="#facets">面</a>可读写属性。<a href="syntax.htm#colors">颜色</a>用于图形的面的两侧。默认为白色。数据文件示例：<pre>  Faces
+  1   1 2 3 color red
+</pre>命令示例：<pre>  list facets where color == red
+  set facet[3] color green
+  set facet color red where area &gt; 2
+</pre>
 <hr>
 <!--============================== Edge orientation ============================-->
 
 <a   id="orientation,-edge"></a><h2>边orientation</h2>
-<a href="#edges">边</a>整数可读写属性。
-反映边的"方向"（或符号），当边作为
-面的边界的一部分时使用。
-值是1或-1。当边在面的正边界上时，值为1；
-在负边界上时，值为-1。
-默认为1。
-示例：
-<pre>list facet[1].edges
-set edge orientation -1 where on_boundary 2
-set edge[3] orientation -1
+<a href="#edges">边</a>整数可读写属性。控制边上定向积分的符号。值为+1或-1。当三角化操作创建了方向错误的边时很有用。示例：<pre>  set edge[2] orientation -1
 </pre>
 <hr>
 <!--============================== Edge frontbody ============================-->
@@ -840,22 +821,11 @@ list edge where dihedral > .1
 <!--============================== Edge noncontent ============================-->
 
 <a   id="noncontent,-edge"></a><h2>边noncontent</h2>
-<a href="#edges">边</a>可读写布尔属性。
-防止边对体内容（体积）产生贡献。
-在环面模型中，边可能不是封闭体边界的一部分，
-因此它们不应对其产生贡献。
-示例：
-<pre>set edge noncontent
-set edge noncontent on constraint 1
-set edge[2] noncontent
+<a href="#edges">边</a>可读写布尔属性。设置后，表示此面不应用于皂膜模型中的体积计算或弦模型中的面面积计算。例如，如果您希望边作为体边界的一部分用于显示目的，但希望使用约束被积函数以在体积计算中获得更高精度，这很有用。示例：<pre>   set edge noncontent where on_constraint 1
 </pre>
-
 <hr>
 <!--============================== Edge named quantities ============================-->
 
-<a   id="named-quantity,edge"></a>
-<a   id="method-instance,edge"></a>
-<a   id="on_quantity,edge"></a>
 <a   id="on_method_instance,edge"></a><h2>边命名量</h2>
 参见<a href="#named-quantity" class="keyword">命名量</a>
 通用元素属性。
@@ -871,6 +841,9 @@ set edge[2] noncontent
 <hr>
 <!--============================== Edge e_method_list ============================-->
 
+<a   id="on_quantity,edge"></a>
+<a   id="method-instance,edge"></a>
+<a   id="named-quantity,edge"></a>
 <a   id="e_method_list"></a><h2>边e_method_list</h2>
 <a href="#edges">边</a>只读整数数组属性。
 边拥有的内部方法实例列表。
@@ -910,43 +883,23 @@ e_method_list[1]是列表中方法实例的数量，后跟
 <a   id="density,-facet"></a><a   id="tension,-facet"></a>
 <h2>面密度或张力</h2>
 <a href="#facets">面</a>可读写实数属性。
-"密度"和"张力"是同义词。
-单位面积的能量密度。在
-<a href="model.htm#soapfilm-model">皂膜模型</a>中默认为1，在
-<a href="model.htm#string-model">弦模型</a>中默认为0。
-可以在<a href="datafile.htm#facets-section">数据文件</a>的
-<a href="datafile.htm#facet-attributes">面属性</a>中修改。
-可以使用<a href="commands.htm#set">set</a>命令修改。
-          张力可以是负的（对面积惩罚），这意味着面积应该最小化。
-但是，如果在任何边或角上负张力面与零张力面相邻，则表面可能会爆炸，因为
-负张力面为了最大化面积而趋于无穷。
-          在最小表面问题中，不需要负张力面；
-只需将其他面的张力设置为0，它们就不会有
-面积能量。
-          在<a href="model.htm#string-model">弦模型</a>中，
-面与面之间的边界边张力由
-相的<b>facet_tension</b>确定。在数据文件中给出相之间的张力表。
-<b>注意：</b>在皂膜模型中，密度还用作乘以
-拓扑类型3<a href="volconst.htm">体积约束</a>
-时的常数。
-<br>示例：
+单位面积的能量密度，即表面张力。在
+<a href="model.htm#string-model">弦模型</a>中默认为 0，在
+<a href="model.htm#soapfilm-model">皂膜模型</a>中默认为 1。
+可以在<a href="datafile.htm#facets-section">数据文件</a>中定义该面的行里
+添加 "<code>tension</code> <em>value</em>" 来设置。
+细化产生的面会继承其密度。
+"张力"和"密度"是同义词。
+示例：
 <pre>
-set facet tension 0
-set facet tension 1 where color == white
-set facet tension 0.5 where on_boundary 1
+  set facet tension 3 where original == 1
+  list facet where density &lt; .4
 </pre>
-
 <hr>
 <!--============================== Facet area ============================-->
 
 <a   id="area,-facet"></a><h2>面面积</h2>
-<a href="#facets">面</a>只读实数属性。
-面的当前面积。
-这是<a href="#density,-facet">density</a>乘以几何面积的乘积。
-示例：
-<pre>histogram(facet,area)
-print sum(facet,area)
-list facet where area &gt; 1
+<a href="#facets">面</a>只读属性。面的面积。示例：<pre>  list facet where area &lt; .1
 </pre>
 <hr>
 <!--============================== Facet fixed ============================-->
@@ -959,7 +912,7 @@ list facet where area &gt; 1
 方法是在定义面的行中添加<code>fixed</code>。
 可以从命令提示符使用<a href="commands.htm#fix" class="keyword">fix</a>和
 <a href="commands.htm#unfix" class="keyword">unfix</a>命令固定或取消固定面。
-<br><a   id="facets,-face"></a>
+<a   id="facets,-face"></a>
 示例：
 <pre>fix facet where on_boundary 2
 list facets where fixed
@@ -970,7 +923,7 @@ list facets where fixed
 <a   id="facet-vertices"></a><h2>面顶点</h2>
 <a href="#facets">面</a>只读属性。
 <a href="commands.htm#generators">生成</a>
-面的顶点，按面周界顺序排列，以给定面方向一致的顺序。
+面的顶点，按面周界顺序排列，以与给定面方向一致的顺序。
 示例：
 <pre>
 list facet[2].vertices
@@ -993,17 +946,11 @@ list facet ff where sum(ff.edges,length) > 10
 <!--============================== Facet bodies ============================-->
 
 <a   id="facet-bodies"></a><h2>面体</h2>
-<a href="#facets">面</a>只读属性。
-在<a href="model.htm#soapfilm-model">皂膜模型</a>中，
-<a href="commands.htm#generators">生成</a>
-与面相邻的<a href="#bodies">体</a>（最多两个）。
-<b>警告：</b>体的顺序不确定。
-          对于单个相邻体，可能作为body[1]或body[2]出现。
-建议使用frontbody和backbody代替。
+<a href="#facets">面</a>的体生成器属性。
+按 frontbody-backbody 顺序生成与面相邻的<a href="#bodies">体</a>。
 示例：
 <pre>
-list facet where bodies == 0
-list facet[2].bodies
+   list facet[2] bodies
 </pre>
 <hr>
 <!--============================== Facet frontbody ============================-->
@@ -1038,13 +985,7 @@ print facet[3].backbody
 <!--============================== Facet f_body_list ============================-->
 
 <a   id="f_body_list"></a><h2>面f_body_list</h2>
-<a href="#facets">面</a>只读整数数组属性。
-与面相邻的体的列表，第一个元素是数量。
-示例：
-<pre>print facet[5].f_body_list[1]
-print facet[5].f_body_list[2]
-</pre>
-
+<a href="#facets">面</a>内部数组属性。包含面的frontbody和backbody id。不太直接有用；在此列出是因为它会出现在<a href="commands.htm#list-attributes" class="keyword">list_attributes</a>中。
 <hr>
 <!--============================== Facet valence ============================-->
 
@@ -1131,27 +1072,6 @@ unset facet boundary 2
 <hr>
 <!--============================== Facet color ============================-->
 
-<a   id="density,-facet"></a><a   id="color,-facet"></a>
-<h2>面颜色</h2>
-<a href="#facets">面</a>可读写属性。
-          <a href="syntax.htm#colors">颜色</a>用于图形。
-可以在<a href="datafile.htm">数据文件</a>中设置，或使用
-<a href="commands.htm#set">set</a>命令设置。与
-<a href="syntax.htm#colors">color words</a>兼容的任何字符串都可以用作颜色属性。
-默认颜色是透明的。
-"透明"面不显示，因此需要将其颜色更改为可见的东西。
-显示条件也在
-<a href="commands.htm#show">show</a>命令中可以指定。
-示例：
-<pre>
-set facet color cyan
-set facet color red where id &gt; 20
-show facet where color == cyan
-</pre>
-
-<hr>
-<!--============================== Facet frontcolor ============================-->
-
 <a   id="frontcolor"></a><h2>面frontcolor</h2>
 <a href="#facets">面</a>可读写属性。
 面"前面"的颜色，即法线方向。
@@ -1180,8 +1100,7 @@ set facet frontcolor red
 <a href="#facets">面</a>可读写属性。
 面的不透明度。值为0表示完全透明，1表示完全不透明。
 默认为1。用于部分透明的彩色图形。
-实际上，这是一个值，
-在0到1之间，其中0是完全透明的，1是不透明的。
+
 示例：
 <pre>set facet opacity .4
 </pre>
@@ -1189,16 +1108,7 @@ set facet frontcolor red
 <!--============================== Facet facet_normal ============================-->
 
 <a   id="facet_normal"></a><h2>面facet_normal</h2>
-<a href="#facets">面</a>只读属性。
-          面法线的分量。facet_normal[1]是第一个分量，
-facet_normal[2]是第二个分量，依此类推。
-在<a href="model.htm#quadratic-model">二次模型</a>中，
-法线基于高斯积分，因此对于低张力面可能不准确。
-          如果您需要准确的法线，可以使用<a href="commands.htm#convert_to_q">convert_to_quadratic</a>
-生成高阶模型中的法线，使用<a href="commands.htm#convert_to_lag">convert_to_lagrange</a>。
-示例：
-<pre>print facet[3].facet_normal[1]
-</pre>
+<a href="#facets">面</a>只读属性。在<a href="model.htm#linear-model">线性模型</a>中，面法向向量的分量可以称为x,y,z或x1,x2,x3或x[1],x[2],x[3]。长度等于面面积。facet_normal是该属性的内部名称，在诸如点积的数组表达式中用于引用整个向量很有用。在<a href="model.htm#quadratic-model">二次模型</a>或<a href="model.htm#Lagrange-model">拉格朗日模型</a>中，仅使用三个面角顶点来计算法线。在积分中使用时，法线在每个积分点处计算。在<a href="model.htm#simplex-model">单纯形模型</a>中未定义。
 <hr>
 <!--============================== Facet no_display ============================-->
 
@@ -1231,49 +1141,24 @@ unset facet no_display where id &lt; 10
 <!--============================== Facet orientation ============================-->
 
 <a   id="orientation,-facet"></a><h2>面orientation</h2>
-<a href="#facets">面</a>整数可读写属性。
-          反映面的"方向"（或符号）。
-值是1或-1。正方向是通常显示的面法线方向。
-示例：
-<pre>list facet where orientation != 1
-set facet orientation -1 where id == 3
-</pre>
-
+<a href="#facets">面</a>可读写属性。控制面上定向积分的符号。值为+1或-1。当三角化操作创建了具有不需要方向的面时很有用。示例：<pre>   set facet[123] orientation -1
+</pre>另见<a href="commands.htm#reverse_orientation" class="keyword">reverse_orientation</a>命令以物理上反转面的方向。
 <hr>
 <!--============================== Facet noncontent ============================-->
 
 <a   id="noncontent,-facet"></a><h2>面noncontent</h2>
-<a href="#facets">面</a>可读写布尔属性。
-防止面对体内容（体积）产生贡献。
-在<a href="model.htm#torus-model">环面模型</a>中，
-面可能不是封闭体边界的一部分，
-因此它们不应对其产生贡献。
-示例：
-<pre>set facet noncontent
-set facet noncontent on constraint 1
-set facet noncontent where id &gt; 10
-unset facet[5] noncontent
+<a href="#facets">面</a>可读写属性。设置后，表示此面不应用于体积计算。例如，如果您希望面作为体边界的一部分用于显示目的，但希望使用约束被积函数以在体积计算中获得更高精度，这很有用。示例：<pre>   set facet noncontent where on_constraint 1
 </pre>
 <hr>
 <!--============================== Facet phase ============================-->
 
 <a   id="phase,-facet"></a><h2>面phase</h2>
-<a href="#facets">面</a>可读写整数属性。
-当有<a href="datafile.htm#phase-decl">phasefile</a>时，
-此属性决定皂膜模型中两个体之间面的张力。
-此属性还有一个<a href="model.htm#string-model">弦模型</a>的
-类比：<a href="#phase,-edge">phase</a>边属性。
-另见<a href="model.htm#string-model">弦模型</a>。
-示例：
-<pre>list facet where phase == 1
+<a href="#facets">面</a>可读写属性。如果有<a href="datafile.htm#phase-decl">phasefile</a>，此属性决定弦模型中两个面之间的边的张力。示例：<pre>   list facet where phase == 1
 </pre>
-
 <hr>
 <!--============================== Facet named quantities ============================-->
 
 <a   id="named-quantity,facet"></a>
-<a   id="method-instance,facet"></a>
-<a   id="on_quantity,facet"></a>
 <a   id="on_method_instance,facet"></a><h2>面命名量</h2>
 参见<a href="#named-quantity" class="keyword">命名量</a>
 通用元素属性。
@@ -1289,6 +1174,8 @@ unset facet[5] noncontent
 <hr>
 <!--============================== Facet extra attributes ============================-->
 
+<a   id="on_quantity,facet"></a>
+<a   id="method-instance,facet"></a>
 <a   id="extra-attributes,-facet"></a><h2>面额外属性</h2>
 参见<a href="#extra-attributes" class="keyword">额外属性</a>
 通用元素。
@@ -1320,14 +1207,10 @@ f_next_bfacet是体的面列表中下一个面的id。
 <!--============================== Facet f_next_vfacet ============================-->
 
 <a   id="f_next_vfacet"></a><h2>面f_next_vfacet</h2>
-<a href="#facets">面</a>只读整数属性。
-          这是一个用于遍历围绕顶点的面的内部属性。
-对于<a href="#vertices">顶点</a>的每个面，
-f_next_vfacet是顶点的面列表中下一个面的id。
-这对于想要手动遍历顶点面的用户编写脚本很有用。
-示例：
-<pre>vertex[1].facet.f_next_vfacet[1].id
-</pre><!--============================== Body attributes ============================-->
+<a href="#vertices">顶点</a>整数属性。
+用于遍历与顶点相邻的面时所用链表的内部属性。
+由于使用内部元素 id 类型，用户无法访问。
+<!--============================== Body attributes ============================-->
 
 <hr>
 <hr>
@@ -1362,39 +1245,17 @@ list body bb where sum(bb.facets,area) &gt; 10
 <!--============================== Body density ============================-->
 
 <a   id="density,-body"></a><h2>体密度</h2>
-<a href="#bodies">体</a>可读写实数属性。
-每单位体积的能量密度。默认为1。
-可以在<a href="datafile.htm#bodies-section">体部分</a>的
-<a href="datafile.htm">数据文件</a>中设置密度。
-可以使用<a href="commands.htm#set">set</a>命令修改。
-密度是体的自适应能量。对
-<a href="commands.htm#hessian">Hessian</a>迭代没有影响。
-但是，对于<a href="constrnt.htm#vol-noncontent">非内容</a>
-体积约束，密度用作
-体积约束的乘数（必须非负）。
-示例：
-<pre>set body density 2
-set body density 0 where id == 1
+<a href="#bodies">体</a>可读写属性。
+用于重力势能的密度。可以在数据文件的
+<a href="datafile.htm#bodies-section">体部分</a>中设置，
+也可以用 <a href="commands.htm#set">set</a> 命令设置，或通过赋值设置。
+命令示例：
+<pre>  print body[2].density
+  set body density 3
+  body[2].density := 5
 </pre>
-
 <hr>
 <!--============================== Body volume ============================-->
-
-<a   id="volume,-body"></a><h2>体体积</h2>
-<a href="#bodies">体</a>只读实数属性。
-          体的当前体积。
-在<a href="model.htm#torus-model">环面模型</a>中，
-此值通过<a href="torus.htm#method">环面方法</a>计算。
-          请注意，在环面模型中，如果体在基本域中有任何
-三角形，则基于解纠缠三角形计算体积，
-          因此体积可能与您从纠缠网格看到的明显不同。
-示例：
-<pre>list body where target &gt; volume
-list body bb where bb.target &gt; bb.volume
-histogram(body,volume)
-</pre>
-<hr>
-<!--============================== Body target ============================-->
 
 <a   id="target,-body"></a><h2>体target</h2>
 <a href="#bodies">体</a>可读写实数属性。
@@ -1417,89 +1278,57 @@ set body target 0 where target == 0
 <hr>
 <!--============================== Body volfixed ============================-->
 
-<a   id="volfixed"></a><h2>体volfixed</h2>
-<a href="#bodies">体</a>可读写布尔属性。
-          <a href="commands.htm#fix" class="keyword">固定的</a>
-体不会在<a href="commands.htm#equiangulate">平衡</a>
-或<a href="commands.htm#move">移动</a>操作期间的迭代中
-调整其体积。
-          这可能有用，
-例如，当您想根据对称性约束一个体，但不
-调整其他体时。
+<a   id="volume,-body"></a><h2>体体积</h2>
+<a href="#bodies">体</a>只读实数属性。
+          体的当前体积。
+在<a href="model.htm#torus-model">环面模型</a>中，
+此值通过<a href="torus.htm#method">环面方法</a>计算。
+          请注意，在环面模型中，如果体在基本域中有任何
+三角形，则基于解纠缠三角形计算体积，
+          因此体积可能与您从纠缠网格看到的明显不同。
 示例：
-<pre>set body volfixed where id == 1
-set body volfixed where target == 0
-unset body volfixed where id == 2
+<pre>list body where target &gt; volume
+list body bb where bb.target &gt; bb.volume
+histogram(body,volume)
 </pre>
+<hr>
+<!--============================== Body target ============================-->
 
+<a   id="volfixed"></a><h2>体volfixed</h2>
+<a href="#bodies">体</a>布尔只读属性。如果体的体积固定，值为1，否则为0。
 <hr>
 <!--============================== Body volconst ============================-->
 
 <a   id="volconst"></a><h2>体volconst</h2>
-<a href="#bodies">体</a>可读写实数属性。
-          <a href="constrnt.htm#volume-constraints">体积约束</a>
-的体积常数。添加到计算的
-几何体积以获得用于约束的总体积。
-          用于在细化时跟踪约束中丢失的少量体积。
-在<a href="model.htm#torus-model">环面模型</a>中，
-用于跟踪
-<a href="torus.htm#method">环面方法</a>贡献。
-          请注意，volconst使用内部符号约定，
-与target相反。
-示例：
-<pre>set body volconst 0 where id == 1
-print body[1].volconst
-print body[1].target - body[1].volume - body[1].volconst
-</pre>
+<a href="#bodies">体</a>可读写属性。添加到计算体积的常数。用于校正体边界中遗漏的部分。还在<a href="model.htm#torus-model">环面模型</a>中内部用作校正，该模型将使用目标体积在内部计算volconst。在环面模型中，每个体的目标体积应设置在相对于实际体积的1/12环面体积以内，以便可以计算正确的volconst。当通过改变周期公式改变基本环面域的体积时，每个volconst将按比例调整。volconst可以在数据文件的<a href="datafile.htm#bodies-section">体部分</a>中设置，或通过<a href="commands.htm#set">set</a>命令或赋值交互式设置。示例：<pre>  print body[1].volconst
+  set body[2] volconst 1.2
+  body[2].volconst := 1.2
+</pre>最好避免在环面模型之外使用volconst。相反，使用<a href="datafile.htm#constraint-decl">边内容积分</a>，以便在移动表面边界或执行<a href="commands.htm#rebody">rebody</a>时进行适当的调整。
 <hr>
 <!--============================== Body actual_volume ============================-->
 
 <a   id="actual_volume"></a><h2>体actual_volume</h2>
-<a href="#bodies">体</a>只读实数属性。
-          纯几何体积，不考虑volconst。
-此属性是只读的。
-示例：
-<pre>print body[1].actual_volume
-print body[1].actual_volume + body[1].volconst
-</pre>
-
+<a href="#bodies">体</a>数据文件属性。actual_volume是一个数字，可以在体的数据文件定义中指定，用于环面模型体积volconst计算给出错误答案的罕见情况；volconst将被调整以给出体的此体积。
 <hr>
 <!--============================== Body pressure ============================-->
 
 <a   id="pressure,-body"></a><h2>体pressure</h2>
-<a href="#bodies">体</a>只读实数属性。
-          体的当前压力。压力是体积约束的
-拉格朗日乘子。
-在<a href="commands.htm#eigenprobe">eigenprobe</a>和
-<a href="commands.htm#linear">linear</a>命令的输出中报告。
-可以使用<a href="commands.htm#set">set</a>命令显式设置压力。
-参见<a href="syntax.htm#expressions">表达式</a>中的
-"pressure"。
-示例：
-<pre>set body pressure 0
-print body[1].pressure
-print pressure_of_body 1
+<a href="#bodies">体</a>可读写实数属性。如果体具有规定的体积，则这是只读属性，是体积约束的拉格朗日乘子。如果给体规定了压力，则存在一个等于压力乘以体积的能量项。体不能同时具有规定的体积和规定的压力。规定的体积或压力可以在数据文件的<a href="datafile.htm#bodies-section">体部分</a>中设置。如果规定了压力，则该值可以使用<a href="single.htm#b">b</a>命令、<a href="commands.htm#set">set</a>命令或赋值交互式更改。示例：<pre>  print body[2].pressure
+  body[2].pressure := 1.3
+  set body[2] pressure 1.3
 </pre>
 <hr>
 <!--============================== Body phase ============================-->
 
 <a   id="phase,-body"></a><h2>体phase</h2>
-<a href="#bodies">体</a>可读写整数属性。
-当有<a href="datafile.htm#phase-decl">phasefile</a>时，
-此属性确定体的相。
-此属性还有一个<a href="model.htm#string-model">弦模型</a>的类比：
-<a href="#phase,-edge">phase</a>边属性。
-另见<a href="model.htm#string-model">弦模型</a>。
-示例：
-<pre>list body where phase == 1
+<a href="#bodies">体</a>可读写属性。如果有<a href="datafile.htm#phase-decl">phasefile</a>，此属性决定皂膜模型中两个体之间的边的面张力。示例：<pre>   list body where phase == 1
 </pre>
-
 <hr>
 <!--============================== Body centerofmass ============================-->
 
 <a   id="centerofmass"></a><h2>体centerofmass</h2>
 <a href="#bodies">体</a>可读写布尔属性。
-布尔体属性。适用于<a href="model.htm#torus-model">环面模型</a>
+适用于<a href="model.htm#torus-model">环面模型</a>
 中图形显示的"连接"体模式。当为此设置一个体时，
 体显示的质心被记住，下次绘制体时，
 其环绕使得其新质心接近其先前质心。
@@ -1559,7 +1388,7 @@ print pressure_of_body 1
 <a   id="nextedge"></a><h2>面边nextedge</h2>
 <a href="#facetedges">面边</a>内部属性。
 面边循环中下一个面边的定向id编号。在
-弦模型中，对于面的最后一条边可能为0。用户不可用，
+弦模型中，面的最后一条边的值可能为0。用户不可用，
 除非在"list facetedges ... "命令的输出中。
 <hr>
 
@@ -1568,7 +1397,7 @@ print pressure_of_body 1
 <a   id="prevedge"></a><h2>面边prevedge</h2>
 <a href="#facetedges">面边</a>内部属性。
 面边循环中上一个面边的定向id编号。在
-弦模型中，对于面的第一条边可能为0。用户不可用，
+弦模型中，面的第一条边的值可能为0。用户不可用，
 除非在"list facetedges ... "命令的输出中。
 <hr>
 

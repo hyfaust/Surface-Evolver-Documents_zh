@@ -1428,7 +1428,7 @@ $$E = \frac{h^2A}{3} = \frac34 \frac{F^2}{A}.$$
 例如，悬链面和球冠底面周围的面环可能是相同的。
 因此曲率仅在内部顶点处计算，当进行表面积分时，
 边界上的面积被分配给最近的内部顶点。
-但是，在方法声明中包含 IGNORE_FIXED 或 IGNORE_CONSTRAINTS 将分别在固定点或忽略约束的情况下强制计算能量。<br> 
+但是，在方法声明中包含 IGNORE_FIXED 或 IGNORE_CONSTRAINTS 将分别强制在固定点处计算能量或忽略约束。<br> 
 
 如果定义了参数或顶点属性 <code>h_zero</code>，
 则每个顶点的值与以下方法 <a href="#eff_area_sq_mean_curvature">eff_area_sq_mean_curvature</a> 相同。
@@ -2673,6 +2673,7 @@ N_1\cdot N_2 \int_{F_2}\int_{F_1}\frac{1}{|z_1-z_2|^{p-2}}\, d^2z_1\, d^2z_2 \\
 \frac{A_1\cdot A_2}{|\bar z_1-\bar z_2|^{p-2}}
 \end{aligned}
 $$
+其中 A_1 和 A_2 是面的未归一化面积向量。幂 p 由变量 carter_power 设置（默认 6）。
 <br>元素：面。
 <br>参数：无。
 <br>模型：线性。
