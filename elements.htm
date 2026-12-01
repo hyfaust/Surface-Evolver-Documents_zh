@@ -31,43 +31,43 @@
 <ul>
 <li>            <a href="#id">id</a>
 <li>            <a href="#original">original</a>
-<li>            <a href="#coordinates">coordinates, x,y,z, __x[]</a>
-<li>            <a href="#vertex-edges">vertex edges</a>
-<li>            <a href="#vertex-facets">vertex facets</a>
-<li>            <a href="#valence,-vertex">valence</a>
-<li>            <a href="#bare,-vertex">bare</a>
-<li>            <a href="#fixed,-vertex">fixed</a>
-<li>            <a href="#constraints,-vertex">constraints</a>
+<li>            <a href="#vertices">coordinates, x,y,z, __x[]</a>
+<li>            <a href="#vertices">vertex edges</a>
+<li>            <a href="#vertices">vertex facets</a>
+<li>            <a href="#vertices">valence</a>
+<li>            <a href="#vertices">bare</a>
+<li>            <a href="#vertices">fixed</a>
+<li>            <a href="#vertices">constraints</a>
 <li>            <a href="#on_constraint">on_constraint</a>
-<li>            <a href="#hit_constraint">hit_constraint</a>
-<li>            <a href="#value_of_constraint">value_of_constraint</a>
-<li>            <a href="#v_constraint_list">v_constraint_list</a>
-<li>            <a href="#constraint-normal">constraint normal</a>
-<li>            <a href="#boundary,-vertex">boundary</a>
-<li>            <a href="#parameter-values">parameter values, p1,p2, p[]</a>
+<li>            <a href="#vertices">hit_constraint</a>
+<li>            <a href="#vertices">value_of_constraint</a>
+<li>            <a href="#vertices">v_constraint_list</a>
+<li>            <a href="#constraints,-facet">constraint normal</a>
+<li>            <a href="#vertices">boundary</a>
+<li>            <a href="#vertices">parameter values, p1,p2, p[]</a>
 <li>            <a href="#on_boundary">on_boundary</a>
-<li>            <a href="#v_boundary">v_boundary</a>
+<li>            <a href="#vertices">v_boundary</a>
 </ul></td><td><ul>
 <li>            <a href="#extra-attributes">extra attributes</a>
 <li>            <a href="#quantity-attribute">named quantities</a>
 <li>            <a href="#on_quantity">on_quantity</a>
 <li>            <a href="#on_method_instance">on_method_instance</a>
-<li>            <a href="#v_method_list">v_method_list</a>
-<li>            <a href="#vertex_normal">vertex_normal</a>
-<li>            <a href="#dihedral,-vertex">dihedral</a>
-<li>            <a href="#mean_curvature,-vertex">mean_curvature</a>
-<li>            <a href="#sqcurve,-vertex">square mean curvature</a>
-<li>            <a href="#mid_edge">mid_edge</a>
-<li>            <a href="#mid_facet">mid_facet</a>
-<li>            <a href="#axial_point">axial_point</a>
-<li>            <a href="#triple_point">triple_point</a>
-<li>            <a href="#tetra_point">tetra_point</a>
-<li>            <a href="#v_force">v_force</a>
-<li>            <a href="#v_velocity">v_velocity</a>
-<li>            <a href="#raw_velocity">raw_velocity</a>
-<li>            <a href="#v_oldx">v_oldx</a>
+<li>            <a href="#vertices">v_method_list</a>
+<li>            <a href="#vertices">vertex_normal</a>
+<li>            <a href="#vertices">dihedral</a>
+<li>            <a href="#vertices">mean_curvature</a>
+<li>            <a href="#vertices">square mean curvature</a>
+<li>            <a href="#vertices">mid_edge</a>
+<li>            <a href="#vertices">mid_facet</a>
+<li>            <a href="#vertices">axial_point</a>
+<li>            <a href="#vertices">triple_point</a>
+<li>            <a href="#vertices">tetra_point</a>
+<li>            <a href="#vertices">v_force</a>
+<li>            <a href="#vertices">v_velocity</a>
+<li>            <a href="#vertices">raw_velocity</a>
+<li>            <a href="#vertices">v_oldx</a>
 </ul>
-</td></tr></table><a href="#vertex-attributes">顶点属性的完整描述</a>。
+</td></tr></table><a href="#vertices">顶点属性的完整描述</a>。
 <hr>
 
 <a   id="edges"></a><h2>边</h2>
@@ -109,7 +109,7 @@
 <li>            <a href="#e_boundary">e_boundary</a>
 </ul></td><td><ul>
 <li>            <a href="#color,-edge">color</a>
-<li>            <a href="#edge-vector">edge_vector, x,y,z</a>
+<li>            <a href="#edge_vector">edge_vector, x,y,z</a>
 <li>            <a href="#no_refine,-edge">no_refine</a>
 <li>            <a href="#no_transform,-edge">no_transform</a>
 <li>            <a href="#wrap">wrap</a>
@@ -233,7 +233,7 @@
 <li>            <a href="#target-volume">target</a>
 <li>            <a href="#volfixed">volfixed</a>
 </ul></td><td><ul>
-<li>            <a href="#body-volconst">volconst</a>
+<li>            <a href="#volconst">volconst</a>
 <li>            <a href="#actual_volume">actual_volume</a>
 <li>            <a href="#pressure,-body">pressure</a>
 <li>            <a href="#phase,-body">phase</a>
@@ -309,7 +309,7 @@ foreach facet ff do { printf "%d  %d %d %d\n",ff.id,ff.edge[1].oid,
 意味着通过细化从它们生成的顶点是<code>fixed</code>，尽管声明面或边为fixed不会自动使其顶点为<code>fixed</code>。
 <p>
 对于体，<code>fixed</code> 意味着其体积被约束为其
-<a href="#target">target</a>值。同样，作为<a href="quants.htm#named-quantities">命名量</a>属性的<code>fixed</code>意味着该量值被约束。
+<a href="#target-volume">target</a>值。同样，作为<a href="quants.htm#named-quantities">命名量</a>属性的<code>fixed</code>意味着该量值被约束。
 <p>
 固定性可以通过<a href="commands.htm#fix" class="keyword">
 fix</a>和<a href="commands.htm#unfix" class="keyword">unfix</a>命令更改。
@@ -716,7 +716,7 @@ refine edge where not no_refine
 <hr>
 <!--============================== Edge wrap ============================-->
 
-<a   id="wrap_list,-edge"></a><h2>边wrap_list</h2>
+<a   id="wrap_list"></a><h2>边wrap_list</h2>
 <a href="#edges">边</a>可读写整数数组属性。
 当使用<a href="model.htm#symmetry-groups">对称群</a>时，
 此数组保存环绕列表：
@@ -732,7 +732,7 @@ set edge wrap_list 5 where on_constraint 1
 <hr>
 <!--============================== Edge show ============================-->
 
-<a   id="wrap,-edge"></a><h2>边wrap</h2>
+<a   id="wrap"></a><h2>边wrap</h2>
 <a href="#edges">边</a>可读写属性。
 当使用<a href="model.htm#symmetry-groups">对称群</a>时，
 边穿过基本域边界时，
@@ -808,7 +808,7 @@ list edge where frontbody == 1
 <hr>
 <!--============================== Edge dihedral ============================-->
 
-<a   id="dihedral"></a><h2>边dihedral</h2>
+<a   id="dihedral,-edge"></a><h2>边dihedral</h2>
 <a href="#edges">边</a>只读实数属性。
 边两个面法线之间的角度（弧度）。
 对于裸边或只有一个面的边，角度为0。
@@ -826,24 +826,8 @@ list edge where dihedral > .1
 <hr>
 <!--============================== Edge named quantities ============================-->
 
-<a   id="on_method_instance,edge"></a><h2>边命名量</h2>
-参见<a href="#named-quantity" class="keyword">命名量</a>
-通用元素属性。
-<h2>边命名方法实例</h2>
-参见<a href="#method-instance" class="keyword">命名方法实例</a>
-通用元素属性。
-<h2>边on_quantity</h2>
-参见<a href="#on_quantity" class="keyword">on_quantity</a>
-通用元素属性。
-<h2>边on_method_instance</h2>
-参见<a href="#on_method_instance" class="keyword">on_method_instance</a>
-通用元素属性。
-<hr>
-<!--============================== Edge e_method_list ============================-->
-
-<a   id="on_quantity,edge"></a>
-<a   id="method-instance,edge"></a>
-<a   id="named-quantity,edge"></a>
+<a   id="edge-on_quantity"></a>
+<a   id="edge-named-quantity"></a>
 <a   id="e_method_list"></a><h2>边e_method_list</h2>
 <a href="#edges">边</a>只读整数数组属性。
 边拥有的内部方法实例列表。
@@ -854,7 +838,7 @@ e_method_list[1]是列表中方法实例的数量，后跟
 <hr>
 <!--============================== Edge extra attributes ============================-->
 
-<a   id="extra-attributes,-edge"></a><h2>边额外属性</h2>
+<a   id="edge-extra-attributes"></a><h2>边额外属性</h2>
 参见<a href="#extra-attributes" class="keyword">额外属性</a>
 通用元素。<!--============================== Facet attributes ============================-->
 
@@ -912,14 +896,6 @@ e_method_list[1]是列表中方法实例的数量，后跟
 方法是在定义面的行中添加<code>fixed</code>。
 可以从命令提示符使用<a href="commands.htm#fix" class="keyword">fix</a>和
 <a href="commands.htm#unfix" class="keyword">unfix</a>命令固定或取消固定面。
-<a   id="facets,-face"></a>
-示例：
-<pre>fix facet where on_boundary 2
-list facets where fixed
-</pre>
-<hr>
-<!--============================== Facet vertices ============================-->
-
 <a   id="facet-vertices"></a><h2>面顶点</h2>
 <a href="#facets">面</a>只读属性。
 <a href="commands.htm#generators">生成</a>
@@ -1010,7 +986,6 @@ list facet where valence == 2
 方法是在定义面的行中列出约束编号，前面加上关键字<code>constraint</code>。
 将面放在约束上不会将其现有边和顶点放在约束上。
 在命令中，面的状态可以使用
-"<a href="#on_constraint,-facet">on_constraint</a>"
 属性读取。状态可以使用
 <a href="commands.htm#set">set</a>或<a href="commands.htm#unset">unset</a>
 命令更改。
@@ -1022,13 +997,6 @@ unset facet constraint 3
 </pre>
 <hr>
 <!--============================== Facet on_constraint ============================-->
-
-<a   id="on_constraint,-facet"></a><h2>面on_constraint</h2>
-参见<a href="#on_constraint" class="keyword">on_constraint</a>
-通用元素属性。
-
-<hr>
-<!--============================== Facet f_constraint_list ============================-->
 
 <a   id="f_constraint_list"></a><h2>面f_constraint_list</h2>
 此只读属性提供面所受约束的列表。f_constraint_list[1]是
@@ -1046,7 +1014,6 @@ unset facet constraint 3
 这避免了插值参数值会产生的环绕问题。但是，如果
 interp_bdry_param开关打开，则使用插值。
 面是否在边界上的状态可以使用
-<a href="syntax.htm#boolean-ops">布尔</a>属性<a href="#on_boundary,-facet">on_boundary</a>
 查询。面可以从边界<a href="commands.htm#unset">取消设置</a>，
 也可以设置到边界上（但需要小心正确操作）。
 示例：
@@ -1057,12 +1024,6 @@ unset facet boundary 2
 
 <hr>
 <!--============================== Facet on_boundary ============================-->
-
-<a   id="on_boundary,-facet"></a><h2>面on_boundary</h2>
-参见<a href="#on_boundary" class="keyword">on_boundary</a>通用元素。
-
-<hr>
-<!--============================== Facet f_boundary ============================-->
 
 <a   id="f_boundary"></a> <h2>面f_boundary</h2>
 <a href="#facets">面</a>只读整数属性。
@@ -1159,23 +1120,7 @@ unset facet no_display where id &lt; 10
 <!--============================== Facet named quantities ============================-->
 
 <a   id="named-quantity,facet"></a>
-<a   id="on_method_instance,facet"></a><h2>面命名量</h2>
-参见<a href="#named-quantity" class="keyword">命名量</a>
-通用元素属性。
-<h2>面命名方法实例</h2>
-参见<a href="#method-instance" class="keyword">命名方法实例</a>
-通用元素属性。
-<h2>面on_quantity</h2>
-参见<a href="#on_quantity" class="keyword">on_quantity</a>
-通用元素属性。
-<h2>面on_method_instance</h2>
-参见<a href="#on_method_instance" class="keyword">on_method_instance</a>
-通用元素属性。
-<hr>
-<!--============================== Facet extra attributes ============================-->
-
-<a   id="on_quantity,facet"></a>
-<a   id="method-instance,facet"></a>
+<a   id="on_quantity-facet"></a>
 <a   id="extra-attributes,-facet"></a><h2>面额外属性</h2>
 参见<a href="#extra-attributes" class="keyword">额外属性</a>
 通用元素。
@@ -1257,7 +1202,7 @@ list body bb where sum(bb.facets,area) &gt; 10
 <hr>
 <!--============================== Body volume ============================-->
 
-<a   id="target,-body"></a><h2>体target</h2>
+<a   id="target-volume"></a><h2>体target</h2>
 <a href="#bodies">体</a>可读写实数属性。
           <a href="constrnt.htm#volume-constraints">体积约束</a>
 的目标体积。可以使用
@@ -1278,7 +1223,7 @@ set body target 0 where target == 0
 <hr>
 <!--============================== Body volfixed ============================-->
 
-<a   id="volume,-body"></a><h2>体体积</h2>
+<a   id="body-volume"></a><h2>体体积</h2>
 <a href="#bodies">体</a>只读实数属性。
           体的当前体积。
 在<a href="model.htm#torus-model">环面模型</a>中，

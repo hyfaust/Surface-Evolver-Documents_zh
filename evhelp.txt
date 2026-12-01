@@ -2395,31 +2395,6 @@ x2: 3*func2 + sin(p1)
  histogram(edge where on_constraint 1, length)
  print edge[3].length
 
-<------------------------------ edge_max_length ------------------------------->
-
-Edge读写属性。用于在autopop模式下触发edge pop操作。如果启用了autopop，并且满足edge条件的edge的edge_max_length属性为正值，则当edge的长度超过该值时，该edge将被pop。此值默认为0（禁用），但可由用户设置。在表面演化过程中，edge_max_length会随位移自动缩放（除非同时设置了edge_min_length）。此缩放可防止非均匀细化。示例：
-
-  set edge edge_max_length 0.5 where valence == 2
-  set edge edge_max_length 0.1 where id == 10
-
-<------------------------------ edge_min_length ------------------------------->
-
-Edge读写属性。用于在autochop模式下触发edge chop操作。如果启用了autochop，并且满足edge条件的edge的edge_min_length属性为正值，则当edge的长度小于该值时，该edge将被chop（细分）。此值默认为0（禁用），但可由用户设置。示例：
-
-  set edge edge_min_length 0.1 where on_constraint 1
-
-<------------------------------ edge_must_BE ------------------------------->
-
-Edge 读写布尔属性。设置时，强制edge在Hessian计算中被忽略。用于稳定不稳定的模式。
-
-<------------------------------ edge_must_be ------------------------------->
-
-见edge_must_BE。
-
-<------------------------------ edge_must_not_be ------------------------------->
-
-Edge 读写布尔属性。设置时，强制edge在Hessian计算中不被用于稳定不稳定的模式。与edge_must_BE相反。
-
 <---------------------------- edge noncontent ----------------------------->
 
 边的读写属性。设置后，表示此面不应用于 soapfilm 模型中的体积计算或弦模型中的面面积计算。例如，当您想让边作为 body 边界的一部分用于显示目的，但想使用约束积分以获得更高的体积计算精度时很有用。示例：
