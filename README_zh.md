@@ -4,7 +4,7 @@
 
 ---
 
-> 本仓库为 [The Surface Evolver](https://kenbrakke.com/evolver/evolver.html) 的中文翻译文档集——一款由 Kenneth A. Brakke 开发的交互式程序，用于研究由表面张力和其他能量塑造的曲面。由MiMo-V2.5-Pro协助进行翻译、优化。
+> 本仓库为 [The Surface Evolver](https://kenbrakke.com/evolver/evolver.html) 的中文翻译文档集——一款由 Kenneth A. Brakke 开发的交互式程序，用于研究由表面张力和其他能量塑造的曲面。由MiMo-V2.5-Pro和ERNIE-5.5-Flash-Preview协助进行翻译、优化。
 
 ## 说明
 

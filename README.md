@@ -4,7 +4,7 @@
 
 ---
 
-> A Chinese-translated documentation collection for [The Surface Evolver](https://kenbrakke.com/evolver/evolver.html) — an interactive program for studying surfaces shaped by surface tension and other energies, developed by Kenneth A. Brakke. Translated using MiMo-V2.5-Pro.
+> A Chinese-translated documentation collection for [The Surface Evolver](https://kenbrakke.com/evolver/evolver.html) — an interactive program for studying surfaces shaped by surface tension and other energies, developed by Kenneth A. Brakke. Translated using MiMo-V2.5-Pro and ERNIE-5.5-Flash-Preview.
 
 ## Notes
 
