@@ -1,215 +1,282 @@
-<!DOCTYPE html>
-<link rel="stylesheet" href="evdoc-style.css">
+<!DOCTYPE HTML>
+<HEAD><TITLE>Surface Evolver Documentation: named quantities </title>
+<link rel="stylesheet" type="text/css" href="evdoc-style.css" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" >
+</head>
 
-<H1> 命名量和方法 </H1>
-这是计算全局量（如面积、体积和表面积分）的系统化方案，
-替代了 Evolver 中原始的临时方案。简而言之，
-<a href="#named-methods">方法</a>是内置函数，
-而<a href="#named-quantities">命名量</a>是
-<a href="#method-instances">方法实例</a>的组合。
-参见 <a href="ringblob.htm">ringblob 数据文件</a>获取示例。
-原始的临时计算在存在的地方仍然是默认的，但所有新的量都以命名量方案添加。
-某些新功能仅适用于命名量。要将所有内容转换为命名量，
-请使用 <a href="general.htm#options">-q</a> 选项启动 Evolver，
-或使用 <a href="commands.htm#convert_to_quantities">
-convert_to_quantities</a> 命令。
-这尚未设为默认值，因为命名量可能比原始方法慢。
+<BODY>
+<!--NewPage-->
+
+<h1 class="center">
+<a href="http://www.susqu.edu/brakke/evolver/evolver.htm" class="comic">
+Surface Evolver</a> Documentation</h1>
+
+<a href="evolver.htm#doc-top">Back to top of Surface Evolver documentation.</a>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="index.htm">Index.</a>
+
+<a   id="quantity-top"></a>
+<a   id="quantity"></a>
+<H2> Named quantities and methods </H2>
+This is the systematic scheme of calculating global quantities 
+such as area, volume, and surface integrals that replaces the 
+original ad hoc scheme in the Evolver.  Briefly,
+<a href="#named-methods">methods</a> are built-in
+functions, and 
+<a href="#named-quantities">named quantities</a>
+are combinations of 
+<a href="#method-instances">instances of methods</a>.
+See the <a href="ringblob.htm">ringblob datafile</a>
+for an example.
+The original ad hoc calculations are still the default
+where they exist, but all new quantities are being added
+in the named quantity scheme.  Some new features will work
+only with named quantities.  To convert everything to named
+quantities, start Evolver with the <a href="general.htm#options">-q</a>
+option or use the <a href="commands.htm#convert_to_quantities">
+convert_to_quantities</a> command.
+This has not been made the default since named quantities can be
+slower than the originals.
 <p>
-示例数据文件 <code>qcube.fe</code>、<code>qmound.fe</code> 和 
+The sample datafiles <code>qcube.fe</code>, <code>qmound.fe</code>, and 
 <code>ringblob.fe</code>
-包含一些命名量和实例的示例。前两个是 <code>cube.fe</code> 和 <code>mound.fe</code> 的量版本。
-这些说明了最通用和有用的方法，即
-facet_vector_integral、facet_scalar_integral 和 edge_vector_integral，
-而不是更快但更专业的方法，如 facet_area。
-我的建议是，用户将旧的隐式方法用于面积、体积和重力能量，
-仅在特殊情况下使用命名量。
+contains some examples of named quantities and instances.  The first two
+are quantity versions of <code>cube.fe</code> and <code>mound.fe</code>.  These 
+illustrate the most general and useful methods, namely
+facet_vector_integral, facet_scalar_integral, and edge_vector_integral,
+rather than the faster but more specialized methods such as facet_area.
+My advice is that the user stick to the old implicit methods for 
+area, volume, and gravitational energy, and use named quantities only
+for specialized circumstances.
+
+<hr>
+<h3>Chapter contents:</h3>
 <ul>
-<li> <a href="#named-methods">命名方法</a>
-<li> <a href="#method-instances">方法实例</a>
-<li> <a href="#named-quantities">命名量</a>
-<li> <a href="#methods">已实现的方法</a>
+<li> <a href="#named-methods">Named methods</a>
+<li> <a href="#method-instances">Method instances</a>
+<li> <a href="#named-quantities">Named quantities</a>
+<li> <a href="#methods">Implemented methods</a>
 </ul>
 
 <hr>
 <a   id="method"></a><a   id="named-methods"></a>
-<H2>命名方法</H2>
-"方法"是一种从特定类型的元素（顶点、边、面、体）计算标量值的方式。
-每种方法在内部实现为一组函数，用于根据顶点位置计算值及其梯度。
-最常见的方法也有海森矩阵函数。
-方法通过其名称引用。
-<p> 参见 <a href="#methods">
-已实现的方法</a>获取可用方法列表。
-添加新方法涉及编写 C 程序来计算值和梯度（可能还有海森矩阵）
-作为顶点坐标的函数，将函数声明添加到 <code>quantity.h</code>，
-并将结构添加到 <code>quantity.c</code> 中的方法声明数组。
-从数据文件调用它的所有其他语法已经就位。
+<H2>Named methods</H2>
+A "method" is a way of calculating a scalar
+value from some particular type of element (vertex, edge, facet, body).
+Each method is implemented internally as a set of functions for
+calculating the value and its gradient as a function of vertex
+positions.  The most common methods also have Hessian functions.
+Methods are referred to by their names.  
+<p> See <a href="#methods">
+Implemented methods</a> for a list of available methods.
+Adding a new method involves writing C routines to calculate the value
+and the gradient (and maybe the Hessian)
+as functions of vertex coordinates, adding the function declarations
+to <code>quantity.h</code>, and adding a
+structure to the method declaration array in <code>quantity.c</code>. All the
+other syntax for invoking it from the datafile is already in place.
 
 <hr>
-<h2><a   id="method-instances">方法实例</a></h2>
-"方法实例"是将特定方法应用于特定几何元素集的总和。
-某些方法（如 facet_area）是完全自包含的。其他方法（如 facet_vector_integral）
-需要用户指定一些进一步的信息。对于这些方法，每个实例都有此进一步信息的规范。
-方法实例在数据文件中定义，可以是
-<a href="datafile.htm#named-quantity-decl">命名量定义</a>的未命名部分，
-也可以是包含在命名量中的单独 <a href="datafile.htm#method-instance-decl">
-命名方法实例</a>。
-单独的命名版本在您想要检查整个表面或单个元素的实例值时非常有用。
+<h2><a   id="method-instances">Method instances</a></h2>
+A "method instance" is the sum of a particular method applied
+to a particular set of geometric elements.
+Some methods (like facet_area)
+are completely self-contained. Others (like facet_vector_integral)
+require the user to specify some further information.  For these,
+each instance has a specification of this further information.
+Method instances are defined in the datafile, and may either be
+unnamed parts of <a href="datafile.htm#named-quantity-decl">named quantity
+definitions</a> or separate <a href="datafile.htm#method-instance-decl">
+named method instances</a> for inclusion in named quantities.   
+The separate named version is useful if you want to inspect 
+instance values for the whole surface or individual elements.
 
-实例总值可以使用 <a href="single.htm#A">A</a> 命令打印，
-或作为 "instancename.value" 在命令中引用。实例名称本身可以用作元素属性。
-例如，假设有一个名为 <code>moment</code> 的实例，它应用于面。
-那么典型的命令将是
+An instance total value can be printed with the <a href="single.htm#A">A</a>
+ commands, or may be 
+referred to as "instancename.value" in commands.  The instance name
+itself may be used as an element attribute.  For example, supposing there
+is an instance named <code>moment</code>, which applies to facets.  
+Then typical commands would be
 <pre>  print moment.value
    print facet[3].moment
    list facet where moment &gt; 0.1
 </pre>
 
-<b>模数。</b>
-<a   id="instance-modulus"></a>每个方法
-实例都有一个"模数"，它乘以基本方法值以给出实例值。模数为 0
-会在计算量时导致整个实例计算被省略。模数可以在
-<a href="datafile.htm#method-instance-decl">数据文件</a>中设置，
-或使用 <a href="single.htm#A">A</a> 命令或通过赋值设置。示例命令：
+<b>Modulus.</b>
+<a   id="instance-modulus"></a>Every method
+instance has a "modulus", which is multiplied times the basic
+method value to give the instance value.  A modulus of 0
+causes the entire instance calculation to be omitted whenever quantities
+are calculated.  The modulus may be set in the 
+<a href="datafile.htm#method-instance-decl">datafile</a> or with the 
+<a href="single.htm#A">A</a> command or by assignment.  Example commands:
 <pre>
    print moment.modulus
    moment.modulus := 1.3
 </pre>
 
-<a   id="element_modulus"></a>方法实例可以声明为对每个元素使用不同的模数，
-通过指定用于该目的的额外元素属性。额外属性必须已经声明。示例：
+<a   id="element_modulus"></a>A method instance may be declared to use
+a different modulus for each element by specifying an element extra
+attribute to use for that purpose.  The extra attribute has to have already
+been declared. Example:
 <pre>
    define facet attribute mymod real
    quantity myquant energy method facet_area global element_modulus mymod
 </pre>
-当然，由用户正确初始化额外属性的值。
+Of course, it is up to the user to properly initialize the values of the
+extra attribute.
 
 <p> <a   id="element-orientation"></a>
-<b>方向。</b> 某些方法（逻辑上依赖于元素方向的方法）可以应用相对方向。
-当在数据文件中应用于单个元素时，负方向通过在实例名称后添加 '-' 来表示。
-当在运行时使用 <code>set</code> 命令应用时，
-如果元素以负方向生成，则方向将为负，
-即 <code>set body[1].facet method_instance qqq</code>。
-当前实现此功能的方法有：
-edge_vector_integral、string_gravity、facet_vector_integral、
-facet_2form_integral、facet_volume、facet_torus_volume、
-simplex_vector_integral、simplex_k_vector_integral、
-edge_k_vector_integral、gravity_method 和 full_gravity_method。
+<b>Orientation.</b> Some methods, those that logically depend on the orientation
+of the element, can be applied with a relative orientation.
+When applied to individual elements in the datafile, a negative
+orientation is indicated by a '-' after the instance name.
+When applied at runtime with the <code>set</code> command, 
+the orientation will be negative if the element is generated
+with negative orientation, 
+i.e. <code>set body[1].facet method_instance qqq</code>.  
+The methods currently implementing this feature are:
+edge_vector_integral, string_gravity, facet_vector_integral,
+facet_2form_integral, facet_volume, facet_torus_volume,
+simplex_vector_integral, simplex_k_vector_integral,
+edge_k_vector_integral, gravity_method, and full_gravity_method.
 
 
 
 <hr>
 <a   id="conserved"></a><a   id="named-quantities"></a>
-<h2>命名量</h2>
+<h2>Named quantities</h2>
 
 
-"命名量"是各种
-<a href="#method-instances">方法实例</a>的总和，
-尽管通常只涉及一个实例。
-实例不需要应用于相同类型的元素；
-例如，定义体积量可能需要面积分和边积分。
+A "named quantity" is the sum total of various
+<a href="#method-instances">method instances</a>,
+although usually just one instance is involved.
+The instances need not apply to the same type of element;
+for example, both facet and edge integrals may be needed to
+define a volume quantity.
 <a   id="energy-quantity"></a><a   id="info_only-quantity"></a>
 <a   id="fixed-quantity"></a>  
 <a   id="conserved-quantity"></a>  
-每个命名量都是四种类型之一：
-<ul><li> "energy" 量，它们被添加到表面的总能量中；
-<li> "fixed" 量，它们被约束到固定目标值（通过每次迭代的牛顿步）；以及
-<li> "conserved" 量类似于 fixed，但值无关紧要。量梯度用于消除运动中的一个自由度。
-很少使用，但可用于消除旋转自由度，例如。
-由于它们通过差分进行梯度计算，因此不能与优化参数一起使用。
-<li> "info_only" 量，其值仅向用户报告。
+Each named quantity is one of four types: 
+<ul><li> "energy"  quantities which are added to the total energy of the surface; 
+<li> "fixed" quantities that are constrained to a
+fixed target value (by Newton steps at each iteration); and
+<li> "conserved" quantities  are like fixed,  but the value is irrelevant. The
+   quantity gradient is used to eliminate a degree of freedom in motion.  
+Rarely used, but useful to eliminate rotational degree of freedom, for example.
+  Will not work with optimizing parameters, since
+they do gradients by differences.
+<li> "info_only" quantities whose values are merely reported to the user.
 </ul>
-此类型在量的
+This type is initially set in a quantity's 
 <a href="datafile.htm#named-quantity-decl">
-数据文件声明</a>中初始设置。量可以使用 "<code>fix</code> <i>quantityname</i>" 和 
-"<code>unfix</code> <i>quantityname</i>" 命令在 fixed 和 info_only 之间切换。
+datafile declaration</a>.  A quantity can be toggled between fixed and
+info_only with the "<code>fix</code> <i>quantityname</i>" and 
+"<code>unfix</code> <i>quantityname</i>" commands.
 <p>
 <a   id="quantity-value"></a>
 <a   id="value"></a>
-量的值可以使用 
-<a href="single.htm#A">A</a> 或 <a href="single.htm#v">v</a> 命令显示，
-或作为表达式 "quantityname.value"。此外，使用
-量名称作为元素属性会评估为该元素上所有适用组件实例值的总和。例如，
-假设有一个名为 <code>vol</code> 的量，可以执行
+The value of a quantity may be displayed with the 
+<a href="single.htm#A">A</a> or <a href="single.htm#v">v</a> commands,
+or as an expression "quantityname.value".  Furthermore, using the
+   quantity name as an element attribute evaluates to the sum of all
+the applicable component instance values on that element.  For example,
+supposing there is a quantity named <code>vol</code>, one could do
 <pre> 
    print vol.value
    print facet[2].vol
    histogram(facet,vol)
 </pre>
 <p>
-<b>模数。</b>
+<b>Modulus.</b>
 <a   id="quantity-modulus"></a>
-每个量都有一个"模数"，它只是所有实例值总和的标量乘数。模数为 0 将关闭所有实例的计算。模数可以在
-<a href="datafile.htm#named-quantity-decl">数据文件声明</a>中设置，
-使用 <a href="single.htm#A">A</a> 命令，或通过赋值设置：
+Each quantity has a "modulus", which is just a scalar multiplier for
+the sum of all instance values. A modulus of 0 will turn off calculation
+of all the instances.  The modulus can be set in the 
+<a href="datafile.htm#named-quantity-decl">datafile declaration</a>, with the
+<a href="single.htm#A">A</a> command, or by assignment:
 <pre> quantityname.modulus := 1.2 </pre>
 <p>
-<b>目标值。</b>
+<b>Target value.</b>
 <a   id="quantity-target"></a>
-每个固定量都有一个目标值，Evolver 尝试将量值约束到该目标值。
-每次进行迭代时（<a href="single.htm#g">g</a> 命令或各种 
-<a href="commands.htm#hessian-command">海森</a> 命令），
-使用牛顿法将表面投影到约束值。目标值可以使用 <a href="single.htm#A">A</a> 或 
-<a href="single.htm#v">v</a> 命令显示，或作为 "quantityname.target"。
-可以使用 <a href="single.htm#A">A</a> 命令或通过赋值更改。示例：
+Each fixed quantity has a target value, to which the Evolver attempts to
+constraint the quantity value.  Each time an iteration is done
+( <a href="single.htm#g">g</a> command or the various 
+<a href="commands.htm#hessian-command">Hessian</a> commands), Newton's Method
+is used to project the surface to the constrained values.  The target
+value can be displayed with the <a href="single.htm#A">A</a> or 
+<a href="single.htm#v">v</a> commands, or as "quantityname.target".  
+It can be changed with the <a href="single.htm#A">A</a> command or 
+by assignment.  Example:
 <pre>
    print qname.target
    qname.target := 3.12
 </pre>
 <p>
-<b>体积常数。</b>
+<b>Volconst.</b>
 <a   id="quantity-volconst"></a>
-量可以添加一个常数值，类似于
-体属性 <a href="elements.htm#body-volconst">volconst</a>。
-此量属性也称为 <code>volconst</code>。它可用于添加已知积分值，
-例如从实际计算中省略的积分。它可以在量的
-数据文件 <a href="datafile.htm#named-quantity-decl">定义</a>中设置，
-或通过 <a href="commands.htm">赋值</a> 命令设置。
+A quantity can have a constant value added to it, similar to the
+body attribute <a href="elements.htm#body-volconst">volconst</a>.
+This quantity attribute is also called <code>volconst</code>.  It is
+useful for adding in known values of say integrals that are omitted
+from the actual calculation.  It can be set in the quantity's
+datafile <a href="datafile.htm#named-quantity-decl">definition</a>, or
+by an <a href="commands.htm">assignment</a> command.
 <p>
-<b>压力。</b>
+<b>Pressure.</b>
 <a   id="quantity-pressure"></a><a   id="quantity-Lagrange-multiplier"></a>
-每个固定量都有一个与之关联的拉格朗日乘数。
-约束的拉格朗日乘数是能量相对于约束目标值的变化率。
-对于体积约束，拉格朗日乘数就是压力。
-拉格朗日乘数在执行迭代步骤时计算。它们可以在 "<code>pressure</code>"
-列中使用 <a href="single.htm#v">v</a> 命令显示，或作为表达式 "quantityname.pressure"。
+Each fixed quantity has a Lagrange multiplier associated to it.
+The Lagrange multiplier of a constraint is the rate of energy change
+with respect to the constraint target value.  For a volume constraint,
+the Lagrange multiplier is just the pressure.  Lagrange multipliers are
+calculated whenever an iteration step is done.  They may be displayed
+with the <a href="single.htm#v">v</a> command in the "<code>pressure</code>"
+column, or as an expression "quantityname.pressure".
 <p>
 <a   id="quantity-tolerance"></a>
-<b>容差。</b> 固定量可以具有容差属性，用于判断收敛性。
-当所有量比值与容差的总和小于 1 时，表面被认为已收敛。
-此总和还包括固定体积的体。如果未设置容差或为负值，
-则使用变量 target_tolerance 的值，其默认值为 0.0001。
+<b>Tolerance.</b> A fixed quantity can have a tolerance attribute, which
+ is used to judge convergence.
+A surface is deemed converged when the sum of all ratios of quantity
+discrepancies to tolerances is less than 1.  This sum also includes
+bodies of fixed volume.  If the tolerance is not set or is negative, 
+the value of
+the variable target_tolerance is used, which has a default value of 0.0001.
 <p>
-<b>函数量。</b> 命名量可以是命名方法值的任意函数，而不是简单的方法总和。
-数据文件语法使用 "function expression" 代替方法列表。
-例如：
+<b>Function quantities.</b> Instead of being a simple sum of methods,
+a named quantity can be an arbitrary function of named method values.
+The datafile syntax has "function expression" instead of a method list.
+For example:
 <pre>
    method_instance qwerty method facet_scalar_integral
    scalar_integrand: x^2
    quantity foobar energy function qwerty.value^3
 </pre>
-注意方法名称使用后缀 "value"。还要注意，
-使用的方法是全局值，而不是逐元素值。
-如果组件方法有海森矩阵，函数量可以执行海森操作。
-此类海森矩阵在默认稠密矩阵形式下可能变得非常消耗内存；
-有一个切换命令 <code>function_quantity_sparse</code> 将导致使用稀疏矩阵。
+Note the method name is used with a "value" suffix.  Also
+note that the method values used are global values, not element-wise.
+Quantity functions can do Hessian operations, if the component methods
+have Hessians.  Such hessians can become quite memory consuming in 
+default dense matrix form;  there is a toggle command <code>
+function_quantity_sparse</code> that will cause sparse matrices to be used.
 <p>
-<b> 示例。</b> 示例数据文件 <a href="column.htm">column.fe</a>
-包含一些命名量和实例的示例。
+<b> Example.</b> The sample datafile <a href="column.htm">column.fe</a>
+ contains some examples of named quantities and instances.
 
 <p>
-<b>未来。</b> 计划最终将所有能量和全局约束转换为命名量系统。
-但是，现有语法将尽可能保持有效。
-现在使用 -q 选项启动 Evolver 将执行此转换。
+<b>Future.</b> It is planned that eventually all
+energies and global constraints will be converted to named quantity system.
+However, existing syntax will remain valid wherever possible.
+Starting Evolver with the -q option will do this conversion now.
 
 <hr><a   id="methods"></a>
-<h2>已实现的方法</h2>
-当前实现的方法在此处列出，按性质分组。
-<h4> 0维 </h4>
+<h2>Implemented methods</h2>
+The currently implemented methods are listed here, grouped
+somewhat by nature.  
+<h4> 0-dimensional </h4>
 <ul>
 <li><a href="#vertex_scalar_integral">vertex_scalar_integral</a>
 </ul>
 
-<h4> 1维 </h4>
+<h4> 1-dimensional </h4>
 <ul>
 <li><a href="#circular_arc_length">circular_arc_length</a>
 <li><a href="#circular_arc_area">circular_arc_area</a>
@@ -217,7 +284,7 @@ edge_k_vector_integral、gravity_method 和 full_gravity_method。
 <li><a href="#dihedral_hooke">dihedral_hooke</a>
 <li><a href="#edge_area">edge_area</a>
 <li><a href="#edge_general_integral">edge_general_integral</a>
-<li><a href="#edge_length">edge_length</a>、
+<li><a href="#edge_length">edge_length</a>,
 <a href="#edge_tension">edge_tension</a>
 <li><a href="#edge_scalar_integral">edge_scalar_integral</a>
 <li><a href="#edge_torus_area">edge_torus_area</a>
@@ -244,7 +311,7 @@ edge_k_vector_integral、gravity_method 和 full_gravity_method。
 <li><a href="#string_gravity">string_gravity</a>
 </ul>
 
-<h4> 2维 </h4>
+<h4> 2-dimensional </h4>
 <ul>
 <li><a href="#circle_willmore">circle_willmore</a>
 <li><a href="#dirichlet_area">dirichlet_area</a>
@@ -252,7 +319,7 @@ edge_k_vector_integral、gravity_method 和 full_gravity_method。
 <li><a href="#density_facet_area_u">density_facet_area_u</a>
 <li><a href="#facet_2form_integral">facet_2form_integral</a>
 <li><a href="#facet_2form_integral">facet_2form_sq_integral</a>
-<li><a href="#facet_area">facet_area</a>、
+<li><a href="#facet_area">facet_area</a>,
     <a href="#facet_tension">facet_tension</a>
 <li><a href="#facet_area_u">facet_area_u</a>
 <li><a href="#facet_general_integral">facet_general_integral</a>
@@ -275,7 +342,7 @@ edge_k_vector_integral、gravity_method 和 full_gravity_method。
 <li><a href="#stokes2d_laplacian">stokes2d_laplacian</a>
 </ul>
 
-<h4> 2-D 曲率 </h4>
+<h4> 2-D Curvatures </h4>
 <ul>
 <li><a href="#mean_curvature_integral">mean_curvature_integral</a>
 <li><a href="#mean_curvature_integral_a">mean_curvature_integral_a</a>
@@ -292,21 +359,21 @@ edge_k_vector_integral、gravity_method 和 full_gravity_method。
 <li><a href="#sq_gauss_curvature">sq_gauss_curvature</a>
 </ul>
 
-<h4> 一般维度 </h4>
+<h4> General dimensions </h4>
 <ul>
 <li><a href="#simplex_vector_integral">simplex_vector_integral</a>
 <li><a href="#simplex_k_vector_integral">simplex_k_vector_integral</a>
 <li><a href="#edge_k_vector_integral">edge_k_vector_integral</a>
 </ul>
 
-<h4> 纽结能量 </h4>
+<h4> Knot energies </h4>
 <ul>
 <li><a href="#knot_energy">knot_energy</a>
 <li><a href="#uniform_knot_energy">uniform_knot_energy</a>
 <li><a href="#uniform_knot_energy_normalizer">uniform_knot_energy_normalizer</a>
 <li><a href="#uniform_knot_normalizer1">uniform_knot_normalizer1</a>
 <li><a href="#uniform_knot_normalizer2">uniform_knot_normalizer2</a>
-<li><a href="#edge_edge_knot_energy">edge_edge_knot_energy</a>、
+<li><a href="#edge_edge_knot_energy">edge_edge_knot_energy</a>,
 <a href="#edge_knot_energy">edge_knot_energy</a>
 <li><a href="#edge_knot_energy_normalizer">edge_knot_energy_normalizer</a>
 <li><a href="#simon_knot_energy_normalizer">simon_knot_energy_normalizer</a>
@@ -335,7 +402,7 @@ edge_k_vector_integral、gravity_method 和 full_gravity_method。
 
 </ul>
 
-<h4> 弹性拉伸能量 </h4>
+<h4> Elastic stretching energies </h4>
 <ul>
 <li><a href="#dirichlet_elastic">dirichlet_elastic</a>
 <li><a href="#linear_elastic">linear_elastic</a>
@@ -350,7 +417,7 @@ edge_k_vector_integral、gravity_method 和 full_gravity_method。
 <li><a href="#SVK_elastic">SVK_elastic</a>
 </ul>
 
-<h4> 其他杂项 </h4>
+<h4> Weird and miscellaneous </h4>
 <ul>
 <li><a href="#wulff_energy">wulff_energy</a>
 <li><a href="#area_square">area_square</a>
@@ -361,99 +428,104 @@ edge_k_vector_integral、gravity_method 和 full_gravity_method。
 <li><a href="#ackerman">ackerman</a>
 </ul>
 <hr><a   id="method-list"></a>
-<h2>方法描述</h2>
+<h2>Method descriptions</h2>
 
-以下对各个方法的描述给出了方法的数学定义、
-它应用于的元素类型、定义参数、
-它适用于的模型类型、
-对环境空间维度的任何限制，以及
-方法是否实现了海森矩阵。除非特别说明，
-方法已实现梯度，因此可用于能量或约束。定义参数通常是标量或向量被积函数（完整语法参见
-<a href="datafile.htm#method_instance"> 数据文件声明</a>）。
-某些方法还依赖于全局变量，如注释所示。
-给出的示例数据文件声明适用于简单情况；
-<a href="datafile.htm#named-quantity-decl">完整语法</a>在其他地方给出。
-请记住，在示例中，对于未声明为全局的量，
-量必须单独应用于所需的元素。
+The descriptions below of the individual methods give a 
+mathematical definition of the method, what type of element
+it applies to, definition parameters,
+ which types of models it applies to, any 
+restrictions on the dimension of ambient space, and whether
+the method has a Hessian implemented.  Unless specifically noted,
+a method has the gradient implemented, and hence may be used for
+an energy or a constraint. The definition parameters are usually
+scalar or vector integrands (see the 
+<a href="datafile.htm#method_instance"> datafile declaration</a>
+for full syntax). Some methods also depend on global
+variables as noted.  The sample datafile declarations given
+are for simple cases; 
+<a href="datafile.htm#named-quantity-decl">full syntax</a> is given elsewhere.
+Remember in the samples that for quantities not declared global,
+the quantity has to be individually applied to the desired elements.
 <hr>
 
-<h2>0维 </h2>
+<h2>0-dimensional </h2>
 
 <a   id="vertex_scalar_integral"></a>
 <hr><h3>vertex_scalar_integral</h3>
-<a href="#quantity-top">命名方法。</a>
-描述：顶点处的函数值。这实际上产生顶点上的总和，
-但作为数学家，我将顶点上的总和视为点加权积分。
-<br>元素：顶点。
-<br>参数：scalar_integrand。
-<br>模型：线性、二次、拉格朗日、单纯形。
-<br>环境维度：任意。
-<br>海森矩阵：是。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description: Function value at a vertex.  This actually produces a sum
+over vertices, but as a mathematician, I think of a sum over vertices
+as a point-weighted integral.
+<br>Element: vertex. 
+<br>Parameters: scalar_integrand. 
+<br>Models: linear, quadratic, Lagrange, simplex.
+<br>Ambient dimension: any. 
+<br>Hessian: yes.
+<br>Example datafile declaration:
 <pre>
    quantity point_value energy method vertex_scalar_integral
    scalar_integrand: x^2 + y^2 - 2x + 3
 </pre>
 
 <hr>
-<h2>1维</h2>
+<h2>1-dimensional</h2>
 
 <a   id="edge_length"></a>
 <hr><h3> <a   id="edge_tension"> </a>
-   edge_tension 或 edge_length </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：边的长度。
-二次模型使用阶数为 integral_order_1D 的高斯求积。
-<br>元素：边。
-<br>参数：无。
-<br>模型：线性、二次、拉格朗日。
-<br>环境维度：任意。
-<br>海森矩阵：是。
-<br>示例数据文件声明：
+   edge_tension or edge_length </h3>
+<a href="#quantity-top">Named method.</a>
+Description: Length of edge. 
+Quadratic model uses Gaussian quadrature of order integral_order_1D.
+<br>Element: edge.
+<br>Parameters: none.
+<br>Models: linear, quadratic, Lagrange.
+<br>Ambient dimension: any. 
+<br>Hessian: yes.
+<br>Example datafile declaration:
 <pre>
    quantity len energy method edge_length global
 </pre>
 
 <hr>  <a   id="density_edge_length"> </a><h3>density_edge_length </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：边的长度，乘以边密度。
-二次模型使用阶数为 integral_order_1D 的高斯求积。
-<br>元素：边。
-<br>参数：无。
-<br>模型：线性、二次、拉格朗日。
-<br>环境维度：任意。
-<br>海森矩阵：是。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description: Length of edge, multiplied by the edge density.  
+Quadratic model uses Gaussian quadrature of order integral_order_1D.
+<br>Element: edge.
+<br>Parameters: none.
+<br>Models: linear, quadratic, Lagrange.
+<br>Ambient dimension: any. 
+<br>Hessian: yes.
+<br>Example datafile declaration:
 <pre>
    quantity len energy method density_edge_length global
 </pre>
 
 <hr> <a   id="edge_scalar_integral"></a><h3>edge_scalar_integral </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：标量函数在弧长上的积分。
-使用阶数为 integral_order_1D 的高斯求积。
-<br>元素：边。
-<br>参数：scalar_integrand。
-<br>模型：线性、二次、拉格朗日。
-<br>环境维度：任意。
-<br>海森矩阵：是。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description:  Integral of a scalar function over arclength.
+Uses Gaussian quadrature of order integral_order_1D.
+<br>Element: edge.
+<br>Parameters: scalar_integrand. 
+<br>Models: linear, quadratic, Lagrange.
+<br>Ambient dimension: any. 
+<br>Hessian: yes.
+<br>Example datafile declaration:
 <pre>
    quantity edge_sint energy method edge_scalar_integral
    scalar_integrand: x^2 - 3*y + 4
 </pre>
 
 <hr> <a   id="edge_vector_integral"></a><h3>edge_vector_integral </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：向量场在有向边上的积分。
-使用阶数为 integral_order_1D 的高斯求积。
-<br>元素：边。
-<br>参数：vector_integrand。
-<br>模型：线性、二次、拉格朗日。
-<br>环境维度：任意。
-<br>海森矩阵：是。
-<br>可定向：是。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description:  Integral of a vectorfield over an oriented edge.
+Uses Gaussian quadrature of order integral_order_1D.
+<br>Element: edge.
+<br>Parameters: vector_integrand.
+<br>Models: linear, quadratic, Lagrange.
+<br>Ambient dimension: any. 
+<br>Hessian: yes.
+<br>Orientable: yes.
+<br>Example datafile declaration:
 <pre>
    quantity edge_vint energy method edge_vector_integral
    vector_integrand:
@@ -463,133 +535,147 @@ edge_k_vector_integral、gravity_method 和 full_gravity_method。
 </pre>
 
 <hr> <a   id="edge_general_integral"></a><h3>edge_general_integral </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：位置和切向的标量函数在边上的积分。
-切向向量的分量通过继续坐标索引来表示。也就是说，在 3D 中，
-位置坐标是 x1,x2,x3，切向分量是 x4,x5,x6。
-为了获得正确的行为，被积函数应该在切向分量中是 1 次齐次的。
-使用阶数为 integral_order_1D 的高斯求积。
-<br>元素：边。
-<br>参数：scalar_integrand。
-<br>模型：线性、二次、拉格朗日。
-<br>环境维度：任意。
-<br>海森矩阵：是。
-<br>示例数据文件声明：
-3D 中的边长可以用此量计算：
+<a href="#quantity-top">Named method.</a>
+Description:  Integral of a scalar function of 
+  position and tangent over an edge.  The components of the tangent vector
+are represented by continuing the coordinate indices.  That is, in 3D the
+position coordinates are x1,x2,x3 and the tangent components are x4,x5,x6.
+For proper behavior, the integrand should be homogeneous of degree 1
+in the tangent components.  
+Uses Gaussian quadrature of order integral_order_1D.
+<br>Element: edge.
+<br>Parameters: scalar_integrand.
+<br>Models: linear, quadratic, Lagrange.
+<br>Ambient dimension: any. 
+<br>Hessian: yes.
+<br>Example datafile declaration: 
+the edge length in 3D could be calculated with this quantity:
 <pre>
    quantity arclength energy method edge_general_integral
    scalar_integrand: sqrt(x4^2 + x5^2 + x6^2)
 </pre>
 
 <hr> <a   id="edge_area"></a><h3>edge_area </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：用于在字符串模型中计算体的面积。
-实现为 -y dx 在边上的精确积分。对环面模型有效，
-但不适用于一般对称群。
-在环面模型中，您可能需要设置量的 volconst 属性，
-因为面积计算在环面面积范围内是不明确的。
-<br>元素：边。
-<br>参数：无。
-<br>模型：线性、二次、拉格朗日。
-<br>环境维度：2。
-<br>海森矩阵：是。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description:  For calculating the area of a body in the string model.  
+Implemented as the exact integral of -y dx over the
+ edge. Valid for torus model, but not general symmetry groups.
+ You may have to set the quantity volconst attribute in the 
+ torus model, since the area calculation is ambiguous up
+ to one torus area.
+<br>Element: edge.
+<br>Parameters: none.
+<br>Models: linear, quadratic, Lagrange.
+<br>Ambient dimension: 2. 
+<br>Hessian: yes.
+<br>Example datafile declaration:
 <pre>
    quantity cell1_area fixed = 1.3 method edge_area
 </pre>
 
 <hr> <a   id="edge_torus_area"></a><h3>edge_torus_area</h3>
-<a href="#quantity-top">命名方法。</a>
-描述：用于 2D 环面字符串模型体面积计算。
-包含对环面包裹的调整。
-在环面模型中，您可能需要设置量的 volconst 属性，
-因为面积计算在环面面积范围内是不明确的。
-<br>元素：边。
-<br>参数：无。
-<br>模型：环面；字符串；线性、二次、拉格朗日。
-<br>环境维度：2。
-<br>海森矩阵：是。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description: For 2D torus string model body area calculations.
+Contains adjustments for torus wraps.
+ You may have to set the quantity volconst attribute in the 
+ torus model, since the area calculation is ambiguous up
+ to one torus area.
+<br>Element: edge.
+<br>Parameters: none.
+<br>Models: torus; string; linear,quadratic,Lagrange.
+<br>Ambient dimension: 2. 
+<br>Hessian: yes.
+<br>Example datafile declaration:
 <pre>
    quantity cell_area fixed = 1.3 method edge_torus_area
 </pre>
 
 <hr> <a   id="string_gravity"></a><h3>string_gravity</h3>
-<a href="#quantity-top">命名方法。</a>
-描述：用于计算字符串模型中体的重力势能。
-使用体密度的差异。不使用重力常数 G 作为模数
-（除非通过 convert_to_quantities 作为内部量调用）。
-<br>元素：边。
-<br>参数：无。
-<br>模型：字符串线性、二次、拉格朗日。
-<br>环境维度：2。
-<br>海森矩阵：是。
-<br>可定向：是。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description:  To calculate the gravitational potential energy
+of a body in the string model.  Uses differences in body 
+densities.  Does not use gravitational constant G as modulus
+(unless invoked as internal quantity by convert_to_quantities).
+<br>Element: edge.
+<br>Parameters: none.
+<br>Models: string linear, quadratic, lagrange.
+<br>Ambient dimension: 2. 
+<br>Hessian: yes.
+<br>Orientable: yes.
+<br>Example datafile declaration:
 <pre>
    quantity cell_grav energy modulus 980*8.5 method string_gravity
 </pre>
 
 <a   id="hooke_length"></a><a   id="hooke_power"></a>
 <hr> <a   id="hooke_energy"></a><h3>hooke_energy </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：
-人们通常希望要求边具有固定长度。
-可以通过定义固定量来约束某些边的总长度。
-这用于固定演化纽结的总长度，例如。
-但是为每条边设置一个约束是不切实际的，
-因为投影到 n 个约束需要求逆 n x n 矩阵。
-相反，可以使用胡克定律能量来鼓励边具有相等的长度。每条边的形式为
-$$E = |L - L_0|^p$$
-其中 L 是边长，
-L_0 是平衡长度，体现为可调参数 `hooke_length'，
-幂 p 是可调参数 `hooke_power'。默认幂为 p = 2，
-默认平衡长度是初始数据文件中的平均边长。
-您需要调整此值，特别是如果您有总长度约束。
-高模数会减少总能量的胡克分量，
-因为恢复力与位移成线性关系，而能量是二次的（当 p=2 时）。
-作为额外奖励，
-`hooke_power' 为 0 将给出
-$$E = -\log|L-L_0|$$
-参见 <a href="#hooke2_energy">hooke2_energy</a> 获取单个边平衡长度。
-<br>元素：边。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：任意。
-<br>海森矩阵：是。
-
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description: 
+One would often like to require edges to have fixed length.
+The total length of some set of edges may be constrained by
+defining a fixed quantity.  This is used to fix the total
+length of an evolving knot, for example.  But to have one
+constraint for each edge would be impractical, since projecting
+to n constraints requires inverting an n x n matrix.
+Instead there is a Hooke's Law energy available to encourage
+edges to have equal length. Its form per edge is
 <pre>
-   parameter hooke_length 0.3   // 将应用于所有边
-   parameter hooke_power  2     // 默认值
+   E =  | L - L_0| ^p 
+</pre>
+where L is the edge length,
+L_0 is the equilibrium length, embodied as an adjustable
+parameter `hooke_length', and  the power p is an adjustable
+parameter `hooke_power'.  The default power is p = 2, and
+the default equilibrium length is the average edge length
+in the initial datafile.  You will want to adjust this,
+especially if you have a total length constaint.
+A high modulus will decrease the hooke component of the total
+energy, since the restoring force is linear in displacement and the 
+energy is quadratic (when p=2).  As an extra added bonus, 
+a `hooke_power' of 0 will give
+<pre>   E = -\log|L-L_0|.</pre>
+See <a href="#hooke2_energy">hooke2_energy</a> for individual edge
+equilibrium lengths.
+<br>Element: edge.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: any. 
+<br>Hessian: yes.
+
+<br>Example datafile declaration:
+<pre>
+   parameter hooke_length 0.3   // will apply to all edges
+   parameter hooke_power  2     // the default
    quantity slinky energy method hooke_energy global
 </pre>
 
 <a   id="hooke2_power"></a>
 <a   id="hooke_size"></a>
 <hr> <a   id="hooke2_energy"></a><h3>hooke2_energy </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：与 <a href="#hooke_energy">hooke_energy</a> 相同，
-但每条边都有一个平衡长度
-<a href="elements.htm#extra-attributes">额外属性</a> `hooke_size'
-（用户无需声明）。
-如果用户在方法首次调用之前未设置 hooke_size，
-则该值将默认为当前长度。
-Hooke_size 不会通过细化自动调整。
-用户有责任在细化后重置 hooke_size；您可以重新定义 'r' 命令
+<a href="#quantity-top">Named method.</a>
+Description: Same as <a href="#hooke_energy">hooke_energy</a>,
+but each edge has an equilibrium length
+<a href="elements.htm#extra-attributes">extra attribute</a> `hooke_size'
+(which the user need not declare).
+If the user does not set hooke_size by the time the method is 
+first called, the value will default to the current length.
+Hooke_size is not automatically adjusted by refining.
+It is the responsibility of the
+user to reset hooke_size after refining; you could re-define the 'r' command
 <pre>
    r :::= { 'r'; set vertex hooke_size hooke_size/2 }
 </pre>
-来自动处理它。
-使用的位移幂由内部读写变量 hooke2_power 给出，其默认值为 2。
-<br>元素：边。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：任意。
-<br>海森矩阵：是。
-<br>示例数据文件声明：
+to take care of it automatically.
+The power of displacement used is given by the internal
+read-write variable hooke2_power, which has default value 2.
+<br>Element: edge.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: any. 
+<br>Hessian: yes.
+<br>Example datafile declaration:
 <pre>
-   parameter hooke2_power  2     // 默认值
+   parameter hooke2_power  2     // the default
    define edge attribute hooke_size real
    quantity slinky energy method hooke2_energy global
    ...
@@ -600,20 +686,21 @@ Hooke_size 不会通过细化自动调整。
 <a   id="frickenhaus_flag"></a>
 <a   id="hooke3_power"></a>
 <hr> <a   id="hooke3_energy"></a><h3>hooke3_energy </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：与 <a href="#hooke2_energy">hooke2_energy</a> 相同，
-但使用弹性模型而不是弹簧。能量为
-$$\text{energy} = 0.5*(length-hooke\_size)^2/hooke\_size$$
-指数可以通过设置参数 hooke3_power 从 2 改变。
-如果内部变量 frickenhaus_flag 非零，则如果长度小于平衡长度，能量被视为 0。
-<br>元素：边。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：任意。
-<br>海森矩阵：是。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description: Same as <a href="#hooke2_energy">hooke2_energy</a>,
+but uses an elastic model instead of a spring. The energy is
+<pre>energy = 0.5*(length-hooke_size)^2/hooke_size.</pre>
+The exponent can be altered from 2 by setting the parameter hooke3_power.
+If the internal variable frickenhaus_flag is nonzero, then the energy
+is taken to be 0 if the length is less than the equilibrium length.
+<br>Element: edge.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: any. 
+<br>Hessian: yes.
+<br>Example datafile declaration:
 <pre>
-   parameter hooke3_power  2     // 默认值
+   parameter hooke3_power  2     // the default
    quantity slinky energy method hooke3_energy global
    ...
    read
@@ -621,93 +708,111 @@ $$\text{energy} = 0.5*(length-hooke\_size)^2/hooke\_size$$
 </pre>
 
 <hr> <a   id="local_hooke_energy"></a><h3>local_hooke_energy </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：
-边作为弹簧的能量，
-平衡长度是相邻边长度的平均值。
-实际上，能量是按顶点计算的，
-$$E = \left(\frac{L_1 - L_2}{L_1 + L_2}\right)^2$$
-其中 L_1 和 L_2 是顶点相邻边的长度。用于字符串循环。（John Sullivan 提供）
-如果设置变量 local_hooke_flag 非零，则
-local_hooke_energy 不会在价数不等于 2 的顶点处评估。
-<br>元素：顶点。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：任意。
-<br>海森矩阵：否。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description: 
+ Energy of edges as springs with
+ equilibrium length being average of lengths of neighbor edges.
+ Actually, the energy is calculated per vertex,
+ <pre> E = ({L_1 - L_2 \over L_1 + L_2})^2 
+ </pre>
+ where L_1 and L_2 are the lengths of the edges adjacent
+ to the vertex. Meant for loops of string. (by John Sullivan)
+If you set the variable local_hooke_flag} nonzero then
+local_hooke_energy will not be evaluated at vertices
+with valence not equal to 2.
+<br>Element: vertex.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: any. 
+<br>Hessian: no.
+<br>Example datafile declaration:
 <pre>
    quantity slinky energy method local_hooke_energy global
 </pre>
 
 <hr> <a   id="dihedral_hooke"></a><h3>dihedral_hooke </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：
-边的能量是边长乘以相邻面法线之间角度的平方。
-实际上，e = (1 - cos(角度))*长度。
-<br>元素：边。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：任意。
-<br>海森矩阵：是。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description: 
+ Energy of an edge is edge length times square of angle between 
+ normals of adjacent facets.  Actually, e = (1 - cos(angle))*length.
+<br>Element: edge.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: any. 
+<br>Hessian: yes.
+<br>Example datafile declaration:
 <pre>
    quantity bender energy method dihedral_hooke global
 </pre>
 
 <a   id="curvature_power"></a>
 <hr> <a   id="sqcurve_string"></a><h3>sqcurve_string </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：字符串模型中平方曲率的积分。
-假设每个顶点有两条边，因此它只使用它在顶点处找到的前两条边；
-参见 <a href="#sqcurve_string_marked">sqcurve_string_marked</a> 获取更复杂的拓扑。
-在曲线端点处值为零。值的计算方式如同顶点处的外角均匀分布在相邻的半边。
-更准确地说，如果 s1 和 s2 是相邻边长，t 是外角，则值 = 4*(1 - cos(t))/(s1+s2)。
-曲率的其他幂可以通过在实例定义中使用参数 parameter_1 来指定。
-如果 parameter_1 不存在，则使用内部读写变量 curvature_power，
-其默认值为 2。
-另请参见 <a href="#sqcurve2_string">sqcurve2_string</a> 获取具有内禀曲率的版本，
-以及 <a href="#sqcurve3_string">sqcurve3_string</a> 获取使用稍微不同公式鼓励等长边的版本。
-<br>元素：顶点。
-<br>参数：parameter_1。
-<br>模型：线性。
-<br>环境维度：任意。
-<br>海森矩阵：是。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description:  Integral of squared curvature in
+string model.  Assumes two edges per vertex, so it just uses the first 
+two edges it finds at a vertex;
+ see <a href="#sqcurve_string_marked">sqcurve_string_marked</a> for
+more complicated topologies.  
+Value zero at endpoint of curve. Value is calculated as if
+the exterior angle at the vertex is evenly spread over the adjacent
+half-edges.  More precisely, if s1 and s2 are the adjacent edge lengths
+and t is the exterior angle, value = 4*(1 - cos(t))/(s1+s2). 
+Other powers of the curvature can be specified by using the
+parameter parameter_1 in the instance definition.  If parameter_1
+is not present, then the internal read-write variable curvature_power is
+used, which defaults to 2.
+Also see <a href="#sqcurve2_string">sqcurve2_string</a> for a version
+with intrinsic curvature, and <a href="#sqcurve3_string">sqcurve3_string</a>
+for a version that uses a slightly different formula to encourage
+equal length edges.
+<br>Element: vertex.
+<br>Parameters: parameter_1.
+<br>Models: linear.
+<br>Ambient dimension: any. 
+<br>Hessian: yes.
+<br>Example datafile declaration:
 <pre>
    quantity sq energy method sqcurve_string global
    parameter_1 3
 </pre>
 
 <hr> <a   id="sqcurve2_string"></a><h3>sqcurve2_string </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：字符串模型中平方曲率的积分，但具有内禀曲率。
-在曲线端点处值为零。值的计算方式如同顶点处的外角均匀分布在相邻的半边。
-更准确地说，如果 s1 和 s2 是相邻边长，h0 是内禀曲率，
-t 是外角，则值 = (sin(t)/((s1+s2)/2)-h0)<sup>2</sup>。
-内禀曲率 h0 可以使用全局变量 h_zero 或实值顶点额外属性 h_zero 指定。
-<br>元素：顶点。
-<br>模型：线性。
-<br>环境维度：2
-<br>海森矩阵：否。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description:  Integral of squared curvature in
+string model, but with an intrinsic curvature.
+The value zero at endpoint of curve. The value is calculated as if
+the exterior angle at the vertex is evenly spread over the adjacent
+half-edges.  More precisely, if s1 and s2 are the adjacent edge lengths,
+h0 is the intrinsic curvature, 
+and t is the exterior angle, then value = (sin(t)/((s1+s2)/2)-h0)<sup>2</sup>.
+The intrinsic curvature h0 may be specified
+either with a global variable h_zero or a real-valued vertex extra
+attribute h_zero.  
+<br>Element: vertex.
+<br>Models: linear.
+<br>Ambient dimension:  2
+<br>Hessian: no.
+<br>Example datafile declaration:
 <pre>
    define vertex attribute intrinsic_curvature real
    quantity sq2 energy method sqcurve2_string global
 </pre>
 
+
 <hr> <a   id="sqcurve3_string"></a><h3>sqcurve3_string </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：与 <a href="#sqcurve_string">sqcurve_string</a> 相同，
-但使用稍微不同的公式来鼓励等长边。
-在曲线端点处值为零。值的计算方式如同顶点处的外角均匀分布在相邻的半边。
-更准确地说，如果 s1 和 s2 是相邻边长，h0 是内禀曲率，
-t 是外角，则值 = 2*(1 - cos(t))*(1/s1+1/s2)。
-<br>元素：顶点。
-<br>模型：线性。
-<br>环境维度：任意
-<br>海森矩阵：是。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description:  Same as <a href="#sqcurve_string">sqcurve_string</a>,
+but uses a slightly different formula to encourage equal length edges
+The value zero at endpoint of curve. The value is calculated as if
+the exterior angle at the vertex is evenly spread over the adjacent
+half-edges.  More precisely, if s1 and s2 are the adjacent edge lengths,
+h0 is the intrinsic curvature, 
+and t is the exterior angle, value = 2*(1 - cos(t))*(1/s1+1/s2). 
+<br>Element: vertex.
+<br>Models: linear.
+<br>Ambient dimension:  any
+<br>Hessian: yes.
+<br>Example datafile declaration:
 <pre>
    quantity sq3 energy method sqcurve3_string global
 </pre>
@@ -715,21 +820,27 @@ t 是外角，则值 = 2*(1 - cos(t))*(1/s1+1/s2)。
 
 <a   id="sqcurve_string_mark"></a>
 <hr> <a   id="sqcurve_string_marked"></a><h3>sqcurve_string_marked </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：字符串模型中平方曲率的积分。
-与 <a href="#sqcurve_string">sqcurve_string</a> 相同，但
-只使用"标记"边，因此边的拓扑可以比循环或曲线更复杂。
-标记通过声明名为 <code>sqcurve_string_mark</code> 的整数值边属性来完成，
-并为那些您希望涉及的边设置为某个非零值，通常是在应用此方法的每个顶点处有两条。
-在只有一个标记边的顶点处值为零。值的计算方式如同顶点处的外角均匀分布在相邻的半边。
-更准确地说，如果 s1 和 s2 是相邻边长，t 是外角，则值 = 4*(1 - cos(t))/(s1+s2)。
-曲率的其他幂可以通过在实例定义中使用参数 parameter_1 来指定。
-<br>元素：顶点。
-<br>参数：parameter_1。
-<br>模型：线性。
-<br>环境维度：任意。
-<br>海森矩阵：是。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description:  Integral of squared curvature in
+string model.  Same as <a href="#sqcurve_string">sqcurve_string</a>, but
+ only "marked" edges are used, so the topology of edges
+can be more complicated than a loop or curve.
+The marking is done by declaring an integer-valued edge attribute
+named <code>sqcurve_string_mark</code> and setting it to some nonzero
+value for those edges you want to be involved, usually two at each
+vertex to which this method is applied.
+  Value zero at vertex with only one marked edge. Value is calculated as if
+the exterior angle at the vertex is evenly spread over the adjacent
+half-edges.  More precisely, if s1 and s2 are the adjacent edge lengths
+and t is the exterior angle, value = 4*(1 - cos(t))/(s1+s2). 
+Other powers of the curvature can be specified by using the
+parameter parameter_1 in the instance definition. 
+<br>Element: vertex.
+<br>Parameters: parameter_1.
+<br>Models: linear.
+<br>Ambient dimension: any. 
+<br>Hessian: yes.
+<br>Example datafile declaration:
 <pre>
    define edge attribute sqcurve_string_mark integer
    quantity sqmark energy method sqcurve_string_marked
@@ -737,30 +848,34 @@ t 是外角，则值 = 2*(1 - cos(t))*(1/s1+1/s2)。
 
 
 <hr> <a   id="sq_gaussian_curv_cyl"></a><h3>sq_gaussian_curv_cyl </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：旋转曲面平方高斯曲率的积分。
-生成曲线在 <a href="model.htm">字符串模型</a> 中设置，
-此方法应用于其顶点。旋转轴是 x 轴。
-<br>元素：顶点。
-<br>模型：线性字符串。
-<br>环境维度：2
-<br>海森矩阵：是。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description:  Integral of the squared gaussian curvature of a 
+surface of revolution.  The generating curve is set up in 
+the <a href="model.htm">string model</a>, and this method
+applied to its vertices.  The axis of rotation is the x-axis.
+<br>Element: vertex.
+<br>Models: linear string.
+<br>Ambient dimension:  2
+<br>Hessian: yes.
+<br>Example datafile declaration:
 <pre>
    quantity sqgausscyl energy method sq_gaussian_curv_cyl global
 </pre>
 
 <hr> <a   id="sq_mean_curv_cyl"></a><h3>sq_mean_curv_cyl </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：旋转曲面平方平均曲率的积分。
-生成曲线在 <a href="model.htm">字符串模型</a> 中设置，
-此方法应用于其顶点。旋转轴是 x 轴。
-此方法可以通过全局变量 <code>h_zero</code> 或实值顶点属性 <code>h_zero</code> 进行内禀曲率计算。
-<br>元素：顶点。
-<br>模型：线性字符串。
-<br>环境维度：2
-<br>海森矩阵：是。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description:  Integral of the squared mean curvature of a 
+surface of revolution.  The generating curve is set up in 
+the <a href="model.htm">string model</a>, and this method
+applied to its vertices.  The axis of rotation is the x-axis.
+This method will do intrinsic curvature by means either
+of a global variable <code>h_zero</code> or a real-valued
+vertex attribute <code>h_zero</code>.
+<br>Element: vertex.
+<br>Models: linear string.
+<br>Ambient dimension:  2
+<br>Hessian: yes.
+<br>Example datafile declaration:
 <pre>
    define vertex attribute h_zero real
    quantity sqcyl energy method sq_mean_curv_cyl global
@@ -768,22 +883,34 @@ t 是外角，则值 = 2*(1 - cos(t))*(1/s1+1/s2)。
 
 
 <hr> <a   id="sq_torsion"></a><a   id="sq_torsion_mark"></a><h3>sq_torsion </h3>
-<a href="#quantity-top">命名方法。</a>
-曲线的平方扭率积分。
-扭率通过查看相邻三条边的三元组来近似；如果 A,B,C 是边向量，则密切平面扭转角度的正弦（从 AxB 到 BxC）为
-$$S = \frac{[A,B,C]|B|}{|A\times B||B\times C|}$$
-（这类似于切向量 T 和曲率 k 的 t = [T,T',T'']/k^2。
-我使用 [A,B,C] 作为三重积的符号。）然后扭率为
-$$t = \frac{\arcsin(S)}{|B|}$$
-平方扭率的积分为
-$$t^2|B| = \frac{\arcsin(S)^2}{|B|}$$
-此函数假设每个组件中的边一致定向。
-由于此方法用于表面的边界线，它使用边上的 "sq_torsion_mark" 属性来告知要包含哪些边。数据文件声明示例顶部：
+<a href="#quantity-top">Named method.</a>
+Integral of squared torsion for curves.
+The torsion is approximated by looking at triples of adjacent
+edges; if A,B,C are the edge vectors, then the sin of the angle the
+osculating plane twists by (from AxB to BxC) is
+<pre>
+       [A,B,C] |B|
+  S =  -----------
+       |AxB| |BxC|
+</pre>
+(This is analogous to t = [T,T',T'']/k^2 for tangent vector T and curvature k. 
+ I'm using [A,B,C] as notation for triple product.)  Then the torsion is
+<pre>
+   t = arcsin(S)/|B|
+</pre>
+and the integral of the square of the torsion is
+<pre>
+   t^2 |B| = arcsin(S)^2/|B|
+</pre>
+This function assumes the edges in each component are consistently oriented.
+Since this method is meant to be used on boundary wires of surfaces, it
+uses a "sq_torsion_mark" attribute on edges to tell which edges are to be
+included.  Example top of datafile declaration:
 <pre>
   define edge attribute sq_torsion_mark integer
   quantity sqtor energy method sq_torsion
 </pre>
-然后标记您想要包含的边，例如使用 quad.fe
+Then mark the edges you want included, for example using quad.fe
 <pre>
 edges
 1   1  2 constraints 1,2 sq_torsion_mark 1 quantity sqtor
@@ -791,22 +918,24 @@ edges
 3   3  4 constraints 1,2 sq_torsion_mark 1 quantity sqtor
 4   4  1 constraints 1,2 sq_torsion_mark 1 quantity sqtor
 </pre>
-<br>元素：顶点。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：3。
-<br>海森矩阵：否。
+<br>Element: vertex.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: 3.
+<br>Hessian: no.
 
 
 <hr> <a   id="metric_edge_length"></a><h3>metric_edge_length</h3>
-<a href="#quantity-top">命名方法。</a>
-描述：在具有 <a href="model.htm#metric">黎曼度量</a> 的字符串模型中，这是边的长度。
-<br>元素：边。
-<br>参数：无。
-<br>模型：线性、二次、单纯形。
-<br>环境维度：任意。
-<br>海森矩阵：是。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description: In the string model with a 
+<a href="model.htm#metric">Riemannian metric</a>, this is the
+length of an edge.
+<br>Element: edge.
+<br>Parameters: none.
+<br>Models: linear,quadratic,simplex.
+<br>Ambient dimension: any. 
+<br>Hessian: yes.
+<br>Example datafile declaration:
 <pre>
    string
    space_dimension 2
@@ -817,72 +946,80 @@ edges
 </pre>
 
 <hr> <a   id="klein_length"></a><h3>klein_length</h3>
-<a href="#quantity-top">命名方法。</a>
-描述：Klein 双曲平面模型中的边长。不依赖于在数据文件中声明 <a href="datafile.htm#klein_metric">klein_metric</a>。
-顶点应在单位球内。
-<br>元素：边。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：2。
-<br>海森矩阵：否。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description:  Edge length in Klein hyperbolic plane model. Does not
+depend on <a href="datafile.htm#klein_metric">klein_metric</a>
+being declared.  Vertices should be inside unit sphere.
+<br>Element: edge.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: 2. 
+<br>Hessian: no.
+<br>Example datafile declaration:
 <pre>
    quantity kleinlen energy method klein_length global
 </pre>
 
 <hr> <a   id="circular_arc_length"></a><h3>circular_arc_length</h3>
-<a href="#quantity-top">命名方法。</a>
-描述：边长，将边建模为通过三点的圆弧，
-因此仅在 <a href="model.htm#quadratic-model">二次模型</a> 中有用。
-如果不在二次模型中，它评估为 <a href="quants.htm#edge_length">edge_length</a> 方法。
-此量的存在会自动切换 <a href="toggle.htm#circular_arc_draw">circular_arc_draw</a>，
-导致边在二次模型中显示为圆弧。
-<br>元素：边。
-<br>参数：无。
-<br>模型：二次；字符串。
-<br>环境维度：任意。
-<br>海森矩阵：是。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description:  Edge length, modelling the edge as a circular
+arc through three points, hence useful only in the 
+<a href="model.htm#quadratic-model">quadratic model</a>. 
+If not in the quadratic model, it evaluates as the 
+<a href="quants.htm#edge_length">edge_length</a> method.
+The presence of this quantity has the side effect of automatically
+toggling <a href="toggle.htm#circular_arc_draw">circular_arc_draw</a>, 
+causing edges to display as circular arcs in the quadratic model.
+<br>Element: edge.
+<br>Parameters: none.
+<br>Models: quadratic; string.
+<br>Ambient dimension: any. 
+<br>Hessian: yes.
+<br>Example datafile declaration:
 <pre>
    quantity arclen energy method circular_arc_length global
 </pre>
-更常用于数据文件顶部的 <a href="datafile.htm#area_method_name">
-area_method_name</a> 声明。
+More commonly used with the <a href="datafile.htm#area_method_name">
+area_method_name</a> declaration in the top of the datafile.
 
 <hr> <a   id="circular_arc_area"></a><h3>circular_arc_area</h3>
-<a href="#quantity-top">命名方法。</a>
-描述：边与 y 轴之间的面积，边建模为通过三点的圆弧。
-在 <a href="model.htm#quadratic-model">二次模型</a> 中有用；
-在其他模型中与 <a href="quants.htm#facet_area">edge_area</a> 相同。
-<br>元素：边。
-<br>参数：无。
-<br>模型：二次。
-<br>环境维度：2。
-<br>可定向：是。
-<br>海森矩阵：是。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description: Area between an edge and the y axis, with the edge modelled
+as a circular arc through three points.  Useful in the 
+<a href="model.htm#quadratic-model">quadratic model</a>;
+in other models it is the same as
+<a href="quants.htm#facet_area">edge_area</a>.
+<br>Element: edge.
+<br>Parameters: none.
+<br>Models: quadratic.
+<br>Ambient dimension: 2. 
+<br>Orientable: yes.
+<br>Hessian: yes.
+<br>Example datafile declaration:
 <pre>
    quantity arcarea energy method circular_arc_area global
 </pre>
-更常用于数据文件顶部的 <a href="datafile.htm#area_method_name">
-area_method_name</a> 声明。
+More commonly used with the <a href="datafile.htm#area_method_name">
+area_method_name</a> declaration in the top of the datafile.
 
 <hr> <a   id="spherical_arc_length"></a><h3>spherical_arc_length</h3>
-<a href="#quantity-top">命名方法。</a>
-描述：边长，将边建模为其两个端点之间的球面大圆弧，
-假设它们位于以原点为中心的任意半径球面上。
-此方法用于在球面上建模字符串网络，
-适用于与 <a href="datafile.htm#length_method_name">
-length_method_name</a> 功能一起使用，用于替代默认边长计算方法。
-注意，此方法在线性模型中是精确的球面计算，
-因此不需要细化边或使用高阶模型来获得精度。
-边以球面弧（实际上是许多线段）绘制。
-<br>元素：边。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：3。
-<br>海森矩阵：是。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description:  Edge length, modelling the edge as a spherical
+great circle arc between its two endpoints,  which are assumed to 
+lie on an arbitrary radius sphere centered at the origin.
+This method is meant for modelling string networks on spheres, and
+is suitable for use with the <a href="datafile.htm#length_method_name">
+length_method_name</a> feature for substituting the default edge length
+calculation method.  Note that this method is an exact spherical calculation
+in the linear model,
+so there is no need to refine edges or use higher order models for accuracy.
+Edges are graphed as spherical arcs (actually, lots of segments).
+<br>Element: edge.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: 3. 
+<br>Hessian: yes.
+<br>Example datafile declaration:
 <pre>
    parameter rad = 2
    constraint 1
@@ -892,27 +1029,34 @@ length_method_name</a> 功能一起使用，用于替代默认边长计算方法
 
 <hr> <a   id="spherical_arc_area_n"> </a>
  <a   id="spherical_arc_area_s"> </a>
-<h3>spherical_arc_area_n、spherical_arc_area_s</h3>
-<a href="#quantity-top">命名方法。</a>
-描述：球面上边（视为大圆弧）与北（或南）极之间的面积。
-这是线性模型中的精确计算。用于计算字符串模型中面的面积，
-字符串网络限制在以原点为中心的任意半径球面上。
-此方法有两个版本，因为通过边计算面面积必然在某处有奇点。
-Spherical_arc_area_n 的奇点在南极，spherical_arc_area_s 的奇点在北极。
-因此 spherical_arc_area_s 将准确计算内部不包含北极的面；
-包含北极的面将计算为其真实面积的负补数，
-因此使用它的体可以通过使用整个球面面积的 volconst 来获得正确的面积。
-如果奇点落在边或顶点上，则结果不可预测。
-在这些注意事项下，这些方法适用于与 <a href="datafile.htm#area_method_name">
-area_method_name</a> 功能一起使用，用于替代默认边面积方法。
-如果您将面作为显式量，您有责任在拓扑变化后应用或取消应用该量！！
-<br>元素：边。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：3。
-<br>可定向：是。
-<br>海森矩阵：是。
-<br>示例数据文件声明：
+<h3>spherical_arc_area_n, spherical_arc_area_s</h3>
+<a href="#quantity-top">Named method.</a>
+Description: Area on a sphere between an edge (considered as a great circle 
+arc) and the north (or south) pole.    This is an exact calculation in
+the linear model.  Meant for calculating the areas of facets in the 
+string model with the string network confined to a sphere of arbitrary
+radius centered at the origin.  There are two versions of this method,
+since calculation of facet areas by means of edges necessarily has
+a singularity somewhere on the sphere. Spherical_arc_area_n has its 
+singularity at the south pole, and spherical_arc_area_s has its
+singularity at the north pole.  Thus spherical_arc_area_s will work 
+accurately for facets not including the north pole in there interiors;
+a facet including the north pole will have its area calculated as the
+negative complement of its true area, so a body defined using it could
+get the correct area by using a volconst of a whole sphere area.  If
+the singular pole falls on an edge or vertex, then results are
+unpredictable.   With these caveats, these methods are suitable for
+use with the <a href="datafile.htm#area_method_name">
+area_method_name</a> feature for substituting the default edge area
+method.  If you do a facet as an explicit quantity, you are responsible
+for applying or unapplying the quantity after topology changes!!
+<br>Element: edge.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: 3. 
+<br>Orientable: yes.
+<br>Hessian: yes.
+<br>Example datafile declaration:
 <pre>
    parameter rad = 2
    constraint 1
@@ -922,89 +1066,93 @@ area_method_name</a> 功能一起使用，用于替代默认边面积方法。
 
 
 
+
 <hr>
-<h2>2维</h2>
+<h2>2-dimensional</h2>
 
 <hr> <a   id="facet_tension"> </a>
-<a   id="facet_area"> </a> <h3>facet_tension、facet_area </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：面的面积。不乘以面密度；
-<a href="#density_facet_area">density_facet_area</a> 执行此操作。
-二次模型使用阶数为 integral_order_2D 的高斯求积。
-请注意，这是面积的近似，如果二次或拉格朗日模型中的面
-过于扭曲，它可能是一个糟糕的近似。此外，
-面可能会在寻求最低数值面积时扭曲自身。
-默认情况下，将模型更改为
-二次或拉格朗日将设置适当的 integral_order_2D。
-<br>元素：面。
-<br>参数：无。
-<br>模型：线性、二次、拉格朗日；肥皂膜、单纯形。
-<br>环境维度：任意。
-<br>海森矩阵：是。
-<br>示例数据文件声明：
+<a   id="facet_area"> </a> <h3>facet_tension, facet_area </h3>
+<a href="#quantity-top">Named method.</a>
+Description:  Area of facet. Does not multiply by facet density;
+<a href="#density_facet_area">density_facet_area</a> does that.
+Quadratic model uses Gaussian cubature of order integral_order_2D.
+Beware that this is an approximation to the area, and if the facets
+in the quadratic or Lagrange model
+get too distorted, it can be a bad approximation.  Furthermore,
+facets can distort themselves in seeking the lowest numerical area.
+By default, changing the model to 
+quadratic or Lagrange will set an appropriate integral_order_2D.
+<br>Element: facet.
+<br>Parameters: none.
+<br>Models: linear, quadratic, Lagrange; soapfilm, simplex.
+<br>Ambient dimension: any. 
+<br>Hessian: yes.
+<br>Example datafile declaration:
 <pre>
    quantity farea energy method facet_area global
 </pre>
 
 <hr> <a   id="density_facet_area"></a><h3>density_facet_area </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：面的面积，乘以其密度。
-否则与 <a href="#facet_area">facet_area</a> 相同。
-<br>元素：面。
-<br>参数：无。
-<br>模型：线性、二次、拉格朗日、单纯形。
-<br>环境维度：任意。
-<br>海森矩阵：是。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description:  Area of facet, multiplied by its density. 
+Otherwise same as <a href="#facet_area">facet_area</a>.
+<br>Element: 
+<br>Parameters:
+<br>Models: linear, quadratic, Lagrange, simplex.
+<br>Ambient dimension: any. 
+<br>Hessian: yes.
+<br>Example datafile declaration:
 <pre>
    quantity farea energy method density_facet_area global
 </pre>
 
 <hr> <a   id="facet_volume"></a><h3>facet_volume </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：z dx dy 在有向面上的积分。在环面域中有效。
-对其他对称群无效。
-在环面模型中，您可能需要设置量的 volconst 属性，
-因为体积计算在环面体积范围内是不明确的。
-<br>元素：面。
-<br>参数：无。
-<br>模型：线性、二次、拉格朗日。
-<br>环境维度：3。
-<br>海森矩阵：是。
-<br>可定向：是。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description:  Integral of z dx dy over an oriented facet. Valid
+in the torus domain. Not valid for other symmetry groups.
+ You may have to set the quantity volconst attribute in the 
+ torus model, since the volume calculation is ambiguous up
+ to one torus volume.
+<br>Element: facet. 
+<br>Parameters: none.
+<br>Models: linear, quadratic, Lagrange.
+<br>Ambient dimension: 3. 
+<br>Hessian: yes.
+<br>Orientable: yes.
+<br>Example datafile declaration:
 <pre>
    quantity vol fixed = 1.3 method facet_volume
 </pre>
 
 <hr> <a   id="facet_scalar_integral"></a><h3>facet_scalar_integral </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：标量函数在面面积上的积分。
-使用阶数为 integral_order_2D 的高斯求积。
-<br>元素：面。
-<br>参数：scalar_integrand。
-<br>模型：线性、二次、拉格朗日。
-<br>环境维度：任意。
-<br>海森矩阵：是。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description: Integral of a scalar function over facet area. 
+Uses Gaussian cubature of order integral_order_2D.
+<br>Element: facet.
+<br>Parameters: scalar_integrand.
+<br>Models: linear, quadratic, Lagrange.
+<br>Ambient dimension: any. 
+<br>Hessian: yes.
+<br>Example datafile declaration:
 <pre>
    quantity fint energy method facet_scalar_integral global
    scalar_integrand: x^2+y^2
 </pre>
 
 <hr> <a   id="facet_vector_integral"></a><h3>facet_vector_integral </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：
-向量场与表面法线内积在面上的积分。
-法线是数据文件中定义的面右手定则法线。
-使用阶数为 integral_order_2D 的高斯求积。
-<br>元素：面。
-<br>参数：vector_integrand。
-<br>模型：线性、二次、拉格朗日、单纯形。
-<br>环境维度：任意。
-<br>海森矩阵：是。
-<br>可定向：是。
-等效体积的示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description: 
+ Integral of a vectorfield inner product with the surface normal over a facet.
+ The normal is the right-hand rule normal of the facet as defined in the
+ datafile.
+Uses Gaussian cubature of order integral_order_2D.
+<br>Element: facet.
+<br>Parameters: vector_integrand. 
+<br>Models: linear, quadratic, Lagrange, simplex.
+<br>Ambient dimension: any. 
+<br>Hessian: yes.
+<br>Orientable: yes.
+Example datafile declaration, for volume equivalent:
 <pre>
    quantity fvint energy method facet_vector_integrand
    vector_integrand:
@@ -1014,92 +1162,94 @@ area_method_name</a> 功能一起使用，用于替代默认边面积方法。
 </pre>
 
 <hr> <a   id="facet_2form_integral"></a><h3>facet_2form_integral </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：
-2-形式在面上的积分。
-用于环境维度高于 3 的情况。
-使用阶数为 integral_order_2D 的高斯求积。
-<br>元素：面。
-<br>参数：form_integrand（按字典序排列的分量）。
-<br>模型：线性、拉格朗日、单纯形。
-<br>环境维度：任意。
-<br>海森矩阵：是。
-<br>可定向：是。
-4D 中的示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description: 
+ Integral of a 2-form over 
+a facet.  Meant for ambient dimensions higher than 3.
+Uses Gaussian cubature of order integral_order_2D.
+<br>Element: facet. <br>Parameters: form_integrand (components in lexicographic order). 
+<br>Models: linear,  Lagrange, simplex.
+<br>Ambient dimension: any. 
+<br>Hessian: yes.
+<br>Orientable: yes.
+Example datafile declaration in 4D:
 <pre>
    quantity formex energy method facet_2form_integral
    form_integrand:
-   q1: x2     // 12 分量
-   q2: 0      // 13 分量
-   q3: x4     // 14 分量
-   q4: 0      // 23 分量
-   q5: 0      // 24 分量
-   q6: x3*x2  // 34 分量
+   q1: x2     // 12 component
+   q2: 0      // 13 component
+   q3: x4     // 14 component
+   q4: 0      // 23 component
+   q5: 0      // 24 component
+   q6: x3*x2  // 34 component
 </pre>
 
 
 <hr> <a   id="facet_2form_sq_integral"></a><h3>facet_2form_sq_integral </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：
-2-形式平方在面上的积分。
-用于环境维度高于 3 的情况。
-使用阶数为 integral_order_2D 的高斯求积。
-<br>元素：面。
-<br>参数：form_integrand（按字典序排列的分量）。
-<br>模型：线性。
-<br>环境维度：任意。
-<br>海森矩阵：否。
-<br>可定向：否。
-4D 中的示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description: 
+ Integral of the square of a 2-form over 
+a facet.  Meant for ambient dimensions higher than 3.
+Uses Gaussian cubature of order integral_order_2D.
+<br>Element: facet. <br>Parameters: form_integrand (components in lexicographic order). 
+<br>Models: linear.
+<br>Ambient dimension: any. 
+<br>Hessian: no.
+<br>Orientable: no.
+Example datafile declaration in 4D:
 <pre>
    space_dimension 4
-   // 辛面积
-   // 对应关系：z1 = (x1,x2)  z2 = (x3,x4)
+   // symplectic area
+   // Correspondence: z1 = (x1,x2)  z2 = (x3,x4)
    #define DENOM ((x1^2+x2^2+x3^2+x4^2)^2)
    quantity symplectic_sq energy method facet_2form_sq_integral global
    form_integrand:
-   q1: -2*(x3^2 + x4^2)/DENOM    // dx1 wedge dx2 项
-   q2:  2*(x2*x3-x1*x4)/DENOM    // dx1 wedge dx3 项
-   q3:  2*(x1*x3+x2*x4)/DENOM    // dx1 wedge dx4 项
-   q4: -2*(x1*x3+x2*x4)/DENOM    // dx2 wedge dx3 项
-   q5:  2*(x2*x3-x1*x4)/DENOM    // dx2 wedge dx4 项
-   q6: -2*(x1^2 + x2^2)/DENOM    // dx3 wedge dx4 项
+   q1: -2*(x3^2 + x4^2)/DENOM    // dx1 wedge dx2 term
+   q2:  2*(x2*x3-x1*x4)/DENOM    // dx1 wedge dx3 term
+   q3:  2*(x1*x3+x2*x4)/DENOM    // dx1 wedge dx4 term
+   q4: -2*(x1*x3+x2*x4)/DENOM    // dx2 wedge dx3 term
+   q5:  2*(x2*x3-x1*x4)/DENOM    // dx2 wedge dx4 term
+   q6: -2*(x1^2 + x2^2)/DENOM    // dx3 wedge dx4 term
 
 </pre>
 
 <hr> <a   id="facet_general_integral"></a><h3>facet_general_integral </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：位置和法向向量的标量函数在面上的积分。
-使用阶数为 integral_order_2D 的高斯求积。法向向量的分量
-通过继续坐标索引来表示。也就是说，在 3D 中，
-位置坐标是 x1,x2,x3，法向分量是 x4,x5,x6。
-为了获得正确的行为，被积函数应该在法向分量中是 1 次齐次的。
-<br>元素：面。
-<br>参数：scalar_integrand。
-<br>模型：线性、二次、拉格朗日。
-<br>环境维度：3。
-<br>海森矩阵：是。
-示例：面面积可以用此量计算：
+<a href="#quantity-top">Named method.</a>
+Description:  Integral of a scalar function 
+of position and normal vector over a facet. 
+Uses Gaussian cubature of order integral_order_2D.  The components of the normal vector
+are represented by continuing the coordinate indices.  That is, in 3D the
+position coordinates are x1,x2,x3 and the normal components are x4,x5,x6.
+For proper behavior, the integrand should be homogeneous of degree 1
+in the normal components.
+<br>Element: facet.
+<br>Parameters: scalar_integrand.
+<br>Models: linear, quadratic, Lagrange.
+<br>Ambient dimension: 3. 
+<br>Hessian: yes.
+Example: The facet area could be calculated with this quantity:
 <pre>
    quantity surfacearea energy method facet_general_integral
    scalar_integrand: sqrt(x4^2 + x5^2 + x6^2)
 </pre>
 
 <hr> <a   id="facet_general_hi_d_integral"></a><h3>facet_general_hi_d_integral </h3>
-<a href="#quantity-top">命名方法。</a>
-命名方法。描述：位置和法向向量的标量函数在任意环境维度空间中 2D 面上的积分。
-使用阶数为 integral_order_2D 的高斯求积。2D 面由 2-向量表示。
-2-向量的分量命名为 xn，其中数字 n 范围从 N+1 到 N+N*(N+1)/2，继续坐标索引。
-也就是说，在 4D 中，位置坐标是 x1,x2,x3,x4，2-向量分量是
-x5 = x1 ∧ x2, x6 = x1 ∧ x3, x7 = x1 ∧ x4, x8 = x2 ∧ x3,
-x9 = x2 ∧ x4, 和 x10 = x3 ∧ x4。为了获得正确的行为，
-被积函数应该在 2-形式分量中是 1 次齐次的。
-<br>元素：面。
-<br>参数：scalar_integrand。
-<br>模型：线性、二次、拉格朗日。
-<br>环境维度：任意。
-<br>海森矩阵：是。
-示例：面面积可以用此量计算：
+<a href="#quantity-top">Named method.</a>
+Named method. Description: Integral of a scalar function of position and
+normal vector over a 2D facet in any ambient dimension space.
+Uses Gaussian cubature of order integral_order_2D.  The 2D facet is represented
+by a 2-vector.  The components of the 2-vector are named as xn, where the number
+n ranges from  N+1 to N+N*(N+1)/2, continuing the coordinate indices. That is,
+in 4D the position coordinates are x1,x2,x3,x4 and the 2-vector components are
+x5 = x1 &and; x2, x6 = x1 &and; x3, x7 = x1 &and; x4, x8 = x2 &and; x3,
+x9 = x2 &and; x4, and x10 = x3 &and; x4. For proper behavior,
+the integrand should be homogeneous of degree 1 in the 2-form components.
+<br>Element: facet.
+<br>Parameters: scalar_integrand.
+<br>Models: linear, quadratic, Lagrange.
+<br>Ambient dimension: any. 
+<br>Hessian: yes.
+Example: The facet area could be calculated with this quantity:
 <pre>
    space_dimension 4
    quantity surfacearea energy method facet_general_hi_d_integral
@@ -1107,87 +1257,98 @@ x9 = x2 ∧ x4, 和 x10 = x3 ∧ x4。为了获得正确的行为，
 </pre>
 
 <hr> <a   id="facet_torus_volume"></a><h3>facet_torus_volume</h3>
-<a href="#quantity-top">命名方法。</a>
-描述：对于 3D 肥皂膜模型，计算面的体积积分，
-并对边包裹进行校正。
-在环面模型中，您可能需要设置量的 volconst 属性，
-因为体积计算在环面体积范围内是不明确的。
-<br>元素：面。
-<br>参数：无。
-<br>模型：线性、二次、拉格朗日。
-<br>环境维度：3。
-<br>海森矩阵：是。
-<br>可定向：是。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description:  For 3D soapfilm model, calculates body volume integral
+for a facet, with corrections for edge wraps.
+ You may have to set the quantity volconst attribute in the 
+ torus model, since the volume calculation is ambiguous up
+ to one torus volume.
+<br>Element: facet.
+<br>Parameters: none.
+<br>Models: linear,quadratic,lagrange.
+<br>Ambient dimension: 3. 
+<br>Hessian: yes.
+<br>Orientable: yes.
+<br>Example datafile declaration:
 <pre>
    quantity body_vol energy method facet_torus_volume
 </pre>
 
 <hr>
 <a   id="full_gravity_method"></a>
-<a   id="gravity_method"></a><h3>gravity_method、full_gravity_method </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：重力能量，p z^2/2 dxdy 在面上的积分，其中 p 是相邻体密度的差异。
-注意：如果作为 full_gravity_method 调用，此方法使用重力常数作为模数。
-仅 gravity_method 不会自动使用重力常数。
-<br>元素：面。
-<br>参数：无。
-<br>模型：线性、二次、拉格朗日。
-<br>环境维度：3。
-<br>海森矩阵：是。
-<br>可定向：是。
-<br>示例数据文件声明：
+<a   id="gravity_method"></a><h3>gravity_method, full_gravity_method </h3>
+<a href="#quantity-top">Named method.</a>
+Description:  Gravitational energy, integral of
+  p z^2/2 dxdy over a facet, where p is difference in adjacent body densities.
+Note: this method uses the gravitational constant as the modulus
+if invoked as full_gravity_method.
+Just gravity_method does not automatically use the
+gravitational constant.
+<br>Element: facet.
+<br>Parameters: none.
+<br>Models: linear, quadratic, Lagrange.
+<br>Ambient dimension: 3. 
+<br>Hessian: yes.
+<br>Orientable: yes.
+<br>Example datafile declaration:
 <pre>
    quantity grav energy modulus 980*8.5 method gravity_method 
 </pre>
 
 <hr> 
 <a   id="density_facet_area_u"></a>
-<a   id="facet_area_u"></a><h3>facet_area_u、density_facet_area_u </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：面的面积。在二次模型中，它是面积的上界，根据施瓦茨不等式。对于偏执者。
-在线性模型中与 facet_area 相同。
-将 integral_order_2D 设置为 6，因为它在较低值下效果不佳。
-使用 density_facet_area_u 名称会自动包含面张力，但 facet_area_u 不会。
-<br>元素：面。
-<br>参数：无。
-<br>模型：线性、二次。
-<br>环境维度：任意。
-<br>海森矩阵：是。
-<br>示例数据文件声明：
+<a   id="facet_area_u"></a><h3>facet_area_u, density_facet_area_u </h3>
+<a href="#quantity-top">Named method.</a>
+Description:  Area of facet. In quadratic model, it is
+an upper bound of area, by the Schwarz Inequality.  For the paranoid.  
+Same as facet_area in linear model.
+Sets integral_order_2D to 6, since it doesn't work well with less. 
+Using the density_facet_area_u name automatically
+incorporates the facet tension, but facet_area_u doesn't.
+<br>Element: facet.  
+<br>Parameters: none.
+<br>Models: linear, quadratic.
+<br>Ambient dimension: any. 
+<br>Hessian: yes.
+<br>Example datafile declaration:
 <pre>
    quantity area_u energy method facet_area_u global
 </pre>
 
 <hr> <a   id="gap_energy"></a><h3>gap_energy</h3>
-<a href="#quantity-top">命名方法。</a>
-描述：<a href="energies.htm#gap-energy">间隙能量</a>的实现，
-旨在防止边缩短弯曲约束表面。此方法与声明约束 <a href="constrnt.htm#convex-constraint">convex</a> 具有相同的目的。
-自动包含在数据文件中设置的 <a href="datafile.htm#gap_constant">gap_constant</a>
-或通过 <a href="single.htm#k">k</a> 命令设置的值。
-<br>元素：边。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：任意。
-<br>海森矩阵：否。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description:  Implementation of <a href="energies.htm#gap-energy">gap energy</a>, which is designed to keep edges from short-cutting curved
+constraint surfaces.  This method serves the same purpose as 
+declaring a constraint <a href="constrnt.htm#convex-constraint">convex</a>.
+Automatically incorporates the
+<a href="datafile.htm#gap_constant">gap_constant</a> set in the datafile
+or by the <a href="single.htm#k">k</a> command.
+<br>Element: edge.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: any. 
+<br>Hessian: no.
+<br>Example datafile declaration:
 <pre>
    quantity gappy energy method gap_energy global
 </pre>
-作为 gap_energy 的替代方案，您应该考虑使用"引导线"系统，
-即平面水平集约束，其系数是顶点的额外属性。
-这可以在不添加额外能量的情况下保持接触线顶点均匀分布，
-并允许海森操作。
+As an alternative to gap_energy, you should consider a system of "guide
+lines", i.e. a plane level set constraint whose coefficients are
+extra attributes of vertices.  This can keep the contact line vertices
+evenly spaced without adding extra energy, and permitting Hessian
+operations.
 
 <hr> <a   id="metric_facet_area"></a><h3>metric_facet_area</h3>
-<a href="#quantity-top">命名方法。</a>
-描述：对于 <a href="model.htm#metric">黎曼度量</a>，这是面的面积。
-<br>元素：边。
-<br>参数：无。
-<br>模型：线性、二次、单纯形。
-<br>环境维度：任意。
-<br>海森矩阵：是。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description: For a 
+<a href="model.htm#metric">Riemannian metric</a>, this is the
+area of a facet.
+<br>Element: edge.
+<br>Parameters: none.
+<br>Models: linear,quadratic,simplex.
+<br>Ambient dimension: any. 
+<br>Hessian: yes.
+<br>Example datafile declaration:
 <pre>
    metric
    1+x^2 0 z
@@ -1197,39 +1358,45 @@ x9 = x2 ∧ x4, 和 x10 = x3 ∧ x4。为了获得正确的行为，
 </pre>
 
 <hr> <a   id="klein_area"></a><h3>klein_area</h3>
-<a href="#quantity-top">命名方法。</a>
-描述：Klein 双曲 3D 空间模型中的面面积。
-不依赖于在数据文件中声明 <a href="datafile.htm#klein_metric">klein_metric</a>。
-顶点应在单位球内。
-<br>元素：面。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：3。
-<br>海森矩阵：否。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description:  Facet area in Klein hyperbolic 3D space model.
+Does not
+depend on <a href="datafile.htm#klein_metric">klein_metric</a>
+being declared in the datafile.
+Vertices should be inside the unit sphere.
+<br>Element: facet.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: 3. 
+<br>Hessian: no.
+<br>Example datafile declaration:
 <pre>
    quantity kleinarea energy method klein_area global
 </pre>
 
 <hr> <a   id="circle_willmore"></a><h3>circle_willmore</h3>
-<a href="#quantity-top">命名方法。</a>
-描述：
-Alexander Bobenko 的基于圆的离散 Willmore 能量，
-它是共形不变的。
-在每个顶点处，能量是（面外接圆之间角度之和）- 2*pi。
-更简单地说，作为边量，因为两端的角度相同。
-对于边 e，如果相邻面边循环是 a,e,d 和 b,c,-e，则边的圆角 beta 有
-$$\cos(\beta) = \frac{\langle a,c\rangle\langle b,c\rangle-\langle a,b\rangle\langle c,d\rangle-\langle b,c\rangle\langle d,a\rangle}{|a||b||c||d|}$$
-目前，假设所有顶点都是面的，并且完全星形。
-严重的数值困难：当角度 beta 为零时不平滑，
-这太常见了。零角度集应该是余维 2，
-这意味着通常可以避免，但仍然会出现。
-<br>元素：边。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：3。
-<br>海森矩阵：否。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description: 
+ Alexander Bobenko's circle-based discrete Willmore energy,
+ which is conformally invariant.
+ At each vertex, energy is (sum of the angles between facet
+ circumcircles) - 2*pi.  More simply done as edge quantity, since
+ angles at each end are the same.
+ For edge e, if adjacent facet edge loops are a,e,d and b,c,-e, then
+ circle angle beta for edge has
+<pre>
+   cos(beta) = (&lt;a,c&gt;&lt;b,c&gt;-&lt;a,b&gt;&lt;c,d&gt;-&lt;b,c&gt;&lt;d,a&gt;)/|a|/|b|/|c|/|d|
+</pre>
+ For now, assumes all vertices are faceted, and fully starred.
+  Severe numerical difficulties: Not smooth when angle beta is zero,
+ which is all too common.  Set of zero angles should be codimension 2,
+ which means generally avoided, but still crops up.
+<br>Element: edge.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: 3. 
+<br>Hessian: no.
+<br>Example datafile declaration:
 <pre>
    quantity bobenko energy method circle_willmore global
 </pre>
@@ -1237,40 +1404,43 @@ $$\cos(\beta) = \frac{\langle a,c\rangle\langle b,c\rangle-\langle a,b\rangle\la
 
 
 <hr> <a   id="dirichlet_area"></a><h3>dirichlet_area</h3>
-<a href="#quantity-top">命名方法。</a>
-描述：与 <a href="#facet_tension">facet_tension</a>
-方法相同，但海森矩阵被修改为保证正定，
-根据 Polthier 和 Pinkall 的方案
-<a href="biblio.htm#refPP">[PP]</a>。能量被视为从当前表面扰动的 Dirichlet 积分，
-它是完全二次和正定的。因此 hessian 命令始终有效，
-但最终收敛可能很慢（不比常规迭代快），因为它只是近似海森矩阵。
-另请参见 <a href="commands.htm#dirichlet">dirichlet</a> 命令。
+<a href="#quantity-top">Named method.</a>
+Description: Same as the <a href="#facet_tension">facet_tension</a>
+method, but the Hessian is modified to be guaranteed positive definite,
+after the scheme of Polthier and Pinkall
+<a href="biblio.htm#refPP">[PP]</a>.  The energy is taken to be the
+Dirichlet integral of the perturbation from the current surface, which
+is exactly quadratic and positive definite.  Hence the hessian command
+always works, but final convergence may be slow (no faster than regular
+iteration) since it is only an approximate Hessian.  Also see
+the <a href="commands.htm#dirichlet">dirichlet</a> command.
 
-<br>元素：面。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：任意。
-<br>海森矩阵：是。
-<br>示例数据文件声明：
+<br>Element: facet.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: any. 
+<br>Hessian: yes.
+<br>Example datafile declaration:
 <pre>
    quantity dirarea energy method dirichlet_area global
 </pre>
 
 <hr> <a   id="sobolev_area"></a><h3>sobolev_area</h3>
-<a href="#quantity-top">命名方法。</a>
-描述：与 <a href="#facet_tension">facet_tension</a>
-方法相同，但海森矩阵被修改为保证正定，
-根据 Renka 和 Neuberger 的方案。
-<a href="biblio.htm#refRN">[RN]</a>。因此 hessian 命令始终有效，
-但最终收敛可能很慢（不比常规迭代快），因为它只是近似海森矩阵。
-另请参见 <a href="commands.htm#sobolev">sobolev</a> 命令。
+<a href="#quantity-top">Named method.</a>
+Description: Same as the <a href="#facet_tension">facet_tension</a>
+method, but the Hessian is modified to be guaranteed positive definite,
+after the scheme of Renka and Neuberger.
+<a href="biblio.htm#refRN">[RN]</a>.  Hence the hessian command
+always works, but final convergence may be slow (no faster than regular
+iteration) since it is only an approximate Hessian.  Also see
+the <a href="commands.htm#sobolev">sobolev</a> command.
 
-<br>元素：面。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：任意。
-<br>海森矩阵：是。
-<br>示例数据文件声明：
+<br>Element: facet.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: any. 
+<br>Hessian: yes.
+<br>Example datafile declaration:
 <pre>
    quantity sobarea energy method sobolev_area global
 </pre>
@@ -1282,30 +1452,33 @@ $$\cos(\beta) = \frac{\langle a,c\rangle\langle b,c\rangle-\langle a,b\rangle\la
 <a   id="gfagfa_coeff"></a>
 <a   id="gga_coeff"></a>
 <hr> <a   id="pos_area_hess"></a><h3>pos_area_hess</h3>
-<a href="#quantity-top">命名方法。</a>
-描述：与 <a href="quants.htm#facet_area">facet_area</a>
-方法相同，但海森矩阵可以通过设置变量 fgagfa_coeff、gfa_2_coeff、gfagfa_coeff 和 gfaafg_coeff 以各种方式调整。
-如果您查看印刷手册技术参考章节的 Dirichlet 部分，这将是有意义的。
-系数的默认值分别为 -1、1、-1 和 0。
-<br>元素：面。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：任意。
-<br>海森矩阵：是。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description:  Same as the <a href="quants.htm#facet_area">facet_area</a>
+method, but the Hessian can be adjusted various ways by setting
+the variables fgagfa_coeff, gfa_2_coeff, gfagfa_coeff, and gfaafg_coeff.
+This will make sense if you look at the Dirichlet section of the
+Technical Reference chapter of the printed manual.  The default
+values of the coefficients are -1, 1, -1, and 0 respectively.
+<br>Element: facet.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: any. 
+<br>Hessian: yes.
+<br>Example datafile declaration:
 <pre>
    quantity parea energy method pos_area_hess global
 </pre>
 
 <hr> <a   id="spherical_area"></a><h3>spherical_area</h3>
-<a href="#quantity-top">命名方法。</a>
-描述：面投影到单位球面的面积。面的顶点假设在单位球面上。
-<br>元素：面。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：任意。
-<br>海森矩阵：否。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description: Area of the facet projected to unit sphere.  The vertices of
+the facet are assumed to be on the unit sphere.
+<br>Element: facet.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: any. 
+<br>Hessian: no.
+<br>Example datafile declaration:
 <pre>
    constraint 1  formula: x^2 + y^2 + z^2 = 1
    quantity spharea energy method spherical_area global
@@ -1314,41 +1487,45 @@ $$\cos(\beta) = \frac{\langle a,c\rangle\langle b,c\rangle-\langle a,b\rangle\la
 <a   id="stokes_type"></a>
 <a   id="stokes_velocity"></a>
 <hr> <a   id="stokes2d"></a><h3>stokes2d</h3>
-<a href="#quantity-top">命名方法。</a>
-描述：z 作为 (x,y) 函数的 Laplacian 平方。
-用于通过让 Evolver 表面成为速度势的图形并最小化粘性耗散来计算流体的二维 Stokes 流（即惯性不显著的慢稳态流），
-粘性耗散是 z 的 Laplacian 平方。
-边界条件通过声明名为 "stokes_type" 的整数类型顶点属性来处理，
-并为每个边界顶点分配以下值之一：
+<a href="#quantity-top">Named method.</a>
+Description: Square of the Laplacian of z viewed as a function of (x,y).
+Meant for the calculation of two-dimensional Stokes flow of a fluid (i.e.
+slow steady-state flow where inertia is not significant) by having the
+Evolver surface be the graph of the velocity potential and minimizing
+the viscous dissipation, which is the square of the Laplacian of z.
+Boundary conditions are handled by declaring a vertex attribute "stokes_type"
+of type integer, and assigning each boundary vertex one of these values:
 <ul>
-<li> 0 - 顶点不在壁上；视为在镜像对称平面上。
-<li> 1 - 顶点在滑移壁上。
-<li> 2 = 顶点在无滑移壁上；势的法向导数为零。
+<li> 0 - vertex is not on a wall; treat as if on a mirror symmetry plane.
+<li> 1 - vertex is on a slip wall.
+<li> 2 = vertex is on a nonslip wall; normal derivative of potential is zero.
 </ul>
-z 的边界值应在代表壁的边界的各个部分上设置为 0 到 1 之间的常数。
-<br>元素：顶点。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：3。
-<br>海森矩阵：是。
-<br>示例数据文件声明：
+Boundary values of z should be set to constants between 0 and 1 on
+various sections of boundary that represent walls.
+<br>Element: vertex.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: 3. 
+<br>Hessian: yes.
+<br>Example datafile declaration:
 <pre>
    quantity dissip energy method stokes2d global
 </pre>
 
-注意：Evolver 创建顶点属性 stokes_velocity 供内部使用。
+Note: Evolver creates a vertex attribute stokes_velocity for internal use.
 
 <hr> <a   id="stokes2d_laplacian"></a><h3>stokes2d_laplacian</h3>
-<a href="#quantity-top">命名方法。</a>
-描述：z 作为 (x,y) 函数的 Laplacian。这是
-<a href="#stokes2d">stokes2d</a> 方法的辅助。它是相同的 Laplacian，未平方，具有相同的边界规则。
-用于在 stokes2d 能量最小化后计算压力等。
-<br>元素：顶点。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：3。
-<br>海森矩阵：是。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description: The Laplacian of z viewed as a function of (x,y).  This is
+auxiliary to the <a href="#stokes2d">stokes2d</a> method.  It is the
+same Laplacian, unsquared, with the same boundary rules.  Meant for
+calculating pressures and such after stokes2d energy has been minimized.
+<br>Element: vertex.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: 3. 
+<br>Hessian: yes.
+<br>Example datafile declaration:
 <pre>
    quantity laplac info_only method stokes2d_laplacian global
 </pre>
@@ -1356,310 +1533,370 @@ z 的边界值应在代表壁的边界的各个部分上设置为 0 到 1 之间
 
 
 <hr>
-<H2>表面曲率函数</h2>
+<H2>Surface curvature functions</h2>
 <a   id="mean_curvature_integral_a"></a>
 <hr> <a   id="mean_curvature_integral"></a><h3>mean_curvature_integral </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：2D 表面有符号标量平均曲率的积分。
-计算是精确的，在这个意义上，
-对于多面体表面，平均曲率集中在边上并在那里奇异，
-但边的总平均曲率是边长乘以其二面角。
-<br>元素：边。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：任意。
-<br>海森矩阵：是。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description:  Integral of signed scalar mean curvature of a 2D surface.  
+ The computation is exact, in the sense that
+for a polyhedral surface the mean curvature is concentrated
+on edges and singular there, but the total mean curvature for
+an edge is the edge length times its dihedral angle.
+<br>Element: edge.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: any. 
+<br>Hessian: yes.
+<br>Example datafile declaration:
 <pre>
    quantity mci energy method mean_curvature_integral
 </pre>
-方法 <code>mean_curvature_integral_a</code> 执行相同的操作，
-但使用数值公式，可能表现更好。
+The method <code>mean_curvature_integral_a</code> does the same thing,
+but uses a numerical formulation which may be better behaved.
 <p>
-mean_curvature_integral 在数据文件顶部有一个过时的用法，
-表示应将平均曲率的积分作为能量包含，语法为
+There is an obsolete use of mean_curvature_integral in the top of the
+datafile to indicate the integral of the mean curvature should be
+included as an energy, with syntax
 <pre>
   mean_curvature_integral: modulus
 </pre>
-其中 modulus 是能量的乘数。模数最终成为内部读写变量 mean_curvature_modulus。
+where modulus is the multiplier for the energy.  The modulus winds up
+as the internal read-write variable mean_curvature_modulus.
 <hr>
 <a   id="ignore_constraints"></a>
 <a   id="ignore_fixed"></a>
  <a   id="sq_mean_curvature"></a><h3>sq_mean_curvature </h3>
-<a href="#quantity-top">命名方法。</a>
+<a href="#quantity-top">Named method.</a>
 
-描述：表面平方平均曲率的积分。
-有几种方法用于计算表面平方平均曲率的积分。
-旧方法 <a href="#sq_mean_curvature">sq_mean_curvature</a>、
-<a href="#eff_area_sq_mean_curvature">eff_area_sq_mean_curvature</a> 和
-<a href="#normal_sq_mean_curvature">normal_sq_mean_curvature</a> 现在已弃用，
-因为它们没有海森矩阵，而较新的方法
-<a href="#star_sq_mean_curvature">star_sq_mean_curvature</a>、
-<a href="#star_eff_area_sq_mean_curvature">star_eff_area_sq_mean_curvature</a>、
-<a href="#star_normal_sq_mean_curvature">star_normal_sq_mean_curvature</a> 和
-我目前最喜欢的
- <a href="#star_perp_sq_mean_curvature">star_perp_sq_mean_curvature</a> 有
-海森矩阵，现在可以处理顶点周围不完整的面星。但请阅读以下关于平方曲率的一般说明。
+Description:  Integral of squared mean curvature of a surface.
+There are several methods implemented for calculating the integral
+of the squared mean curvature of a surface.  The older methods
+<a href="#sq_mean_curvature">sq_mean_curvature</a>,
+<a href="#eff_area_sq_mean_curvature">eff_area_sq_mean_curvature</a>, and
+<a href="#normal_sq_mean_curvature">normal_sq_mean_curvature</a>, are now
+deprecated, since they don't have Hessians and the newer methods
+<a href="#star_sq_mean_curvature">star_sq_mean_curvature</a>,
+<a href="#star_eff_area_sq_mean_curvature">star_eff_area_sq_mean_curvature</a>, 
+<a href="#star_normal_sq_mean_curvature">star_normal_sq_mean_curvature</a>, and 
+my current favorite
+ <a href="#star_perp_sq_mean_curvature">star_perp_sq_mean_curvature</a>, do
+have Hessians and can now handle incomplete facet stars around vertices. 
+But read the following for general remarks on squared curvature also.
 <p>
-肥皂膜模型中平方平均曲率的积分计算如下：
-每个顶点 v 周围有一个面积为 A 的面星。
-由于表面张力作用在顶点上的力 F 是面积的梯度，
-由于每个面有 3 个顶点，与 v 相关的面积是
-A/3。因此顶点处的平均曲率是
-$$h = \frac12\left(\frac{F}{A/3}\right)$$
-其中 1/2 因子来自"平均"部分的"平均曲率"。
-然后该顶点对总积分的贡献是
-$$E = \frac{h^2A}{3} = \frac34 \frac{F^2}{A}.$$
-哲学说明：三角化表面上的平方平均曲率在技术上是无限的，
-因此需要某种近似方案。
-将曲率定位在顶点的替代方案是将其定位在边上，
-它实际上在那里，并将其平均到相邻的面。但这有一个问题，
-即最小面积三角化表面将具有非零平方曲率，
-而在顶点公式中它将具有零平方曲率。
+The integral of squared mean curvature in the soapfilm model
+ is calculated for this method as follows:
+Each vertex v has a star of facets around it of area A.
+The force F due to surface tension on the vertex is the gradient of area,
+Since each facet has 3 vertices, the area associated with v is
+A/3. Hence the average mean curvature at v is
+<blockquote><code>   h = (1/2)(F/(A/3)), </code></blockquote>
+where the 1/2 factor comes from the "mean" part of "mean curvature".
+This vertex's contribution to the total integral is then
+<blockquote><code>  E = h<sup>2</sup>A/3 = (3/4)F<sup>2</sup>/A.</code> </blockquote>
+Philosophical note:  The squared mean curvature on a triangulated
+surface is technically infinite, so some kind of approximation scheme
+is needed.  The alternative to locating curvature at vertices is to
+locate it on the edges, where it really is, and average it over the
+neighboring facets.  But this has the problem that a least area
+triangulated surface would have nonzero squared curvature, whereas
+in the vertex formulation it would have zero squared curvature.
 <p>
-实际说明：上述平方平均曲率的定义在实践中似乎容易出现不稳定。
-一个是尖角变得更尖锐而不是平滑。另一个是某些面想要以牺牲邻居为代价变得非常大。
-因此添加了几种替代定义。<br>
+Practical note: The above definition of squared mean curvature
+seems in practice to be subject to instablities. One is that
+sharp corners grow sharper rather than smoothing out.  Another is
+that some facets want to get very large at the expense of their
+neighbors. Hence a couple of alternate definitions have been added.<br>
 
-边界处的曲率：如果表面边缘是约束上的自由边界，
-则上述计算给出正确的曲率，假设表面通过反射穿过约束继续。
-这允许通过对称区域表示对称表面。如果表面边缘是固定边或在一维边界上，
-则无法从相邻面的知识计算边界顶点处的曲率。
-例如，悬链面和球冠底面周围的面环可能是相同的。
-因此曲率仅在内部顶点处计算，当进行表面积分时，
-边界上的面积被分配给最近的内部顶点。
-但是，在方法声明中包含 IGNORE_FIXED 或 IGNORE_CONSTRAINTS 将分别强制在固定点处计算能量或忽略约束。<br> 
+Curvature at boundary: If the edge of the surface is a free boundary
+on a constraint, then the above calculation gives the proper curvature
+under the assumption the surface is continued by reflection across
+the constraint.  This permits symmetric surfaces to be represented
+by one fundamental region.  If the edge of the surface is a fixed edge
+or on a 1-dimensional boundary, then there is no way to calculate the
+curvature on a boundary vertex from knowledge of neighboring facets.
+For example, the rings of facets around the bases  of  a catenoid and
+a spherical cap may be identical.  Therefore curvature is calculated
+only at interior vertices, and when the surface integral is done,
+area along the boundary is assigned to the nearest interior vertex.
+However, including IGNORE_FIXED or IGNORE_CONSTRAINTS in the method declaration
+will force the calculation of energy even at fixed points or 
+ignoring constraints respectively.<br> 
 
-如果定义了参数或顶点属性 <code>h_zero</code>，
-则每个顶点的值与以下方法 <a href="#eff_area_sq_mean_curvature">eff_area_sq_mean_curvature</a> 相同。
+If the parameter or vertex attribute <code>h_zero</code> is defined, 
+then the value per vertex
+is the same as for the following method, 
+<a href="#eff_area_sq_mean_curvature">eff_area_sq_mean_curvature</a>.
 <br>
 
-<br>元素：顶点。
-<br>参数：IGNORE_CONSTRAINTS、IGNORE_FIXED。
-<br>模型：线性。
-<br>环境维度：任意。
-<br>海森矩阵：否。
-<br>示例数据文件声明：
+<br>Element: vertex.  
+<br>Parameters: IGNORE_CONSTRAINTS, IGNORE_FIXED.  
+<br>Models: linear.
+<br>Ambient dimension: any. 
+<br>Hessian: no.
+<br>Example datafile declaration:
 <pre>
    quantity sqc energy method sq_mean_curvature global
 </pre>
 
 
 <hr> <a   id="eff_area_sq_mean_curvature"></a><h3>eff_area_sq_mean_curvature </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：表面平方平均曲率的积分，定义与 <a href="#sq_mean_curvature">
-sq_mean_curvature</a> 或 <a href="#normal_sq_mean_curvature">
-normal_sq_mean_curvature</a> 略有不同。
-顶点周围的面积取为体积梯度的大小。这小于真实面积，因此产生更大的曲率。
-这也消除了尖峰不稳定性，因为尖峰具有更大的面积梯度但相同的体积梯度。设 N 为顶点 v 处的体积梯度，
-$$h = \frac12\left(\frac{F}{N}\right)$$
-和
-$$E = \frac{h^2A}{3} = \frac34 \frac{F\cdot F}{N\cdot N}A.$$
-为了使此方法有效，面的方向必须一致，
-因为 evolver 需要表面的"内部"和"外部"来计算体积梯度。仍然可能存在某些面以牺牲其他面为代价增长的不稳定性。
+<a href="#quantity-top">Named method.</a>
+Description: Integral of squared mean curvature of a surface, with
+a slightly different definition from <a href="#sq_mean_curvature">
+sq_mean_curvature</a> or <a href="#normal_sq_mean_curvature">
+normal_sq_mean_curvature</a>.
+The area around a vertex is taken to
+be the magnitude of the gradient of the volume.  This is less than the 
+true area, so makes a larger curvature.  This also eliminates the
+spike instability, since a spike has more area gradient but the
+same volume gradient.  Letting N be the volume gradient at vertex v,
+<blockquote><code>   h = (1/2)(F/N)), </code></blockquote>
+and
+<blockquote><code>  E = h<sup>2</sup> A/3 =  (3/4)(F&middot;F/N&middot;N)A. </code>
+</blockquote>
+The facets of the surface must be consistently oriented for this 
+to work, since the evolver needs an `inside' and `outside' of the
+surface to calculate the volume gradient.   There are still possible
+instabilities where some facets grow at the expense of others.
 <br>
-如果定义了参数或顶点属性
- <code>h_zero</code>，则每个顶点的值是
-$$E = \frac{(h-h_0)^2A}{3} = \frac34\left(\frac{F\cdot N}{N\cdot N} - 2h_0\right)^2A.$$
-  当 <code>h_zero</code> 具有零值时，这不会简化为非 <code>h_zero</code> 公式，
-  但它实际上本身就是一个相当好的公式（参见 <a href="#star_perp_sq_mean_curvature">star_perp_sq_mean_curvature
-</a>。
+If the parameter or vertex attribute
+ <code>h_zero</code> is defined, then the value per vertex
+is
+<blockquote><code>  E = (h-h<sub>0</sub>)<sup>2</sup> A/3 = (3/4)(F&middot;N/N&middot;N-2h<sub>0</sub>)<sup>2</sup>A. </code></blockquote> 
+  This does not reduce to the non-<code>h_zero</code> formula when <code>h_zero</code>
+  has the value zero, but is actually a pretty good formula in its own
+  right (see <a href="#star_perp_sq_mean_curvature">star_perp_sq_mean_curvature
+</a>.
 <br>
-如果顶点在一个或多个约束上，F 和 N 将投影到约束上，
-本质上使约束充当镜像对称平面。如果不应将约束视为镜像平面，
-则应在数据文件的声明中为其赋予属性 <code>nonwall</code>。
+If the vertex is on one or several constraints, the F and N are
+projected to the constraints, essentially making the constraints act as
+mirror symmetry planes.  If a constraint should not be considered as
+a mirror plane, it should be given the attribute <code>nonwall</code> in
+its declaration in the datafile.
 <br>
-警告：对于某些极端形状，
-Evolver 可能难以检测一致的局部表面方向。
-assume_oriented 切换允许 Evolver 假设面已定义为一致的局部方向。
+WARNING: For some extreme shapes, 
+Evolver may have problems detecting consistent local surface orientation.
+The assume_oriented toggle lets Evolver assume that the facets
+have been defined with consistent local orientation.
 <br>
-<br>元素：顶点。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：任意。
-<br>海森矩阵：否。
-<br>示例数据文件声明：
+<br>Element: vertex.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: any. 
+<br>Hessian: no.
+<br>Example datafile declaration:
 <pre>
    quantity effsq energy method eff_area_sq_mean_curvature global
 </pre>
 
 <hr> <a   id="normal_sq_mean_curvature"></a><h3>normal_sq_mean_curvature </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：表面平方平均曲率的积分，定义与 <a href="#sq_mean_curvature">
-sq_mean_curvature</a> 或 <a href="#eff_area_sq_mean_curvature">
-eff_area_sq_mean_curvature</a> 略有不同。
-为了缓解 eff_area_sq_mean_curvature 的不稳定性，
-normal_sq_mean_curvature 将顶点周围的面积视为体积梯度平行于平均曲率向量的分量，
-而不是体积梯度的大小。
-因此
-$$\begin{aligned}
-h &= \frac12\left(\frac{F\cdot F}{N\cdot F}\right) \\
-E &= \frac{h^2A}{3} = \frac34\left(\frac{F\cdot F}{N\cdot F}\right)^2A
-\end{aligned}$$
-这仍然不完美，但好多了。
-警告：对于某些极端形状，
-Evolver 可能难以检测一致的局部表面方向。
-assume_oriented 切换允许 Evolver 假设面已定义为一致的局部方向。
-<br>
-如果定义了参数或顶点属性 <code>h_zero</code>，
-则每个顶点的值是
-$$E = \frac{(h-h_0)^2A}{3} = \frac34\left(\frac{F\cdot F}{N\cdot F} - 2h_0\right)^2A$$
+<a href="#quantity-top">Named method.</a>
+Description:  Integral of squared mean curvature of a surface, with
+a slightly different definition from <a href="#sq_mean_curvature">
+sq_mean_curvature</a> or <a href="#eff_area_sq_mean_curvature">
+eff_area_sq_mean_curvature</a>.
+ To alleviate the instability of eff_area_sq_mean_curvature,
+normal_sq_mean_curvature considers the area around the
+vertex to be the component of the volume gradient parallel to the
+mean curvature vector, rather than the magnitude of the volume gradient.
+Thus
+<blockquote><code>  h = (1/2)(F&middot;F/N&middot;F) <br>
 
-  如果顶点在一个或多个约束上，F 和 N 将投影到约束上，
-  本质上使约束充当镜像对称平面。
+  E = h<sup>2</sup>A/3 = (3/4)(F&middot;F/N&middot;F)<sup>2</sup> A. </code></blockquote>
+This is still not perfect, but is a lot better.
+WARNING: For some extreme shapes, 
+Evolver may have problems detecting consistent local surface orientation.
+The assume_oriented toggle lets Evolver assume that the facets
+have been defined with consistent local orientation.
 <br>
-<br>元素：顶点。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：任意。
-<br>海森矩阵：否。
-<br>示例数据文件声明：
+If the parameter or vertex attribute <code>h_zero</code> is defined, 
+then the value per vertex is
+<blockquote><code>  E = (h-h<sub>0</sub>)<sup>2</sup> A/3 = (3/4)(F&middot;F/N&middot;F - 2h<sub>0</sub>)<sup>2</sup>A </code></blockquote>
+
+  If the vertex is on one or several constraints, the F and N are
+  projected to the constraints, essentially making the constraints act as
+  mirror symmetry planes.
+<br>
+<br>Element: vertex.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: any. 
+<br>Hessian: no.
+<br>Example datafile declaration:
 <pre>
    quantity nsq energy method normal_sq_mean_curvature global
 </pre>
 
 <hr> 
 <a   id="sq_mean_mix"></a><a   id="mix_sq_mean_curvature"></a><h3>mix_sq_mean_curvature </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：表面平方平均曲率的积分，结合了平均曲率的近似公式。
-$$\begin{aligned}
-h &= \frac12\left(\frac{F\cdot F}{N\cdot F}\,\text{sq\_mean\_mix} + \frac{F\cdot N}{N\cdot N}\right) \\
-E &= \frac{h^2A}{3}
-\end{aligned}$$
-其中 F 是顶点处的力或面积梯度，N 是由体积梯度确定的单位法向量，
-A 是相邻面的面积。sq_mean_mix 是用户定义的变量，控制组合；
-其默认版本为 0。
-警告：对于某些极端形状，Evolver 可能难以检测一致的局部表面方向。
-assume_oriented 切换允许 Evolver 假设面已定义为一致的局部方向。
-<br>
-如果定义了参数或顶点属性 <code>h_zero</code>，则每个顶点的值为
-$$E = \frac{(h-h_0)^2A}{3}$$
+<a href="#quantity-top">Named method.</a>
+Description:  Integral of squared mean curvature of a surface, with
+combination of approximate formulas for the mean curvature.
+<blockquote><code> h = ((F&middot;F/N&middot;F)*sq_mean_mix + (F&middot;N/N&middot;N))/2  <br>
 
-  如果顶点在一个或多个约束上，F 和 N 将投影到约束上，
-  本质上使约束充当镜像对称平面。
+  E = h<sup>2</sup>A/3. </code></blockquote>
+where F is the force or area gradient at a vertex, N is the unit normal vector as 
+determined by the volume gradient, and A is the area of the facets adjacent to the vertex.
+{\cf sq\_mean\_mix} is a user-defined variable that controls the combination; its 
+default version is 0.
+WARNING: For some extreme shapes, 
+Evolver may have problems detecting consistent local surface orientation.
+The assume_oriented toggle lets Evolver assume that the facets
+have been defined with consistent local orientation.
 <br>
-<br>元素：顶点。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：任意。
-<br>海森矩阵：否。
-<br>示例数据文件声明：
+If the parameter or vertex attribute <code>h_zero</code> is defined, 
+then the value per vertex is
+<blockquote><code>  E = (h-h<sub>0</sub>)<sup>2</sup> A/3  </code></blockquote>
+
+  If the vertex is on one or several constraints, the F and N are
+  projected to the constraints, essentially making the constraints act as
+  mirror symmetry planes.
+<br>
+<br>Element: vertex.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: any. 
+<br>Hessian: no.
+<br>Example datafile declaration:
 <pre>
   parameter sq_mean_mix = 0.5
   quantity mixsq energy method mix_sq_mean_curvature global
 </pre>
 
 <hr> <a   id="star_sq_mean_curvature"></a><h3>star_sq_mean_curvature </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：表面平方平均曲率的积分。
-这是 <a href="#sq_mean_curvature">sq_mean_curvature</a> 的不同实现，
-它具有海森矩阵。
-此方法不再需要顶点周围的完整顶点圆；边界边被视为在镜像对称平面上，
-这通常是正确的。
-  表面的正方向由顶点内部面列表的第一个面的正方向确定。
-此方法不使用 <code>h_zero</code> 参数进行规定平均曲率。
+<a href="#quantity-top">Named method.</a>
+Description: Integral of squared mean curvature over a surface.
+This is a different implementation of <a href="#sq_mean_curvature">
+sq_mean_curvature</a>, and it has a Hessian.  
+This method no longer requires a complete circle of vertices around a vertex;
+boundary edges are treated as if they are on mirror symmetry planes, which
+is usually true.
+  The positive orientation of the surface is 
+  determined by the positive orientation of the first facet of the vertex's
+  internal facet list. 
+This method does not do prescribed mean curvature with
+the <code>h_zero</code> parameter.
 <p>
-曲率计算在任何维度空间中工作。如果由于某种原因空间环境维度大于 3，
-并且您希望将曲率计算限制在前三个坐标，
-<a href="toggle.htm#calculate_in_3d">calculate_in_3d</a> 切换将执行此操作。
+The curvature calculation works in any dimension space. If for some reason
+the space has an ambient dimension greater than 3, and you want to restrict
+the calculation of curvature to the first three coordinates, the toggle
+<a href="toggle.htm#calculate_in_3d">calculate_in_3d</a> will do that.
 <br>
-<br>元素：顶点。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：任意。
-<br>海森矩阵：是。
-<br>示例数据文件声明：
+<br>Element: vertex.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: any. 
+<br>Hessian: yes.
+<br>Example datafile declaration:
 <pre>
    quantity starsq energy method star_sq_mean_curvature global
 </pre>
 
 <hr> <a   id="star_eff_area_sq_mean_curvature"></a><h3>star_eff_area_sq_mean_curvature </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：表面平方平均曲率的积分。
-这是 <a href="#eff_area_sq_mean_curvature">eff_area_sq_mean_curvature</a>
-的不同实现，它具有海森矩阵。
-此方法不再需要顶点周围的完整顶点圆；边界边被视为在镜像对称平面上，
-这通常是正确的。
-  表面的正方向由顶点内部面列表的第一个面的正方向确定。
-此方法不使用 <code>h_zero</code> 参数。
+<a href="#quantity-top">Named method.</a>
+Description: Integral of squared mean curvature over a surface.
+This is a different implementation of <a href="#eff_area_sq_mean_curvature">
+eff_area_sq_mean_curvature</a>, and it has a Hessian. 
+This method no longer requires a complete circle of vertices around a vertex;
+boundary edges are treated as if they are on mirror symmetry planes, which
+is usually true.
+  The positive orientation of the surface is 
+  determined by the positive orientation of the first facet of the vertex's
+  internal facet list. 
+This method does not use the <code>h_zero</code> parameter.
 <p>
-曲率计算在任何维度空间中工作。如果由于某种原因空间环境维度大于 3，
-并且您希望将曲率计算限制在前三个坐标，
-<a href="toggle.htm#calculate_in_3d">calculate_in_3d</a> 切换将执行此操作。
+The curvature calculation works in any dimension space. If for some reason
+the space has an ambient dimension greater than 3, and you want to restrict
+the calculation of curvature to the first three coordinates, the toggle
+<a href="toggle.htm#calculate_in_3d">calculate_in_3d</a> will do that.
 <br>
-<br>元素：顶点。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：任意。
-<br>海森矩阵：是。
-<br>示例数据文件声明：
+<br>Element: vertex.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: any. 
+<br>Hessian: yes.
+<br>Example datafile declaration:
 <pre>
    quantity seffsq energy method star_eff_area_sq_mean_curvature global
 </pre>
 
 <hr> <a   id="star_normal_sq_mean_curvature"></a><h3>star_normal_sq_mean_curvature </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：表面平方平均曲率的积分。
-这是 <a href="#normal_sq_mean_curvature">normal_sq_mean_curvature</a>
-的不同实现，更适合并行计算且具有海森矩阵。
-此方法不再需要顶点周围的完整顶点圆；边界边被视为在镜像对称平面上，
-这通常是正确的。
-  表面的正方向由顶点内部面列表的第一个面的正方向确定。
-此方法可以使用 <code>h_zero</code> 参数或顶点属性进行规定平均曲率。
+<a href="#quantity-top">Named method.</a>
+Description: Integral of squared mean curvature over a surface.
+This is a different implementation of <a href="#normal_sq_mean_curvature">
+normal_sq_mean_curvature</a> which is more suitable for parallel
+calculation and has a Hessian. 
+This method no longer requires a complete circle of vertices around a vertex;
+boundary edges are treated as if they are on mirror symmetry planes, which
+is usually true.
+  The positive orientation of the surface is 
+  determined by the positive orientation of the first facet of the vertex's
+  internal facet list. 
+This method can use the <code>h_zero</code> parameter or vertex attribute
+for prescribed mean curvature.
 <p>
-曲率计算在任何维度空间中工作。如果由于某种原因空间环境维度大于 3，
-并且您希望将曲率计算限制在前三个坐标，
-<a href="toggle.htm#calculate_in_3d">calculate_in_3d</a> 切换将执行此操作。
+The curvature calculation works in any dimension space. If for some reason
+the space has an ambient dimension greater than 3, and you want to restrict
+the calculation of curvature to the first three coordinates, the toggle
+<a href="toggle.htm#calculate_in_3d">calculate_in_3d</a> will do that.
 <br>
-<br>元素：顶点。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：任意。
-<br>海森矩阵：是。
-<br>示例数据文件声明：
+<br>Element: vertex.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: any. 
+<br>Hessian: yes.
+<br>Example datafile declaration:
 <pre>
    quantity stnsq energy method star_normal_sq_mean_curvature global
 </pre>
 
-警告：除以 F.N 有时会引起问题。通常 F 和 N 接近平行，
-但我见过它们接近平行且出现问题的情况。
-我建议使用 star_perp_sq_mean_curvature 代替。
+WARNING: The division by F.N can cause problems sometimes.  Usually
+F and N are close to parallel, but I have seen cases where they get close
+to parallel and things go awry.  I recommend using star_perp_sq_mean_curvature
+instead.
 
 
 <hr> <a   id="star_perp_sq_mean_curvature"></a><h3>star_perp_sq_mean_curvature </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：表面平方平均曲率的积分。
-这是我目前最喜欢的平方平均曲率实现。
-它是专门设计为与作为面积梯度的平均曲率计算一致的实现，
-当法向运动开启时（用于 'g' 迭代的 <a href="toggle.htm#normal_motion">
-normal_motion</a> 切换，或具有 <a href="toggle.htm#hessian_normal">hessian_normal</a>
-的海森矩阵）。因此，如果使用此方法获得零平方平均曲率，
-然后切换到面积能量，海森矩阵将报告精确收敛。
-同样，如果您进行规定曲率，然后转换为具有体积约束的面积最小化。
-此方法具有海森矩阵。
-此方法不需要顶点周围的完整顶点圆；边界边被视为在镜像对称平面上，
-这通常是正确的。
-此方法可以使用 <code>h_zero</code> 参数或顶点属性进行规定平均曲率。
-顶点处能量的实际公式为
-$$\begin{aligned}
-h &= \frac12\left(\frac{F\cdot N}{N\cdot N}\right) \\
-E &= \frac{(h-h_0)^2A}{3} = \frac34\left(\frac{F\cdot N}{N\cdot N} - 2h_0\right)^2A
-\end{aligned}$$
-其中 F 是顶点处的面积梯度，N 是体积梯度，A 是相邻面的面积。
-  如果顶点在一个或多个约束上，F 和 N 将投影到约束上，
-  本质上使约束充当镜像对称平面。
-  表面的正方向由顶点内部面列表的第一个面的正方向确定。
+<a href="#quantity-top">Named method.</a>
+Description: Integral of squared mean curvature over a surface.
+This is my current favorite implementation of squared mean curvature.
+It is an implementation specifically
+designed to agree with the mean curvature computed as the gradient of
+area when normal motion is on (either the <a href="toggle.htm#normal_motion">
+normal_motion</a> toggle for 'g' iteration, or Hessian with 
+<a href="toggle.htm#hessian_normal">hessian_normal</a>).  Thus if you
+get zero squared mean curvature with this method, then switch to area energy,
+the hessian will report exact convergence.  Likewise if you do prescribed 
+curvature and  then convert to area minimization with a volume constraint.
+This method has a Hessian. 
+This method does not require a complete circle of vertices around a vertex;
+boundary edges are treated as if they are on mirror symmetry planes, which
+is usually true.  
+This method can use the <code>h_zero</code> parameter or vertex attribute
+ for prescribed mean
+curvature.  The actual formula for the energy at a vertex is
+<blockquote><code>  h = (1/2)(F&middot;N/N&middot;N) <br>
+  E = (h-h<sub>0</sub>)<sup>2</sup> A/3 = (3/4)(F&middot;N/N&middot;N - 2h<sub>0</sub>)<sup>2</sup>A </code></blockquote>
+where F is the area gradient at the vertex, N is the volume gradient,
+and A is the area of the adjacent facets.
+  If the vertex is on one or several constraints, the F and N are
+  projected to the constraints, essentially making the constraints act as
+  mirror symmetry planes.  
+  The positive orientation of the surface is 
+  determined by the positive orientation of the first facet of the vertex's
+  internal facet list. 
 <p>
-曲率计算在任何维度空间中工作。如果由于某种原因空间环境维度大于 3，
-并且您希望将曲率计算限制在前三个坐标，
-<a href="toggle.htm#calculate_in_3d">calculate_in_3d</a> 切换将执行此操作。
+The curvature calculation works in any dimension space. If for some reason
+the space has an ambient dimension greater than 3, and you want to restrict
+the calculation of curvature to the first three coordinates, the toggle
+<a href="toggle.htm#calculate_in_3d">calculate_in_3d</a> will do that.
 <br>
-<br>元素：顶点。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：任意。
-<br>海森矩阵：是。
-<br>示例数据文件声明：
+<br>Element: vertex.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: any. 
+<br>Hessian: yes.
+<br>Example datafile declaration:
 <pre>
    quantity stnsq energy method star_perp_sq_mean_curvature global
 </pre>
@@ -1668,80 +1905,92 @@ E &= \frac{(h-h_0)^2A}{3} = \frac34\left(\frac{F\cdot N}{N\cdot N} - 2h_0\right)
 <a   id="gauss_bdry_v"></a>
 <a   id="gauss_bdry_e"></a>
  <a   id="gauss_curvature_integral"></a><h3>gauss_curvature_integral </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：
-这计算具有边界的表面的总高斯曲率。
-多面体表面的高斯曲率可以在内部顶点处定义为相邻角度的角度亏损。
-但众所周知，总高斯曲率可以简单地用边界顶点来计算，
-这就是这里所做的。
-总高斯曲率实现为沿表面边界的总测地曲率。
-边界顶点的贡献为
-$$E = \left(\sum_i \theta_i\right) - \pi.$$
-由于 Evolver 内部架构的原因，求和实际上被分解为面的求和，
-添加边界上每个面顶点的顶点角度，并为每个边界边减去 pi。
-所有边界顶点的总和恰好等于所有内部顶点的总角度亏损加上 2*pi*chi，
-其中 chi 是表面的欧拉特征数。
-边界顶点被认为是固定或参数边界的顶点。
-或者，可以定义顶点额外属性 <code>gauss_bdry_v</code> 和
-边额外属性 <code>gauss_bdry_e</code>，并在相关顶点和边上将它们设置为非零；
-这会覆盖固定/边界标准。
-<br>元素：面。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：任意。
-<br>海森矩阵：否。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description: 
+This computes the total Gaussian curvature of a surface with
+boundary.  The Gaussian curvature of a polyhedral surface may
+be defined at an interior vertex as the angle deficit of the
+adjacent angles.  But as is well-known, total Gaussian curvature
+can be computed simply in terms of the boundary vertices, which
+is what is done here. 
+The total Gaussian curvature is implemented as the total geodesic
+curvature around the boundary of the surface.  
+The contribution of a boundary vertex is
+<pre>E =  (\sum_i \theta_i) - pi.</pre>
+For reasons due to the Evolver's internal architecture, the sum is actually
+broken up as a sum over facets, adding the vertex angle for each facet 
+vertex on the boundary and subtracting pi for each boundary edge.
+The total over all boundary vertices is
+exactly equal to the total angle deficit
+of all interior vertices plus 2*pi*chi, where chi is the 
+Euler characteristic of the surface.
+Boundary vertices are deemed to be those that are fixed or on a 
+parametric boundary.  Alternately, one may define a vertex extra attribute
+<code>gauss_bdry_v</code> and an edge extra attribute <code>gauss_bdry_e</code>
+ and set them nonzero on the relevant vertices and edges; this overrides
+the fixed/boundary criterion.
+<br>Element: facet.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: any. 
+<br>Hessian: no.
+<br>Example datafile declaration:
 <pre>
    quantity gint energy method gauss_curvature_integral global
 </pre>
 
 <hr> <a   id="star_gauss_curvature"></a><h3>star_gauss_curvature </h3>
-<a href="#quantity-top">命名方法。</a>
-计算应用此方法的顶点周围的角度亏损。
-角度亏损是 2*pi 减去所有相邻面的角度之和。
-对于表面边界上的顶点不进行补偿；您只会得到大的亏损。
-亏损被计为正数，遵循高斯曲率的惯例。
-<br>元素：顶点。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：任意。
-<br>海森矩阵：否。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Computes the angle deficit around vertices to which this method is applied.
+The angle deficit is 2*pi minus the sum of all the adjacent angles of facets.
+No compensation is made for vertices on the boundary of a surface; you just
+get big deficits there.  Deficits are counted as positive, following the
+convention for gaussian curvature.
+<br>Element: vertex.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: any.
+<br>Hessian: no.
+<br>Example datafile declaration:
 <pre>
    quantity total_deficit energy method star_gauss_curvature global
 </pre>
 
 <hr> <a   id="sq_gauss_curvature"></a><h3>sq_gauss_curvature </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：
-计算平方高斯曲率的积分。在每个顶点处，高斯曲率计算为
-角度缺陷除以相邻面总面积的三分之一。然后平方并用相邻面面积的
-三分之一加权。此方法仅适用于没有奇异性的闭合表面。
-<br>元素：顶点。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：任意。
-<br>海森矩阵：否。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description: 
+Computes the integral of the squared Gaussian curvature.  At each
+vertex, the Gaussian curvature is calculated as the angle defect
+divided by one third of the total area of the adjacent facets. This is
+then squared and weighted with one third of the area of the adjacent
+facets.  This method works only on closed surfaces with no singularities
+due to the way it calculates the angle defect.
+<br>Element: vertex.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: any.
+<br>Hessian: no.
+<br>Example datafile declaration:
 <pre>
    quantity sqg energy method sq_gauss_curvature global
 </pre>
 
 <hr>
-<H2>单纯形模型方法</h2>
+<H2>Simplex model methods</h2>
 
 <hr> <a   id="simplex_vector_integral"></a><h3>simplex_vector_integral </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：n 维空间中 (n-1) 维单纯形面上向量场的积分。
-向量场与面的法向量点积；实际上，单纯形的边向量和被积函数向量
-形成一个行列式。
-<br>元素：面。
-<br>参数：vector_integrand。
-<br>模型：单纯形。
-<br>环境维度：任意。
-<br>海森矩阵：否。
-<br>可定向：是。
-示例数据文件声明，用于 4D 中 3D 表面下的 4-体积：
+<a href="#quantity-top">Named method.</a>
+Description:  Integral of a vectorfield over a (n-1)-dimensional
+ simplicial facet in n-space. Vectorfield is dotted with normal of
+ facet; actually the side vectors of the simplex and the integrand
+ vector are formed into a determinant.
+<br>Element: facet.
+<br>Parameters: vector_integrand.
+<br>Models: simplex.
+<br>Ambient dimension: any. 
+<br>Hessian: no.
+<br>Orientable: yes.
+Example datafile declaration, for 4-volume under a 3D surface in 4D:
 <pre>
    quantity xvint energy method simplex_vector_integral
    vector_integrand:
@@ -1756,28 +2005,30 @@ $$E = \left(\sum_i \theta_i\right) - \pi.$$
 <hr>
 <a   id="k_vector_order"></a>
  <a   id="simplex_k_vector_integral"></a><h3>simplex_k_vector_integral </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：n 维空间中定向 k 维单纯形面上简单 (n-k)-向量的积分。
-  向量被积函数按顺序列出每个 k 向量的分量。
-  通过形成一个行列式来计算，其前 k 行是跨越面的 k 向量，
-  最后 (n-k) 行是被积函数的向量。
-<br>元素：面。
-<br>参数：k_vector_order、vector_integrand。
-<br>模型：单纯形。
-<br>环境维度：任意。
-<br>海森矩阵：是。
-<br>可定向：是。
-示例数据文件声明，用于 5D 中的 3D 表面：
+<a href="#quantity-top">Named method.</a>
+Description: Integral of a simple (n-k)-vector over an oriented k-dimensional
+simplicial facet in  n-space.
+  The vector integrand lists the components of each of the k vectors
+sequentially.  Evaluation is done by forming a determinant whose
+first k rows are k vectors spanning the facet, and last (n-k) rows are vectors
+of the integrand.
+<br>Element: facet.
+<br>Parameters: k_vector_order, vector_integrand.
+<br>Models: simplex.
+<br>Ambient dimension: any. 
+<br>Hessian: yes.
+<br>Orientable: yes.
+Example datafile declaration, for 3D surface in 5D:
 <pre>
    quantity kvec energy method simplex_k_vector_integral
    k_vector_order 3
    vector_integrand:
-   q1: 0   // 第一个向量
+   q1: 0   // first vector
    q2: 0
    q3: 0
    q4: 0
    q5: x4
-   q6: 0   // 第二个向量
+   q6: 0   // second vector
    q7: 0
    q8: 0
    q9: x3
@@ -1785,28 +2036,30 @@ $$E = \left(\sum_i \theta_i\right) - \pi.$$
 </pre>
 
 <hr> <a   id="edge_k_vector_integral"></a><h3>edge_k_vector_integral </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：n 维空间中定向 k 维单纯形边上简单 (n-k)-向量的积分。
-向量被积函数按顺序列出每个 k 向量的分量。
-通过形成一个行列式来计算，其前 k 行是跨越边的 k 向量，
-最后 (n-k) 行是被积函数的向量。
-<br>元素：边。
-<br>参数：k_vector_order、vector_integrand。
-<br>模型：线性、二次、单纯形。
-<br>环境维度：任意。
-<br>海森矩阵：是。
-<br>可定向：是。
-示例数据文件声明，用于 5D 中 4D 表面的 3D 边：
+<a href="#quantity-top">Named method.</a>
+Description: Integral of a simple (n-k)-vector over an oriented
+ k-dimensional simplicial edge in  n-space.
+The vector integrand lists the components of each of the k vectors
+sequentially.  Evaluation is done by forming a determinant whose
+first k rows are k vectors spanning the edge, and last (n-k) rows are vectors
+of the integrand.
+<br>Element: edge.
+<br>Parameters: k_vector_order, vector_integrand.
+<br>Models: linear, quadratic, simplex.
+<br>Ambient dimension: any. 
+<br>Hessian: yes.
+<br>Orientable: yes.
+Example datafile declaration, for 3D edges of a 4D surface in 5D:
 <pre>
    quantity kvec energy method edge_k_vector_integral
    k_vector_order 3
    vector_integrand:
-   q1: 0   // 第一个向量
+   q1: 0   // first vector
    q2: 0
    q3: 0
    q4: 0
    q5: x4
-   q6: 0   // 第二个向量
+   q6: 0   // second vector
    q7: 0
    q8: 0
    q9: x3
@@ -1817,141 +2070,147 @@ $$E = \left(\sum_i \theta_i\right) - \pi.$$
 <hr>>
 <a   id="node_charge"></a>
 <a   id="knot_energy"></a><h3>knot_energy </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：
-一种 "静电" 能量，其中顶点被赋予相等的电荷。
-势能的逆幂定律可通过全局参数 `knot_power' 调整，默认值为 2
-（这不是静电的，但纽结理论家喜欢它）。
-如果为顶点定义了 <a href="elements.htm#extra-attributes">额外属性</a>
-`node_charge'，则使用该值作为顶点电荷。
-此能量的使用不限于纽结；它已被用于在空间中嵌入复杂的网络图。
-<br>元素：顶点。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：任意。
-<br>海森矩阵：是。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description: 
+ An ``electrostatic'' energy in which vertices
+are endowed with equal charges.  Inverse power law of potential is adjustable
+via the global parameter `knot_power', default value 2 (which is
+not electrostatic, but the knot theorists like it).  If the 
+<a href="elements.htm#extra-attributes">extra attribute</a>
+`node_charge' is defined for vertices, then that value is used for 
+the vertex charge.  Use of this energy is not restricted to knots;
+it has been used to embed complicated network graphs in space.
+<br>Element: vertex.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: any. 
+<br>Hessian: yes.
+<br>Example datafile declaration:
 <pre>
-   parameter knot_power  2     // 默认值
+   parameter knot_power  2     // the default
    quantity knotten energy method knot_energy global
 </pre>
 
 <hr> <a   id="uniform_knot_energy"></a><h3>
-uniform_knot_energy 或 edge_knot_energy </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：一种纽结能量，其中顶点电荷与相邻边长度成正比。
-这模拟了沿导线均匀分布的静电荷。
-势能的逆幂定律可通过全局参数 `knot_power' 调整（默认为 2）。
-<br>元素：顶点。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：任意。
-<br>海森矩阵：否。
-<br>示例数据文件声明：
+uniform_knot_energy or edge_knot_energy </h3>
+<a href="#quantity-top">Named method.</a>
+Description: A knot energy where vertex charge
+is proportional to neighboring edge length. This simulates an
+electrostatic charge uniformly distributed along a wire.
+Inverse power law of potential is adjustable via the 
+global parameter `knot_power' (default 2).
+<br>Element: vertex.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: any. 
+<br>Hessian: no.
+<br>Example datafile declaration:
 <pre>
-   parameter knot_power  2     // 默认值
+   parameter knot_power  2     // the default
    quantity knotten energy method uniform_knot_energy global
 </pre>
 
 <hr> <a   id="uniform_knot_energy_normalizer"></a><h3>uniform_knot_energy_normalizer </h3>
-<a href="#quantity-top">命名方法。</a>
-描述： 旨在近似 <a href="#uniform_knot_energy">uniform_knot_energy</a>
-中在连续极限下奇异的部分。
-<br>元素：顶点。
-<br>参数：
-<br>模型：线性。
-<br>环境维度：任意。
-<br>海森矩阵：否。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description:  Supposed to approximate
+the part of <a href="#uniform_knot_energy">uniform_knot_energy</a>
+ that is singular in the continuous limit.
+<br>Element: vertex.
+<br>Parameters:
+<br>Models: linear.
+<br>Ambient dimension: any. 
+<br>Hessian: no.
+<br>Example datafile declaration:
 <pre>
-   parameter knot_power  2     // 默认值
+   parameter knot_power  2     // the default
    quantity knottenorm energy method uniform_knot_energy global
 			   method uniform_knot_energy_normalizer global
 </pre>
 
 <hr> <a   id="uniform_knot_normalizer1"></a><h3>uniform_knot_normalizer1</h3>
-<a href="#quantity-top">命名方法。</a>
-描述：计算内部纽结能量以归一化
-<a href="quants.htm#uniform_knot_energy">uniform_knot_energy</a>
-积分的奇异发散。
-实际上是 <a href="quants.htm#uniform_knot_energy_normalizer">uniform_knot_energy_normalizer</a>
-的同义词。
-无梯度。
-<br>元素：顶点。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：3。
-<br>海森矩阵：否。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description: Calculates internal knot energy to normalize
+           singular divergence of integral of 
+<a href="quants.htm#uniform_knot_energy">uniform_knot_energy</a>.
+Actually a synonym for 
+<a href="quants.htm#uniform_knot_energy_normalizer">uniform_knot_energy_normalizer</a>.
+No gradient.
+<br>Element: vertex.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: 3. 
+<br>Hessian: no.
+<br>Example datafile declaration:
 <pre>
-   parameter knot_power  2     // 默认值
+   parameter knot_power  2     // the default
    quantity knottenorm energy method uniform_knot_energy global
 			   method uniform_knot_energy_normalizer1 global
 </pre>
 
 <hr> <a   id="uniform_knot_normalizer2"></a><h3>uniform_knot_normalizer2</h3>
-<a href="#quantity-top">命名方法。</a>
-描述：计算内部纽结能量以归一化
+<a href="#quantity-top">Named method.</a>
+Description: Calculates internal knot energy to normalize
+           singular divergence of integral of 
 <a href="quants.htm#uniform_knot_energy">uniform_knot_energy</a>
-积分的奇异发散，方式与
-<a href="quants.htm#uniform_knot_energy_normalizer">uniform_knot_energy_normalizer</a>
-不同。
-<br>元素：边。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：3。
-<br>海森矩阵：否。
-<br>示例数据文件声明：
+a different way from <a href="quants.htm#uniform_knot_energy_normalizer">uniform_knot_energy_normalizer</a>.
+<br>Element: edge.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: 3. 
+<br>Hessian: no.
+<br>Example datafile declaration:
 <pre>
-   parameter knot_power  2     // 默认值
+   parameter knot_power  2     // the default
    quantity knottenorm energy method uniform_knot_energy global
 			   method uniform_knot_energy_normalizer2 global
 </pre>
 
-<hr>
+<hr>>
 <a   id="edge_knot_energy"></a>
  <a   id="edge_edge_knot_energy"></a><h3>edge_edge_knot_energy </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：
-在边对之间，能量是边中点之间距离的平方反比。
-也可以简称为 edge_knot_energy。另见
-<a href="#edge_knot_energy_normalizer">edge_knot_energy_normalizer</a>。
-  （由 John Sullivan 提供）
-<br>元素：边。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：任意。
-<br>海森矩阵：否。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description: 
+Between pairs of edges, energy is inverse square power of distance
+between midpoints of edges. Can also be called just
+edge_knot_energy.  See also 
+<a href="#edge_knot_energy_normalizer">edge_knot_energy_normalizer</a>.
+  (by John Sullivan) 
+<br>Element: edge.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: any. 
+<br>Hessian: no.
+<br>Example datafile declaration:
 <pre>
    quantity knotten energy method edge_edge_knot_energy global
 </pre>
 
 <hr> <a   id="edge_knot_energy_normalizer"></a><h3>edge_knot_energy_normalizer</h3>
-<a href="#quantity-top">命名方法。</a>
-描述：  计算内部纽结能量以归一化
-<a href="#edge_edge_knot_energy">edge_edge_knot_energy</a>
-积分的奇异发散。
-<br>元素：边。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：3。
-<br>海森矩阵：否。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description:  Calculates internal knot energy to normalize
+           singular divergence of integral of
+<a href="#edge_edge_knot_energy">edge_edge_knot_energy</a>.
+<br>Element: edge.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: 3. 
+<br>Hessian: no.
+<br>Example datafile declaration:
 <pre>
    quantity knotten energy method edge_edge_knot_energy global
                         method edge_knot_energy_normalizer global
 </pre>
 
 <hr> <a   id="simon_knot_energy_normalizer"></a><h3>simon_knot_energy_normalizer</h3>
-<a href="#quantity-top">命名方法。</a>
-描述：  edge_knot_energy 的另一种归一化，我现在不想解读它。
-<br>元素：边。
-<br>参数：无。
-<br>模型：字符串线性。
-<br>环境维度：3。
-<br>海森矩阵：否。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description:  Another normalization of edge_knot_energy, which I
+don't feel like deciphering right now.
+<br>Element: edge.
+<br>Parameters: none.
+<br>Models: string linear.
+<br>Ambient dimension: 3. 
+<br>Hessian: no.
+<br>Example datafile declaration:
 <pre>
    quantity kenergy energy method edge_knotenergy global
                    method simon_knot_energy_normalizer global
@@ -1959,384 +2218,419 @@ uniform_knot_energy 或 edge_knot_energy </h3>
 
 
 <hr> <a   id="facet_knot_energy"></a><h3>facet_knot_energy </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：  顶点上的电荷与相邻面的面积成正比。
-用于 4D 中的纽结表面。
-势能的幂定律可通过全局参数 `knot_power' 调整。
-另见 <a href="#facet_knot_energy_fix">facet_knot_energy_fix</a>。
-<br>元素：顶点。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：任意。
-<br>海森矩阵：否。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description:  Charge on vertex is proportional to area of neighboring facets. 
+Meant for knotted surfaces in 4D. Power law of potential is adjustable
+via the global parameter `knot_power'.  See also
+<a href="#facet_knot_energy_fix">facet_knot_energy_fix</a>.
+<br>Element: vertex. 
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: any. 
+<br>Hessian: no.
+<br>Example datafile declaration:
 <pre>
-parameter knot_power  2     // 默认值
+parameter knot_power  2     // the default
    quantity knotten energy method facet_knot_energy global
 </pre>
 
 <hr> <a   id="facet_knot_energy_fix"></a><h3>facet_knot_energy_fix</h3>
-<a href="#quantity-top">命名方法。</a>
-描述：  为 <a href="#facet_knot_energy_fix">facet_knot_energy</a>
-提供相邻顶点校正。
-<br>元素：顶点。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：任意。
-<br>海森矩阵：否。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description:  Provides adjacent vertex correction to 
+<a href="#facet_knot_energy_fix">facet_knot_energy</a>.
+<br>Element: vertex.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: any. 
+<br>Hessian: no.
+<br>Example datafile declaration:
 <pre>
-   parameter knot_power  2     // 默认值
+   parameter knot_power  2     // the default
    quantity knotten energy method facet_knot_energy global
                         method facet_knot_energy_fix global
 </pre>
 
 <hr> <a   id="bi_surface"></a><h3>bi_surface</h3>
-<a href="#quantity-top">命名方法。</a>
-纽结能量族的命名方法。表面上的双重积分，即所有顶点对
-用相邻面面积加权。改编自 facet_knot_energy。
-使用任意公式计算能量，它是顶点之间向量的函数，
-而不仅仅是幂规则。公式由数据文件定义中的 scalar_integrand 给出。
-可以控制对其进行计算的顶点对。如果定义了顶点整数属性
-bi_surface_attr，则只包含 bi_surface_attr 值不同的那些；
-否则包含所有对。
-<br>元素：顶点。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：任意。
-<br>海森矩阵：否。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Named method of the knot energy family.   Double integral over surface, i.e.
+all pairs of vertices weighted with adjacent facet areas.  Adapted from
+facet_knot_energy. Uses an arbitrary formula for energy, a function of the vector between
+vertices, instead of just power rule.  The formula is  given by the  scalar_integrand
+in datafile definition.
+The vertex pairs it is evaluated over can be controlled. If the vertex integer
+attribute bi_surface_attr is defined, only those with different values of
+bi_surface_attr will be included; otherwise all pairs are included.
+<br>Element: vertex.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: any. 
+<br>Hessian: no.
+<br>Example datafile declaration:
 <pre>
    quantity qqqq energy method bi_surface
    scalar_integrand  x^2 + y^2 + z^2
 </pre>
 
 <hr> <a   id="buck_knot_energy"></a><h3>buck_knot_energy </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：  边对之间的能量，由 Greg Buck 建议的公式给出。
-势能的幂定律可通过全局参数 `knot_power' 调整。
-<br>元素：边。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：任意。
-<br>海森矩阵：否。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description:  Energy between pair of edges
+given by formula suggested by Greg Buck.
+ Power law of potential is adjustable
+via the global parameter `knot_power'.
+<br>Element: edge.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: any. 
+<br>Hessian: no.
+<br>Example datafile declaration:
 <pre>
-parameter knot_power  2     // 默认值
+parameter knot_power  2     // the default
    quantity knotten energy method buck_knot_energy global
 </pre>
 
 <hr> <a   id="proj_knot_energy"></a><h3>proj_knot_energy </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：
-这种能量由 Gregory Buck 提出。它试图通过将能量投影到曲线的法线
-来消除归一化项的需要。其形式为
-$$E_{e_1e_2} = \frac{L_1L_2\cos^p\theta}{|x_1 - x_2|^p}$$
-其中 x_1,x_2 是边的中点，θ 是边 e_1 的法平面与向量 x_1 - x_2
-之间的角度。默认幂为 2。
-势能的幂定律可通过全局参数 `knot_power' 调整。
-<br>元素：边。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：任意。
-<br>海森矩阵：否。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description: 
+This energy is due to Gregory Buck.  It tries to 
+eliminate the need for a normalization term by projecting
+the energy to the normal to the curve.  Its form is
 <pre>
-   parameter knot_power  2     // 默认值
+   E_{e_1e_2} = {L_1L_2 \cos^p\theta\over |x_1 - x_2|^p}
+</pre>
+where x_1,x_2 are the midpoints of the edges and \theta
+is the angle between the normal plane of edge e_1 and
+the vector x_1 - x_2. The default power is 2.
+ Power law of potential is adjustable
+via the global parameter `knot_power'.
+<br>Element: edge.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: any. 
+<br>Hessian: no.
+<br>Example datafile declaration:
+<pre>
+   parameter knot_power  2     // the default
    quantity knotten energy method proj_knot_energy global
 </pre>
 
 <hr> <a   id="circle_knot_energy"></a><h3>circle_knot_energy </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：这种能量由 Peter Doyle 提出，他说在连续情况下
-它等效于幂为 2 的绝缘导线。其形式为
-$$E_{e_1e_2} = \frac{L_1L_2(1-\cos\alpha)^2}{|x_1 - x_2|^2}$$
-其中 x_1,x_2 是边的中点，α 是边 1 与通过 x_1 且在 x_2 处
-与边 2 相切的圆之间的角度。仅实现了幂 2。
-<br>元素：边。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：任意。
-<br>海森矩阵：否。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description: This energy is due to Peter Doyle, who says it is equivalent
+in the continuous case to the insulating wire with power 2.
+Its form is 
+<pre>
+  E_{e_1e_2} = {L_1L_2 (1 - \cos\alpha)^2 \over |x_1 - x_2|^2},
+</pre>
+where x_1,x_2 are the midpoints of the edges and \alpha
+is the angle between edge 1 and the circle through  x_1
+ tangent to edge 2 at x_2. Only power 2 is implemented.
+<br>Element: edge.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: any. 
+<br>Hessian: no.
+<br>Example datafile declaration:
 <pre>
    quantity knotten energy method circle_knot_energy global
 </pre>
 
 <a   id="surface_cos_power"></a>
 <hr> <a   id="sphere_knot_energy"></a><h3>sphere_knot_energy </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：
-这是圆能量的 2D 表面版本。
-其最一般形式为
-$$E_{f_1f_2} = \frac{A_1A_2(1-\cos\alpha)^p}{|x_1-x_2|^q}$$
-其中 A_1,A_2 是面的面积，x_1,x_2 是面的重心，
-α 是 f_1 与通过 x_1 且在 x_2 处与 f2 相切的球面之间的角度。
-对于 p = 1 和 q = 4，能量是共形不变的。
-对于 p=0 和 q=1，得到均匀电荷密度的静电能量。
-请注意，面的自能量不包括在内。对于静电能量，
-每个面大约为 2.8A^{3/2}。
-
-幂 p 和 q 分别是 Evolver 变量 surface_knot_power 和
-surface_cos_power。
-默认值为 p=1 和 q=4。
-<br>元素：面。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：任意。
-<br>海森矩阵：否。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description: 
+This is the 2D surface version of the circle energy.
+Its most general form is 
 <pre>
-   parameter surface_knot_power  1     // 默认值
-   parameter surface_cos_power  4     // 默认值
+  E_{f_1f_2} = { A_1A_2(1 - \cos\alpha)^p \over |x_1 - x_2|^q},
+</pre>
+where A_1,A_2 are the facet areas, x_1,x_2 are the barycenters
+of the facets, and \alpha is the angle between f_1 and the sphere
+through x_1 tangent to f2 at x_2.  The energy is conformally
+invariant for p = 1 and q = 4.  For p=0 and q=1, one gets
+electrostatic energy for a uniform charge density.  Note that
+facet self-energies are not included.  For electrostatic energy,
+this is approximately 2.8A^{3/2} per facet.
+
+The powers p and q are Evolver variables surface_knot_power and
+surface_cos_power respectively.
+The defaults are p=1 and q=4.
+<br>Element: facet.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: any. 
+<br>Hessian: no.
+<br>Example datafile declaration:
+<pre>
+   parameter surface_knot_power  1     // the default
+   parameter surface_cos_power  4     // the default
    quantity knotten energy method sphere_knot_energy global
 </pre>
 
 <hr> <a   id="sin_knot_energy"></a><h3>sin_knot_energy </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：  另一种计算边对中点之间非奇异能量的奇怪方法。
-（由 John Sullivan 提供）
-<br>元素：边。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：任意。
-<br>海森矩阵：否。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description:  Another weird way to 
+calculate a nonsingular energy between midpoints of pairs of edges.
+(by John Sullivan)
+<br>Element: edge.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: any. 
+<br>Hessian: no.
+<br>Example datafile declaration:
 <pre>
    quantity knotten energy method sin_knot_energy global
 </pre>
 
 <hr> <a   id="curvature_binormal"></a><h3>curvature_binormal</h3>
-<a href="#quantity-top">命名方法。</a>
-描述：用于字符串模型。能量计算为零，但计算的力是
-平均曲率向量旋转到副法线方向。
-<br>元素：顶点。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：3。
-<br>海森矩阵：否。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description: For string model.  The energy evaluates to zero, but the force
+calculated is the mean curvature vector rotated to the binormal direction.
+<br>Element: vertex.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: 3. 
+<br>Hessian: no.
+<br>Example datafile declaration:
 <pre>
    quantity curbi energy method curvature_binormal global
 </pre>
 
 
 <hr> <a   id="ddd_gamma_sq"></a><h3>ddd_gamma_sq</h3>
-<a href="#quantity-top">命名方法。</a>
-描述：  曲线位置作为弧长函数的三阶导数，平方。
-<br>元素：顶点。
-<br>参数：无。
-<br>模型：字符串、线性。
-<br>环境维度：3。
-<br>海森矩阵：否。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description:  Third derivative of curve position as 
+function of arclength, squared.
+<br>Element: vertex.
+<br>Parameters: none.
+<br>Models: string, linear.
+<br>Ambient dimension: 3. 
+<br>Hessian: no.
+<br>Example datafile declaration:
 <pre>
    quantity ddd energy method ddd_gamma_sq global
 </pre>
 
 
 <hr> <a   id="edge_min_knot_energy"></a><h3>edge_min_knot_energy</h3>
-<a href="#quantity-top">命名方法。</a>
-描述：
- 在边对之间，能量是边最近点之间距离的平方反比。
-$$\text{Energy} = \frac{|e_1||e_2|}{d^2}$$
-这应该与 edge_edge_knot_energy 大致相同，但那里距离是从边中点计算的。
-  这不是一个平滑函数，
-所以我们不尝试计算梯度。不要用作能量；
-仅用于 info_only 量。
+<a href="#quantity-top">Named method.</a>
+Description:
+ Between pairs of edges, energy is inverse square power of distance
+between closest points of edges.
+<pre>    Energy = 1/d^2 * |e1||e2|
+</pre>
+This should be roughly the same as edge_edge_knot_energy, but distances
+are calculated from edge midpoints there.
+  This is not a smooth function,
+so we don't try to compute a gradient.  DO NOT use as an energy;
+use just for info_only quantities.
 
-<br>元素：边。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：3。
-<br>海森矩阵：否。
-<br>示例数据文件声明：
+<br>Element: edge.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: 3. 
+<br>Hessian: no.
+<br>Example datafile declaration:
 <pre>
    quantity eminknot info_only method edge_min_knot_energy global
 </pre>
 
 <hr> <a   id="true_average_crossings"></a><h3>true_average_crossings</h3>
-<a href="#quantity-top">命名方法。</a>
-描述：计算一条边相对于所有其他边的平均交叉数，
-在所有投影上平均。纽结内容。
-无梯度，因此仅用于 info_only 量。
-<br>元素：边。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：3。
-<br>海森矩阵：否。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description: Calculates the average crossing number of an edge with
+respect to all other edges, averaged over all projections. Knot stuff.
+No gradient, so use just in info_only quantities.
+<br>Element: edge.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: 3. 
+<br>Hessian: no.
+<br>Example datafile declaration:
 <pre>
    quantity true_cross info_only method true_average_crossings global
 </pre>
 
 <hr> <a   id="true_writhe"></a><h3>true_writhe</h3>
-<a href="#quantity-top">命名方法。</a>
-描述：用于计算链环或纽结的 writhe。
-无梯度，因此仅用于 info_only 量。
-<br>元素：边。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：3。
-<br>海森矩阵：否。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description: For calculating the writhe of a link or knot.
+No gradient, so use just in info_only quantities.
+<br>Element: edge.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: 3. 
+<br>Hessian: no.
+<br>Example datafile declaration:
 <pre>
    quantity twrithe info_only method true_average_crossings global
 </pre>
 
 <hr> <a   id="twist"></a><h3>twist</h3>
-<a href="#quantity-top">命名方法。</a>
-描述：  另一种平均交叉数计算。
-无梯度，因此仅用于 info_only 量。
-<br>元素：边。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：3。
-<br>海森矩阵：否。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description:  Another average crossing number calculation.
+No gradient, so use just in info_only quantities.
+<br>Element: edge.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: 3. 
+<br>Hessian: no.
+<br>Example datafile declaration:
 <pre>
    quantity twister info_only method twist global
 </pre>
 
 <hr> <a   id="writhe"></a><h3>writhe</h3>
-<a href="#quantity-top">命名方法。</a>
-描述：  一种平均交叉数计算。这个确实有梯度。由 Hermann Gluck 建议。
-由 John Sullivan 编程。
-在边对之间，能量是边中点之间距离的立方反比，乘以边向量和距离向量的三重积。
-$$E = \frac{(e_1,e_2,d)}{d^3}$$
-<br>元素：边。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：3。
-<br>海森矩阵：否。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description:  An average crossing number calculation.  This one does
+have a gradient. Suggested by Hermann Gluck.
+Programmed by John Sullivan.
+Between pairs of edges, energy is inverse cube power of distance
+between midpoints of edges, times triple product of edge vectors
+and distance vector.
+<pre>     E = 1/d^3 * (e1,e2,d)
+</pre>
+<br>Element: edge.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: 3. 
+<br>Hessian: no.
+<br>Example datafile declaration:
 <pre>
    quantity writhy energy method writhe global
 </pre>
 
 <hr> <a   id="curvature_function"></a><h3>curvature_function </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：  将力计算为顶点处平均和高斯曲率的函数。
-函数可以通过修改 teix.c 由用户更改。无能量，只有力。
-<br>元素：顶点。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：任意。
-<br>海森矩阵：否。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description:  Calculates forces as function of
+mean and Gaussian curvatures at vertices.  Function may be
+changed by user by altering teix.c.  No energy, just forces.
+<br>Element: vertex. 
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: any. 
+<br>Hessian: no.
+<br>Example datafile declaration:
 <pre>
    quantity curfun energy method curvature_function global
 </pre>
 
 <hr> <a   id="average_crossings"></a><h3>average_crossings </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：  计算纽结在所有投影中的平均交叉数。（由 John Sullivan 提供）
-<br>元素：边。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：3。
-<br>海森矩阵：否。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description:  To calculate the average
+crossing number in all projections of a knot. (by John Sullivan)
+<br>Element: edge.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: 3. 
+<br>Hessian: no.
+<br>Example datafile declaration:
 <pre>
    quantity across energy method average_crossings global
 </pre>
 
 
 <hr> <a   id="knot_thickness"></a><h3>knot_thickness </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：   计算一个顶点 v 处的全局曲率半径，
-     作为包含顶点和任何非相邻边端点的圆的最小半径。
- 由于 "min"，这没有梯度，因此应该用于 info_only 量。
-<br>元素：顶点。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：3。
-梯度：否。
-<br>海森矩阵：否。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description:   Calculates global radius of curvature at one vertex v,
+     as the minimum radius of circle containing the vertex and
+  the endpoints of any non-adjacent edge.
+ Because of "min", this has no gradient, so should be used
+in info_only quantities.
+<br>Element: vertex.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: 3. 
+Gradient: no.
+<br>Hessian: no.
+<br>Example datafile declaration:
 <pre>
    quantity kthick info_only method knot_thickness global
 </pre>
 
 <hr> <a   id="knot_thickness_0"></a><h3>knot_thickness_0 </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：计算一个顶点处的全局曲率半径，
-  作为包含顶点和不与顶点相邻的边端点的圆的曲率半径的 Lp 积分。
-   被积函数提升到 -p 次幂。幂 p 取自全局变量 knot_power。积分中没有长度因子。
-  此方法有梯度。
-<br>元素：顶点。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：3。
-<br>海森矩阵：否。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description: Calculates global radius of curvature at one vertex,
+  as Lp integral of radius of curvature of circle containing the 
+  vertex and the endpoints of edges not adjacent to the vertex.
+   Integrand raised to -p power.  The power p is taken from
+  the global variable knot_power. No factor of length in integral.
+  This method has a gradient.
+<br>Element: vertex.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: 3. 
+<br>Hessian: no.
+<br>Example datafile declaration:
 <pre>
    quantity kthick info_only method knot_thickness_0 global
 </pre>
 
 <hr> <a   id="knot_thickness_p"></a><h3>knot_thickness_p </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：目的：计算一个顶点 v 处的全局曲率半径，
-    作为 v 和非相邻边端点的曲率半径的 Lp 积分。包括 v 和 w 处的长度因子。
-    此方法有梯度。
- 幂 p 取自全局变量 knot_power。
-<br>元素：顶点。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：3。
-<br>海森矩阵：否。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description: purpose: calculates global radius of curvature at one vertex v,
+    as Lp integral of radius of curvature of v and endpoints of
+    nonadjacent edges.  Includes factors of length at v and w.
+    This method has a gradient.
+ The power p is taken from the global variable knot_power.
+<br>Element: vertex.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: 3. 
+<br>Hessian: no.
+<br>Example datafile declaration:
 <pre>
    quantity kthick info_only method knot_thickness_p global
 </pre>
 
 <hr> <a   id="knot_thickness_p2"></a><h3>knot_thickness_p2 </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：计算一个顶点 v 处的全局曲率半径，
-   作为对所有顶点 w 的 r(v,w1,w2) 的 Lp 积分。
-   这里 w1 和 w2 是顶点 w 的两个邻居。
-  包括 v 和 w 处的长度因子。
-   这尚未扩展以允许开放弧（价数 1 顶点）。
- 此方法确实有梯度。
- 幂 p 取自全局变量 knot_power。
-<br>元素：顶点。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：3。
-<br>海森矩阵：否。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description: Calculates the global radius of curvature at one vertex v,
+   as Lp integral of  r(v,w1,w2) over all vertices w.
+   Here w1 and w2 are the two neighbors of vertex w.
+  Includes factors of length at v and w.
+   This has not been extended to allow open arcs (valence 1 vertices).
+ This method does have a gradient.
+ The power p is taken from the global variable knot_power.
+<br>Element: vertex.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: 3. 
+<br>Hessian: no.
+<br>Example datafile declaration:
 <pre>
    quantity kthick info_only method knot_thickness_p2 global
 </pre>
 
 <hr> <a   id="knot_thickness2"></a><h3>knot_thickness2 </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：   计算一个顶点 v 处的全局曲率半径，
-     作为包含顶点和任何非相邻顶点的邻居顶点的圆的最小半径。
- 由于 "min"，这没有梯度，因此应该用于 info_only 量。
-<br>元素：顶点。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：3。
-梯度：否。
-<br>海森矩阵：否。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description:   calculates global radius of curvature at one vertex v,
+     as the minimum radius of circle containing the vertex and
+  the neighbor vertices of any non-adjacent vertex.
+ Because of "min", this has no gradient, so should be used
+in info_only quantities.
+<br>Element: vertex.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: 3. 
+Gradient: no.
+<br>Hessian: no.
+<br>Example datafile declaration:
 <pre>
    quantity kthick info_only method knot_thickness2 global
 </pre>
 
 
 <hr> <a   id="knot_local_thickness"></a><h3>knot_local_thickness </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：计算包含顶点和其两个邻居顶点的圆的曲率半径。
-   用于研究单个顶点处的半径。
-<br>元素：顶点。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：3。
-梯度：否。
-<br>海森矩阵：否。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description: Calculates the radius of curvature at a vertex of
+the circle containing the
+ vertex and its two neighbor vertices.   Meant to investigate
+the radius at individual vertices.
+<br>Element: vertex.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: 3. 
+Gradient: no.
+<br>Hessian: no.
+<br>Example datafile declaration:
 <pre>
    quantity klocalthick info_only method knot_local_thickness global
 </pre>
@@ -2344,32 +2638,50 @@ $$E = \frac{(e_1,e_2,d)}{d^3}$$
 
 
 <hr>
-<h2> 弹性拉伸能量 </h2>
+<h2> Weird and miscellaneous </h2>
+
+<hr> <a   id="wulff_energy"></a><h3>wulff_energy</h3>
+<a href="#quantity-top">Named method.</a>
+Description: Method version of <a href="datafile.htm#wulff">wulff</a>
+energy.  If Wulff filename is not given in top section of datafile,
+then the user will be prompted for it.  
+<br>Element: facet.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: 3. 
+<br>Hessian: no.
+<br>Example datafile declaration:
+<pre>
+   wulff "crystal.wlf"
+   quantity wolf energy method wulff_energy global
+</pre>
 
 <hr> <a   id="linear_elastic"></a><h3>linear_elastic</h3>
-<a href="#quantity-top">命名方法。</a>
-描述：  基于 Cauchy-Green 应变矩阵计算面的各向同性线性弹性应变能量。
- 设 S 为未应变面的 Gram 矩阵（边的点积）。
-设 Q 为 S 的逆矩阵。
-    设 F 为应变面的 Gram 矩阵。
-	设 C = (FQ-I)/2，Cauchy-Green 应变张量。
-	    设 v 为泊松比。
-	则能量密度为
-$$\frac{1}{2(1+v)}\left(\operatorname{Tr}(C^2) + \frac{v(\operatorname{Tr} C)^2}{1-(\dim-1)v}\right)$$
-  每个面都有额外属性 poisson_ratio 和
-   额外属性数组 form_factors[3] = {s11,s12,s22}，
-   它们是 S 中的条目。也就是说，s11 = dot(v2-v1,v2-v1)，
-   s12 = dot(v2-v1,v3-v1)，s22 = dot(v3-v1,v3-v1)。
-   如果用户未定义 form_factor，它将由 Evolver 创建，
-   初始面形状将被假设为未应变。
-对于此方法的版本，使压缩零能量，参见
-<a href="#relaxed_elastic_A">relaxed_elastic_A</a>。
-<br>元素：面。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：3。
-<br>海森矩阵：是。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description:  To calculate the isotropic linear elastic strain 
+energy for facets based on the Cauchy-Green strain matrix.
+ Let S be Gram matrix of unstrained facet (dots of sides).
+Let Q be the inverse of S.
+    Let F be Gram matrix of strained facet.
+	Let C = (FQ-I)/2, the Cauchy-Green strain tensor.
+	    Let v be Poisson ratio.
+	Then energy density is
+<blockquote><code> (1/2/(1+v))(Tr(C^2) + v*(Tr C)^2/(1-(dim-1)*v))
+</code></blockquote>
+  Each facet has extra attribute poisson_ratio and
+   extra attribute array form_factors[3] = {s11,s12,s22}, which 
+   are the entries in S.  That is, s11 = dot(v2-v1,v2-v1), 
+   s12 = dot(v2-v1,v3-v1), and s22 = dot(v3-v1,v3-v1).
+   If form_factor is not defined by the user, it will be created by Evolver,
+   and the initial facet shape will be assumed to be unstrained.
+For a version of this method that gives compression zero energy, see
+<a href="#relaxed_elastic_A">relaxed_elastic_A</a>.
+<br>Element: facet.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: 3. 
+<br>Hessian: yes.
+<br>Example datafile declaration:
 <pre>
    quantity lastic energy method linear_elastic global
 </pre>
@@ -2377,51 +2689,63 @@ $$\frac{1}{2(1+v)}\left(\operatorname{Tr}(C^2) + \frac{v(\operatorname{Tr} C)^2}
 
 <a   id="elastic_basis"></a> <a   id="elastic_coeff"></a>
 <hr> <a   id="general_linear_elastic"></a><h3>general_linear_elastic</h3>
-<a href="#quantity-top">命名方法。</a>
-描述：  计算面的非各向同性线性弹性应变能量。
-设 A 为从未应变形状到应变形状的线性变换。则 Cauchy-Green 应变张量为
-C = (A<sup>T</sup>A - I)/2。设 S<sub>1</sub> 和 S<sub>2</sub> 为未应变面的边。
-设 W<sub>1</sub> 和 W<sub>2</sub> 为变换后的面边。设 F 为应变面的 Gram 矩阵。
-定义
-$$\begin{aligned}
-S &= \begin{bmatrix} S_1 & S_2 \end{bmatrix}, \quad Q = S^{-1} \\
-W &= \begin{bmatrix} W_1 & W_2 \end{bmatrix} = AS \\
-F &= W^TW = S^TA^TAS
-\end{aligned}$$
-则
-$$\begin{aligned}
-A^TA &= Q^TFQ \\
-C &= \frac{Q^TFQ-I}{2}
-\end{aligned}$$
-    能量密度为
-$$\frac12 C_{ij}K_{ijkl}C_{kl}$$
- 其中 K<sub>ijkl</sub> 是弹性常数的完整张量。
-  通过使用对称性，这可以简化为
-$$\frac12
-\begin{bmatrix} C_{11} & C_{22} & C_{12} \end{bmatrix}
-\begin{bmatrix}
-E_1 & E_3 & E_4 \\
-E_3 & E_2 & E_5 \\
-E_4 & E_5 & E_6
-\end{bmatrix}
-\begin{bmatrix} C_{11} \\ C_{22} \\ C_{12} \end{bmatrix}$$
+<a href="#quantity-top">Named method.</a>
+Description:  To calculate the nonisotropic linear elastic strain
+energy for facets.
+Let A be the linear transformation from the unstrained shape
+to the strained shape.  Then the Cauchy-Green strain tensor
+is C = (A<sup>T</sup>A - I)/2.  Let S<sub>1</sub> and S<sub>2</sub> be the
+sides of the unstrained facet. Let W<sub>1</sub> and W<sub>2</sub> be the 
+transformed facet sides. Let F be the  Gram matrix of strained facet.
+Define
+<blockquote>    S = [ S<sub>1</sub> S<sub>2</sub> ],  Q = S<sup>-1</sup>
+<br>
+    W = [ W<sub>1</sub> W<sub>2</sub> ] = AS
+<br>
+    F = W<sup>T</sup>W = S<sup>T</sup>A<sup>T</sup>AS
+</blockquote>
+Then
+<blockquote>
+    A<sup>T</sup>A = Q<sup>T</sup>FQ
+<br>
+    C = (Q<sup>T</sup>FQ - I)/2
+</blockquote>
+    The energy density is
+<blockquote><code>    (1/2)C<sub>ij</sub> K<sub>ijkl</sub> C<sub>kl</sub>
+</code></blockquote>
+ where K<sub>ijkl</sub> is the full tensor of elastic constants.
+  By using symmetries, this can be reduced to
+  <blockquote>
+  <table> <tr><td> (1/2) [ C<sub>11</sub> C<sub>22</sub> C<sub>12</sub> ] </td>
+    <td> [ E<sub>1</sub> E<sub>3</sub> E<sub>4</sub> ] [ C<sub>11</sub> ]
+    </td></tr>
+    <tr><td></td><td> 
+            [ E<sub>3</sub> E<sub>2</sub> E<sub>5</sub> ] [ C<sub>22</sub> ] 
+    </td></tr>
+ <tr><td></td><td>
+            [ E<sub>4</sub> E<sub>5</sub> E<sub>6</sub> ] [ C<sub>12</sub> ]
+   </td></tr>
+   </table>
+  </blockquote>
   
-  每个面都有大小为 6 的额外属性 elastic_coeff
- 包含 { E<sub>1</sub>, E<sub>2</sub>, E<sub>3</sub>, 
-  E<sub>4</sub>, E<sub>5</sub>, E<sub>6</sub> }，和
-   大小为 2x2 的额外属性数组 elastic_basis
-  包含 { {s11,s12},{s21,s22}}，
-      它们是未应变面的两条边。
-  注意 E<sub>i</sub> 是相对于由形因子定义的原始边定义的，
-   因此由您确保一切正常工作。仔细测试！！！
-   elastic_coeff 属性必须由用户创建和初始化。
+  Each facet has extra attribute elastic_coeff of size 6
+ containing  { E<sub>1</sub>, E<sub>2</sub>, E<sub>3</sub>, 
+  E<sub>4</sub>, E<sub>5</sub>, E<sub>6</sub> }, and
+   extra attribute array elastic_basis of size 2x2
+  containing { {s11,s12},{s21,s22}}, which
+      are the two sides of the unstrained facet.
+  Note that the E<sub>i</sub> are defined with respect to the original
+   sides as defined by the form factors, so it is up to you to
+   make sure everything works out right.  Test carefully!!!
+   The elastic_coeff attribute must be created and initialized by the
+   user.
 
-<br>元素：面。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：3。
-<br>海森矩阵：是。
-<br>示例数据文件声明：
+<br>Element: facet.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: 3. 
+<br>Hessian: yes.
+<br>Example datafile declaration:
 <pre>
    define facet attribute elastic_basis real[2][2]
    define facet attribute elastic_coeff real[6]
@@ -2429,110 +2753,125 @@ E_4 & E_5 & E_6
 </pre>
 
 <hr> <a   id="linear_elastic_B"></a><h3>linear_elastic_B</h3>
-<a href="#quantity-top">命名方法。</a>
-描述：  <a href="#linear_elastic">linear_elastic</a> 方法的变体。
-基于 Cauchy-Green 应变矩阵计算面的线性弹性应变能量。
- 设 S 为未应变面的 Gram 矩阵（边的点积）。
-设 Q 为 S 的逆矩阵。
-    设 F 为应变面的 Gram 矩阵。
-	设 C = (FQ-I)/2，Cauchy-Green 应变张量。
-	    设 v 为泊松比。
-	则能量密度为
-$$\frac{1}{2(1+v)}\left(\operatorname{Tr}(C^2) + \frac{v(\operatorname{Tr} C)^2}{1-(\dim-1)v}\right)$$
-  每个面都有额外属性 poisson_ratio 和
-  每个顶点有两个额外坐标，未应变表面在平面中的坐标。
-  因此表面必须设置为五维。
-还可以有实值面额外属性 LEBweight，可用于给
-每个面的能量加权。
-对于此方法的版本，使压缩零能量，参见
-<a href="#relaxed_elastic">relaxed_elastic</a>。
+<a href="#quantity-top">Named method.</a>
+Description:  A variation of the
+<a href="#linear_elastic">linear_elastic</a> method.
+To calculate the linear elastic strain
+energy for facets based on the Cauchy-Green strain matrix.
+ Let S be Gram matrix of unstrained facet (dots of sides).
+Let Q be the inverse of S.
+    Let F be Gram matrix of strained facet.
+	Let C = (FQ-I)/2, the Cauchy-Green strain tensor.
+	    Let v be Poisson ratio.
+	Then energy density is
+<pre> (1/2/(1+v))(Tr(C^2) + v*(Tr C)^2/(1-(dim-1)*v))
+</pre>
+  Each facet has extra attribute poisson_ratio and
+  each vertex has two extra coordinates, the coordinates of
+  the unstrained surface in a plane.  Hence the surface must
+  be set up as five dimensional.
+There can also be a
+real-valued facet extra attribute LEBweight, which can be used to give
+a per-facet weighting of the energy.  
+For a version of this method that gives compression zero energy, see
+<a href="#relaxed_elastic">relaxed_elastic</a>.
 
-<br>元素：面。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：5。
-<br>海森矩阵：是。
-<br>示例数据文件声明：
+<br>Element: facet.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: 5. 
+<br>Hessian: yes.
+<br>Example datafile declaration:
 <pre>
    space_dimension 5
    quantity lastic energy method linear_elastic_B global
 </pre> 
 
- <a   id="relaxed_elastic_A">relaxed_elastic_A</a>、
+ <a   id="relaxed_elastic_A">relaxed_elastic_A</a>,
 <hr><a   id="relaxed_elastic1_A"></a>
 <a   id="relaxed_elastic2_A"></a><h3>
- relaxed_elastic1_A、relaxed_elastic2_A</h3>
-<a href="#quantity-top">命名方法。</a>
-描述：  基于 Cauchy-Green 应变矩阵计算面的线性弹性应变能量，
-压缩计为零能量，模拟例如塑料薄膜。
-效果是允许起皱。
- 设 S 为未应变面的 Gram 矩阵（边的点积）。
-设 Q 为 S 的逆矩阵。
-    设 F 为应变面的 Gram 矩阵。
-	设 C = (FQ-I)/2，Cauchy-Green 应变张量。
-	    设 v 为泊松比。
-	则能量为
-$$\frac{1}{2(1+v)}\left(\operatorname{Tr}(C^2) + \frac{v(\operatorname{Tr} C)^2}{1-(\dim-1)v}\right)$$
-  每个面都有额外属性 poisson_ratio 和
-   额外属性数组 form_factors[3] = {s11,s12,s22}，
-   它们是 S 中的条目。也就是说，s11 = dot(v2-v1,v2-v1)，
-   s12 = dot(v2-v1,v3-v1)，s22 = dot(v3-v1,v3-v1)。
-   如果用户未定义 form_factor，它将由 Evolver 创建，
-   初始面形状将被假设为未应变。
-通过对应变张量进行特征值分析来检测压缩，
-并丢弃任何负特征值。
-可以在一个或两个维度上应力的面可以由 relaxed_elastic1_A（一个应力方向和一个起皱方向）和
-relaxed_elastic2_A（两个应力方向）方法分别计数，这些方法用于
-<a href="datafile.htm#info_only">info_only</a> 模式。
-还可以有实值面额外属性 LEBweight，可用于给
-每个面的能量加权。
-对于示例数据文件，参见 mylarcube.fe。
-对于此方法的版本，使压缩正能量，参见
-<a href="#linear_elastic">linear_elastic</a>。
-<br>元素：面。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：3。
-<br>海森矩阵：是。
-<br>示例数据文件声明：
+ relaxed_elastic1_A, relaxed_elastic2_A</h3>
+<a href="#quantity-top">Named method.</a>
+Description:  Calculates the linear elastic strain
+energy for facets based on the Cauchy-Green strain matrix,
+with compression counting for zero energy, simulating, say, plastic film.
+The effect is to permit wrinkling.
+ Let S be the Gram matrix of unstrained facet (dots of sides).
+Let Q be the inverse of S.
+    Let F be Gram matrix of strained facet.
+	Let C = (FQ-I)/2, the Cauchy-Green strain tensor.
+	    Let v be Poisson ratio.
+	Then the energy is
+<pre>    (1/2/(1+v))(Tr(C^2) + v*(Tr C)^2/(1-(dim-1)*v))
+</pre>
+  Each facet has extra attribute poisson_ratio and
+   extra attribute array form_factors[3] = {s11,s12,s22}, which 
+   are the entries in S.  That is, s11 = dot(v2-v1,v2-v1), 
+   s12 = dot(v2-v1,v3-v1), and s22 = dot(v3-v1,v3-v1).
+   If form_factor is not defined by the user, it will be created by Evolver,
+   and the initial facet shape will be assumed to be unstrained.
+The compression is detected by doing an eigenvalue analysis of the strain
+tensor, and discarding any negative eigenvalues.  
+Facets which are stressed in one or two dimensions  can
+be separately counted by the relaxed_elastic1_A (one stress direction, and one
+wrinkle direction) and
+relaxed_elastic2_A (two stressed directions) methods, which are meant to be
+used in <a href="datafile.htm#info_only">info_only</a> mode.
+There can also be a
+real-valued facet extra attribute LEBweight, which can be used to give
+a per-facet weighting of the energy.  
+For a sample datafile, see mylarcube.fe.
+For a version of this method that gives compression positive energy, see
+<a href="#linear_elastic">linear_elastic</a>.
+<br>Element: facet.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: 3. 
+<br>Hessian: yes.
+<br>Example datafile declaration:
 <pre>
    quantity lastic energy method relaxed_elastic_A global
 </pre>
 
 <hr><a   id="relaxed_elastic1"></a><a   id="relaxed_elastic2"></a>
- <a   id="relaxed_elastic"></a><h3>relaxed_elastic、
-relaxed_elastic1、relaxed_elastic2</h3>
-<a href="#quantity-top">命名方法。</a>
-描述：  <a href="#linear_elastic">linear_elastic</a> 方法的变体。
-基于 Cauchy-Green 应变矩阵计算面的线性弹性应变能量，
-压缩计为零能量，模拟例如塑料薄膜。
-效果是允许起皱。
- 设 S 为未应变面的 Gram 矩阵（边的点积）。
-设 Q 为 S 的逆矩阵。
-    设 F 为应变面的 Gram 矩阵。
-	设 C = (FQ-I)/2，Cauchy-Green 应变张量。
-	    设 v 为泊松比。
-	则能量密度为
-$$\frac{1}{2(1+v)}\left(\operatorname{Tr}(C^2) + \frac{v(\operatorname{Tr} C)^2}{1-(\dim-1)v}\right)$$
-  每个面都有额外属性 poisson_ratio 和
-  每个顶点有两个额外坐标，未应变表面在平面中的坐标。
-  因此表面必须设置为五维。
-通过对应变张量进行特征值分析来检测压缩，
-并丢弃任何负特征值。特征值可以由 relaxed_elastic1_A（较低特征值）和
-relaxed_elastic2_A（较高特征值）方法分别访问，这些方法用于
-<a href="datafile.htm#info_only">info_only</a> 模式。
-还可以有实值面额外属性 LEBweight，可用于给
-每个面的能量加权。
-对于示例数据文件，参见 mylarcube.fe。
-对于此方法的版本，使压缩零能量，参见
-<a href="#linear_elastic_B">linear_elastic_B</a>。
+ <a   id="relaxed_elastic"></a><h3>relaxed_elastic,
+relaxed_elastic1, relaxed_elastic2</h3>
+<a href="#quantity-top">Named method.</a>
+Description:  A variation of the
+<a href="#linear_elastic">linear_elastic</a> method.
+Calculates the linear elastic strain 
+energy for facets based on the Cauchy-Green strain matrix,
+with compression counting for zero energy, simulating, say, plastic film.
+The effect is to permit wrinkling.
+ Let S be Gram matrix of unstrained facet (dots of sides).
+Let Q be the inverse of S.
+    Let F be Gram matrix of strained facet.
+	Let C = (FQ-I)/2, the Cauchy-Green strain tensor.
+	    Let v be Poisson ratio.
+	Then energy density is
+<pre>   (1/2/(1+v))(Tr(C^2) + v*(Tr C)^2/(1-(dim-1)*v))
+</pre>
+  Each facet has extra attribute poisson_ratio and
+  each vertex has two extra coordinates, the coordinates of
+  the unstrained surface in a plane.  Hence the surface must
+  be set up as five dimensional.
+The compression is detected by doing an eigenvalue analysis of the strain
+tensor, and discarding any negative eigenvalues.  The eigenvalues may
+be separately accessed by the relaxed_elastic1_A (lower eigenvalue) and
+relaxed_elastic2_A (higher eigenvalue) methods, which are meant to be
+used in <a href="datafile.htm#info_only">info_only</a> mode.
+There can also be a real-valued facet extra attribute LEBweight, which
+can be used to give a per-facet weighting of the energy.
+For a sample datafile, see mylarcube.fe.
+For a version of this method that gives compression zero energy, see
+<a href="#linear_elastic_B">linear_elastic_B</a>.
 
-<br>元素：面。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：5。
-<br>海森矩阵：是。
-<br>示例数据文件声明：
+<br>Element: facet.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: 5. 
+<br>Hessian: yes.
+<br>Example datafile declaration:
 <pre>
    space_dimension 5
    quantity lastic energy method relaxed_elastic global
@@ -2541,26 +2880,27 @@ relaxed_elastic2_A（较高特征值）方法分别访问，这些方法用于
 
 
 <hr> <a   id="dirichlet_elastic"></a><h3>dirichlet_elastic</h3>
-<a href="#quantity-top">命名方法。</a>
-描述：  计算面的 Dirichlet 弹性应变能量，
-其最小化给出共形映射。
- 设 S 为未应变面的 Gram 矩阵（边的点积）。
-设 Q 为 S 的逆矩阵。
-    设 F 为应变面的 Gram 矩阵。
-	设 C = FQ，线性变形矩阵。
-	则能量密度为
-$$\operatorname{Tr}(CC^T)$$
-  每个面都有额外属性数组 form_factors[3] = {s11,s12,s22}，
-   它们是 S 中的条目。也就是说，s11 = dot(v2-v1,v2-v1)，
-   s12 = dot(v2-v1,v3-v1)，s22 = dot(v3-v1,v3-v1)。
-   如果用户未定义 form_factor，它将由 Evolver 创建，
-   初始面形状将被假设为未应变。
-<br>元素：面。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：3。
-<br>海森矩阵：是。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description:  Calculate the Dirichlet elastic strain
+energy for facets, minimization of which gives conformal mapping.
+ Let S be Gram matrix of unstrained facet (dots of sides).
+Let Q be the inverse of S.
+    Let F be Gram matrix of strained facet.
+	Let C = FQ, the linear deformation matrix.
+	Then energy density is
+<blockquote><code>  Tr(CC<sup>T</sup>)
+</code></blockquote>
+  Each facet has an extra attribute array form_factors[3] = {s11,s12,s22}, 
+   which  are the entries in S.  That is, s11 = dot(v2-v1,v2-v1), 
+   s12 = dot(v2-v1,v3-v1), and s22 = dot(v3-v1,v3-v1).
+   If form_factor is not defined by the user, it will be created by Evolver,
+   and the initial facet shape will be assumed to be unstrained.
+<br>Element: facet.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: 3. 
+<br>Hessian: yes.
+<br>Example datafile declaration:
 <pre>
    quantity dirich energy method dirichlet_elastic global
 </pre>
@@ -2570,25 +2910,27 @@ $$\operatorname{Tr}(CC^T)$$
 </a><a   id="SVK_theta"></a>
 <a   id="SVK_alpha"></a>
 <hr> <a   id="SVK_elastic"></a><h3>SVK_elastic</h3>
-<a href="#quantity-top">命名方法。</a>
-描述：      SVK（Saint-Venant - Kirchhoff）势能。
-面能量为
-$$\frac{\lambda}{2}(\operatorname{tr}E)^2+\mu(E:E)-(3\lambda+2\mu)\alpha\theta\,\operatorname{tr}E$$
+<a href="#quantity-top">Named method.</a>
+Description:      SVK (Saint-Venant - Kirchhoff) potential.
+The facet energy is
+<blockquote>
+    lambda/2*(tr(E))^2+mu*(E:E) - (3 lambda + 2 mu) * alpha*theta*tr(E)
+</blockquote>
 
-    其中 E=(C-I)/2 是 Green-Lagrange 应变张量，
-    theta = T-T0 是温度偏差，
-    alpha 是热膨胀系数。
+    where E=(C-I)/2 is the Green-Lagrange Strain tensor,
+    theta = T-T0 is the temperature deviation, and
+    alpha is the thermal dilation coefficient. 
 
-需要实值面属性 SVK_alpha、SVK_mu、SVK_lambda 和
- SVK_theta。还需要面属性 form_factors，
-在 <a href="#linear_elastic">linear_elastic</a> 中描述。
-   由 Rabah Bouzidi 博士编写。
-<br>元素：面。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：3。
-<br>海森矩阵：是。
-<br>示例数据文件声明：
+Needs real-valued facet attributes SVK_alpha, SVK_mu, SVK_lambda, and
+ SVK_theta. Also needs the facet attribute form_factors, 
+decribed in <a href="#linear_elastic">linear_elastic</a>.
+   Written by  Dr. Rabah Bouzidi. 
+<br>Element: facet.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: 3. 
+<br>Hessian: yes.
+<br>Example datafile declaration:
 <pre>
    define facet attribute SVK_alpha real
    define facet attribute SVK_lambda real
@@ -2601,57 +2943,51 @@ $$\frac{\lambda}{2}(\operatorname{tr}E)^2+\mu(E:E)-(3\lambda+2\mu)\alpha\theta\,
 
 <a   id="neo_mu"></a><a   id="neo_lambda"></a>
 <hr> <a   id="neo_hookean"></a><h3>neo_hookean </h3>
-<a href="#quantity-top">命名方法。</a>
-由 Rabah Bouzidi 教授贡献。
-我似乎没有这个的紧凑公式。
-需要 neo_lambda、neo_mu 和 form_factors。
-<br>元素：面。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：任意。
-<br>海森矩阵：是。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Contributed by Prof. Rabah Bouzidi.
+I don't seem to have the compact formula for this one.
+Needs neo_lambda, neo_mu, and form_factors.
+<br>Element: facet.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: any. 
+<br>Hessian: yes.
+<br>Example datafile declaration:
 <pre>
    quantity bender energy method neo_hookean global
 </pre>
 
 <hr> <a   id="null_length"></a><h3>null_length </h3>
-<a href="#quantity-top">命名方法。</a>
-描述：对任何边简单地返回 0。在字符串模型中与 length_method_name 一起使用时很有用，
-当您不想要边能量，但仍想给边分配张力时。
-<br>元素：边。
-<br>参数：无。
-<br>模型：任意。
-<br>环境维度：任意。
-<br>海森矩阵：是。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description: Simply returns 0 for any edge.  Useful
+in the string model with length_method_name when you don't want edge
+energy, but you still want to assign edges tension.
+<br>Element: edge. <br>Parameters: none. <br>Models: any.
+<br>Ambient dimension: any. <br>Hessian: yes. <br>Example datafile declaration:
 <pre>
   length_method_name "null_length"
 </pre>
 
 <hr> <a   id="null_area"></a><h3>null_area </h3>
-<a href="#quantity-top">命名方法。</a>
-命名方法。描述：对任何面简单地返回 0。与 area_method_name 一起使用时很有用，
-当您不想要面积作为能量，但仍想给面分配张力时。
-<br>元素：边。
-<br>参数：无。
-<br>模型：任意。
-<br>环境维度：任意。
-<br>海森矩阵：是。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Named method. Description: Simply returns 0 for any facet.  Useful
+with area_method_name when you don't want area as energy, but you still
+want to assign facets tension.
+<br>Element: edge. <br>Parameters: none. <br>Models: any.
+<br>Ambient dimension: any. <br>Hessian: yes. <br>Example datafile declaration:
 <pre>
   area_method_name "null_area"
 </pre>
 
 <hr> <a   id="area_square"></a><h3>area_square</h3>
-<a href="#quantity-top">命名方法。</a>
-描述：  面的能量是面面积的平方。
-<br>元素：面。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：3。
-<br>海森矩阵：否。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description:  Energy of a facet is the square of the facet area.
+<br>Element: facet.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: 3. 
+<br>Hessian: no.
+<br>Example datafile declaration:
 <pre>
    quantity asquare energy method area_square global
 </pre>
@@ -2661,57 +2997,62 @@ $$\frac{\lambda}{2}(\operatorname{tr}E)^2+\mu(E:E)-(3\lambda+2\mu)\alpha\theta\,
 
 <a   id="carter_power"></a>
 <hr> <a   id="carter_energy"></a><h3>carter_energy</h3>
-<a href="#quantity-top">命名方法。</a>
-描述：
-Craig Carter 的能量。
-$$
-\begin{aligned}
-\text{Given bodies } B_1 \text{ and } B_2 \text{ in } \mathbb{R}^3,\ \text{define } &E = \int_{B_1}\int_{B_2} \frac{1}{|z_1-z_2|^p}\, d^3z_2\, d^3z_1 \\
-\text{which reduces to } &E = \frac{1}{(3-p)(2-p)}\sum_{F_2\in\partial B_2}\sum_{F_1\in\partial B_1}
-N_1\cdot N_2 \int_{F_2}\int_{F_1}\frac{1}{|z_1-z_2|^{p-2}}\, d^2z_1\, d^2z_2 \\
-\text{and, with centroid approximation, } &E = \frac{1}{(3-p)(2-p)}\sum_{F_2\in\partial B_2}\sum_{F_1\in\partial B_1}
-\frac{A_1\cdot A_2}{|\bar z_1-\bar z_2|^{p-2}}
-\end{aligned}
-$$
-其中 A_1 和 A_2 是面的未归一化面积向量。幂 p 由变量 carter_power 设置（默认 6）。
-<br>元素：面。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：3。
-<br>海森矩阵：否。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description: 
+Craig Carter's energy.
 <pre>
-   parameter carter_power  6     // 默认值
+Given bodies $B_1$ and $B_2$ in $R^3$, define the energy
+    E = \int_{B_1}\int_{B_2} {1 \over |z_1 - z_2|^{p} } d^3 z_2 d^3 z_1
+This reduces to
+E = {1\over (3-p)(2-p)}\sum_{F_2\in\partial B_2}\sum_{F_1\in\partial B_1}
+    N_1 \cdot N_2 \int_{F_2}\int_{F_1}{1\over |z_1 - z_2|^{p-2}}
+    d^2 z_1 d^2 z_2.
+And if we crudely approximate with centroids $\bar z_1$ and $\bar z_2$,
+E = {1\over (3-p)(2-p)}\sum_{F_2\in\partial B_2}\sum_{F_1\in\partial B_1}
+        {A_1 \cdot A_2 \over |\bar z_1 - \bar z_2|^{p-2}},
+where $A_1$ and $A_2$ are unnormalized area vectors for the facets.
+The power p is set by the variable carter_power (default 6).
+</pre>
+<br>Element: facet.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: 3. 
+<br>Hessian: no.
+<br>Example datafile declaration:
+<pre>
+   parameter carter_power  6     // the default
    quantity craig energy method carter_energy global
 </pre>
 
 <hr> <a   id="charge_gradient"></a><h3>charge_gradient</h3>
-<a href="#quantity-top">命名方法。</a>
-描述：此能量是
-<a href="#knot_energy">knot_energy</a> 方法的 gradient^2，
- 假设点被约束在单位球面上。
-<br>元素：顶点。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：任意。
-<br>海森矩阵：否。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description: This energy is the gradient^2 of the
+<a href="#knot_energy">knot_energy</a> method,
+ assuming the points are constrained to the unit sphere. 
+<br>Element: vertex.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: any. 
+<br>Hessian: no.
+<br>Example datafile declaration:
 <pre>
-   parameter knot_power  2     // 默认值
+   parameter knot_power  2     // the default
    quantity knotten energy method knot_energy global
 </pre>
 
 <hr> <a   id="johndust"></a><h3>johndust</h3>
-<a href="#quantity-top">命名方法。</a>
-描述：  对于所有点对（应在球面上），
-$$E = \frac{\pi - \arcsin(d/2)}{d}$$
-其中 d 是弦距离。用于球面上的点堆积问题。
-<br>元素：顶点。
-<br>参数：无。
-<br>模型：线性。
-<br>环境维度：任意。
-<br>海森矩阵：否。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description:  For all point pairs (meant to be on a sphere),
+<pre>       E = (pi - asin(d/2))/d, 
+</pre>
+where d is chord distance.  For point
+packing problems on the sphere.
+<br>Element: vertex.
+<br>Parameters: none.
+<br>Models: linear.
+<br>Ambient dimension: any. 
+<br>Hessian: no.
+<br>Example datafile declaration:
 <pre>
    constraint 1 formula: x^2+y^2+z^2 = 1
    quantity jms energy method johndust global
@@ -2720,35 +3061,37 @@ $$E = \frac{\pi - \arcsin(d/2)}{d}$$
 
 
 <hr> <a   id="stress_integral"></a><h3>stress_integral</h3>
-<a href="#quantity-top">命名方法。</a>
-描述：嗯。看起来这个方法计算应力张量分量的积分。
-scalar_integrand 值设置为表示要计算哪个分量的整数（一个临时方案）。
-有关详细信息，请参见 method3.c 中的 stress_integral 函数。
-没有梯度，因此仅用于 info_only 量。
-<br>元素：面。
-<br>参数：scalar_integrand。
-<br>模型：线性。
-<br>环境维度：3。
-<br>海森矩阵：否。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description: Hmm.  Looks like this one calculates integrals of
+ components of a stress tensor.  The scalar_integrand value
+is set as an integer standing for which component to do (a kludge).
+See the function stress_integral in method3.c for details.
+Does not have a gradient, so should be used for just info_only quantities.
+<br>Element: facet.
+<br>Parameters: scalar_integrand.
+<br>Models: linear.
+<br>Ambient dimension: 3. 
+<br>Hessian: no.
+<br>Example datafile declaration:
 <pre>
    quantity stressy info_only method stress_integral global
    scalar_integrand: 3
 </pre>
 
 <hr> <a   id="ackerman"></a><h3>ackerman</h3>
-<a href="#quantity-top">命名方法。</a>
-描述：实际上不是能量，而是
-给顶点添加惯性的临时方案。
-使用额外的速度坐标将顶点表示在相空间中。
-调用实际上将计算的力从空间坐标转移到速度坐标，
-因此力变成加速度而不是速度。
-<br>元素：顶点。
-<br>参数：无。
-<br>模型：任意。
-<br>环境维度：任意。
-<br>海森矩阵：否。
-<br>示例数据文件声明：
+<a href="#quantity-top">Named method.</a>
+Description: Not actually an energy, but a 
+kludge to put inertia on vertices.  
+Uses extra velocity coordinates to represent vertex in phase space.
+Invocation actually transfers computed forces from space coordinates
+to velocity coordinates, so forces become acceleration instead of
+velocity.
+<br>Element: vertex.
+<br>Parameters: none.
+<br>Models: any.
+<br>Ambient dimension: any. 
+<br>Hessian: no.
+<br>Example datafile declaration:
 <pre>
    quantity jeremy energy method ackerman global
 </pre>
@@ -2757,33 +3100,36 @@ scalar_integrand 值设置为表示要计算哪个分量的整数（一个临时
 <a   id="lmc_mobility"></a>
 <a   id="lmc_mean_curvature"></a>
 <hr> <a   id="laplacian_mean_curvature"></a><h3>laplacian_mean_curvature</h3>
-<a href="#quantity-top">命名方法。</a>
+<a href="#quantity-top">Named method.</a>
 
-描述：将顶点的速度计算为表面平均曲率的 Laplacian，
-用于模拟烧结中原子的表面扩散。每个顶点处的平均曲率计算为标量，
-与面积归一化面积梯度相同，即面积梯度与体积梯度的点积，除以周围面的面积。
-然后使用有限差分计算平均曲率的 Laplacian。这仅计算速度；
-能量始终为 0。此方法仅应与 'g' 命令中的固定比例一起使用。
+Description: Calculates the velocity of a vertex as the
+Laplacian of the mean curvature of the surface, meant to model the
+surface diffusion of atoms in sintering. The mean curvature at each vertex is
+calculated as a scalar, in the same way as for area_normalized area gradient,
+i.e. area gradient dotted with volume gradient, divided by the area of the
+surrounding facets.  Then finite differences are used to calculate the
+Laplacian of the mean curvature.  This calculates velocity only;
+the energy is always 0.  This method should only be used with fixed
+scale in the 'g' command.
 <p>
 
-顶点的相对速度可以通过顶点属性 lmc_mobility 控制，
-如果用户需要，应声明该属性。
-如果用户想要访问方法找到的平均曲率值，
-用户应定义顶点标量属性 lmc_mean_curvature。
-此方法理想地保持体积，但由于数值不准确，您可能仍想添加体积约束。
+The relative speed of vertices can be controlled by the vertex
+attribute lmc_mobility, which the user should declare if wanted.
+If the user wants to access the values of mean curvature the method
+finds, the user should define the vertex scalar attribute lmc_mean_curvature.
+This method conserves volume ideally, but you might want to put on volume
+constraints anyway due to numerical inaccuracies.
 <p>
-警告：此方法仅应与固定的 'g' 比例因子一起使用。
-为了稳定性，该因子应与最短边的四次方成正比，
-因为平均曲率的 Laplacian 是四阶导数算子，类似于 0.001*length^4。
-对于高度细化的表面，这可能导致非常缓慢的演化。
+Warning: This method should only be used with a fixed 'g' scale factor.
+And for stability, the factor should be proportional to the fourth power of
+the shortest edge, since Laplacian of mean curvature is a fourth-derivative
+operator, something like 0.001*length^4.  This can make for very slow
+evolution for highly refined surfaces.
 <p>
 
-<br>元素：顶点。
-<br>参数：无。
-<br>模型：线性字符串和线性肥皂膜。
-<br>环境维度：任意。
-<br>海森矩阵：否。
-<br>示例数据文件声明：
+<br>Element: vertex. <br>Parameters: none. <br>Models: linear string and linear
+soapfilm. <br>Ambient dimension: any.
+<br>Hessian: no. <br>Example datafile declaration:
 <pre>
   area_method_name "null_area"
   define facet attribute lmc_mobility real
@@ -2794,7 +3140,9 @@ scalar_integrand 值设置为表示要计算哪个分量的整数（一个临时
 
 
 <hr>
-<a href="evolver.htm#doc-top">返回 Surface Evolver 文档顶部。</a>
+<a href="evolver.htm#doc-top">Back to top of Surface Evolver documentation.</a>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="index.htm">Index.</a>
+</body>
+</html>
 
-  <script src="nav-panel.js"></script>

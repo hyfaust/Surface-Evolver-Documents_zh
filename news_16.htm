@@ -1,69 +1,78 @@
-<!DOCTYPE html>
-<link rel="stylesheet" href="evdoc-style.css">
+<!DOCTYPE HTML>
+<HEAD><TITLE>Surface Evolver Documentation - Newsletter 16</title>
+<link rel="stylesheet" type="text/css" href="evdoc-style.css" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" >
+</head>
+
+<BODY>
 <a   id="newsletter-16"></a>
-<h1>Surface Evolver 简报 第 16 期</h1>
+<h1>Surface Evolver Newsletter no. 16</h1>
+<a href="evolver.htm#doc-top">Back to top of Surface Evolver documentation.</a>
 <hr><pre>
-                    Surface Evolver 简报 第 16 期
-                               1999年8月18日
 
-                       作者：Ken Brakke, brakke@susqu.edu
+                    Surface Evolver Newsletter Number 16
+                               August 18, 1999
 
-目录
-  版本 2.14
-  新示例
-  新功能和更改
+                       by Ken Brakke, brakke@susqu.edu
 
-版本 2.14
+Contents
+  Version 2.14
+  New examples
+  New features and changes
 
-  版本 2.14 现已在以下地址可用：
-  http://www.susqu.edu/facstaff/b/brakke/evolver/evolver.htm。
-  也可从几何中心（Geometry Center）geom.umn.edu 获取，
-  但我不知道该网站还能维持多久。这是自一年前的 2.10c 版本
-  以来首次公开发布的版本，尽管 2.13 版本曾在五月非正式发布。
+Version 2.14
 
-  终于有了适用于 PowerPC 的最新 Mac 版本。
+  Version 2.14 is now available at
+  http://www.susqu.edu/facstaff/b/brakke/evolver/evolver.htm.
+  It is also available from the Geometry Center, geom.umn.edu,
+  but I don't know how long that site will be available.
+  This is the first publicly announced version since 2.10c a year
+  ago, although version 2.13 was unofficially posted in May.
 
-示例
+  There is finally a current Mac version for the PowerPC.
 
-  三重周期性极小表面（triply periodic minimal surfaces）的展示
-  （包含许多新内容）位于：
-  http://www.susqu.edu/facstaff/b/brakke/examples/periodic/periodic.html。
-  此页面是我与 Alan Schoen 合作的成果。
+Examples
+  
+  A gallery of triply periodic minimal surfaces (many new) is at
+  http://www.susqu.edu/facstaff/b/brakke/examples/periodic/periodic.html.
+  This page is the result of joint work with Alan Schoen.
 
-  有三个液态焊料模型示例，每个都包含一系列数据文件和注释：
+  There are three examples of liquid solder models, each with a
+  series of datafiles and commentary:
 
-      球栅阵列（BGA）接点（圆形焊盘之间的简单柱体）
+      Ball Grid Array joint (simple column between circular pads)
       http://www.susqu.edu/facstaff/b/brakke/evolver/bga/bga.htm
 
-      鸥翼引线（Gull Wing Lead）（矩形焊盘上方的弯曲引线）
+      Gull Wing Lead (curved lead above rectangular pad)
       http://www.susqu.edu/facstaff/b/brakke/evolver/gullwing/gullwing.html
 
-      立碑效应（Tombstone）（芯片被焊料张力拉起直立）
+      Tombstone (chip pulled upright by solder tension)
       http://www.susqu.edu/facstaff/b/brakke/tombstone/tomb.htm
 
-新功能和更改
+New features and changes
 
-    几乎所有更改都是错误修复、内部改进和专门的新功能。
-    以下几项具有普遍意义：
+    Almost all of the changes are bug fixes, internal improvements,
+    and specialized new features. A couple are of general interest:
 
-    hessian_normal 现在默认为 ON（开启）。
+    hessian_normal is now defaults to ON.
 
-    加入了自动 convert_to_quantities；仍有一两处无法即时转换。
-    命令行选项 -a- 可禁用此功能。
+    Put in automatic convert_to_quantities; still a place or two
+    where can't convert on the fly.  Command line option -a-
+    disables.
 
-    新增 "verbose"（详细模式）切换命令，用于 pop edge（弹出边）、
-    pop vertex（弹出顶点）、delete（删除）、notch（切口）、
-    refine（细分）、dissolve（溶解）和 edgeswap（边交换）等操作的
-    动作消息。
+    Added "verbose" toggle command for action messages from
+    pop edge, pop vertex, delete, notch, refine, dissolve, and edgeswap.
 
-    "dissolve"（溶解）命令现在可以在肥皂膜模型中溶解体上的面，
-    在弦模型（string model）中溶解面上的边。
+    The "dissolve" command will now dissolve facets on bodies in the
+    soapfilm model, and edges on facets in the string model.
 
-    在弦模型中，边具有 frontbody（前体）和 backbody（后体）属性。
+    Edges have frontbody and backbody attributes in the string model.
 
-    新增了 chdir 命令用于更改工作目录。
+    There is a chdir command to change the working directory. 
 
-    元素额外属性可以在声明时附带计算其值的代码。
+    Element extra attributes can be declared with code to evaluate their
+    values.
 </pre><hr>
-<script src="nav-panel.js"></script>
-
+<a href="evolver.htm#doc-top">Back to top of Surface Evolver documentation.</a>
+</body>
+</html>

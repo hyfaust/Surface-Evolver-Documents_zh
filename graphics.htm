@@ -1,69 +1,109 @@
-<!DOCTYPE html>
-<link rel="stylesheet" href="evdoc-style.css">
-<a   id="graphics"></a>
-<h1>Surface Evolver 图形</h1>
+<!DOCTYPE HTML>
+<HEAD><TITLE>Surface Evolver Documentation: graphics
+</title>
+<link rel="stylesheet" type="text/css" href="evdoc-style.css" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" >
+</head>
+<BODY>
 
-<h2>目录</h2>
+<h1 class="center">
+<a href="http://www.susqu.edu/brakke/evolver/evolver.htm" class="comic">
+Surface Evolver</a> Documentation</h1>
+
+<a href="evolver.htm#doc-top">Back to top of Surface Evolver documentation.</a>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="index.htm">Index.</a>
+
+<a   id="graphics"></a>
+<h1>Surface Evolver graphics</h1>
+
+<h2>Contents</h2>
 <ul>
-<li> <a href="#overview">概述</a>
-<li> <a href="#screen-graphics">屏幕图形</a>。
-<li> <a href="#OpenGL">OpenGL 图形</a>。
-<li> <a href="#geomview">Geomview 图形</a>。
-<li> <a href="#graphics-commands">图形提示命令</a>。
-<li> <a href="#view-matrix">视图矩阵</a>。
-<li> <a href="#view-transforms">多重视图变换</a>。
-<li> <a href="#picking">拾取</a> 鼠标选取元素。
-<li> <a href="#clip-view">裁剪视图</a> - 查看表面内部！
-<li> <a href="#slice-view">切片视图</a> - 三维表面的二维截面。
-<li> <a href="#postscript">PostScript 输出</a> - 用于出版物、电影帧、网站图像等。
-<li> <a href="#graphics-related">其他图形相关功能。</a>
+<li> <a href="#overview">Overview</a>
+<li> <a href="#screen-graphics">Screen graphics</a>.
+<li> <a href="#OpenGL">OpenGL graphics</a>.
+<li> <a href="#geomview">Geomview graphics</a>.
+<li> <a href="#graphics-commands">Graphics prompt commands</a>.
+<li> <a href="#view-matrix">View matrix</a>.
+<li> <a href="#view-transforms">Multiple view transforms</a>.
+<li> <a href="#picking">Picking</a> elements with the mouse.
+<li> <a href="#clip-view">Clip view</a> - see inside your surface!
+<li> <a href="#slice-view">Slice view</a> - 2D section of 3D surface.
+<li> <a href="#postscript">PostScript output</a> - for publications, movie
+   frames, web site images, etc.
+<li> <a href="#graphics-related">Other graphics related features.</a>
 </ul>
 
 <a   id="overview"></a>
 <hr>
-<h2>概述</h2>
-Surface Evolver 的图形功能包括绘制边和面片。系统有一个单一的图形驱动程序，负责生成带颜色的三维边和面片，并将其发送到一组显示例程。主要有三组显示例程：
+<h2>Overview</h2>
+Surface Evolver graphics consists of drawing edges and facets. There
+is a single graphics driver routine which produces colored edges and
+facets in 3D and sends them to a set of display routines.  There are
+three main sets of display routines:
 <ul>
-<li> <a href="#screen-graphics">原生屏幕图形</a>，内置于 Evolver 中的各种平台上的各种质量级别的图形，
-<li> 与 <a href="#geomview">Geomview</a> 三维查看器的接口，适用于没有将 OpenGL/GLUT 图形编译进 Evolver 的 Unix/Linux 用户，
-<li> <a href="#postscript">PostScript</a> 文件，适用于所有想要为出版物、网站等制作二维图像的用户。
+<li> <a href="#screen-graphics">Native screen graphics</a>, built-in
+Evolver graphics of various qualities on various platforms,
+<li> Interface to the <a href="#geomview">Geomview</a> 3D viewer, for 
+Unix/Linux users without OpenGL/GLUT graphics compiled into Evolver,
+<li> <a href="#postscript">PostScript</a> files, for everybody wanting
+to make 2D images for publications, web sites, etc.
 </ul>
 <hr>
 <H2><a   id="screen-graphics"></a>
- 原生屏幕图形</H2>
+ Native screen graphics</H2>
 
-Surface Evolver 能够直接生成自己的屏幕图形。Windows 版本具有出色的
-<a href="#OpenGL">OpenGL/GLUT 图形</a>，
-这在任何 Unix/Linux/Mac OSX 系统上也应该可用。
-Mac OS 9 版本有一些简单的图形，还有一个用于 Unix/Linux 系统的原始 X-windows 图形模块，适用于某些无法使用 OpenGL 的情况。编译 Unix 版本的用户必须链接相应的图形模块。
+The Surface Evolver has the ability to produce its own
+screen graphics directly.  The Windows version has nice
+<a href="#OpenGL">OpenGL/GLUT graphics</a>,
+ which should also be available on any Unix/Linux/Mac OSX system.
+ The Mac OS 9 version has some simple graphics, and there is a primitive
+X-windows graphics module for Unix/Linux systems that for some reason
+can't do OpenGL.  Those compiling unix
+versions must link in the appropriate graphics
+module.
 <p>
-屏幕图形显示在自己的窗口中，但可以通过在主窗口的"graphics command: "提示符下输入<a href="#graphics-commands">图形命令</a>来控制。
-OpenGL 图形还可以通过图形窗口中的鼠标和键盘<a href="#graphics-actions">操作</a>来控制。
+Screen graphics appear in their own window but can be controlled by
+typing <a href="#graphics-commands">graphics commands</a> 
+at the "graphics command: " prompt in the main window. 
+OpenGL graphics can also be controlled by mouse and keyboard 
+<a href="#graphics-actions">actions</a> in
+the graphics window.
 <p>
-与屏幕图形相关的主要提示命令：
+Main prompt commands relevant to screen graphics:
 <ul>
-<li> <a href="single.htm#s"><code>s</code></a> 用于启动屏幕图形并进入<a href="#graphics-commands">图形命令模式</a>
-<li> <a href="single.htm#D"><code>D</code></a> 或 <a href="toggle.htm#AUTODISPLAY">
-<code>autodisplay</code></a> 用于切换表面变化时的自动重绘。默认为自动重绘。
-<li> <a href="commands.htm#close_show"><code>close_show</code></a> 用于结束屏幕图形
+<li> <a href="single.htm#s"><code>s</code></a> for starting screen graphics and entering 
+<a href="#graphics-commands">graphics command mode</a>
+<li> <a href="single.htm#D"><code>D</code></a> or <a href="toggle.htm#AUTODISPLAY">
+<code>autodisplay</code></a> for toggling automatic redraw when the surface changes.
+Default is automatic redraw.
+<li> <a href="commands.htm#close_show"><code>close_show</code></a> for ending screen graphics
 </ul>
 
 <p>
-原生屏幕图形视图由视图变换矩阵控制，该矩阵可以在<a href="datafile.htm#viewing-matrix">数据文件</a>中指定，
-并且可以通过 <a href="single.htm#d"><code>d</code></a> 或
-<a href="commands.htm#list-topinfo"><code>list topinfo</code></a> 命令导出。
-视图矩阵可以通过<a href="#graphics-commands">图形模式命令</a>更改。
-视图矩阵元素可以在运行时通过 <code>view_matrix[i][j]</code> 读取或设置，其中索引从 1 开始。特别是，可以编写命令脚本来保存和重新加载特定的视图矩阵；
-参见发行包中的 <code>saveview.cmd</code>。
-视图矩阵不影响 geomview。
+ The native screen graphics view is
+controlled by a view transformation matrix, which may be specified in 
+the <a href="datafile.htm#viewing-matrix">datafile</a>,
+ and which is dumped by the <a href="single.htm#d"><code>d</code></a> or
+<a href="commands.htm#list-topinfo"><code>list topinfo</code></a> commands.
+The view matrix may be changed with <a href="#graphics-commands">graphics mode
+commands</a>. 
+   The view matrix elements may be
+ read or set at runtime by <code>view_matrix[i][j]</code>, where
+ the indices start at 1.  In particular, one can write
+ command scripts to save and reload particular view matrices;
+ see <code>saveview.cmd</code> in the distribution package.
+ The view matrix does not affect geomview.
 <p>
-显示完全由面片和边组成。特殊边
-（<a href="elements.htm#fixed,-edge">固定</a>边、
-<a href="elements.htm#boundary,-edge">边界</a>边、
-<a href="elements.htm#constraints,-edge">约束</a>边、三重边、
-<a href="elements.htm#bare,-edge">裸</a>边）始终显示，除非将其颜色设置为 <a href="syntax.htm#clear">CLEAR</a>。
-单个面片边可以通过图形模式命令
-`<a href="#e-(graphics)">e</a>' 切换显示。
+The display consists entirely of facets and edges.  Special edges
+(<a href="elements.htm#fixed,-edge">fixed</a> edges, 
+<a href="elements.htm#boundary,-edge">boundary</a> edges, 
+<a href="elements.htm#constraints,-edge">constraint</a> edges, triple edges, 
+<a href="elements.htm#bare,-edge">bare</a> edges) are
+always shown, unless you make their color <a href="syntax.htm#clear">CLEAR</a>.
+  The individual
+facet edges can be toggled with the graphics mode command 
+`<a href="#e-(graphics)">e</a>'.
 
 <hr>
 <a   id="u-(graphics)"></a>
@@ -75,73 +115,89 @@ OpenGL 图形还可以通过图形窗口中的鼠标和键盘<a href="#graphics-
 <a   id="z-(graphics)"></a>
 <a   id="s-(graphics)"></a>
 <a   id="arrow-keys"></a>
-<a   id="graphics-commands"></a><H2>图形模式命令</H2>
+<a   id="graphics-commands"></a><H2>Graphics mode commands</H2>
 
-当通过 '<a href="single.htm#s"><code>s</code></a>' 命令或各种 `<a href="commands.htm#show"><code>show</code></a>' 命令调用原生图形显示时，Evolver 进入图形模式，提示符为 `Graphics command: '。图形命令是由一组字母后跟 RETURN 组成的字符串。每个字母对应一个操作。某些命令前面可以加一个整数表示重复次数。示例命令：<code>15u2z</code>，执行 '<code>u</code>' 15 次和 '<code>z</code>' 两次。旋转命令前面可以加一个实数表示旋转角度（度）；整数将给出重复次数，默认角度为 6 度。实数通过包含小数点来表示。
+When the native graphics display is invoked by the 
+'<a href="single.htm#s"><code>s</code></a>' command
+or the various `<a href="commands.htm#show"><code>show</code></a>' commands, 
+the Evolver enters graphics 
+mode, with the prompt `Graphics command: '.
+ A graphics
+    command is a string of letters followed by RETURN.  Each
+    letter causes an action.  Some commands may be preceded by an integer
+    count of how many repetitions to do.  Example command: <code>15u2z</code>,
+which does '<code>u</code>' 15 times and '<code>z</code>' twice.
+    Rotation commands may be preceded by a real number giving the
+    degrees of rotation; an integer will give a repetition count
+    with the default angle of 6 degrees.  A real number is indicated
+  by including a decimal point.
 <p>
 
-<h4>   可重复命令：</h4>
+<h4>   Repeatable commands:</h4>
 
-<table>
- <tr>  <td><code>u </code></td> <td>
-  <a href="#graphics-commands">图形模式</a>命令。
- 向上倾斜。绕水平轴旋转图像，默认 6 度。
-示例：`<code>15u</code>' 旋转 90 度，
-`<code>15.0u</code>' 旋转 15 度。  </td>
+<table style="border-spacing:20px">
+ <tr>  <td style="vertical-align:text-top"><code>u </code></td> <td>
+  <a href="#graphics-commands">Graphics mode</a> command.
+ Tip up.  Rotates image about horizontal axis, 
+default 6 degrees.  
+Example: `<code>15u</code>' does 90 degree rotation,
+`<code>15.0u</code>' does 15 degree rotation.  </td>
 </tr>
 
- <tr>  <td><code>d </code></td> <td>
- <a href="#graphics-commands">图形模式</a>命令。
- 向下倾斜。向相反方向旋转图像，默认 6 度。
-示例：`<code>15d</code>' 旋转 90 度，
-`<code>15.0d</code>' 旋转 15 度。 </td>
+ <tr>  <td style="vertical-align:text-top"><code>d </code></td> <td>
+ <a href="#graphics-commands">Graphics mode</a> command.
+ Tip down.  Rotates image other way, default 6 degrees.
+Example: `<code>15d</code>' does 90 degree rotation,
+`<code>15.0d</code>' does 15 degree rotation. </td>
 </tr>
 
- <tr>  <td><code>r </code></td> <td>
- <a href="#graphics-commands">图形模式</a>命令。
- 向右旋转。绕垂直轴旋转，默认 6 度。
-示例：`<code>15r</code>' 旋转 90 度，
-`<code>15.0r</code>' 旋转 15 度。 </td>
+ <tr>  <td style="vertical-align:text-top"><code>r </code></td> <td>
+ <a href="#graphics-commands">Graphics mode</a> command.
+ Rotate right.  Rotates about vertical axis, default 6 degrees.
+Example: `<code>15r</code>' does 90 degree rotation,
+`<code>15.0r</code>' does 15 degree rotation. </td>
 </tr>
 
- <tr>  <td><code>l </code></td> <td>
- <a href="#graphics-commands">图形模式</a>命令。
- 向左旋转。绕垂直轴旋转，默认 6 度。
-示例：`<code>15l</code>' 旋转 90 度，
-`<code>15.0l</code>' 旋转 15 度。 </td>
+ <tr>  <td style="vertical-align:text-top"><code>l </code></td> <td>
+ <a href="#graphics-commands">Graphics mode</a> command.
+ Rotate left.  Rotates about vertical axis, default 6 degrees.
+Example: `<code>15l</code>' does 90 degree rotation,
+`<code>15.0l</code>' does 15 degree rotation. </td>
 </tr>
 
- <tr>  <td><code>c </code></td> <td>
- <a href="#graphics-commands">图形模式</a>命令。
- 绕屏幕中心顺时针旋转，默认 6 度。
-示例：`<code>15c</code>' 旋转 90 度，
-`<code>15.0c</code>' 旋转 15 度。 </td>
+ <tr>  <td style="vertical-align:text-top"><code>c </code></td> <td>
+ <a href="#graphics-commands">Graphics mode</a> command.
+ Rotate clockwise about center of screen, default 6 degrees.
+Example: `<code>15c</code>' does 90 degree rotation,
+`<code>15.0c</code>' does 15 degree rotation. </td>
 </tr>
 
- <tr>  <td><code>C </code></td> <td>
- <a href="#graphics-commands">图形模式</a>命令。
- 绕屏幕中心逆时针旋转，默认 6 度。
-示例：`<code>15C</code>' 旋转 90 度，
-`<code>15.0C</code>' 旋转 15 度。 </td>
+ <tr>  <td style="vertical-align:text-top"><code>C </code></td> <td>
+ <a href="#graphics-commands">Graphics mode</a> command.
+ Rotate counterclockwise about center of screen, default 6 degrees.
+Example: `<code>15C</code>' does 90 degree rotation,
+`<code>15.0C</code>' does 15 degree rotation. </td>
 </tr>
 
- <tr>  <td><code>z </code></td> <td>
- <a href="#graphics-commands">图形模式</a>命令。
- 缩放。按因子放大图像，默认 1.2。示例：
-`<code>z</code>' 放大 1.2 倍，`<code>2z</code>' 放大 1.44 倍，'<code>2.0z</code>' 放大 2 倍。 </td>
+ <tr>  <td style="vertical-align:text-top"><code>z </code></td> <td>
+ <a href="#graphics-commands">Graphics mode</a> command.
+ Zoom.  Expands image by factor, default 1.2. Examples:
+`<code>z</code>' zooms by 1.2, `<code>2z</code>' zooms by 1.44, '<code>2.0z</code>' zooms by 2. </td>
 </tr>
 
- <tr>  <td><code>s</code> </td> <td>
- <a href="#graphics-commands">图形模式</a>命令。
- 缩小。按因子缩小图像，默认 1.2。 </td>
+ <tr>  <td style="vertical-align:text-top"><code>s</code> </td> <td>
+ <a href="#graphics-commands">Graphics mode</a> command.
+ Shrink.  Contracts image by factor, default 1.2. </td>
 </tr>
 
- <tr>  <td>方向键 </td> <td>
-<a href="#graphics-commands">图形模式</a>命令。
-向相应方向移动图像。可以加一个实数前缀，表示移动屏幕宽度的三分之一的倍数。默认移动为屏幕宽度的 1/12。
-             可能不适用于所有终端。 </td>
+ <tr>  <td style="vertical-align:text-top">arrow keys </td> <td>
+<a href="#graphics-commands">Graphics mode</a> command.
+Move image in appropriate direction.  May be prefixed by 
+a real number, which is multiple of thirds of screen width to
+move.  Default move is 1/12 screen width.
+             May not work on all terminals. </td>
 </table>
-<h4>     不可重复命令： </h4>
+<h4>     Non-repeatable commands: </h4>
 
 <a   id="R-(graphics)"></a>
 <a   id="m-(graphics)"></a>
@@ -158,364 +214,485 @@ OpenGL 图形还可以通过图形窗口中的鼠标和键盘<a href="#graphics-
 <a   id="q-(graphics)"></a>
 <a   id="x-(graphics)"></a>
 
-<table>
+<table style="border-spacing:20px">
 
- <tr>  <td><code>R</code> </td> <td>
- <a href="#graphics-commands">图形模式</a>命令。
- 将视角重置为原始默认值，并重新缩放图像以适应查看窗口。 </td>
+ <tr>  <td style="vertical-align:text-top"><code>R</code> </td> <td>
+ <a href="#graphics-commands">Graphics mode</a> command.
+ Reset viewing angles to original defaults and rescale
+             the image to fit the viewing window. </td>
 
- <tr>  <td><code>m</code> </td> <td>
- <a href="#graphics-commands">图形模式</a>命令。
- 将图像居中于查看窗口。 </td>
+ <tr>  <td style="vertical-align:text-top"><code>m</code> </td> <td>
+ <a href="#graphics-commands">Graphics mode</a> command.
+ Center image in viewing window. </td>
 
- <tr>  <td><code>e</code> </td> <td>
- <a href="#graphics-commands">图形模式</a>命令。
- 切换显示所有面片边。 </td>
+ <tr>  <td style="vertical-align:text-top"><code>e</code> </td> <td>
+ <a href="#graphics-commands">Graphics mode</a> command.
+ Toggle showing all the facet edges. </td>
 
- <tr>  <td><code>h</code> </td> <td>
- <a href="#graphics-commands">图形模式</a>命令。
- 切换隐藏面消除。开启时，显示图像所需时间更长，但效果更好。 </td>
+ <tr>  <td style="vertical-align:text-top"><code>h</code> </td> <td>
+ <a href="#graphics-commands">Graphics mode</a> command.
+ Toggle hiding hidden surfaces.  When ON, takes longer to
+             display images, but looks better. </td>
 
- <tr>  <td><code>b</code> </td> <td>
+ <tr>  <td style="vertical-align:text-top"><code>b</code> </td> <td>
 <a   id="bounding-box"></a><a   id="bounding_box_color"></a>
- <a href="#graphics-commands">图形模式</a>命令。
- 切换边界框的显示。对于可视化方向很有用。在原生图形窗口中，'o' 键执行相同操作。边界框的颜色可以通过设置 bounding_box_color 变量来更改。
+ <a href="#graphics-commands">Graphics mode</a> command.
+ Toggles display of bounding box.  Useful for visualizing
+             orientation.  In the native graphics window, the 'o'
+      key does the same thing.   The color of the bounding
+   box can be changed by setting the bounding_box_color variable.
 </td>
 
- <tr>  <td><code>t</code> </td> <td>
- <a href="#graphics-commands">图形模式</a>命令。
- 重置<a href="model.htm#torus-model">环面模型</a>的显示模式。可选择
-   <a href="toggle.htm#raw_cells">原始单元格</a>、
-   <a href="toggle.htm#clipped">裁剪单元格</a>或
-   <a href="toggle.htm#connected">连接体</a>。 </td>
+ <tr>  <td style="vertical-align:text-top"><code>t</code> </td> <td>
+ <a href="#graphics-commands">Graphics mode</a> command.
+ Reset mode of displaying 
+<a href="model.htm#torus-model">torus model</a>.  Choice of 
+   <a href="toggle.htm#raw_cells">raw unit cell</a>,
+   <a href="toggle.htm#clipped">clipped unit cell</a>, or 
+   <a href="toggle.htm#connected">connected bodies</a>. </td>
 
- <tr>  <td><code>w</code> </td> <td>
- <a href="#graphics-commands">图形模式</a>命令。
- 切换完全位于<a href="constrnt.htm#level-set-constraints">约束</a>上的面片的显示。
-对于<a href="constrnt.htm#one-sided-constraints">单侧约束</a>，适用于顶点全部接触该约束的面片。
-             "w" 代表"wall"（壁面）。   </td>
+ <tr>  <td style="vertical-align:text-top"><code>w</code> </td> <td>
+ <a href="#graphics-commands">Graphics mode</a> command.
+ Toggles display of facets entirely on 
+<a href="constrnt.htm#level-set-constraints">constraints</a>.  
+For a <a href="constrnt.htm#one-sided-constraints">one-sided
+constraint</a>, applies to facets  whose vertices all hit the
+constraint.
+             "w" stands for "wall".   </td>
 
- <tr>  <td><code>B</code> </td> <td>
-<a href="#graphics-commands">图形模式</a>命令。
-  切换位于<a href="constrnt.htm#parametric-boundaries">边界</a>或<a href="constrnt.htm#level-set-constraints">等式约束</a>上的面片的显示。 </td>
+ <tr>  <td style="vertical-align:text-top"><code>B</code> </td> <td>
+<a href="#graphics-commands">Graphics mode</a> command.
+  Toggles display of facets on 
+<a href="constrnt.htm#parametric-boundaries">boundaries</a> or
+  <a href="constrnt.htm#level-set-constraints">equality constraints</a>. </td>
 
- <tr>  <td><code>v</code> </td> <td>
- <a href="#graphics-commands">图形模式</a>命令。
- 切换以不同颜色显示凸边和凹边。"v" 代表"valleys"（谷线）。  </td>
+ <tr>  <td style="vertical-align:text-top"><code>v</code> </td> <td>
+ <a href="#graphics-commands">Graphics mode</a> command.
+ Toggles showing of convex and concave edges in different
+             colors.  "v" stands for "valleys".  </td>
 
- <tr>  <td><code>+</code> </td> <td>
-<a href="#graphics-commands">图形模式</a>命令。
-  增加面片边使用的颜色编号。  </td>
+ <tr>  <td style="vertical-align:text-top"><code>+</code> </td> <td>
+<a href="#graphics-commands">Graphics mode</a> command.
+  Increments color number used for facet edges.  </td>
 
- <tr>  <td><code>-</code> </td> <td>
-<a href="#graphics-commands">图形模式</a>命令。
-  减少面片边使用的颜色编号。  </td>
+ <tr>  <td style="vertical-align:text-top"><code>-</code> </td> <td>
+<a href="#graphics-commands">Graphics mode</a> command.
+  Decrements color number used for facet edges.  </td>
 
- <tr>  <td><code>?</code> </td> <td>
-<a href="#graphics-commands">图形模式</a>命令。
-  打印图形命令的帮助屏幕。   </td>
+ <tr>  <td style="vertical-align:text-top"><code>?</code> </td> <td>
+<a href="#graphics-commands">Graphics mode</a> command.
+  Prints help screen for graphics commands.   </td>
 
- <tr>  <td><code>q,x</code> </td> <td>
-<a href="#graphics-commands">图形模式</a>命令。
- 退出图形模式，返回主命令模式。 </td>
+ <tr>  <td style="vertical-align:text-top"><code>q,x</code> </td> <td>
+<a href="#graphics-commands">Graphics mode</a> command.
+ Exit from graphics mode, and return to main command mode. </td>
 
-</table>
+</table> 
+
 
 <hr>
 <a   id="OpenGL"></a>
-<h2>OpenGL 图形</h2>
-理想情况下，您拥有一个使用 OpenGL/GLUT 进行屏幕图形显示的 Evolver 版本。OpenGL（开放图形库）在 Mac OSX、大多数 Unix 系统和 Microsoft Windows 上是标准配置。
-图形显示通过 '<code>s</code>' 主提示命令调用，这会让您进入图形提示符，您应该立即输入 '<code>q</code>' 退出，因为图形命令最好在图形窗口中给出。或者您可以使用 `<code>showq</code>' 命令，它会自动返回主提示符。
+<h2>OpenGL graphics</h2>
+Ideally, you have a version of the Evolver that uses OpenGL/GLUT
+for its screen graphics.  OpenGL is standard on Mac OSX, most unix systems,
+and Microsoft Windows.
+Tbe graphics display is invoked with the '<code>s</code>' main prompt command, which leaves you
+at the graphics prompt, which you should quit '<code>q</code>' right away since graphics
+commands are better given in the graphics window.  Or you can use the
+`<code>showq</code>' command, which automatically returns to the main prompt.
 <a   id="graphics-actions"></a>
 <p>
-<H3>鼠标左键：</H3>  按住鼠标左键拖动可以以各种方式移动表面。左键的模式可以通过按下 <code>t</code>（平移）、<code>r</code>（旋转）、<code>z</code>（缩放）或 <code>c</code>（顺时针旋转）键来更改。
-默认为 <code>r</code> 模式。
+<H3>Left mouse button:</H3>  Dragging the mouse with the left mouse button down
+moves the surface in various ways.  The mode of the left button can be changed
+by hitting the keys <code>t</code> (translate), <code>r</code> (rotate), <code>z</code> (zoom), 
+or <code>c</code> (clockwise spin).
+Default is <code>r</code> mode.
 
-<H3>鼠标右键：</h3> 默认情况下，右键用于<a href="#picking">拾取</a>顶点、边和面片。如果您在图形窗口中按下 `<code>M</code>' 键，右键将弹出图形窗口菜单。
 
-<H3>图形窗口键盘命令：</h3>
+<H3>Right mouse button:</h3> By default, the right button does <a href="#picking">picking</a>
+ of vertices, edges, and facets.  If you hit the `<code>M</code>' key in the graphics window,
+the right button brings down a graphics window menu.
+
+<H3>Graphics window key commands:</h3>
 
 <table>
-
+     
 <tr><td><code>h</code>  </td><td>  <a   id="h-graphics-key"> </a>
-   在控制台窗口打印帮助屏幕。</td></tr>
-
-<tr><td><code>r</code>  </td><td> <a   id="r-graphics-key"></a>
-      鼠标左键的旋转模式。</td></tr>
-
-<tr><td><code>t</code>  </td><td> <a   id="t-graphics-key"></a>
-   鼠标左键的平移模式。</td></tr>
-
-<tr><td><code>z</code>  </td><td>    <a   id="z-graphics-key"></a>
-    鼠标左键的缩放模式（使用 F 聚焦到特定顶点）。</td></tr>
-
-<tr><td><code>c</code>  </td><td>   <a   id="c-graphics-key"></a>
-  鼠标左键的顺时针/逆时针旋转模式。</td></tr>
-
+   Print a help screen on the console window.</td></tr>
+     
+<tr><td><code>r</code>  </td><td> <a   id="r-graphics-key"></a> 
+      Rotate mode for left mouse button.</td></tr>
+     
+<tr><td><code>t</code>  </td><td> <a   id="t-graphics-key"></a> 
+   Translate mode for left mouse button.</td></tr>
+  
+<tr><td><code>z</code>  </td><td>    <a   id="z-graphics-key"></a> 
+    Zoom mode for left mouse button (and use F to focus on particular vertex).</td></tr>
+   
+<tr><td><code>c</code>  </td><td>   <a   id="c-graphics-key"></a> 
+  Clockwise/counterclockwise spin mode for left mouse button.</td></tr>
+     
 <tr><td><code>+</code>  </td><td> <a   id="+-graphics-key"></a>
-   加宽边。</td></tr>
-
-<tr><td><code>-</code>  </td><td> <a   id="--graphics-key"></a>
-     收窄边。</td></tr>
-
-<tr><td><code>b</code>  </td><td> <a   id="b-graphics-key"></a>
-    将边前偏移减少 0.001。</td></tr>
-
+   Widen edges.</td></tr>
+     
+<tr><td><code>-</code>  </td><td> <a   id="--graphics-key"></a> 
+     Narrow edges.</td></tr>
+     
+<tr><td><code>b</code>  </td><td> <a   id="b-graphics-key"></a> 
+    Decrement edge front bias by .001.</td></tr>
+     
 <tr><td><code>B</code>  </td><td>  <a   id="B-graphics-key"></a>
-    将边前偏移增加 0.001（使边更清晰）。</td></tr>
-
-<tr><td><code>R</code>  </td><td>  <a   id="R-graphics-key"></a>
-     重置视图。</td></tr>
-
-<tr><td><code>m</code>  </td><td> <a   id="m-graphics-key"></a>
-    将图像居中。</td></tr>
-
+    Increment edge front bias by .001 (to show edges more clearly).</td></tr>
+    
+<tr><td><code>R</code>  </td><td>  <a   id="R-graphics-key"></a> 
+     Reset the view.</td></tr>
+     
+<tr><td><code>m</code>  </td><td> <a   id="m-graphics-key"></a> 
+    Center the image.</td></tr>
+    
 <tr><td><code>M</code>  </td><td>  <a   id="M-graphics-key"></a>
-   让鼠标右键弹出菜单而不是拾取。</td></tr>
-
-<tr><td><code>P</code>  </td><td>  <a   id="P-graphics-key"></a>
-  让鼠标右键进行拾取而不是菜单（默认）。</td></tr>
-
+   Have the right mouse button bring up a menu instead of picking.</td></tr>
+    
+<tr><td><code>P</code>  </td><td>  <a   id="P-graphics-key"></a> 
+  Have the right mouse button do picking instead of menu (default).</td></tr>
+     
 <tr><td><code>p</code>  </td><td>  <a   id="p-graphics-key"></a>
-  切换正交/透视投影。</td></tr>
-
-<tr><td><code>s</code> </td><td>  <a   id="s-graphics-key"></a>
-  切换交叉眼立体显示。</td></tr>
-
-<tr><td><code>e</code>  </td><td>  <a   id="e-graphics-key"></a>
- 切换显示边，无论 "<a href="commands.htm#show"
-    class="keyword">show edge</a>" 条件如何。</td></tr>
-
-<tr><td><code>f</code>  </td><td> <a   id="f-graphics-key"></a>
-  切换显示遵循 "<a href="commands.htm#show"
-    class="keyword">show facet</a>" 条件的面片或不显示面片。</td></tr>
-
-<tr><td><code>F</code>  </td><td>  <a   id="F-graphics-key"></a>
-   将旋转/缩放原点移动到最后拾取的顶点。</td></tr>
-
+  Toggle orthogonal/perspective projection.</td></tr>
+    
+<tr><td><code>s</code> </td><td>  <a   id="s-graphics-key"></a>  
+  Toggle cross-eyed stereo.</td></tr>
+    
+<tr><td><code>e</code>  </td><td>  <a   id="e-graphics-key"></a> 
+ Toggle showing edges, regardless of "<a href="commands.htm#show"
+    class="keyword">show edge</a>" condition.</td></tr>
+     
+<tr><td><code>f</code>  </td><td> <a   id="f-graphics-key"></a> 
+  Toggle showing facets obeying "<a href="commands.htm#show"
+    class="keyword">show facet</a>" condition or no facets.</td></tr>
+    
+<tr><td><code>F</code>  </td><td>  <a   id="F-graphics-key"></a> 
+   Move the rotate/zoom origin to the last picked vertex.</td></tr>
+    
 <tr><td><code>G</code>  </td><td>   <a   id="G-graphics-key"></a>
-   启动另一个具有独立相机的图形窗口。</td></tr>
-
+   Start another graphics window with independent camera.</td></tr>
+    
 <tr><td><code>o</code>  </td><td>   <a   id="o-graphics-key"></a>
-   切换绘制边界框。</td></tr>
+   Toggle drawing a bounding box.</td></tr>
+   
+<tr><td><code>g</code>  </td><td>   <a   id="g-graphics-key"></a> 
+  Toggle Gourard (smooth) shading.</td></tr>
+     
+<tr><td><code>l</code>  </td><td> <a   id="l-graphics-key"></a> 
+ Enable <a href="#clip-view">clipping plane</a> in translation mode.</td></tr>
+     
+<tr><td><code>L</code>  </td><td> <a   id="L-graphics-key"></a> 
+  Disable <a href="#clip-view">clipping plane</a>.</td></tr>
+     
+<tr><td><code>k</code>  </td><td> <a   id="k-graphics-key"></a> 
+   Enable <a href="#clip-view">clipping plane</a> in rotation mode.</td></tr>
+    
+<tr><td><code>x</code>  </td><td>  <a   id="x-graphics-key"></a> 
+   Close the graphics window.</td></tr>
+     
+<tr><td>arrow keys </td><td> <a   id="arrows-graphics-keys"></a>  
+   Translate a bit.</td></tr>
 
-<tr><td><code>g</code>  </td><td>   <a   id="g-graphics-key"></a>
-  切换 Gourard（平滑）着色。</td></tr>
-
-<tr><td><code>l</code>  </td><td> <a   id="l-graphics-key"></a>
- 在平移模式下启用<a href="#clip-view">裁剪平面</a>。</td></tr>
-
-<tr><td><code>L</code>  </td><td> <a   id="L-graphics-key"></a>
-  禁用<a href="#clip-view">裁剪平面</a>。</td></tr>
-
-<tr><td><code>k</code>  </td><td> <a   id="k-graphics-key"></a>
-   在旋转模式下启用<a href="#clip-view">裁剪平面</a>。</td></tr>
-
-<tr><td><code>x</code>  </td><td>  <a   id="x-graphics-key"></a>
-   关闭图形窗口。</td></tr>
-
-<tr><td>方向键 </td><td> <a   id="arrows-graphics-keys"></a>
-   稍微平移。</td></tr>
-
-<tr><td></td><td>以及一些大多数用户永远不会使用的高级命令，但为完整性而列出：</td></tr>
-
-<tr><td><code>H</code>  </td><td> <a   id="H-graphics-key"></a>
-    打印高级帮助。</td></tr>
-
-<tr><td><code>a</code>  </td><td> <a   id="a-graphics-key"></a>
-    切换使用 OpenGL 元素数组。</td></tr>
-
-<tr><td><code>i</code>  </td><td> <a   id="i-graphics-key"></a>
-   切换 OpenGL 数组中的交错元素。</td></tr>
-
+<tr><td></td><td>And some more advanced commands most users will never use, but are
+listed here for completeness:</td></tr>
+     
+<tr><td><code>H</code>  </td><td> <a   id="H-graphics-key"></a> 
+    Print advanced help.</td></tr>
+     
+<tr><td><code>a</code>  </td><td> <a   id="a-graphics-key"></a> 
+    Toggle using OpenGL element arrays.</td></tr>
+     
+<tr><td><code>i</code>  </td><td> <a   id="i-graphics-key"></a> 
+   Toggle interleaved elements in OpenGL arrays.</td></tr>
+     
 <tr><td><code>I</code>  </td><td>  <a   id="I-graphics-key"></a>
-   切换索引化 OpenGL 数组。</td></tr>
-
-<tr><td><code>S</code>  </td><td> <a   id="S-graphics-key"></a>
-  切换 OpenGL 三角形条带。</td></tr>
-
+   Toggle indexed OpenGL arrays.</td></tr>
+     
+<tr><td><code>S</code>  </td><td> <a   id="S-graphics-key"></a> 
+  Toggle OpenGL triangle strips.</td></tr>
+     
 <tr><td><code>Y</code>  </td><td>  <a   id="Y-graphics-key"></a>
-  切换条带着色（出于好奇想看看 OpenGL 三角形条带是什么样子）。
-  切换关闭时恢复原始颜色。隐式调用 'S'。</td></tr>
-
-<tr><td><code>D</code>  </td><td> <a   id="D-graphics-key"></a>
-     切换使用显示列表。</td></tr>
-
+  Toggle strip coloring (I was curious as to
+ what OpenGL triangle strips would look like).  
+  Original colors are restored when 
+  toggled off.  Implicitly invokes 'S'</td></tr>
+     
+<tr><td><code>D</code>  </td><td> <a   id="D-graphics-key"></a> 
+     Toggle using a display list.</td></tr>
+     
 <tr><td><code>Q</code>  </td><td>  <a   id="Q-graphics-key"></a>
-   切换打印绘制统计信息。</td></tr>
+   Toggle printing drawing statistics.</td></tr>
 </table>
 
+
+
 <hr><a   id="geomview"></a>
-<h2>Geomview 图形</h2>
-Unix 系统上的出色屏幕图形可以通过免费的三维查看程序
-<a href="install.htm#geomview-install">geomview</a>（几何查看器）来实现。
-Geomview 可以通过 <a href="single.htm#P">P</a> 命令选项 8 启动。
-注意：geomview 不能很好地处理低于 1e-5 的对象尺寸，因此使用 MKS 单位显示微米级对象是不明智的。
+<h2>Geomview graphics</h2>
+Excellent screen graphics on Unix systems
+ can be done through the free 3D viewing program
+<a href="install.htm#geomview-install">geomview</a>.
+ Geomview can be started
+with the <a href="single.htm#P">P</a> command, option 8.
+One caution: geomview does
+   not deal well with object sizes below 1e-5, so displaying micron-size
+   objects using MKS units is ill-advised.
 
 <p>
-与 geomview 相关的主要提示命令：
+Main prompt commands relevant to geomview:
 <ul>
 <li> <a href="commands.htm#geomview-command"><code>geomview</code></a>
- 或 <code><a href="single.htm#P">P</a> 8</code> 启动 geomview
-<li> <code><a href="single.htm#P">P</a> 9</code> 结束 geomview
+ or <code><a href="single.htm#P">P</a> 8</code> to start geomview
+<li> <code><a href="single.htm#P">P</a> 9</code> to end geomview
 <li> <a href="commands.htm#geompipe"><code>geompipe</code></a>
- 将 geomview 输入管道到其他位置
+ to pipe geomview input someplace else
 <li> <a href="commands.htm#geomview-command"><code>geomview</code></a>
-<a href="syntax.htm#stringexpr"><em>string</em></a>
-向 geomview 发送用户命令
+<a href="syntax.htm#stringexpr"><em>string</em></a> 
+to send user commands to geomview
 <li> <a href="toggle.htm#gv_binary"><code>gv_binary</code></a>
- 切换以控制接口模式
+ toggle to control interface mode
 <li> <a href="toggle.htm#view_4d"><code>view_4D</code></a>
- 切换向 geomview 发送三维或四维信息
-<li> <a href="single.htm#D">D</a> 或 <a href="toggle.htm#autodisplay">
-autodisplay</a> 用于切换表面变化时的自动重绘。启动 geomview 时默认为自动重绘。
+ to toggle sending 3D or 4D info to geomview
+<li> <a href="single.htm#D">D</a> or <a href="toggle.htm#autodisplay">
+autodisplay</a> for toggling automatic redraw when the surface changes.
+Default is automatic redraw when geomview is started.
 </ul>
 
 <hr>
-<h2><a   id="view-matrix"></a>视图矩阵</h2>
-从环境空间到图形显示的坐标映射由称为视图矩阵的矩阵完成。该矩阵使用齐次坐标，因此是一个方阵，其大小比环境空间的维数大一。视图矩阵可以在<a href="datafile.htm#view_matrix">数据文件</a>的顶部初始化，或者其元素可以在运行时通过 <code>view_matrix[i][j]</code> 读取或设置，其中索引从 1 开始。特别是，可以编写命令脚本来保存和重新加载特定的视图矩阵；参见发行包中的 <code>saveview.cmd</code>。视图矩阵保存在转储文件中。
+<h2><a   id="view-matrix"></a>The View Matrix</h2>
+The mapping of coordinates from ambient space to the graphics display is done
+by a matrix called the view matrix.  The matrix uses homogeneous 
+coordinates, thus is a square matrix whose size is one larger than
+the dimension of the ambient space.  The view matrix can be
+initialized in the top of the <a href="datafile.htm#view_matrix">datafile</a>,
+or  its elements may be
+ read or set at runtime by <code>view_matrix[i][j]</code>, where
+ the indices start at 1.  In particular, one can write
+ command scripts to save and reload particular view matrices;
+ see <code>saveview.cmd</code> in the distribution package.
+ The view matrix is saved in dump files.
 <p>
 <a   id="saveview"></a>
-Evolver 发行包的 <code>fe</code> 子目录中的文件 <code>saveview.cmd</code> 有一个脚本 <code>saveview</code>，它以可以读回以恢复视图的格式写出视图矩阵的当前值。示例：
+The file <code>saveview.cmd</code> in the <code>fe</code> subdirectory of the Evolver
+distribution package has a script <code>saveview</code> which writes out the
+current values of the view matrix in a format that can be read back in
+to restore a view.  Example:
 <pre>
-Enter command: read "saveview.cmd"
-Enter command: saveview >>> "thisview.cmd"
-...
-Enter command: read "thisview.cmd"
+   Enter command: read "saveview.cmd"
+   Enter command: saveview >>> "thisview.cmd"
+   ...
+   Enter command: read "thisview.cmd"
 </pre>
 <hr>
-<h2><a   id="view-transforms"></a>多重视图变换。</h2>
+<h2><a   id="view-transforms"></a>Multiple view transforms.</h2>
 <a   id="view_transform_swap_colors"></a>
 <a   id="view_transform_parity"></a>
-Evolver 可以同时显示表面的多个变换，适用于所有可能的图形显示。每个变换由齐次坐标中的矩阵定义，对于三维表面意味着一个 4x4 矩阵，其左上角有一个 3x3 旋转矩阵，最后一列有一个平移向量，底部有一行 (0,0,0,1)。有两种指定变换矩阵的方式：
+Evolver can display multiple transformations of a surface 
+simultaneously, for all of the possible graphics displays.
+Each transform is defined by a matrix in homogeneous coordinates,
+which for a 3D surface means 4x4 matrix which has a 3x3 rotation matrix 
+in the  upper left, a translation vector in the last column, and 
+a row (0,0,0,1) on the bottom.  There are two ways to specify the
+transform matrices:
 <ol>
-<li>在数据文件中逐个列出每个矩阵；参见
-<a href="datafile.htm#view_transforms">view_transforms</a>。
-<li>在数据文件中列出一组变换（参见
-<a href="datafile.htm#view_transform_generators">view_transform_generators</a>）
-并在运行时使用 <a href="commands.htm#transform_expr">transform_expr</a>
-命令生成一组变换。我更喜欢第二种方式。
-</ol>
-最终的变换列表可以通过矩阵 <code>view_transforms[][][]</code> 访问。
-因为某些变换可能会反转表面的正面和背面，变换可以使面片交换 frontcolor 和 backcolor 属性；参见
-<a href="datafile.htm#view_transforms">view_transforms</a> 或
+<li>List each matrix individually in the datafile; see
+<a href="datafile.htm#view_transforms">view_transforms</a>.
+<li>List a set of transforms in the datafile (see
 <a href="datafile.htm#view_transform_generators">view_transform_generators</a>)
-了解语法。只读数组 <code>view_transform_swap_colors[]</code>
-对于交换颜色的变换具有 1 条目。
+and use the <a href="commands.htm#transform_expr">transform_expr</a>
+command at run time to generate a set of transforms.  I much prefer the
+second way.
+</ol>
+The final list of transforms may be accessed by the matrix 
+<code>view_transforms[][][]</code>.
+Because some transformations may reverse the front and back sides of
+surfaces, transforms can be made to swap frontcolor and backcolor
+attributes of facets; see
+<a href="datafile.htm#view_transforms">view_transforms</a> or
+<a href="datafile.htm#view_transform_generators">view_transform_generators</a>)
+for syntax.  The read-only array <code>view_transform_swap_colors[]</code>  
+has a 1 entry for the transforms that do swap
 <p>
-变换可以通过 <a href="commands.htm#detorus">detorus</a> 命令转换为表面的实际副本。
+Transforms may be turned into actual copies of the surface with
+the <a href="commands.htm#detorus">detorus</a> command.
+
 
 <hr>
-<h2><a   id="picking"></a><b>拾取元素。</b></h2>
-使用 geomview 或 OpenGL 版本的一大优势是您可以通过在 geomview 窗口中右键单击来拾取顶点、边和面片，拾取对象的
-<a href="elements.htm#id">id</a> 编号将打印在主窗口中。拾取时要小心；它并不总是按您期望的方式工作。可能需要放大表面才能清晰地看到您想要的元素。
+<h2><a   id="picking"></a><b>Picking elements.</b></h2>
+One of the big advantages of using geomview or the OpenGL
+version is that you
+can pick vertices, edges, and facets in the geomview window by
+right-mouse-clicking, and the 
+<a href="elements.htm#id">id</a> numbers of the picked objects will
+be printed in the main window.  Be careful when picking; it does not
+always work as you might hope.  It may be necessary to zoom in on the
+surface to get a clear shot at the element you want.  
 <p>
-拾取的顶点、边和面片编号分别存储在内部变量
-<code>pickvnum</code>、<code>pickenum</code> 和 <code>pickfnum</code> 中。
-图形窗口中的 'F' 键命令将旋转和缩放中心设置为 pickvnum 顶点。Pickvnum 可以通过普通赋值命令设置，因此用户可以放大到任何所需的顶点。
+Picked vertex, edge, and facet numbers are stored in the internal variables
+<code>pickvnum</code>, <code>pickenum</code>, and <code>pickfnum</code>, respectively.
+The 'F' key command on the graphics window sets the rotation and scaling
+center to the pickvnum vertex. Pickvnum is settable with ordinary assignment
+commands, so the user can zoom in on any vertex desired.
 <p>
-请注意，拾取输出可能会在命令窗口中造成一些混乱，特别是如果您部分输入了命令，然后进行了拾取，然后尝试完成命令。
+Be wary that pick output can confuse things a bit in the command window,
+particularly if you partially type a command, then pick, then try to 
+complete the command.
+
+
+
 
 <hr><a   id="clip-view"></a>
 <a   id="clip_coeff"></a>
-<h2>表面裁剪视图</h2>
+<h2>Clip view of surface</h2>
 
-可以让图形显示用多个裁剪平面裁剪表面。
-裁剪平面由形式为 ax + by + cz = d 的平面定义。
-可见体积为 ax + by + cz &lt;= d。
-最多可以在数组 <code>clip_coeff[][]</code> 中存储 10 个裁剪平面，第一个平面的系数 a,b,c,d 存储在 <code>clip_coeff[1][1]</code>
- 到 <code>clip_coeff[1][4]</code> 中，依此类推。
-用户不必创建 <code>clip_coeff[][]</code>。
-  要使用裁剪视图，首先设置所需裁剪平面的系数，然后使用 <code>clip_view</code> 切换。
-例如，要获得一个平行于 y 和 z 轴且位于其前方的垂直裁剪平面：
+It is possible to have the graphics display clip the surface
+with multiple clipping planes.
+A clipping plane is defined by a plane of the form ax + by + cz = d.
+The visible volume is ax + by + cz &lt;= d.
+Up to 10 clipping planes may be stored in the array <code>clip_coeff[][]</code>,
+with the first plane coefficientsa,b,c,d stored in <code>clip_coeff[1][1]</code>
+ through <code>clip_coeff[1][4]</code>, etc.  
+The user does not have to create <code>clip_coeff[][]</code>.
+  To use clip view,
+first set the coefficients of however many clip planes you want
+and then use the <code>clip_view</code> toggle.
+For example, to get a vertical clipping plane parallel to the y and z axes
+and a little in front of them:
 <pre>
-clip_coeff[1][1] := 1;
-clip_coeff[1][2] := 0;
-clip_coeff[1][3] := 0;
-clip_coeff[1][4] := .2;
-clip_view;
+   clip_coeff[1][1] := 1;
+   clip_coeff[1][2] := 0;
+   clip_coeff[1][3] := 0;
+   clip_coeff[1][4] := .2;
+   clip_view;
 </pre>
-使用 OpenGL 图形时，第一个裁剪平面可以通过在图形窗口中按下 '<code>l</code>' 键（小写 L）并水平拖动鼠标来交互式更改。
-'<code>k</code>' 键将使鼠标拖动改变裁剪平面的方向。
-按下 '<code>r</code>' 或 '<code>c</code>' 或 '<code>t</code>' 以返回到其他鼠标模式。'<code>L</code>' 将关闭 clip_view。
-<p> 裁剪视图独立于环面模型查看模式（如 <a href="toggle.htm#clipped" class="keyword">clipped</a> 和
-<a href="toggle.htm#connected" class="keyword">connected</a>）工作，并在其之后生效，因此将它们一起使用没有问题。
-<p>如果 <code>clip_view</code> 和 <a href="#slice-view"><code>slice_view</code></a>
-都生效，则 <code>slice_view</code> 代替 <code>clip_view</code> 运行。
+With OpenGL graphics, the first clip plane
+plane can be varied interactively by hitting the '<code>l</code>' key (lower case L)
+ in the graphics
+window and dragging the mouse horizontally. 
+The '<code>k</code>' key will make mouse dragging change the orientation of the
+clip plane.
+ Hit '<code>r</code>' or '<code>c</code>' or '<code>t</code>' to
+get back to another mouse mode.  '<code>L</code>' will turn off clip_view.
+<p> Clip view works separately, and after, torus model viewing modes such
+as <a href="toggle.htm#clipped" class="keyword">clipped</a> and 
+<a href="toggle.htm#connected" class="keyword">connected</a>, 
+so it is no problem to have them together.
+<p>In case <code>clip_view</code> and <a href="#slice-view"><code>slice_view</code></a>
+are both in effect, <code>slice_view</code> operates instead of <code>clip_view</code>.
+
 
 <hr>
 <a   id="slice_coeff"></a><a   id="slice-view"></a>
-<h2>表面切片视图</h2>
+<h2>Slice view of surface</h2>
 
-可以绘制表面的横截面切片。
-切片由形式为 ax + by + cz = d 的平面定义。
-系数 a,b,c,d 存储在数组中
-（用户不必创建）。要使用切片视图，
-首先设置系数，然后使用 slice_view 切换。
-例如，要获得一个平行于 x 和 y 轴且位于其前方的垂直切片：
+It is possible to plot a cross-sectional slice of a surface. 
+The slice is defined by a plane of the form ax + by + cz = d.
+The coefficients a,b,c,d are stored in the array <code>slice_coeff[]</code>
+(which the user does not have to create).  To use slice view,
+first set the coefficients and then use the slice_view toggle.
+For example, to get a vertical slice parallel to the x and y axes
+and a little in front of them:
 <pre>
-slice_coeff[1] := 1;
-slice_coeff[2] := 0;
-slice_coeff[3] := 0;
-slice_coeff[4] ;= .2;
-slice_view;
+   slice_coeff[1] := 1;
+   slice_coeff[2] := 0;
+   slice_coeff[3] := 0;
+   slice_coeff[4] ;= .2;
+   slice_view;
 </pre>
-横截面将以与其所在面片颜色相同的线段形式显示。使用 OpenGL 图形时，切片平面可以通过在图形窗口中按下 '<code>l</code>' 键（小写 'L'）并水平拖动鼠标来交互式更改。
-'<code>k</code>' 键将使鼠标拖动改变裁剪平面的方向。
-按下 '<code>r</code>' 或 '<code>c</code>' 或 '<code>t</code>' 以返回到其他鼠标模式。
-'<code>L</code>' 将关闭 <code>slice_view</code>。
+The cross-section will be in the form of line segments of the same color
+as the facets they are sections of. With OpenGL graphics, the slice
+plane can be varied interactively by hitting the '<code>l</code>' key (lower case 'L')
+in the graphics
+window and dragging the mouse horizontally.  
+The '<code>k</code>' key will make mouse dragging change the orientation of the
+clip plane.
+Hit '<code>r</code>' or '<code>c</code>' or '<code>t</code>' to
+get back to another mouse mode.
+'<code>L</code>' will turn off <code>slice_view</code>.
 
-<p> 切片视图独立于环面模型查看模式（如 <a href="toggle.htm#clipped" class="keyword">clipped</a> 和
-<a href="toggle.htm#connected" class="keyword">connected</a>）工作，并在其之后生效，因此将它们一起使用没有问题。
-<p>如果 <code>slice_view</code> 和 <a href="#clip-view"><code>clip_view</code></a>
-都生效，则 <code>slice_view</code> 代替 <code>clip_view</code> 运行。
+<p> Slice view works separately, and after, torus model viewing modes such
+as <a href="toggle.htm#clipped" class="keyword">clipped</a> and 
+<a href="toggle.htm#connected" class="keyword">connected</a>, 
+so it is no problem to have them together.
+<p>In case <code>slice_view</code> and <a href="#clip-view"><code>clip_view</code></a>
+are both in effect, <code>slice_view</code> operates instead of <code>clip_view</code>.
+
+
 
 <hr><a   id="postscript"></a>
-<h2>PostScript 文件</h2>
-Surface Evolver 可以通过
-<a href="commands.htm#postscript-command">postscript</a> 命令或
-<a href="single.htm#P"><code>P</code></a> 命令选项 3（或简写为 "P 3"）生成 PostScript 文件。
-图像与<a href="#screen-graphics">原生屏幕图形</a>显示的图像相同，
-因此应使用 <a href="single.htm#s"><code>s</code></a> 命令和
-<a href="#graphics-commands">图形模式命令</a>使图像达到所需效果。变量
-<a href="syntax.htm#brightness">brightness</a> 可用于设置中值灰度级。PostScript 图像放置在页面左下角的 8 英寸正方形中。
+<h2>PostScript files</h2>
+The Surface Evolver can generate PostScript files by either the
+<a href="commands.htm#postscript-command">postscript</a> command
+or the
+<a href="single.htm#P"><code>P</code></a> command option 3, or just "P 3".
+The image is the same one shown with
+the <a href="#screen-graphics">native screen graphics</a>,
+ so one should use the <a href="single.htm#s"><code>s</code></a> command and
+<a href="#graphics-commands">graphics mode commands</a>
+ to get the image looking as desired.  The variable 
+<a href="syntax.htm#brightness">brightness</a> can be used to set
+the median gray level.  The
+PostScript image is put into an 8 inch square at the lower left
+of the page.
 <P>
-使用 P 命令时，系统会提示您输入选项。
+With the P command, you will be prompted for options.   
 <dl>
 <dt><code>Show grid lines?</code> </dt>
-<p>如果您正在绘制二维表面，会询问此问题。如果回答 'y'，
-将绘制所有三角形边。如果回答 'n'，只绘制特殊边
-（三重交界、边界等；这可以通过
-<a href="commands.htm#show"><code>show edges</code></a> 命令控制）。
-默认 'n'。
-<a href="commands.htm#postscript-command">postscript</a> 命令使用 <a href="toggle.htm#ps_gridflag">ps_gridflag</a> 切换来控制此项。
-</p>
+<dd>This is asked if you are graphing a 2D surface. If you reply 'y', 
+all triangle edges will be plotted.  If 'n', only special edges will
+be plotted (triple junctions, borders, etc.; this can be controlled with the 
+<a href="commands.htm#show"><code>show edges</code></a> command).
+Default 'n'. 
+The <a href="commands.htm#postscript-command">postscript</a> command
+uses the  <a href="toggle.htm#ps_gridflag">ps_gridflag</a> toggle to control this.
+</dd>
 <dt><code>Do colors? </code> </dt>
-<p>如果回答 'y'，边和面片将使用其颜色属性和<a href="toggle.htm#shading">着色</a>（如果已激活）绘制。如果回答 'n'，则所有边绘制为黑色，所有面片绘制为带阴影的白色。
-默认 'n'。
-<a href="commands.htm#postscript-command">postscript</a> 命令使用 <a href="toggle.htm#ps_colorflag">ps_colorflag</a> 切换来控制此项。
-</p>
+<dd> If you reply 'y', edges and facets will be plotted with their
+color attributes and <a href="toggle.htm#shading">shading</a>
+ (if activated). If 'n', then all edges
+are plotted as black, and all facets as white with shading.
+Default 'n'. 
+The <a href="commands.htm#postscript-command">postscript</a> command
+uses the  <a href="toggle.htm#ps_colorflag">ps_colorflag</a> toggle to control this.
+</dd>
 <dt><a   id="crossings"><code>Do crossings? </code></a> </dt>
-<p>如果表面是一维的（<a href="model.htm#string-model">弦模型</a>）且空间维度至少为 3，会询问此问题。如果回答 'y'，将通过从后到前绘制边来创建三维效果，每条边首先绘制为粗白线，然后绘制为细黑线。这会在每个交叉点处创建断开的背景线和连续的前景线。
-默认 'n'。
-<a href="commands.htm#postscript-command">postscript</a> 命令使用 <a href="toggle.htm#ps_crossingflag">ps_crossingflag</a> 切换来控制此项。
-</p>
+<dd>This is asked if the surface is 1-dimensional (the 
+<a href="model.htm#string-model">string model</a>)
+and the dimension of space is at least 3.  If you reply 'y', a 3D effect
+will be created by plotting edges back to front, with each edge plotted
+first as a thick white line and then as a thin black line. This creates
+a broken back line and continuous foreground line at each crossing.
+Default 'n'. 
+The <a href="commands.htm#postscript-command">postscript</a> command
+uses the  <a href="toggle.htm#ps_crossingflag">ps_crossingflag</a> toggle to control this.
+</dd>
 <dt>
 <a   id="ps_labelsize"></a>
 <a   id="labels"><code>Do labels? (i for ids, o for originals)</code></a> </dt>
-<p>此 PostScript P 3 命令子提示让您有机会在顶点、边和面片上放置数字标签，这对于调试或修改数据文件很有用。
-边标签稍微向边的头部偏移，面片标签根据可见面片的一侧进行符号标记。
-选择 'i' 或 'y' 表示当前元素 <a href="elements.htm#id">id</a>，
-或选择 'o' 表示<a href="elements.htm#original">原始</a>元素编号。
-如果不需要任何标签，只需按 RETURN。
-<a href="commands.htm#postscript-command">postscript</a> 命令使用 <a href="toggle.htm#ps_labelflag">ps_labelflag</a>
-切换来控制此项。
-标签的相对大小可以通过 <code>ps_labelsize</code> 变量控制，默认值为 3.0。
-</p>
+<dd>This PostScript P 3 command subprompt 
+gives you a chance to put numeric labels on vertices, edges,
+and facets, which is useful for debugging or modifying a datafile.
+Edge labels are slightly displaced toward the head of the edge, and
+facet labels are signed according to which side of the facet is visible.
+Choose 'i' or 'y' for the current element <a href="elements.htm#id">id</a>,
+ or 'o' for the <a href="elements.htm#original">original</a> element number.
+If you don't want any labels, just hit RETURN.
+The <a href="commands.htm#postscript-command">postscript</a> command
+uses the  <a href="toggle.htm#ps_labelflag">ps_labelflag</a> 
+toggle to control this.
+The relative size of the labels can be controlled with the 
+<code>ps_labelsize</code> variable, whose default value is 3.0.
+</dd>
 
 <dt><code>Enter file name (.ps will be added): </code> </dt>
-<p>给出 PostScript 输出文件的名称。如果缺少 "<code>.ps</code>" 或 "<code>.eps</code>" 扩展名，将自动添加 "<code>.ps</code>"。不建议直接按 RETURN，因为那会产生文件 "<code>.ps</code>"。
-</p>
+<dd>Give the name of the PostScript output file.  A "<code>.ps</code>"
+extension will be added if "<code>.ps</code>" or "<code>.eps</code>"
+ is missing. Not a good idea to just
+hit RETURN, since that will produce the file "<code>.ps</code>".
+</dd>
 </dl>
 <a   id="ps_linewidth"></a>
 <a   id="ps_bareedgewidth"></a>
@@ -524,84 +701,106 @@ Surface Evolver 可以通过
 <a   id="ps_tripleedgewidth"></a>
 <a   id="ps_gridedgewidth"></a>
 <a   id="ps_stringwidth"></a>
-PostScript 边的线宽可以由用户控制。宽度相对于图像大小，图像大小为 3 个单位的正方形。
-如果定义了实数值边额外属性 <code>ps_linewidth</code>，则使用该值作为边宽度。否则，将依次查阅各种类型边的一些内部可读写变量：
+The linewidth of PostScript edges may be controlled by the user.  Widths are
+relative to the image size, which is 3 units square.
+If the real-valued edge extra attribute <code>ps_linewidth</code> is 
+defined, that value is used as the edge width.  Otherwise
+some internal read-write variables are consulted for
+various types of edges, in order:
 <br>
-<code>ps_stringwidth</code> - 弦模型中的边，默认 0.002 <br>
-<code>ps_bareedgewidth</code> - "裸"边，无相邻面片，默认 0.0025 <br>
-<code>ps_fixededgewidth</code> - "固定"边，默认 0.002 <br>
-<code>ps_conedgewidth</code> - 约束或边界上的边，默认 0.002<br>
-<code>ps_tripleedgewidth</code> - 具有三个或更多相邻面片的边，默认 0.0015 <br>
-<code>ps_gridedgewidth</code> - 其他边，默认 0.001 <br>
+<code>ps_stringwidth</code> - edges in the string model, default 0.002 <br>
+<code>ps_bareedgewidth</code> - "bare" edges, no adjacent facets, default 0.0025 <br>
+<code>ps_fixededgewidth</code> - "fixed" edges, default 0.002 <br>
+<code>ps_conedgewidth</code> - edges on constraints or boundaries, default 0.002<br>
+<code>ps_tripleedgewidth</code> - edges with three or more adjacent facets, default 0.0015 <br>
+<code>ps_gridedgewidth</code> - other edges, default 0.001 <br>
 
 <br>
-PostScript 文件中列出的边界框通常是窗口中表面的实际范围（即边界框永远不会大于窗口，但可能更小）。<a href="toggle.htm#full_bounding_box">full_bounding_box</a> 切换将强制边界框为整个窗口。这在制作不同视图或表面演化阶段的一系列图像时控制图像大小很有用。边界框的颜色可以通过设置 bounding_box_color 变量来更改。
+The bounding box listed in the PostScript file is normally the actual
+extent of the surface in the window (i.e. the bounding box is never bigger
+than the window, but may be smaller).  The 
+<a href="toggle.htm#full_bounding_box">full_bounding_box</a> toggle will
+force the bounding box to be the full window.  This is useful in controlling
+the image size while making a series of images of different views or
+evolution stages of a surface. The color of the bounding
+box can be changed by setting the bounding_box_color variable.
 
 <p>
 <a   id="visibility_test"></a><a   id="visibility_debug"></a>
-<b>可见性测试。</b> 复杂表面的 PostScript 文件可能包含大量在最终图像中不可见的面片。这会占用大量额外的文件空间和渲染时间。有一个选项可以处理 PostScript 面片列表以消除不可见面片，即 <code>visibility_test</code> 选项命令。出于调试目的，还有一个 <code>visibility_debug</code> 切换，它会导致打印详细信息；请勿使用。
+<b>Visibility testing.</b>  PostScript files of complicated surfaces
+may contain a high proportion of facets not visible in the final image.
+This takes much extra file space and rendering time.  There is an option
+to process the list of PostScript facets to eliminate the non-visible
+facets, the <code>visibility_test</code> option command.  For my own
+debugging purposes, there is a <code>visibility_debug</code> toggle,
+which causes printing of verbose information; don't use it.
 
 <hr>
 
 <a   id="graphics-related"></a>
-<h2> 其他图形相关功能。</h2>
-本节包含您应查阅的其他主题的链接。
+<h2> Other graphics related features.</h2>
+This section has links to other topics you should consult.
 <p>
-与图形相关的内部 Evolver 状态信息：
+Internal Evolver state information relevant to graphics:
 <ul>
-<li> <a href="elements.htm#color,-edge">边颜色</a>
-<li> <a href="elements.htm#color,-facet">面片颜色</a>、
-  <a href="elements.htm#frontcolor">前面颜色</a>和 <a href="elements.htm#backcolor">背面颜色</a>
-<li> 边 <a href="commands.htm#show">show</a> 表达式
-<li> 面片 <a href="commands.htm#show">show</a> 表达式
-<li> 面片<a href="toggle.htm#shading">着色</a>切换
-<li> 面片 <a href="syntax.htm#brightness">brightness</a>
-<li> <a href="toggle.htm#facet_colors">facet_colors</a> 切换
-<li> <a href="#view-matrix">视图矩阵</a>
-<li> <a href="commands.htm#transform_expr">视图变换表达式</a>
-<li> <a href="toggle.htm#transforms">变换切换</a>
-<li> <a href="model.htm#torus-model">环面模型</a>显示模式：
-   <a href="toggle.htm#raw_cells">raw_cells</a>、
-   <a href="toggle.htm#clipped">clipped</a> 或
+<li> <a href="elements.htm#color,-edge">edge color</a>
+<li> <a href="elements.htm#color,-facet">facet color</a>, 
+  <a href="elements.htm#frontcolor">frontcolor</a>, 
+  and <a href="elements.htm#backcolor">backcolor</a>
+<li> edge <a href="commands.htm#show">show</a> expression
+<li> facet <a href="commands.htm#show">show</a> expression
+<li> facet <a href="toggle.htm#shading">shading</a> toggle
+<li> facet <a href="syntax.htm#brightness">brightness</a> 
+<li> <a href="toggle.htm#facet_colors">facet_colors</a> toggle
+<li> <a href="#view-matrix">view matrix</a>
+<li> <a href="commands.htm#transform_expr">view transform expression</a>
+<li> <a href="toggle.htm#transforms">transforms toggle</a>
+<li> <a href="model.htm#torus-model">torus model</a> display mode: 
+   <a href="toggle.htm#raw_cells">raw_cells</a>,
+   <a href="toggle.htm#clipped">clipped</a>, or 
    <a href="toggle.htm#connected">connected</a>
-<li> <a href="syntax.htm#thickness">表面厚度</a>
+<li> <a href="syntax.htm#thickness">surface thickness</a>
 <li> <a href="toggle.htm#show_inner">show_inner</a>
-   和 <a href="toggle.htm#show_inner">show_outer</a> 切换
-<li> <a href="syntax.htm#background">背景</a>颜色
-<li> <a href="syntax.htm#window_aspect_ratio">window_aspect_ratio</a> 变量
+   and <a href="toggle.htm#show_inner">show_outer</a> toggles
+<li> <a href="syntax.htm#background">background</a> color
+<li> <a href="syntax.htm#window_aspect_ratio">window_aspect_ratio</a> variable
 </ul>
 
-与图形相关的数据文件功能：
+Datafile features that are relevant to graphics are:
 <ul>
-<li> <a href="datafile.htm#edges-section">边颜色</a>
-<li> <a href="datafile.htm#faces-section">面片颜色</a>、
-<a href="datafile.htm#faces-section">前面颜色</a>和 <a href="datafile.htm#faces-section">背面颜色</a>
-<li> <a href="datafile.htm#view-transforms">视图变换</a>
-<li> <a href="datafile.htm#view-generators">视图变换生成器</a>
-<li> <a href="datafile.htm#viewing-matrix">视图矩阵</a>
+<li> <a href="datafile.htm#edges-section">edge color</a>
+<li> <a href="datafile.htm#faces-section">facet color</a>, 
+<a href="datafile.htm#faces-section">frontcolor</a>,
+ and <a href="datafile.htm#faces-section">backcolor</a>
+<li> <a href="datafile.htm#view-transforms">view transforms</a>
+<li> <a href="datafile.htm#view-generators">view transform generators</a>
+<li> <a href="datafile.htm#viewing-matrix">viewing matrix</a>
 </ul>
-与所有图形相关的主要提示命令：
+Main prompt commands that are relevant to all graphics are:
 <ul>
-<li> <a href="commands.htm#show"><code>show</code></a>、
-   <a href="commands.htm#showq"><code>showq</code></a> 和
- <a href="commands.htm#show_expr"><code>show_expr</code></a>
-  用于控制显示哪些元素。
+<li> <a href="commands.htm#show"><code>show</code></a>,
+   <a href="commands.htm#showq"><code>showq</code></a>, and 
+ <a href="commands.htm#show_expr"><code>show_expr</code></a> 
+  for controlling which elements are displayed.
 <li> <a href="commands.htm#set"><code>set edge color</code></a>
 <li> <a href="commands.htm#set"><code>set facet color, frontcolor, backcolor</code></a>
-<li> <a href="toggle.htm#transforms"><code>transforms</code></a> 切换
+<li> <a href="toggle.htm#transforms"><code>transforms</code></a> toggle
 <li> <a href="commands.htm#transform_expr"><code>transform_expr</code></a>
 <li> <a href="syntax.htm#thickness"><code>thickness</code></a>
-<li> <a href="model.htm#torus-model">环面模型</a>显示模式切换：
-   <a href="toggle.htm#raw_cells"><code>raw_cells</code></a>、
-   <a href="toggle.htm#clipped"><code>clipped</code></a> 或
+<li> <a href="model.htm#torus-model">torus model</a> display mode toggles: 
+   <a href="toggle.htm#raw_cells"><code>raw_cells</code></a>,
+   <a href="toggle.htm#clipped"><code>clipped</code></a>, or 
    <a href="toggle.htm#connected"><code>connected</code></a>
 <li> <a href="toggle.htm#show_inner"><code>show_inner</code></a>
-   和 <a href="toggle.htm#show_outer"><code>show_outer</code></a> 切换
+   and <a href="toggle.htm#show_outer"><code>show_outer</code></a> toggles
 <li> <a href="commands.htm#display_text"><code>display_text</code></a>
 <li> <a href="commands.htm#delete_text"><code>delete_text</code></a>
 <li> <a href="commands.htm#detorus" class="keyword">detorus</a>
 </ul>
 
 <hr>
-<script src="nav-panel.js"></script>
-
+<a href="evolver.htm#doc-top">Back to top of Surface Evolver documentation.</a>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="index.htm">Index.</a>
+</body>
+</html>

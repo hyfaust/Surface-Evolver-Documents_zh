@@ -1,56 +1,106 @@
-<!DOCTYPE html>
-<link rel="stylesheet" href="evdoc-style.css">
-<hr><a   id="debugging"> </a>
-<h1>Surface Evolver 调试</h1>
+<!DOCTYPE HTML>
+<HEAD><TITLE>Surface Evolver Documentation: Debugging
+</title>
+<link rel="stylesheet" type="text/css" href="evdoc-style.css" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" >
+</head>
 
-Evolver 内置了多种调试功能。脚本调试面向普通用户；其他调试功能主要面向 Evolver 开发者（我）。
+<BODY>
+
+<h1 class="center">
+<a href="http://www.susqu.edu/brakke/evolver/evolver.htm" class="comic">
+Surface Evolver</a> Documentation</h1>
+
+<a href="evolver.htm#doc-top">Back to top of Surface Evolver documentation.</a>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="index.htm">Index.</a>
+
+
+<hr><a   id="debugging"> </a>
+<h1>Surface Evolver Debugging</h1>
+
+There are several debugging features built into Evolver. Script 
+debugging is meant for ordinary users; the others are meant mostly
+for Evolver developers (me).
 
 <ul>
-<li><a href="#script-debugging">脚本调试</a>
-<li><a href="#syntax-debugging">语法调试</a>
-<li><a href="#memory-debugging">内存调试</a>
-<li><a href="#gradient-debugging">梯度调试</a>
-<li><a href="#Hessian-debugging">Hessian 调试</a>
-<li><a href="#iteration-debugging">迭代调试</a>
+<li><a href="#script-debugging">Script debugging</a>
+<li><a href="#syntax-debugging">Syntax debugging</a>
+<li><a href="#memory-debugging">Memory debugging</a>
+<li><a href="#gradient-debugging">Gradient debugging</a>
+<li><a href="#Hessian-debugging">Hessian debugging</a>
+<li><a href="#iteration-debugging">Iteration debugging</a>
 </ul>
 
 <hr>
-<a   id="script-debugging"><h2>脚本调试</h2></a>
+<a   id="script-debugging"><h2>Script Debugging</h2></a>
 
-这里的“脚本”指的是任何 Evolver 命令，无论是在过程还是函数中。
+A 'script' here refers to any Evolver commands, whether
+they be in procedures or functions.
 <p>
-调试可以通过传统方式完成，即在代码中插入打印语句。另一种方法是在脚本中使用
-<a href="commands.htm#subcommand"><code>subcommand</code></a>，让用户在脚本的特定点探索表面的状态。如果无法或不想修改脚本，则可以设置断点。
+Debugging may be done the old-fashioned way, by putting print
+statments in code.  Another alternative is to put
+<a href="commands.htm#subcommand"><code>subcommand</code></a> in a script
+to let the user explore the state of the surface at a given 
+point in a script.  If you can't or don't want to modify
+the script, then you can set breakpoints.
 
-<h3> <a   id="breakpoints">断点</a></h3>
-用户可以在已加载的脚本中使用 "set breakpoint" 命令设置断点。语法为：
+<h3> <a   id="breakpoints">Breakpoints</a></h3>
+The user may set a breakpoint in an already loaded script
+with the "set breakpoint" command.  The syntax is 
 <pre>
-BREAKPOINT <em>scriptname</em> <em>linenumber</em>
+  BREAKPOINT <em>scriptname</em> <em>linenumber</em>
 </pre>
-其中 <em>scriptname</em> 是函数或过程的名称，<em>linenumber</em> 是文件中要设置断点的行号。该行必须有可执行代码，否则会出错。<em>linenumber</em> 可以是表达式。
+where <em>scriptname</em> is the name of the function or
+procedure and <em>linenumber</em> is the line number in 
+the file where the breakpoint is to be set. There must be
+executable code on the line, or you will get an error.
+<em>linenumber</em> may be an expression.
 <p>
-断点可以单独取消：
+Breakpoints may be unset individually with
 <pre>
-UNSET BREAKPOINT <em>scriptname</em> <em>linenumber</em>
+  UNSET BREAKPOINT <em>scriptname</em> <em>linenumber</em>
 </pre>
-或批量取消：
+or as a group with
 <pre>
-UNSET BREAKPOINTS
+  UNSET BREAKPOINTS 
 </pre>
 <p>
-当遇到断点时，Evolver 将进入子命令提示符，用户可以在其中输入任何 Evolver 命令（尽管某些命令如 <code>load</code> 非常不明智）。要退出子命令提示符，使用 <code>q</code> 或 <code>exit</code> 或 <code>quit</code>。
+When a breakpoint is reached, Evolver will enter into a subcommand prompt,
+at which the user may enter any Evolver commands (although some commands,
+such as <code>load</code> would be very unwise).  
+To exit from the
+subcommand prompt, use <code>q</code> or <code>exit</code> or <code>quit</code>.
 <p>
 <a   id="single-stepping"></a>
-<b>单步执行：</b>在调试提示符下，有一个特殊的单步命令 <code>n</code>，它将继续执行到下一行（准确地说，直到行号改变）。
+<b>Single-stepping:</b> At the debug prompt, there is a special
+single-step command <code>n</code>. which will continue execution to the next line
+(to be precise, until the line number changes).  
 
 <p>
 <a   id="stack-trace"></a> <a   id="whereami"></a>
-<b>堆栈跟踪：</b>在调试提示符下，<code>whereami</code> 命令将打印堆栈跟踪，显示到达当前位置的函数或过程调用序列。
+<b>Stack trace:</b> At the debug prompt, the <code>whereami</code> command
+ will print
+ a stack trace, showing the sequence of function or procedure calls made to
+reach the current spot.
+
 
 <hr>
-<a   id="syntax-debugging"><h2>语法调试</h2></a>
-Evolver 命令解析器生成的错误消息试图提供帮助，但有时相当晦涩。常见错误包括关键字拼写错误、变量拼写与关键字相同、使用未初始化的变量以及缺少分号。在尝试这里描述的花式语法调试之前，请先检查这些。可以打印出解析步骤，但这不适合胆小者，因为输出采用非常不友好的 YACC 格式。您必须了解移位-归约解析的工作原理才能理解输出。<code>debug</code> 开关控制 YACC 跟踪功能。示例：
+<a   id="syntax-debugging"><h2>Syntax Debugging</h2></a>
+The error messages produced by Evolver's command parser try to
+be helpful, but sometimes are rather cryptic.  Frequent errors
+are misspelled keywords, variables that are spelled the same
+as keywords, use of uninitialized variables,
+ and missing semicolons.  Check these before trying
+any fancy syntax debugging as described here. It is possible to
+print out the parsing steps, but this is not for the faint of heart,
+since it the printout is in very unfriendly YACC format. You will
+have to have an understanding of how shift-reduce parsing works
+to have a chance at understanding the output.  The
+toggle <code>debug</code> controls the YACC trace feature.
+Example:
 <pre>
+
 Enter command: debug
 YACC debugging was OFF.
 Now ON.
@@ -85,17 +135,24 @@ print asdf
 
 </pre>
 
+
 <hr>
-<a   id="memory-debugging"><h2>内存调试</h2></a>
-<code><a href="single.htm#c">c</a></code> 命令提供简要的内存使用情况输出，包括根据现有元素数量计算的元素内存，以及总分配的数据内存。例如，在 Windows 上：
+<a   id="memory-debugging"><h2>Memory Debugging</h2></a>
+The <code><a href="single.htm#c">c</a></code> command gives a brief printout of
+memory usage, including element memory as calculated for the 
+number of existing elements, and total allocated data memory.
+ For example, on Windows:
 <pre>
+
 Enter command:  c
 Vertices: 50  Edges: 144  Facets: 96  Bodies: 1  Facetedges: 288
 Element memory: 40280
 Total data memory: 302122 bytes.
 </pre>
-如果 <code>verbose</code> 开关打开，则会打印更详细的信息（可能因系统而异）：
+If the <code>verbose</code> toggle is on, then more detailed information
+(which may depend on your system) is printed:
 <pre>
+
 Enter command: verbose
 Verbose ON. (was off)
 Enter command: c
@@ -122,13 +179,28 @@ Total data memory: 81 blocks, 302122 bytes.
 
 <p>
 
-<b>仅限专家。</b><a href="toggle.htm#memdebug" class="keyword">memdebug</a> 命令会在每次内存分配、重新分配或释放时打印详细信息。用于调试 Evolver 本身。如果 Evolver 编译时定义了 <code>MEMSTRINGS</code>，则还会打印每次内存操作的文件和行位置。在某些系统上，它还会在每次内存操作时进行堆检查。
+
+<b>For gurus only.</b> The <a href="toggle.htm#memdebug" class="keyword">memdebug</a>
+command causes verbose information to be printed at every memory allocation,
+reallocation, or deallocation.   Meant for me to use debugging Evolver itself.
+If Evolver was compiled with <code>MEMSTRINGS</code> defined, then the file and line
+location of each memory operation is also printed.
+It also causes heap checking
+to be done on some systems at each memory operation.
 
 <hr>
-<a   id="gradient-debugging"><h2>梯度调试</h2></a>
+<a   id="gradient-debugging"><h2>Gradient Debugging</h2></a>
 
-<b>主要面向专家。</b>
-<a href="toggle.htm#estimate"><code>estimate</code></a> 开关可用于验证梯度计算是否正确。当开启时，<code>estimate</code> 将对每个 '<code>g</code>' 步骤，打印基于梯度的能量变化，即计算每个顶点的速度和能量梯度的内积并求和，然后打印运动期间的实际能量变化。对于小尺度，这些数字应该非常接近，因为能量在短尺度上应接近线性变化。例如：
+<b>For gurus mostly.</b>
+The <a href="toggle.htm#estimate"><code>estimate</code></a> toggle can be used
+to verify that gradients are being calculated correctly.
+When on, <code>estimate</code> will, for each '<code>g</code>' step, print
+the energy change based on the gradient, that is, calculate the
+inner product of the velocity and energy gradient at each vertex
+and sum the products, and then also pring the actual energy 
+change during the motion.  For small scales, these numbers should be
+very close, since energy should change nearly linearly over
+short scales.  For example,
 <pre>
 Enter command: estimate
 Estimation ON. (was off)
@@ -143,8 +215,10 @@ Actual energy change   : -9.16970669440076e-006
   1. area:  5.99998166050291 energy:  5.99998166050291  scale: 1.00000e-006
 </pre>
 
-但是，如果不满足体积约束或量约束，则可能需要几次迭代才能达成一致：
+However, if volume constraints or quantity constraints are not satisfied,
+then it may take a few iterations for agreement to be reached:
 <pre>
+
 Enter command: body[1].target := 2
 Enter command: estimate
 Estimation ON. (was off)
@@ -170,7 +244,9 @@ Enter command:
 </pre>
 
 <p>
-对于优化尺度，当演化表现良好时，估计值大约是实际变化的两倍，因为这是完美二次能量函数的比率。示例：
+For optimizing scale, when evolution is well behaved, the estimate will
+be around twice the actual change, since this is the ratio for a
+perfectly quadratic energy function.  Example:
 <pre>
 Enter command: estimate
 Estimation ON. (was off)
@@ -193,13 +269,22 @@ Actual energy change   :  -0.0401832076359208
 Enter command:
 </pre>
 <p>
-请注意，非平滑演化（例如单侧约束）可能会使 <code>estimate</code> 背后的假设无效。
+Beware that non-smooth evolution, for example with one-sided
+constraints, can invalidate the assumptions behind <code>estimate</code>.
+
 
 <hr>
-<a   id="hessian-debugging"><h2>Hessian 调试</h2></a>
+<a   id="hessian-debugging"><h2>Hessian Debugging</h2></a>
 
-<a href="toggle.htm#hessian_quiet" class="keyword">hessian_quiet</a> 开关可以关闭，以打印 Hessian 分解期间（<a href="commands.htm#hessian">hessian</a>、<a href="commands.htm#hessian_seek">hessian_seek</a>、<a href="commands.htm#ritz">ritz</a>、<a href="commands.htm#eigenprobe">eigenprobe</a> 命令）的内存使用和工作量信息。例如：
+The <a href="toggle.htm#hessian_quiet" class="keyword">hessian_quiet</a> toggle
+can be turned off to print information on memory usage and 
+workload during Hessian factoring (
+<a href="commands.htm#hessian">hessian</a>, 
+<a href="commands.htm#hessian_seek">hessian_seek</a>, 
+<a href="commands.htm#ritz">ritz</a>,
+<a href="commands.htm#eigenprobe">eigenprobe</a> commands).  For example,
 <pre>
+
 Enter command: hessian_quiet off
 Enter command: eigenprobe 0
 Sparse init alloc: 36897
@@ -214,25 +299,48 @@ Total_fill:  538907
 Total_flops: 7.25226e+007
 Eigencounts:    3 &lt;,  0 ==,  12286 >
 </pre>
-根据 <a href="toggle.htm#ysmp" class="keyword">ysmp</a> 开关是否开启（使用 Yale 稀疏矩阵包）或关闭（使用我自制的最小度算法），输出会有一些差异。
+There are some differences in output depending on whether
+the <a href="toggle.htm#ysmp" class="keyword">ysmp</a>
+ toggle is on (using the Yale Sparse Matrix Package) or off
+(using my home-grown minimal degree algorithm).
 <p>
-<b>仅限专家。</b>
-Evolver 有一个功能，允许对命名量的 Hessian 计算例程的正确性进行数值检查。<a href="toggle.htm#hessian_diff" class="keyword">hessian_diff</a> 开关使 Hessian 通过梯度的有限差分而不是相关例程来计算。数值 Hessian 在某些类型的表面上有一些限制，主要是不能用于体积或量约束。但由于任何量都可以作为能量测试，这并不影响其主要目的。
+<b>For gurus only.</b>
+Evolver has a feature that permits numerical checking of the 
+correctness of the named-quantity Hessian-calculating routines.  The
+<a href="toggle.htm#hessian_diff" class="keyword">hessian_diff</a> toggle causes
+Hessians to be calculated with finite differences of gradients
+rather than the routines in question.  
+  There are some limitations on what
+kinds of surfaces the numerical Hessian works on, primarily
+it won't work with volume or quantity constraints.  But since
+any quantity can be tested as an energy, that does not affect
+its main purpose.
 <p>
 <a   id="mindeg_debug_level"></a>
 <a   id="mindeg_min_region_size"></a>
 <a   id="mindeg_margin"></a>
-用于调试和调整我的最小度算法的一些内部变量：
+Some internal variables for debugging and tweaking of my minimal degree algorithm:
 <dl>
-<dt><code>mindeg_debug_level</code></dt><p>控制调试消息的详细程度。</p>
-<dt><code>mindeg_min_region_size</code></dt><p>期望的最小区域大小；较小的区域将与父节点合并。默认值 0。</p>
-<dt><code>mindeg_margin</code></dt><p>在寻找好的消去时，高于最小度的范围。默认值 5。</p>
+<dt><code>mindeg_debug_level</code></dt><dd> Controls verbosity of debug messages.</dd>
+<dt><code>mindeg_min_region_size</code></dt><dd> Smallest size region desired; smaller
+regions will be merged with parent node. Default 0.</dd>
+<dt><code>mindeg_margin</code></dt><dd> How high to go above minimum degree in seeking
+  good elimination.  Default 5. </dd>
 </dl>
 
+
+
+
 <hr>
-<a   id="iteration-debugging"><h2>迭代调试</h2></a>
-<a href="toggle.htm#itdebug" class="keyword">itdebug</a> 命令切换 '<a href="single.htm#g" class="keyword">g</a>' 命令期间的信息打印。它打印移动的尺度因子、体积或固定量约束的收敛进度（以总误差与容差的倍数表示），然后是移动产生的能量和体积。使用 cube.fe 优化尺度的示例：
+<a   id="iteration-debugging"><h2>Iteration Debugging</h2></a>
+The <a href="toggle.htm#itdebug" class="keyword">itdebug</a> command toggles the printing
+of information during a '<a href="single.htm#g" class="keyword">g</a>' command.
+It prints the scale factor for the move, the progress in convergence
+of the volume or fixed quantity constraints (in terms of the total
+error as a multiple of the tolerance), then the energy and volumes
+resulting from the move.  An example using cube.fe with optimizing scale:
 <pre>
+
 Enter command: g
 Calculating volgrads.
 First move, scale 0.1
@@ -288,4 +396,8 @@ Enter command:
 </pre>
 
 <hr>
-<script src="nav-panel.js"></script>
+<a href="evolver.htm#doc-top">Back to top of Surface Evolver documentation.</a>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="index.htm">Index.</a>
+</body>
+</html>

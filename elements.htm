@@ -1,94 +1,130 @@
-<a   id="attributes"></a>
-<a   id="geometric-elements"></a><h1>几何元素</h1>
+<!DOCTYPE HTML>
+<html>
+<head>
+<title>Surface Evolver geometric elements</title>
+<link rel="stylesheet" type="text/css" href="evdoc-style.css" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" >
+</head>
 
-      表面由各个维度的几何元素定义。每个元素都有自己的属性集。有些属性可以由用户设置；其他属性在内部设置，但可以由用户查询。还可以为任何类型的元素动态定义<a href="#extra-attributes">额外属性</a>，这些属性可以是单个值或值向量。属性值可以在<a href="datafile.htm">数据文件</a>中指定，并通过<a href="syntax.htm#attr-values">命令</a>查询。
-<p>元素：
-<ul>
-<li><a href="#vertices">顶点</a>
-<li><a href="#edges">边</a>
-<li><a href="#facets">面</a>
-<li><a href="#bodies">体</a>
-<li><a href="#facetedges">面边</a>
+<BODY>
+<!--NewPage-->
+
+<h1 class="center">
+<a href="http://www.susqu.edu/brakke/evolver/evolver.htm" class="comic">
+Surface Evolver</a> Documentation</h1>
+
+<a href="evolver.htm#doc-top">Back to top of Surface Evolver documentation.</a>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="index.htm">Index.</a>
+
+
+<a   id="attributes"></a>
+<a   id="geometric-elements"></a><h1>Geometric elements</h1>
+
+      The surface is defined in terms of its geometric elements of 
+      each dimension.  Each element has its own set of attributes.
+      Some may be set by the user; others are set internally but
+      may be queried by the user.  It is also possible to dynamically
+      define <a href="#extra-attributes">extra attributes</a>
+       for any type of element, which may
+      be single values or vectors of values.  Attribute values can
+be specified in the <a href="datafile.htm">datafile</a>, and queried
+with <a href="syntax.htm#attr-values">commands</a>.
+<p>Elements:
+<ul> 
+<li><a href="#vertices">Vertices</a>
+<li><a href="#edges">Edges</a>
+<li><a href="#facets">Facets</a>
+<li><a href="#bodies">Bodies</a>
+<li><a href="#facetedges">Facetedges</a>
 </ul>
 <hr>
-<a   id="vertices"></a><h2>顶点</h2>
+<a   id="vertices"></a><h2>Vertices</h2>
 
-            顶点是空间中的一个点。
-            顶点的坐标是确定表面位置的参数。
-            当表面演化时，改变的是坐标。
-            顶点本身不携带默认能量，但可能通过位于
+            A vertex is a point in space.
+            The coordinates of the vertices are the parameters
+            that determine the location of the surface.  It is
+            the coordinates that are changed when the surface 
+            evolves.  A vertex carries no default energy, but may
+            have energy by being on a 
             <a href="constrnt.htm#level-set-constraints">
-            水平集约束</a>上（在
-            <a href="model.htm#string-model">弦模型</a>中），
-            或者通过应用<a href="quants.htm">命名量</a>
-            能量而具有能量。
-            原始表面的顶点在数据文件的
-            <a href="datafile.htm#vertices-section">
-            顶点部分</a>中定义。<p>
+            level set constraint</a> in the 
+            <a href="model.htm#string-model">string model</a>,
+            or by having a <a href="quants.htm">named quantity</a>
+            energy applied to it.
+            The vertices of the original surface
+            are defined in the <a href="datafile.htm#vertices-section">
+            vertices section</a> of the datafile.<p>
 
-            顶点属性（按相关性分组）：
-<table><tr><td>
+            Vertex attributes (grouped somewhat relatedly):
+<table><tr><td style="vertical-align:text-top">
 <ul>
 <li>            <a href="#id">id</a>
 <li>            <a href="#original">original</a>
-<li>            <a href="#vertices">coordinates, x,y,z, __x[]</a>
-<li>            <a href="#vertices">vertex edges</a>
-<li>            <a href="#vertices">vertex facets</a>
-<li>            <a href="#vertices">valence</a>
-<li>            <a href="#vertices">bare</a>
-<li>            <a href="#vertices">fixed</a>
-<li>            <a href="#vertices">constraints</a>
+<li>            <a href="#coordinates">coordinates, x,y,z, __x[]</a>
+<li>            <a href="#vertex-edges">vertex edges</a>
+<li>            <a href="#vertex-facets">vertex facets</a>
+<li>            <a href="#valence,-vertex">valence</a>
+<li>            <a href="#bare,-vertex">bare</a>
+<li>            <a href="#fixed,-vertex">fixed</a>
+<li>            <a href="#constraints,-vertex">constraints</a>
 <li>            <a href="#on_constraint">on_constraint</a>
-<li>            <a href="#vertices">hit_constraint</a>
-<li>            <a href="#vertices">value_of_constraint</a>
-<li>            <a href="#vertices">v_constraint_list</a>
-<li>            <a href="#constraints,-facet">constraint normal</a>
-<li>            <a href="#vertices">boundary</a>
-<li>            <a href="#vertices">parameter values, p1,p2, p[]</a>
+<li>            <a href="#hit_constraint">hit_constraint</a>
+<li>            <a href="#value_of_constraint">value_of_constraint</a>
+<li>            <a href="#v_constraint_list">v_constraint_list</a>
+<li>            <a href="#constraint-normal">constraint normal</a>
+<li>            <a href="#boundary,-vertex">boundary</a>
+<li>            <a href="#parameter-values">parameter values, p1,p2, p[]</a>
 <li>            <a href="#on_boundary">on_boundary</a>
-<li>            <a href="#vertices">v_boundary</a>
-</ul></td><td><ul>
+<li>            <a href="#v_boundary">v_boundary</a>
+</ul></td><td style="vertical-align:text-top"><ul>
 <li>            <a href="#extra-attributes">extra attributes</a>
 <li>            <a href="#quantity-attribute">named quantities</a>
 <li>            <a href="#on_quantity">on_quantity</a>
 <li>            <a href="#on_method_instance">on_method_instance</a>
-<li>            <a href="#vertices">v_method_list</a>
-<li>            <a href="#vertices">vertex_normal</a>
-<li>            <a href="#vertices">dihedral</a>
-<li>            <a href="#vertices">mean_curvature</a>
-<li>            <a href="#vertices">square mean curvature</a>
-<li>            <a href="#vertices">mid_edge</a>
-<li>            <a href="#vertices">mid_facet</a>
-<li>            <a href="#vertices">axial_point</a>
-<li>            <a href="#vertices">triple_point</a>
-<li>            <a href="#vertices">tetra_point</a>
-<li>            <a href="#vertices">v_force</a>
-<li>            <a href="#vertices">v_velocity</a>
-<li>            <a href="#vertices">raw_velocity</a>
-<li>            <a href="#vertices">v_oldx</a>
+<li>            <a href="#v_method_list">v_method_list</a>
+<li>            <a href="#vertex_normal">vertex_normal</a>
+<li>            <a href="#dihedral,-vertex">dihedral</a>
+<li>            <a href="#mean_curvature,-vertex">mean_curvature</a>
+<li>            <a href="#sqcurve,-vertex">square mean curvature</a>
+<li>            <a href="#mid_edge">mid_edge</a>
+<li>            <a href="#mid_facet">mid_facet</a>
+<li>            <a href="#axial_point">axial_point</a>
+<li>            <a href="#triple_point">triple_point</a>
+<li>            <a href="#tetra_point">tetra_point</a>
+<li>            <a href="#v_force">v_force</a>
+<li>            <a href="#v_velocity">v_velocity</a>
+<li>            <a href="#raw_velocity">raw_velocity</a>
+<li>            <a href="#v_oldx">v_oldx</a>
 </ul>
-</td></tr></table><a href="#vertices">顶点属性的完整描述</a>。
+</td></tr></table>
+<a href="#vertex-attributes">Full descriptions</a> of vertex attributes.
 <hr>
 
-<a   id="edges"></a><h2>边</h2>
+<a   id="edges"></a><h2>Edges</h2>
 
-            边是一维<a href="#geometric-elements">
-几何元素</a>。
-  在<a href="model.htm#linear-model">线性模型</a>中，
-边是尾部<a href="#vertices">顶点</a>和头部顶点之间的有向线段。
-  在<a href="model.htm#quadratic-model">二次模型</a>中，边由两个端点和一个中点的二次插值定义。
-  在<a href="model.htm#Lagrange-model">拉格朗日模型</a>中，边由边顶点的适当阶插值定义。
-在<a href="model.htm#string-model">弦模型</a>中，边携带默认的表面张力能量，与其长度成正比。
-边也可能通过位于
-<a href="constrnt.htm#level-set-constraints">水平集约束</a>上（在
-<a href="model.htm#soapfilm-model">皂膜模型</a>中），
-或者通过应用<a href="quants.htm">
-命名量</a>能量而具有能量。
-原始表面的边在数据文件的
-<a href="datafile.htm#edges-section">边部分</a>中定义。
+            An edge is a one-dimensional <a href="#geometric-elements">
+geometric element</a>.
+  In the <a href="model.htm#linear-model">linear model</a>,
+ an edge is an oriented line segment between a tail
+            <a href="#vertices">vertex</a> and a head vertex. 
+  In the <a href="model.htm#quadratic-model">quadratic model</a>, an edge is
+defined by quadratic intepolation of two endpoints and a midpoint.
+  In the <a href="model.htm#Lagrange-model">lagrange model</a>, an edge is
+defined by the appropriate order interpolation with the edge vertices.
+In the <a href="model.htm#string-model">string model</a>, edges carry
+a default surface tension energy proportional to their length.
+Edges may also carry energy by being on 
+<a href="constrnt.htm#level-set-constraints">level set constraints</a>
+in the 
+<a href="model.htm#soapfilm-model">soapfilm model</a>,
+ or by having <a href="quants.htm">
+named quantity</a>  energies applied to them.
+The edges of the original surface are defined in the 
+<a href="datafile.htm#edges-section">edges section</a> of the datafile.
 <p>
-            边属性（按相关性分组）：
-<table><tr><td>
+            Edge attributes (grouped somewhat relatedly>:
+<table><tr><td style="vertical-align:text-top">
 <ul>
 <li>            <a href="#id">id</a>
 <li>            <a href="#oid">oid</a>
@@ -107,9 +143,9 @@
 <li>            <a href="#boundary,-edge">boundary</a>
 <li>            <a href="#on_boundary">on_boundary</a>
 <li>            <a href="#e_boundary">e_boundary</a>
-</ul></td><td><ul>
+</ul></td><td style="vertical-align:text-top"><ul>
 <li>            <a href="#color,-edge">color</a>
-<li>            <a href="#edge_vector">edge_vector, x,y,z</a>
+<li>            <a href="#edge-vector">edge_vector, x,y,z</a>
 <li>            <a href="#no_refine,-edge">no_refine</a>
 <li>            <a href="#no_transform,-edge">no_transform</a>
 <li>            <a href="#wrap">wrap</a>
@@ -129,43 +165,52 @@
 </ul>
 </td></tr></table>
 <hr>
-<a   id="facets"></a><h2>面</h2>
-  在<a href="model.htm#soapfilm-model">皂膜模型</a>中，
-  面是由三个<a href="#edges">边</a>循环定义的有向三角形。
-  在<a href="model.htm#linear-model">线性模型</a>中，
-  面是一个平面三角形。
-  在<a href="model.htm#quadratic-model">二次
-  模型</a>中，面是由三个面角顶点和三个边中点的二次插值定义的表面。在<a href="model.htm#Lagrange-model">
-  拉格朗日模型</a>中，
+<a   id="facets"></a><h2>Facets</h2>
+  In the <a href="model.htm#soapfilm-model">soapfilm model</a>,
+  a facet is an oriented triangle defined by a cycle of three
+  <a href="#edges">edges</a>.  
+  In the <a href="model.htm#linear-model">linear model</a>,
+  a facet is a flat triangle.
+  In the <a href="model.htm#quadratic-model">quadratic
+  model</a>, the facet is a curved surface defined by quadratic
+  interpolation among the three facet corner vertices and the
+  three edge midpoints.  In the <a href="model.htm#Lagrange-model">
+  Lagrange model</a>, 
   <a href="syntax.htm#lagrange_order" class="keyword">lagrange_order</a>
-   插值在
-  (lagrange_order+1)(lagrange_order+2)/2个顶点之间进行。
-  虽然单个面是有向的，但相邻面的方向没有限制。
-  默认情况下，面携带等于其面积的表面张力能量。
+   interpolation is done among
+  (lagrange_order+1)(lagrange_order+2)/2 vertices.
+  Although individual facets are oriented, there are no
+  restrictions on the orientations of adjacent facets.
+  By default, a facet carries a surface tension energy equal
+  to its area.
   <p>
-  在<a href="model.htm#string-model">弦模型</a>中，
-  面是任意数量边的链。链不需要闭合。通常，在弦模型中定义面是为了定义体，因此空间维度为2，面是平面的，一个面对应一个体。
-  面本身不携带能量。
+  In the <a href="model.htm#string-model">string model</a>,
+  a facet is a chain of an arbitrary number of edges.  The chain
+  need not be closed.  Usually a facet is defined in the string
+  model in order to define a body, so the space dimension is 2
+  and the facet is planar, one facet corresponding to a body.
+  Facets carry no energy by themselves.
   <p>
-  在<a href="model.htm#simplex-model">单纯形模型</a>中，
-  面是维度为
+  In the <a href="model.htm#simplex-model">simplex model</a>,
+  a facet is a simplex of dimension
    <a href="datafile.htm#surface-dimension-decl" class="keyword">surface_dimension</a>
-   的单纯形，由surface_dimension+1个顶点定义。<code>surface_dimension</code>
-   可以是小于或等于
-   <a href="datafile.htm#space-dimension-decl" class="keyword">space_dimension</a>
-   的任何维度。
-   单纯形根据顶点的顺序定向。
-   默认情况下，单纯形携带与其体积成正比的表面张力能量。
+   defined by surface_dimension+1 vertices.  The <code>surface_dimension</code>
+   may be any dimension less than or equal to the 
+   <a href="datafile.htm#space-dimension-decl" class="keyword">space_dimension</a>.
+   The simplex is oriented according to the order of the vertices.
+   By default, a simplex carries a surface tension energy
+   proportional to its volume.
 <p>
-  面可以通过应用
-  <a href="quants.htm">命名量</a>能量
-  携带额外能量。
+  Facets may  carry additional energy by having
+  <a href="quants.htm">named quantity</a> energies
+  applied to them.
   <p>
-  原始表面的面在数据文件的
-  <a href="datafile.htm#faces-section">面部分</a>中定义。
+  The facets of the original surface are defined in the 
+  <a href="datafile.htm#faces-section">faces section</a> of the
+  datafile.
   <p>
-            面属性（按相关性分组）：
-<table><tr><td>
+            Facet attributes (grouped somewhat relatedly):
+<table><tr><td style="vertical-align:text-top">
 <ul>
 <li>            <a href="#id">id</a>
 <li>            <a href="#oid">oid</a>
@@ -185,7 +230,7 @@
 <li>            <a href="#f_constraint_list">f_constraint_list</a>
 <li>            <a href="#boundary,-facet">boundary</a>
 <li>            <a href="#on_boundary">on_boundary</a>
-</ul></td><td><ul>
+</ul></td><td style="vertical-align:text-top"><ul>
 <li>            <a href="#f_boundary">f_boundary</a>
 <li>            <a href="#color,-facet">color</a>
 <li>            <a href="#frontcolor">frontcolor</a>
@@ -210,20 +255,22 @@
 </ul>
 </td></tr></table>
 <hr>
-<a   id="bodies"></a><h2>体</h2>
+<a   id="bodies"></a><h2>Bodies</h2>
 
-            体是空间的全维区域。体不是三角化的。相反，它们由其边界
-<a href="#facets">面</a>（或在二维中为<a href="#edges">边</a>）确定。
-                 这些面用于计算体体积
-                 和重力能量。只需要给出正确计算所需的那些面。在
-                 <a href="model.htm#string-model">弦
-		 模型</a>中，通常一个体对应一个面。
-		 原始表面的体在数据文件的
-		 <a href="datafile.htm#bodies-section">体部分</a>
-		 中定义。
+            A body is a full-dimensional region of space. Bodies
+are not triangulated.  Rather, they are determined by their boundary
+<a href="#facets">facets</a> (or <a href="#edges">edges</a> in 2D). 
+                 These facets are used for calculating body volume
+                 and gravitational energy.  Only those facets needed
+                 for correct calculation need be given. In the 
+                 <a href="model.htm#string-model">string
+		 model</a>, usually a body corresponds to one facet.
+		 Bodies of the original surface are defined in the
+		 <a href="datafile.htm#bodies-section">bodies section</a>
+		 of the datafile.  
 <p>
-            体属性：
-<table><tr><td>
+            Body attributes:
+<table><tr><td style="vertical-align:text-top">
 <ul>
 <li>            <a href="#id">id</a>
 <li>            <a href="#original">original</a>
@@ -232,8 +279,8 @@
 <li>            <a href="#body-volume">volume</a>
 <li>            <a href="#target-volume">target</a>
 <li>            <a href="#volfixed">volfixed</a>
-</ul></td><td><ul>
-<li>            <a href="#volconst">volconst</a>
+</ul></td><td style="vertical-align:text-top"><ul>
+<li>            <a href="#body-volconst">volconst</a>
 <li>            <a href="#actual_volume">actual_volume</a>
 <li>            <a href="#pressure,-body">pressure</a>
 <li>            <a href="#phase,-body">phase</a>
@@ -243,12 +290,17 @@
 </ul>
 </td></tr></table>
 <hr>
-<a   id="facetedges"></a><h2>面边</h2>
-面边是面及其一条边的配对，其方向使得边的方向与面的方向一致。面边在Evolver内部使用，很少对用户感兴趣。它们不携带能量。
-<a href="single.htm#C" class="keyword">C</a>
-完整性检查命令有时会引用面边，如果表面不一致。<code>Facetedge</code> 可以用作元素生成器。
+<a   id="facetedges"></a><h2>Facetedges</h2>
+A facetedge is a pairing of a facet and one of its edges, with
+orientation such that the edge orientation is consistent with
+the facet orientation.  Facetedges are used internally by Evolver,
+and are seldom of interest to the user.  They carry no energy.
+The '<a href="single.htm#C" class="keyword">C</a>' 
+integrity-checking command will sometimes refer to
+facetedges if the surface is inconsistent.  <code>Facetedge</code> can
+be used as an element generator.
 <p>
-            面边属性：
+            Facetedge attributes:
 <ul>
 <li> <a href="#id">id</a>
 <li> <a href="#facetedge-edge">edge</a>
@@ -262,41 +314,52 @@
 <hr>
 <hr>
 <a   id="element-attributes"></a>
-<h1>元素属性</h1>
-下面是可能的元素属性列表。前几个适用于所有类型的元素。然后是专门适用于顶点、边、面和体的属性。参见<a href="#geometric-elements">
-几何元素</a>以获取每种类型元素的属性列表。
+<h1>Element attributes</h1>
+Below is a list of possible element attributes.  The first few apply to 
+all types of elements.  Then come those applying specifically to vertices,
+edges, facets, and bodies.  See <a href="#geometric-elements">
+Geometric elements</a> for lists of attributes for each type element.
 <hr>
 
-<!--========================== 通用属性 ===========================-->
 
-<h1>所有类型元素的属性</h1>
+<!--========================== Common attributes ===========================-->
+
+<h1>Attributes for all types of elements</h1>
 <hr>
+
 
 <!--============================== id ============================-->
 
 <a   id="id"></a><h2>id</h2>
-<a href="#geometric-elements">几何元素</a>只读整数属性。
-元素的id是与该元素唯一关联的正整数。Evolver将按照从数据文件读取的顺序为元素分配id，除非数据文件顶部有
-<a href="general.htm#options">-i命令行选项</a>
- 或 <a href="datafile.htm#keep_originals" class="keyword">keep_originals</a>，
-在这种情况下，数据文件元素编号就是id。
-  无论哪种情况，你都可以使用<a href="#original">
-original</a>属性访问数据文件id。示例：
-<pre>list vertex where id &lt; 10
-set edge color red where id == 4 or id == 6 or id == 9
-foreach facet ff do
-{ printf "%d  %d %d %d\n",ff.id,ff.edge[1].id,ff.edge[2].id,ff.edge[3].id }
+<a href="#geometric-elements">Geometric element</a> read-only integer attribute.
+The id of an element is a positive integer uniquely associated with
+that element.  The Evolver will assign id's to elements read from
+the datafile in the order they are read, unless the 
+<a href="general.htm#options">-i command line option</a>
+ or <a href="datafile.htm#keep_originals" class="keyword">keep_originals</a> 
+is in the top of the datafile, in which
+case the datafile element number is the id.
+  In either case, you can access the datafile id with the <a href="#original">
+original</a> attribute.  Examples:
+<pre>   list vertex where id &lt; 10
+   set edge color red where id == 4 or id == 6 or id == 9
+   foreach facet ff do 
+   { printf "%d  %d %d %d\n",ff.id,ff.edge[1].id,ff.edge[2].id,ff.edge[3].id } 
 </pre>
 <hr>
 
 <!--============================== oid ============================-->
 
 <a   id="oid"></a><h2>oid</h2>
-<a href="#geometric-elements">几何元素</a>只读整数属性。
-元素的oid是在表达式中使用的"有向id"。它是根据元素的使用方向与存储方向相同还是相反而签名的<a href="#id">id</a>编号。示例：要获取数据文件中面的边列表，使用oid而不是id：
+<a href="#geometric-elements">Geometric element</a> read-only integer attribute.
+The oid of an element is the "oriented id" of an element as used in
+an expression.  It is the <a href="#id">id</a> number signed according
+to whether the use of the element is with the same or opposite orientation
+as the way it is stored.  Example: to get an edge list for a facet
+as in the datafile, use oid instead of id:
 <pre>
-foreach facet ff do { printf "%d  %d %d %d\n",ff.id,ff.edge[1].oid,
-   ff.edge[2].oid,ff.edge[3].oid }
+   foreach facet ff do { printf "%d  %d %d %d\n",ff.id,ff.edge[1].oid,
+      ff.edge[2].oid,ff.edge[3].oid } 
 </pre>
 
 <hr>
@@ -304,40 +367,47 @@ foreach facet ff do { printf "%d  %d %d %d\n",ff.id,ff.edge[1].oid,
 <!--============================== fixed ============================-->
 
 <a   id="fixed"></a><h2>fixed</h2>
-<a href="#geometric-elements">几何元素</a>可读写布尔属性。
-对于顶点，<code>fixed</code> 意味着它们在各种演化和三角化整理命令期间不会移动。对于边和面，<code>fixed</code>
-意味着通过细化从它们生成的顶点是<code>fixed</code>，尽管声明面或边为fixed不会自动使其顶点为<code>fixed</code>。
+<a href="#geometric-elements">Geometric element</a> read-write boolean attribute.
+For vertices, <code>fixed</code> means they don't move during various evolution
+and triangulation grooming commands.  For edges and facets, <code>fixed</code> 
+means vertices generated from them by refinement
+ are <code>fixed</code>, although declaring 
+a facet or edge fixed does not automatically make its vertices <code>fixed</code>.
 <p>
-对于体，<code>fixed</code> 意味着其体积被约束为其
-<a href="#target-volume">target</a>值。同样，作为<a href="quants.htm#named-quantities">命名量</a>属性的<code>fixed</code>意味着该量值被约束。
+For a body, <code>fixed</code> means its volume is constrained to be its
+<a href="#target">target</a> value. Likewise, <code>fixed</code> as an attribute
+of a <a href="quants.htm#named-quantities">named quantity</a> means the quantity
+value is constrained.
 <p>
-固定性可以通过<a href="commands.htm#fix" class="keyword">
-fix</a>和<a href="commands.htm#unfix" class="keyword">unfix</a>命令更改。
+Fixedness can be changed with the <a href="commands.htm#fix" class="keyword">
+fix</a> and <a href="commands.htm#unfix" class="keyword">unfix</a> commands.
 <p>
-示例：
+Examples:
 <pre>
-fix vertex where z = 0
-unfix vertex where on_constraint 1
-list edge where fixed
-print body[1] fixed
+   fix vertex where z = 0
+   unfix vertex where on_constraint 1
+   list edge where fixed
+   print body[1] fixed
 </pre>
+
+
 
 <hr>
 
 <!--============================== on_constraint ============================-->
 
 <a   id="on_constraint"></a><h2>on_constraint</h2>
-<a href="#vertices">顶点</a>、
-<a href="#edges">边</a>或
-<a href="#facets">面</a>
-只读属性。
-<a href="syntax.htm#boolean-ops">布尔</a>属性，用于判断元素是否在给定
-<a href="constrnt.htm#level-set-constraints">约束</a>上。
-属性的完整语法是"<code>on_constraint</code> <em>n</em>"
-，其中<em>n</em>是约束的编号或名称。示例：
+<a href="#vertices">Vertex</a>,
+<a href="#edges">edge</a>, or
+<a href="#facets">facet</a> 
+read-only attribute.
+<a href="syntax.htm#boolean-ops">Boolean</a> attribute for whether an element is on a given
+<a href="constrnt.htm#level-set-constraints">constraint</a>.
+The full syntax of the attribute is "<code>on_constraint</code> <em>n</em>"
+where <em>n</em> is the number or name of the constraint. Examples:
 <pre>
-list edge where on_constraint 3
-print vertex[3].on_constraint floorcon
+   list edge where on_constraint 3
+   print vertex[3].on_constraint floorcon
 </pre>
 
 <hr>
@@ -346,1022 +416,1900 @@ print vertex[3].on_constraint floorcon
 
 <a   id="on_boundary"></a>
 <h2>on_boundary</h2>
-<a href="#vertices">顶点</a>、
-<a href="#edges">边</a>或
-<a href="#facets">面</a>
-只读布尔属性。
+<a href="#vertices">Vertex</a>,
+<a href="#edges">edge</a>, or
+<a href="#facets">facet</a> 
+read-only boolean attribute.
 
-元素是否在
-<a href="constrnt.htm#parametric-boundaries">参数边界</a>上的状态。
-属性的完整语法是"<code>on_boundary </code><em>n</em>"，其中
-<em>n</em>是边界编号或名称。
-示例：
+The status of whether an element is on a 
+<a href="constrnt.htm#parametric-boundaries">parametric boundary</a> 
+The full syntax of the attribute is "<code>on_boundary </code><em>n</em>" where
+<em>n</em> is the number or name of the boundary. 
+Examples:
 <pre>
-list vertex where on_boundary 1
-list edge where on_boundary topbdry
+  list vertex where on_boundary 1
+  list edge where on_boundary topbdry
 </pre>
+
 
 <hr>
 
 <!--============================== on_quantity ============================-->
 
 <a   id="on_quantity"></a><h2>on_quantity</h2>
-<a href="#vertices">顶点</a>、
-<a href="#edges">边</a>或
-<a href="#facets">面</a>
-只读属性。
-<a href="syntax.htm#boolean-ops">布尔</a>属性，用于判断元素是否对给定
-<a href="quants.htm#named-quantities">命名量</a>有贡献。
-实际上，它测试元素是否在构成该量的任何方法实例上。
-属性的完整语法是
-"<code>on_quantity</code> <em>quantityname</em>"。
- 示例：
+<a href="#vertices">Vertex</a>,
+<a href="#edges">edge</a>, or
+<a href="#facets">facet</a> 
+read-only attribute.
+<a href="syntax.htm#boolean-ops">Boolean</a> attribute for whether an element
+contributes to a given
+<a href="quants.htm#named-quantities">named quantity</a>.
+Actually, it tests whether the element is on any of the method instances
+comprising a quantity.
+The full syntax of the attribute is 
+"<code>on_quantity</code> <em>quantityname</em>".
+ Examples:
 <pre>
-list facet where on_quantity  center_of_mass_x
-print vertex[3].on_quantity blue_area
+   list facet where on_quantity  center_of_mass_x
+   print vertex[3].on_quantity blue_area
 </pre>
+
 
 <hr>
 
 <!--============================== on_method_instance ============================-->
 
 <a   id="on_method_instance"></a><h2>on_method_instance</h2>
-<a href="#vertices">顶点</a>、
-<a href="#edges">边</a>或
-<a href="#facets">面</a>
-只读属性。
-<a href="syntax.htm#boolean-ops">布尔</a>属性，用于判断元素是否对给定
-<a href="quants.htm#named-methods">命名方法实例</a>有贡献。
-属性的完整语法是
-"<code>on_method_instance</code> <em>instancename</em>"。
- 示例：
+<a href="#vertices">Vertex</a>,
+<a href="#edges">edge</a>, or
+<a href="#facets">facet</a> 
+read-only attribute.
+<a href="syntax.htm#boolean-ops">Boolean</a> attribute for whether an element
+contributes to a given
+<a href="quants.htm#named-methods">named method instance</a>.
+The full syntax of the attribute is 
+"<code>on_method_instance</code> <em>instancename</em>".
+ Examples:
 <pre>
-list facet where on_method_instance  center_of_mass_x_edges
-print vertex[3].on_method_instance blue_area_1
+   list facet where on_method_instance  center_of_mass_x_edges
+   print vertex[3].on_method_instance blue_area_1
 </pre>
+
+
 
 <hr>
 
 <!--============================== original ============================-->
 
 <a   id="original"></a><h2>original</h2>
-<a href="#geometric-elements">几何元素</a>可读写整数属性。
-对于从数据文件读取的元素，这是数据文件中赋予该元素的编号，可以通过定义元素的数据文件行中的显式original属性值覆盖。该值被细分产生的所有同类型元素继承。
-对于在运行时以其他方式生成的元素，original属性值为-1。
-示例：显示数据文件中哪些面由面1派生：
+<a href="#geometric-elements">Geometric element</a> read-write integer attribute.
+For elements read from the datafile, this is the number given to the
+element in the datafile, which may be overridden by an explicit original
+attribute value in the datafile line defining the element.  The value is
+inherited by all elements of the same type that result from subdivision.
+For elements otherwise
+generated at run time, the original attribute value is -1.
+Example: to show which facets descended from face 1 in the datafile:
 <pre>
    set facet color red where original == 1
 </Pre>
 
 <hr>
-<!--============================== 命名量 ============================-->
+<!--============================== named quantity ============================-->
 
-<a   id="quantity-attribute"></a><h2>命名量值作为属性</h2>
+<a   id="quantity-attribute"></a><h2>Named quantity values as attributes</h2>
 
-<a href="quants.htm">命名量</a>和
-<a href="quants.htm">方法实例</a>可以应用于几何
-元素，无论是在<a href="datafile.htm">数据文件</a>中（通过
-在定义元素的行中添加量或方法名称）还是
-使用<a href="commands.htm#set">set</a>命令。
-非全局量
-或方法可以为单个元素<a href="commands.htm#unset">unset</a>。单个元素的值可以使用属性语法访问。
-示例：假设有一个命名量"xmoment"，可以
-为面求值。那么可以给出命令
+<a href="quants.htm">Named quantities</a> and
+<a href="quants.htm">method instances</a> can be applied to geomtric
+elements either in the <a href="datafile.htm">datafile</a> (by
+adding the quantity or method name to the line defining an element) or
+with the <a href="commands.htm#set">set</a> command.
+ Nonglobal quantities
+or methods can be <a href="commands.htm#unset">unset</a>
+ for individual elements. The values for individual
+elements can be accessed using attribute syntax. 
+Examples: Suppose there is a named quantity "xmoment" that can be 
+evaluated for facets.  Then one could give commands
 <pre>
    foreach facet do printf "%d %f\n",id,xmoment
    list facet where xmoment &gt; 4
 </pre>
 
 <hr>
-<!--============================== 额外属性 ============================-->
+<!--============================== Extra attributes ============================-->
 
-<a   id="extra-attributes"></a><h2>额外属性</h2>
+<a   id="extra-attributes"></a><h2>Extra attributes</h2>
 
-<a href="#geometric-elements">几何元素</a>可读写属性。
-如果<a href="elements.htm#extra-attributes">额外属性</a>
-已在<a href="datafile.htm#extra-decl">数据文件</a>中或使用
-<a href="commands.htm#define">define</a>命令定义，
-则可以使用属性语法访问。数据文件中的额外属性值可以通过在定义元素的行中添加属性名称和值来为元素初始化。额外属性也可以是数值数组
-（全局数组可以是字符串，但属性还不能），使用标准嵌套括号语法初始化。示例：
+<a href="#geometric-elements">Geometric element</a> read-write attributes.
+If <a href="elements.htm#extra-attributes">extra attributes</a>
+ have been defined in the
+<a href="datafile.htm#extra-decl">datafile</a> or with a 
+<a href="commands.htm#define">define</a> command,
+they can be accessed with attribute syntax. Extra attribute
+values in the datafile can be initialized for an element
+by adding the attribute name and value to the line defining the
+element.  Extra attributes may also be arrays of numeric values 
+(global arrays can be strings, but attributes cannot yet), initialized
+with standard nested bracket syntax. Example:
 <pre>
-define vertex attribute newx real
-define vertex attribute vmat real[3][2]
-vertices
-1   2 0 0 newx 3 vmat {{1,2},{3,4},{5,6}}
+  define vertex attribute newx real
+  define vertex attribute vmat real[3][2]
+  vertices
+  1   2 0 0 newx 3 vmat {{1,2},{3,4},{5,6}}
 </pre>
-命令语言可以使用与内置属性相同的语法使用名称，并且可以在运行时定义额外属性：
+The command language can use the name with the same syntax as built-in
+attributes, and can define extra attributes at run time:
 <pre>
-set vertex newx x
-define edge attribute vibel real[2]
-set edge[2] vibel[1] 3; set edge[2] vibel[2] 4
-print vertex[3].newx
+  set vertex newx x
+  define edge attribute vibel real[2]
+  set edge[2] vibel[1] 3; set edge[2] vibel[2] 4
+  print vertex[3].newx
 </pre>
-属性数组大小可以在运行时通过执行属性的另一个定义来更改，但维度数量必须相同。更改大小时，数组条目值会尽可能保留。
+Attribute array sizes may be changed at run time by executing another
+definition of the attribute, but the number of dimensions must be the same.
+Array entry values are preserved as far as possible when sizes are
+changed.
 <p>
-额外属性的值也可以由用户提供的代码计算。属性定义后跟关键字"function"，然后是括号中的代码。在代码中，关键字"self"用于引用正在计算属性的元素。
-示例：将面的最低z值实现为属性：
-<pre>define facet attribute minz real function
- {self.minz := min(self.vertex,z);}
-</pre><!--============================== Edge attributes ============================-->
+The value of an extra attribute can also be calculated by user-supplied
+code. The attribute definition is followed by the keyword "function" and
+then the code in brackets. In the code, the keyword "self" is used
+to refer to the element the attribute is being calculated for. 
+Example: To implement the lowest z value of a facet as an attribute:
+<pre> define facet attribute minz real function
+	 {self.minz := min(self.vertex,z);}
+</pre>
+
+<!--============================== Vertex attributes ============================-->
 
 <hr>
 <hr>
-<h1>边属性</h1>
+<a   id="vertex-attributes"></a>
+<h1>Vertex attributes</h1>
+
+<!--============================== Vertex id ============================-->
+
+<hr>
+<H2>Vertex id</h2> See <a href="#id" class="keyword">id</a> for general elements.
+
+<!--============================== Vertex original ============================-->
+
+<hr>
+<H2>Vertex original</h2> See <a href="#original" class="keyword">original</a> for general elements.
+
+
+<hr>
+<!--============================== Vertex coordinates ============================-->
+
+<a   id="coordinates"></a>
+<a   id="x1"></a>
+<a   id="x2"></a>
+<a   id="x3"></a>
+<a   id="x-coordinate"></a><a   id="y-coordinate"></a>
+<a   id="z-coordinate"></a><a   id="w-coordinate"></a>
+<a   id="__x"></a>
+<h2>Vertex coordinates: x,y,z, x[], __x[]</h2>
+<a href="#vertices">Vertex</a> read-write real attribute. The coordinates of
+a vertex are its location in space.  By default, these are Euclidean
+coordinates, but they may represent any coordinate system if the
+user defines appropriate length, area, volume, etc. integrals.
+But graphics always treat the coordinates as Euclidean.  The
+individual coordinates may be referred to as <code>x</code>,<code>y</code>,<code>z</code>,
+<code>w</code> or <code>x1</code>,<code>x2</code>,<code>x3</code>,..,
+or <code>x[1]</code>, <code>x[2]</code>, <code>x[3]</code>, ... or
+ <code>__x[1]</code>, <code>__x[2]</code>, <code>__x[3]</code>, .... 
+In the <a href="datafile.htm#vertices-section">vertices section</a>
+of the datafile,
+vertices of the original surface have their coordinates given 
+ unless
+they are on a <a href="constrnt.htm#parametric-boundaries"> parametric
+boundary</a>.  Vertices on parametric boundaries have their coordinates
+calculated from their parameter values.  Coordinates may be read or
+modified with the command language.  The form <code>__x</code> is useful to refer
+to the coordinates as a vector, for example in dot products.
+Examples:
+<pre>
+  foreach vertex do printf "%d  %f %f %f\n",id,x,y,z
+  set vertex z z+.1*x
+  print vertex[3].x[2]
+  dotprod := vertex[1].__x * vertex[2].__x
+</pre>
+<hr>
+<!--============================== Vertex edges ============================-->
+
+<a   id="vertex-edges"></a><h2>Vertex edges</h2>
+<a href="#vertices">Vertex</a> read-only generator attribute. 
+<a href="commands.htm#generators">Generates</a>
+edges
+attached to a vertex, oriented so vertex is the edge tail. The edges
+are in no particular order.
+Examples:
+<pre>
+  list vertex[3].edges
+  foreach vertex vv do { foreach vv.edge do print id }
+</pre> 
+Always use "<code>.edges</code>" to generate vertex edges; using "edges" with
+an implicit element, as in "<code>foreach vertex do list edges</code>"
+will list all edges in the surface over and over again.
+<hr>
+<!--============================== Vertex facets ============================-->
+
+<a   id="vertex-facets"></a><h2>Vertex facets</h2>
+<a href="#vertices">Vertex</a> read-only generator attribute. 
+<a href="commands.htm#generators">Generates</a>
+facets
+attached to a vertex, with positive facet orientation. The facets are
+in no particular order.
+Examples:
+<pre>
+  list vertex[3].facets
+  foreach vertex vv do { foreach vv.facet do print id }
+</pre>
+Always use "<code>.facets</code>" to generate vertex facets; using "facets" with
+an implicit element, as in "<code>foreach vertex do list facets</code>"
+will list all facets in the surface over and over again.
+<hr>
+<!--============================== Vertex valence ============================-->
+
+<a   id="valence,-vertex"></a><h2>Vertex valence</h2>
+<a href="#vertices">Vertex</a> read-only integer attribute. 
+The valence of a vertex is defined to be the number of edges
+it is a member of.  Example:
+<pre>
+  list vertices where valence == 6
+  histogram(vertex,valence)
+</pre>
+
+<hr>
+<!--============================== Vertex bare ============================-->
+
+<a   id="bare,-vertex"></a><h2>Vertex bare</h2>
+<a href="#vertices">Vertex</a> read-write boolean attribute. 
+Declaring a vertex <code>bare</code> says that a vertex is not supposed to have 
+any adjacent edges.
+  Useful in avoiding warning messages.  A vertex may be declared bare
+  in the <a href="datafile.htm#vertices-section">vertices section</a>
+  of the datafile by adding the keyword <code>bare</code> to the line
+  defining the vertex. <code>Bare</code> is not simply a synonym for zero
+<a href="#valence,-vertex" class="keyword">valence</a>; it is a separate attribute
+you set to say you intend for it to have zero valence.
+Examples:
+<pre>
+   set vertex bare where valence==0
+   list vertex where bare
+</pre>
+<hr>  
+<!--============================== Vertex fixed ============================-->
+
+<a   id="fixed,-vertex"></a><h2>Vertex fixed</h2>
+<a href="#vertices">Vertex</a> read-write boolean attribute.
+A fixed vertex will not move during iteration (except to satisfy
+<a href="constrnt.htm#level-set-constraints">level set constraints</a>)
+ or other operations, except if coordinates
+are explicitly changed by a "<a href="commands.htm#set">set vertices ...</a>"
+command.  
+A vertex may be declared fixed in the datafile
+by putting <code>fixed</code> on the line defining the vertex, after the
+coordinates.  From the command prompt, one can fix or unfix vertices
+with the <a href="commands.htm#fix" class="keyword">fix</a> and
+<a href="commands.htm#unfix" class="keyword">unfix</a> commands.
+Examples:
+  formula
+<pre>
+  list vertex where fixed
+  fix vertex where on_constraint 1
+  unfix vertices where on_boundary 1
+</pre>
+
+<hr>
+<!--============================== Vertex constraints ============================-->
+
+<a   id="constraints,-vertex"></a><h2>Vertex constraints</h2>
+<a href="#vertices">Vertex</a> read-write attribute. 
+          A 
+<a href="constrnt.htm#level-set-constraints">level-set constraint</a>
+ is a restriction of vertices to
+lie on the zero level-set of a function.  A constraint declared
+<code>nonnegative</code> in the 
+<a href="datafile.htm#constraint-decl">datafile</a>
+ forces a vertex to have a nonnegative
+value of the function.  A <code>nonpositive</code> constraint forces a vertex
+to have a nonpositive value of the function.
+A constraint may be declared <code>global</code>,
+          in which case it applies to all vertices.  A vertex may
+    be put on a constraint in the <a href="datafile.htm#vertices-section">
+vertices section</a>
+    of the datafile by listing the constraint numbers after the keyword
+    <code>constraint</code>.
+	  See  mound.fe for an example.
+In commands, the status of a vertex can be read with the 
+<a href="#on_constraint" class="keyword">on_constraint</a> and 
+<a href="#hit_constraint" class="keyword">hit_constraint</a>
+attributes.  The status can be changed with the 
+<a href="commands.htm#set" class="keyword">set</a> or 
+<a href="commands.htm#unset" class="keyword">unset</a>
+ commands.  
+Examples:
+<br>  Datafile:
+<pre>
+  constraint 1
+  formula: z = 0
+  constraint wallcon nonpositive
+  formula: x = 4
+</pre>
+Runtime:
+<pre>
+  list vertex where on_constraint wallcon
+  set vertex constraint 1 where id == 4 or id == 6
+  unset vertex constraint 1
+</pre>
+
+<!--============================== Vertex on_constraint ============================-->
+<hr>
+See the <a href="#on_constraint" class="keyword">on_constraint</a>
+attribute for general elements.
+
+<!--============================== Vertex hit_constraint ============================-->
+
+<hr>
+<a   id="hit_constraint"></a><h2>Vertex hit_constraint</h2>
+<a href="#vertices">Vertex</a> read-only attribute.
+<a href="syntax.htm#boolean-ops">Boolean</a> attribute for whether a vertex exactly satisfies a given
+<a href="constrnt.htm#level-set-constraints">constraint</a>.  Particularly
+meant for vertices on 
+<a href="constrnt.htm#one-sided-constraints">one-sided constraints</a>.
+The full syntax of the attribute is "<code>hit_constraint</code> <em>n</em>"
+where <em>n</em> is the number or name of the constraint. Examples:
+<pre>
+   list vertex where hit_constraint 3
+   print vertex[3].hit_constraint 1
+</pre>
+
+<!--============================== Vertex value_of_constraint ============================-->
+
+<hr>
+<a   id="value_of_constraint"></a><h2>Vertex value_of_constraint</h2>
+<a href="#vertices">Vertex</a> read-only attribute giving the value
+of a  <a href="constrnt.htm#level-set-constraints"> level-set constraint</a>
+for the current position of a vertex. 
+ Particularly meant for vertices on 
+<a href="constrnt.htm#one-sided-constraints">one-sided constraints</a>.
+The full syntax of the attribute is "<code>value_of_constraint</code> <em>n</em>"
+where <em>n</em> is the number or name of the constraint. Examples:
+<pre>
+   print vertex[4] value_of_constraint 1
+   list vertex where on_constraint topcon and value_of_constraint topcon > 1e-5
+</pre>
+
+<!--============================== Vertex v_constraint_list ============================-->
+
+<hr>
+<a   id="v_constraint_list"></a><h2>Vertex v_constraint_list</h2>
+This read-only integer array attribute gives access to the list of constraints a
+vertex is on. <code>v_constraint_list[1]</code> is the number of constraints in
+the list, followed by the numbers of the constraints.  Note that for
+named constraints, the internally assigned numbers are used.  Because this is
+the actual internal datastructure, the entries may have some high bits used
+as flags, so to get the plain constraint numbers you should mask out the 
+high bits with "<code class="shortcode">imod 0x100000</code>".
+Example:
+<pre>
+   foreach vertex vv do
+   { for ( spot := 2 ; spot &lt;= vv.v_constraint_list[1]+1  ; spot++ )
+     { connum := vv.v_constraint_list[spot] imod 0x100000;
+       if vv hit_constraint connum then
+         printf "Vertex %d hits constraint %d.\n",vv.id,connum;
+     }
+   };
+</pre>
+
+<!--============================== constraint normal ============================-->
+<hr>
+<a   id="constraint-normal"></a>
+<h2>Constraint normal</h2>
+
+The unit normal vector of a level-set constraint at a vertex may be
+found with the vertex vector attribute
+<pre>        constraint[number].normal
+or      constraint[name].normal </pre>
+"number" may be an expression; "name" is the unquoted name of the
+constraint, if it has one.  Example: <pre>
+  print vertex[1].constraint[floorcon].normal
+</pre>
+would print the unit normal of constraint floorcon at vertex 1.  And
+you can put on a subscript to get individual components.  For example,
+the y component: <pre>
+  print vertex[1].constraint[floorcon].normal[2]
+</pre>
+There is no necessity for the constraint to be applied to the vertex;
+the vertex is just used as a source of coordinates for evaluating the
+gradient of the constraint formula.
+
+<!--============================== Vertex boundary ============================-->
+<hr>
+<a   id="boundary,-vertex"></a>
+<h2>Vertex boundary</h2>
+<a href="#vertices">Vertex</a> read-write attribute.  A vertex may be on 
+a <a href="constrnt.htm#boundary">parameterized boundary</a>, in which case
+its position is specified by parameter values; i.e. the space coordinates
+are functions of the parameters. The keyword <code>boundary</code> is used as
+an attribute only in the datafile declaration of elements being on boundaries.
+At runtime, one uses the attributes 
+<a href="#parameter-values" class="keyword">p1, p2, ..</a>
+for the parameter values, <a href="#on_boundary" class="keyword">on_boundary</a>
+to see if a vertex is on a particular boundary, and <a href="#v_boundary"
+class="keyword">v_boundary</a> to get the number of the boundary.  If you
+want to set a vertex on a boundary at runtime (tricky, since you have to set 
+the parameters yourself), the use the 
+"<a href="commands.htm#set" class="shortcode">set vertex boundary ...</a>" command.
+<hr>
+
+
+<!--============================== Vertex parameters ============================-->
+
+<a   id="p1"></a><a id="p2"></a>
+<a   id="parameter-values"></a><h2>Vertex parameters p1, p2, p[]</h2>
+<a href="#vertices">Vertex</a> read-write real attribute.
+ Vertices on parametric boundaries are located according to the
+parameter values.  Parameters are referred to as <code>p1</code>,<code>p2</code>,...  Usually
+only <code>p1</code> is used, since one-parameter curves used as boundary wires
+are most common.   There is also an array form of the name, <code>p</code>, which
+is useful in array computations such as dot product in the case of
+multiple parameters.  Such vertices in the original surface have
+their parameter values given in the 
+<a href="datafile.htm#vertices-section">vertices section</a> of the datafile
+instead of their coordinates. Vertex parameters may be read or modified
+with the command language. Example:
+<pre>
+  foreach vertex do printf "%d %f\n",id,p1
+  set vertex[1] p1 1.2
+  dotprod := vertex[1].p * vertex[2].p
+</pre>
+
+<hr>
+<!--============================= vertex on_boundary =========================-->
+
+<h2>Vertex on_boundary</h2>
+See <a href="#on_boundary" class="keyword">on_boundary</a> for general elements.
+
+
+<!--============================== Vertex v_boundary ============================-->
+
+<hr> <a   id="v_boundary"></a><h2>Vertex v_boundary</h2>
+<a href="#vertices">Vertex</a> read-only integer attribute.  Internal attribute
+containing the number of any parameterized boundary the vertex is on.
+Recall that named boundaries have internal id numbers, which are used here.
+
+<!--============================= vertex extra attributes =========================-->
+<hr>
+<h2>Vertex extra attributes</h2>
+See <a href="#extra-attributes">extra attributes</a> for general elements.
+
+<!--============================= vertex named quantity =========================-->
+<hr>
+<h2>Vertex named quantity</h2>
+See <a href="#quantity-attribute">named quantities</a> for general elements.
+
+<!--============================= vertex on_quantity =========================-->
+<hr>
+<h2>Vertex on_quantity</h2>
+See <a href="#on_quantity">on_quantity</a> for general elements.
+
+
+<!--======================= vertex named method instances =========================-->
+<hr>
+<h2>Vertex named method instances</h2>
+See <a href="#quantity-attribute">named quantities</a> for general elements.
+
+<!--============================= vertex on_method_instance =========================-->
+<hr>
+<a   id="vertex-on_method_instance"></a><h2>Vertex on_method_instance</h2>
+See <a href="#on_method_instance">on_method_instance</a> for general elements.
+
+<!--============================== Vertex v_method_list ============================-->
+
+<hr> <a   id="v_method_list"></a><h2>Vertex v_method_list</h2>
+<a href="#vertices">Vertex</a> read-only integer array attribute.  Internal name
+for the array holding the id numbers of the method instances
+to which this vertex contributes. Vertices do not directly record which quantities
+they are on, they only record which method instances.
+<hr>
+
+<!--============================== Vertex vertex_normal ============================-->
+
+<a   id="vertexnormal"></a>
+<a   id="vertex_normal"></a><h2>Vertex vertex_normal or vertexnormal </h2>
+<a href="#vertices">Vertex</a> read-only real array attribute.  
+One-dimensional, size is space dimension. This is an indexed
+attribute consisting of the components of a normal to the surface at
+a vertex, normalized to unit length.  This is the same normal as used
+in <a href="toggle.htm#hessian_normal">hessian_normal</a> mode.  For
+most vertices in the soapfilm model, the normal is the number average
+of the unit normals of the surrounding facets.  Along triple edges
+and such where hessian_normal has a multi-dimensional normal plane,
+the vertex_normal is the first basis vector of the normal plane.
+Example: To print the normal components of vertex 3:
+<pre> print vertex[3].vertex_normal[1];
+ print vertex[3].vertex_normal[2];
+ print vertex[3].vertex_normal[3]; </pre>
+The vertex_normal can also be printed as an array:
+<pre> 
+   print vertex[3].vertex_normal 
+</pre>
+
+<code>Vertexnormal</code> is an old synonym for <code>vertex_normal</code>.
+<hr>
+<!--============================== Vertex dihedral ============================-->
+
+
+<a   id="dihedral,-vertex"></a>
+<h2>Vertex dihedral</h2>
+
+<a href="#geometric-elements">Vertex</a> read-only real attribute in the string 
+model.  This is the angle in radians from straightness of two edges at a vertex.
+If there are less than two edges, the value is 0.  If two or more
+edges, the value is 2*asin(F/2), where F is the magnitude of the net
+force on the vertex, assuming each edge has tension 1.  Upper limit
+clamped to pi.
+<hr>
+<!--============================== Vertex mid_edge ============================-->
+
+<a   id="mid_edge"></a><h2>Vertex mid_edge</h2>
+<a href="#vertices">Vertex</a> read-only boolean attribute.  True (1) if the
+vertex is on an edge but not an endpoint.  Relevant in the 
+<a href="model.htm#quadratic-model">quadratic model</a> or
+<a href="model.htm#Lagrange-model">Lagrange model</a>.
+Example:
+<pre>
+   list edge[23].vertex vv where vv.mid_edge
+</pre>
+
+<hr>
+<!--============================== Vertex mid_facet ============================-->
+
+<a   id="mid_facet"></a><h2>Vertex mid_facet</h2>
+<a href="#vertices">Vertex</a> read-only boolean attribute.  True (1) if the
+vertex is an interior control point of a facet in the
+<a href="model.htm#Lagrange-model"><b>Lagrange model</b></a>.
+Example:
+<pre>
+   list facet[23].vertex vv where vv.mid_facet
+</pre>
+
+
+<hr>
+<!--============================== Vertex mean_curvature ============================-->
+
+<a   id="mean_curvature,-vertex"></a><h2>Vertex mean_curvature</h2>
+<a href="#vertices">Vertex</a> read-only ral attribute, available in the
+string and soapfilm model. The mean curvature is calculated as the 
+magnitude of the gradient of area (or length in the string model)
+divided by the area (or length) associated with the vertex, which is
+one-third the area of the facets adjacent to the vertex (or one-half of
+the length of adjacent edges).  It is divided by 2 in the soapfilm model
+to account for the "mean" part of the definition.  The sign of the
+mean curvature is relative to the orientation of the first adjacent
+facet (or edge) Evolver finds. This calculation can be done even if the 
+vertex is on a triple junction or other non-planar topology, even if it 
+doesn't interpret well as mean curvature there. 
+
+<hr>
+<!--============================== Vertex sqcurve ============================-->
+
+<a   id="sqcurve,-vertex"></a>
+<h2>Vertex sqcurve</h2>
+
+<a href="#geometric-elements">Geometric element</a> read-only real attribute.
+<code>Sqcurv</code>
+ is the squared mean curvature at a vertex.  This is only a discrete 
+approximation, of course, The method used to calculate it is the 
+same as the <a href="quants.htm#sq_mean_curvature" class="keyword">sq_mean_curvature</a>
+named method, except if the <a href="toggle.htm#normal_curvature" class="keyword">
+normal_curvature</a> toggle is on, in which case the calculation is as in
+the <a href="quants.htm#normal_sq_mean_curvature" class="keyword">
+normal_sq_mean_curvature</a> named method.  Does not require any other square
+mean curvature features to be active.
+<hr>
+<!--============================== Vertex axial_point ============================-->
+
+<a   id="axial_point"></a><h2>Vertex axial_point</h2>
+<a href="#vertices">Vertex</a> read-write boolean attribute.
+Certain <a href="model.htm#symmetry-groups">symmetry groups</a>
+(e.g. <a href="model.htm#cubocta">cubocta</a> or
+<a href="model.htm#rotate-symmetry-group">rotate</a>)
+have axes of rotation that are invariant under some non-identity
+group element.  A vertex on such an axis must be labeled in the
+datafile with the attribute <code>axial_point</code>, since these
+vertices pose special problems for the wrap algorithms.
+If you are only using a subgroup of the full group, then you
+only need to label vertices on the axes of the subgroup.
+The net wrap around a facet containing an axial point need not
+be the identity. Edges out of an
+axial point must have the axial point at their tail, and must have zero 
+wrap.  Facets including an axial point must have the axial point at
+the tail of the first edge in the facet.  It is your responsibility 
+to use constraints to guarantee the vertex remains on the axis.
+
+
+<hr>
+<!--============================== Vertex triple_point ============================-->
+
+<a   id="triple_point"></a><h2>Vertex triple_point</h2>
+<a href="#vertices">Vertex</a> read-write boolean attribute. For telling Evolver
+three films meet at this vertex.  Used when effective_area is on to
+adjust motion of vertex by making the effective area around the vertex
+1/sqrt(3) of actual.
+<hr>
+<!--============================== Vertex triple_point ============================-->
+
+<a   id="tetra_point"></a><h2>Vertex tetra_point</h2>
+<a href="#vertices">Vertex</a> read-write booloean attribute. For telling Evolver
+six films meet at this vertex.  Used when effective_area is on to
+adjust motion of vertex by making the effective area around the vertex
+1/sqrt(6) of actual.
+
+
+<hr>
+<!--============================== Vertex v_force ============================-->
+
+<a   id="v_force"></a><h2>Vertex v_force</h2>
+<a href="#vertices">Vertex</a> read-only real array attribute.  This is an indexed
+attribute giving the components of the force (negative energy
+gradient as projected to constraints). One-dimensional, size is space dimension.
+ Meant for debugging use.
+This is not directly used for the motion; see <a href="#v_velocity">
+v_velocity</a>. 
+<hr>
+
+<!--============================== Vertex v_velocity ============================-->
+
+<a   id="v_velocity"></a><h2>Vertex v_velocity</h2>
+<a href="#vertices">Vertex</a> read-only real array attribute.  This is an indexed
+attribute giving the components of the vector used for vertex motion
+in the '<a href="single.htm#g" class="keyword">g</a>' command.  
+The motion of a vertex is the <a href="iterate.htm#scale-factor">scale factor</a>
+times this vector.  The velocity vector is calculated from the force vector
+by applying area normalization, mobilty, etc.  Also, if a vertex is
+on a boundary, the velocity is projected back to parameters. 
+One-dimensional, size is space dimension.
+
+
+<hr>
+<!--============================== Vertex raw_velocity ============================-->
+
+<a   id="raw_velocity"></a><h2>Vertex raw_velocity</h2>
+<a href="#vertices">Vertex</a> read-only real array attribute. Internal vertex attribute 
+used when one-sided level-set constraints are present, so the Lagrange multipliers 
+for said constraints can be calculated.  This is the velocity before any projection 
+to volume or level-set constraints.  One-dimensional, size is space dimension.
+Not of interest to the ordinary user.
+ 
+<!--============================== Vertex v_oldx ============================-->
+
+<hr> <a   id="v_oldx"></a><h2>Vertex v_oldx</h2>
+<a href="#vertices">Vertex</a> read-only real array attribute. 
+Internal vertex array attribute used to store old coordinates when
+doing an optimizing move. One-dimensional, size is space dimension.
+
+
+<!--============================== Vertex no_hessian_normal ============================-->
+
+<a   id="no_hessian_normal"></a><h2>Vertex no_hessian_normal</h2>
+<a href="#vertices">Vertex</a> read-write attribute.
+If you wish to run in hessian_normal mode but exempt particular vertices
+from the restriction, you can "set" the vertices' no_hessian_normal
+attribute, for example
+<pre>   set vertex no_hessian_normal where z > 1.2 </pre>
+
+
+
+
+
+<!--============================== Edge attributes ============================-->
+
+
+<hr>
+<hr>
+<h1>Edge attributes</h1>
 
 <hr>
 <!--============================== Edge id ============================-->
 
-<H2>边id</h2> 参见<a href="#id" class="keyword">id</a>通用元素。
+<H2>Edge id</h2> See <a href="#id" class="keyword">id</a> for general elements.
 
 <hr>
 <!--============================== Edge oid ============================-->
 
-<H2>边oid</h2> 参见<a href="#oid" class="keyword">oid</a>通用元素。
+<H2>Edge oid</h2> See <a href="#oid" class="keyword">oid</a> for general elements.
 
 <!--============================== Edge original ============================-->
 
 <hr>
-<H2>边original</h2> 参见<a href="#original" class="keyword">original</a>
-通用元素。
+<H2>Edge original</h2> See <a href="#original" class="keyword">original</a> 
+for general elements.
+
 
 <hr>
 <!--============================== Edge length ============================-->
 
 <a   id="length"></a>
-<h2>边长度</h2>
-<a href="#edges">边</a>只读实数属性。边的长度。
-示例：
-<pre>histogram(edge where on_constraint 1, length)
-print edge[3].length
+<h2>Edge length</h2>
+<a href="#edges">Edge</a> read-only real attribute. Length of the edge.
+Examples:
+<pre> histogram(edge where on_constraint 1, length)
+ print edge[3].length
 </pre>
 <hr>
 <!--============================== Edge tension ============================-->
 
 <a   id="density,-edge"></a><a   id="tension,-edge"></a>
-<h2>边密度或张力</h2>
-<a href="#edges">边</a>可读写实数属性。
-"密度"和"张力"是同义词。
-每单位边长的能量。在弦模型中默认为1，在皂膜模型中默认为0。
-可以在<a href="datafile.htm#edges-section">边部分</a>的
-<a href="datafile.htm">数据文件</a>中修改张力，
-方法是在定义边的行中添加"<code>tension</code> <em>value</em>"。
-张力可以通过<a href="commands.htm#set">set</a>命令修改。
-示例：
-<pre>set edge tension .5 where id &lt; 10
-loghistogram(edge,density)
+<h2>Edge density or tension</h2>
+<a href="#edges">Edge</a> read-write real attribute.  
+"Density" and "tension" are synonyms. 
+Energy per unit
+length of edge. Default 1 in string model, 0 in soapfilm model.
+The tension may be modified in the datafile 
+<a href="datafile.htm#edges-section">edges section</a> by
+adding "<code>tension</code> <em>value</em>" to the line defining the edge.
+The tension may be modified with the <a href="commands.htm#set">set</a>
+command.
+Examples:
+<pre>  set edge tension .5 where id &lt; 10
+  loghistogram(edge,density)
 </pre>
 <hr>
 <!--============================== Edge fixed ============================-->
 
-<a   id="fixed,-edge"></a><h2>固定边</h2>
-<a href="#edges">边</a>可读写属性。
-对于"固定"的边，由细化边创建的任何顶点或边将继承"固定"属性。
-在数据文件中声明边为固定不会固定边上的顶点，从命令提示符固定边也不会固定任何顶点。
-可以在<a href="datafile.htm#edges-section">边部分</a>的
-<a href="datafile.htm">数据文件</a>中声明边为固定，
-方法是在定义边的行中添加<code>fixed</code>。
-从命令提示符，可以使用<a href="commands.htm#fix" class="keyword">fix</a>和
-<a href="commands.htm#unfix" class="keyword">unfix</a>命令固定或取消固定边。
-示例：
-<pre>fix edge where on_constraint 1
-list edges where fixed
-set edge color red where fixed
-unfix edge[3]
+<a   id="fixed,-edge"></a><h2>Fixed edge</h2>
+<a href="#edges">Edge</a> read-write attribute.
+For an edge to be "fixed" means that any vertex or edge created
+by refining the edge will inherit the "fixed" attribute.
+Declaring an edge fixed in the datafile will not fix vertices
+on the edge, and fixing an edge from the command prompt
+will not fix any vertices.
+An edge may be declared fixed in the datafile 
+<a href="datafile.htm#edges-section">edges section</a>
+by adding <code>fixed</code> to the line defining the edge.
+ From the command prompt, one can fix or unfix edges
+with the <a href="commands.htm#fix" class="keyword">fix</a> and
+<a href="commands.htm#unfix" class="keyword">unfix</a> commands.
+Examples:
+<pre>  fix edge where on_constraint 1
+  list edges where fixed
+  set edge color red where fixed
+  unfix edge[3]
 </pre>
 <hr>
 <!--============================== Edge vertices ============================-->
 
-<a   id="edge-vertices"></a><h2>边顶点</h2>
-<a href="#edges">边</a>只读属性。作为边顶点的
-<a href="commands.htm#generators">生成器</a>。
-在<a href="model.htm#linear-model">线性模型</a>中，
-这意味着尾部和头部顶点。在
-<a href="model.htm#quadratic-model">二次</a>模型中，
-这意味着尾部、头部和中间顶点。
-对于<a href="model.htm#Lagrange-model">拉格朗日</a>模型，
-这意味着从尾部到头部的所有顶点，按顺序排列。
-对于<a href="model.htm#simplex-model">单纯形</a>模型，
-这意味着按存储顺序排列的顶点。
-示例：
+<a   id="edge-vertices"></a><h2>Edge vertices</h2>
+<a href="#edges">Edge</a> read-only attribute. Acts as a
+<a href="commands.htm#generators">generator</a>
+ for the vertices on an edge. In 
+the <a href="model.htm#linear-model">linear model</a>, this
+means the tail and head vertices. In the
+<a href="model.htm#quadratic-model">quadratic</a> model,
+it means the tail, head, and middle vertices. 
+For the <a href="model.htm#Lagrange-model">Lagrange</a> model,
+it means all the vertices from tail to head in order. 
+For the <a href="model.htm#simplex-model">simplex</a> model,
+it means the vertices in the stored order.
+Example:
 <pre>
-list edge[2].vertices
-list edge ee where ee.vertex[1].on_constraint 1
-</pre><!--============================== Edge midv ============================-->
+   list edge[2].vertices
+   list edge ee where ee.vertex[1].on_constraint 1 
+</pre>
+<hr>
+<!--============================== Edge midv ============================-->
 
-<a   id="midv"></a><h2>边midv</h2>
-<a href="#edges">边</a>只读属性。
-在<a href="model.htm#quadratic-model">二次模型</a>中，给出
-边的中点顶点的id。示例：
-<pre>print edge[23].midv </pre>
+<a   id="midv"></a><h2>Edge midv</h2>
+<a href="#edges">Edge</a> read-only attribute.
+In the <a href="model.htm#quadratic-model">quadratic model</a>, gives
+the id of the midpoint vertex of an edge.  Example:
+<pre>  print edge[23].midv </pre>
 <hr>
 
 <!--============================== Edge facets ============================-->
-<a   id="edge-facets"></a><h2>边面</h2>
-<a href="#edges">边</a>只读属性。
-<a href="commands.htm#generators">生成</a>
-附加到边的面，当有意义时按边周围顺序排列，
-面方向与边方向一致。
-示例：
+<a   id="edge-facets"></a><h2>Edge facets</h2>
+<a href="#edges">Edge</a> read-only attribute. 
+<a href="commands.htm#generators">Generates</a>
+facets
+attached to an edge, in order around the edge when meaningful,
+ with facet orientation agreeing with edge orientation. 
+Examples:
 <pre>
-list edge[2].facets
-foreach edge ee do print max(ee.facets,area)
+   list edge[2].facets
+   foreach edge ee do print max(ee.facets,area)
 </pre>
 <hr>
 <!--============================== Edge valence ============================-->
 
-<a   id="valence,-edge"></a><h2>边价</h2>
-<a href="#edges">边</a>只读整数属性。
-边的价是与其相邻的面的数量。
-示例：
-<pre>list edges where valence == 1
-refine edge where valence != 2
+<a   id="valence,-edge"></a><h2>Edge valence</h2>
+<a href="#edges">Edge</a> read-only integer attribute.
+The valence of an edge is the number of facets adjacent to it.
+Examples:
+<pre>  list edges where valence == 1
+  refine edge where valence != 2
 </pre>
 <hr>
 
 <!--============================== Edge bare ============================-->
 
-<a   id="bare,-edge"></a><h2>裸边</h2>
-<a href="#edges">边</a>可读写布尔属性。
-声明边为"裸边"表示边没有相邻的面（皂膜模型）。最好在
-<a href="datafile.htm#edges-section">数据文件</a>中声明，
-方法是在定义边的行中添加关键字<code>bare</code>。
-  有助于避免警告消息。
-裸边可用于在图形中显示线框、框架、轮廓、轴等。示例：
+<a   id="bare,-edge"></a><h2>Bare edge</h2>
+<a href="#edges">Edge</a> read-write boolean attribute. 
+Declaring an edge "bare" indicates that an edge does not have an
+adjacent facet (soapfilm model).  Best declared in the
+<a href="datafile.htm#edges-section">datafile</a>, by adding the
+keyword <code>bare</code> to the line defining an edge.
+  Useful in avoiding warning
+messages.   Bare edges are useful to show wires, frameworks, outlines, axes,
+etc. in graphics. Example:
 <pre>
-list edge where bare
+  list edge where bare
 </pre>
 <hr>
 <!--============================== Edge constraints ============================-->
 
-<a   id="constraints,-edge"></a><h2>边约束</h2>
-<a href="#edges">边</a>可读写属性。
-边可以放在<a href="constrnt.htm#level-set-constraints">
-水平集约束</a>上。
-对于这样的边，
-由细化边生成的任何顶点和边将继承该约束。边可以在
-<a href="datafile.htm#edges-section">边部分</a>的
-<a href="datafile.htm">数据文件</a>中设置约束，
-方法是在定义边的行中列出约束编号，前面加上关键字<code>constraint</code>。
-将边放在约束上不会将其现有顶点放在约束上。
-在命令中，边的状态可以使用
+<a   id="constraints,-edge"></a><h2>Edge constraints</h2>
+<a href="#edges">Edge</a> read-write attribute.
+An edge may be put on a <a href="constrnt.htm#level-set-constraints">
+level set constraint</a>.
+For such an edge,
+any vertices and edges generated
+by refining the edge will inherit the constraint.  An edge may
+be put on constraints in the 
+<a href="datafile.htm#edges-section">edges section</a> of the datafile
+by listing the constraint numbers after the keyword <code>constraint</code>
+on the line defining the edge.
+Putting an edge
+on a constraint does not put its existing vertices on the constraint.
+In commands, the status of an edge can be read with the 
 "<a href="#on_constraint">on_constraint</a>"
-属性读取。状态可以使用
-<a href="commands.htm#set">set</a>或<a href="commands.htm#unset">unset</a>
-命令更改。
-示例：
+attribute.  The status can be changed with the 
+<a href="commands.htm#set">set</a> or <a href="commands.htm#unset">unset</a>
+ commands.
+Examples:
 <pre>
-list edge where on_constraint 2
-set edge constraint 1 where id == 4 or id == 6
-unset edge constraint 3
+  list edge where on_constraint 2
+  set edge constraint 1 where id == 4 or id == 6
+  unset edge constraint 3
 </pre>
 
 <hr>
 <!--==============================Edge on_constraint ============================-->
 
-<a   id="on_constraint,-edge"></a><h2>边on_constraint</h2>
-参见<a href="#on_constraint" class="keyword">on_constraint</a>
-通用元素属性。
+<a   id="on_constraint,-edge"></a><h2>Edge on_constraint</h2>
+See the <a href="#on_constraint" class="keyword">on_constraint</a>
+attribute for general elements.
 <hr>
 <!--============================== Edge e_constraint_list ============================-->
 
-<a   id="e_constraint_list"></a><h2>边e_constraint_list</h2>
-此只读属性提供边所受约束的列表。e_constraint_list[1]是
-列表中约束的数量，后跟约束的编号。请注意，对于
-命名约束，使用内部指定的编号。
+<a   id="e_constraint_list"></a><h2>Edge e_constraint_list</h2>
+This read-only attribute gives access to the list of constraints an
+edge is on. e_constraint_list[1] is the number of constraints in
+the list, followed by the numbers of the constraints.  Note that for
+named constraints, the internally assigned numbers are used.
 
 <hr>
 <!--============================== Edge boundary ============================-->
 
-<a   id="boundary,-edge"></a><h2>边边界</h2>
-<a href="#edges">边</a>可读写属性。
-          如果边在
-<a href="constrnt.htm#boundary">参数边界</a>上，
-则从边生成的任何边和顶点
-          将继承该边界。默认情况下，
-          新顶点参数值通过从边的一端外推来计算。
-          这避免了插值参数值会产生的环绕问题。但是，如果
-          interp_bdry_param开关打开，则使用插值。
-边是否在边界上的状态可以使用
-<a href="syntax.htm#boolean-ops">布尔</a>属性<a href="#on_boundary">on_boundary</a>查询。
-  边可以从边界<a href="commands.htm#unset">取消设置</a>，
-也可以设置到边界上（但需要小心正确操作）。
-示例：
+<a   id="boundary,-edge"></a><h2>Edge boundary</h2>
+<a href="#edges">Edge</a> read-write attribute.
+          If an edge is on a 
+<a href="constrnt.htm#boundary">parametric boundary</a>,
+ then any edges and vertices
+          generated from the edge will inherit the boundary.  By default,
+          new vertex parameter values are calculated by extrapolating
+          from one end of the edge.  This avoids wrap-around problems
+          that would arise from interpolating parameter values.  But if
+          the interp_bdry_param toggle is on, then interpolation is used.
+The status of whether an edge is on a 
+boundary can be
+queried with the <a href="syntax.htm#boolean-ops">Boolean</a> attribute <a href="#on_boundary">on_boundary</a>.
+  Edges can be <a href="commands.htm#unset">unset</a>
+from boundaries, and set on them (but care is needed to do this properly).
+Examples:
 <pre>
-list edges where on_boundary 1
-unset edges boundary 2
+  list edges where on_boundary 1
+  unset edges boundary 2
 </pre>
 
 <hr>
 <!--============================= Edge on_boundary =========================-->
 
-<a   id="edge-on_boundary"></a><h2>边on_boundary</h2>
-参见<a href="#on_boundary" class="keyword">on_boundary</a>通用元素。
+<a   id="edge-on_boundary"></a><h2>Edge on_boundary</h2>
+See <a href="#on_boundary" class="keyword">on_boundary</a> for general elements.
 
 <hr>
 <!--============================== Edge e_boundary ============================-->
 
-<a   id="e_boundary"></a> <h2>边e_boundary</h2>
-<a href="#edges">边</a>只读整数属性。
-内部边属性，保存边所在边界的id编号。请注意，命名边界
-有内部id编号，在此使用。
+<a   id="e_boundary"></a> <h2>Edge e_boundary</h2>
+<a href="#edges">Edge</a> read-only integer attribute. 
+Internal edge attribute holding the id numbers of the
+boundary an edge is on.  Recall that named boundaries
+have internal id numbers, which are used here.
 
 <hr>
 <!--============================== Edge color ============================-->
 
-<a   id="color,-edge"></a><h2>边颜色</h2>
-<a href="#edges">边</a>可读写属性。
-<a href="syntax.htm#colors">颜色</a>用于图形。
-默认颜色是黑色。颜色可以在
-<a href="datafile.htm#edges-section">数据文件</a>中设置，或使用
-<a href="commands.htm#set">set</a>命令设置。
-在<a href="graphics.htm#geomview">geomview</a>中，边颜色
-将仅显示满足
-<a href="commands.htm#show">show</a>边条件的边，然后
-它们将与geomview绘制的边竞争，除非您
-在geomview窗口中使用"ae"关闭geomview的边绘制。
-示例：
+<a   id="color,-edge"></a><h2>Edge color</h2>
+<a href="#edges">Edge</a> read-write attribute.   
+<a href="syntax.htm#colors">Color</a> for graphics.  
+The default color is black. Color may be set in the 
+<a href="datafile.htm#edges-section">datafile</a>, or with
+the <a href="commands.htm#set">set</a> command.
+In <a href="graphics.htm#geomview">geomview</a>, the edge color
+will show up only for edges satisfying the 
+<a href="commands.htm#show">show</a> edge condition, and then
+they will have to compete with the edges geomview draws, unless you
+turn off geomview's drawing of edges with "ae" in the geomview window.
+Examples:
 <pre>
-set edge color red where length &gt; 1
-show edge where color != black
-</pre><!--============================== Edge edge_vector ============================-->
-
-<a   id="edge_vector"></a><h2>边edge_vector</h2>
-<a href="#edges">边</a>只读属性。
-边向量的分量。edge_vector[1]是第一个分量，
-edge_vector[2]是第二个分量，依此类推。
-示例：
-<pre>print edge[3].edge_vector[1]
-list edge ee where ee.edge_vector[1] &gt; 0
-histogram(edge, edge_vector[1])
+  set edge color red where length &gt; 1
+  show edge where color != black
 </pre>
+<hr>
+<!--============================== Edge edge_vector ============================-->
 
+<a   id="edge_vector"></a>
+<a   id="edge-vector"></a><h2>Edge edge_vector</h2>
+<a href="#edges">Edge</a> read-only attribute. The components of the edge vector
+in the <a href="model.htm#linear-model">linear model</a> can be accessed
+as edge attributes x,y,z or x1,x2,x3,..., or x[1],x[2],x[3].  
+edge_vector is another way to refer to the vector as a vector; it is useful
+for expressions like dot products where x won't work.
+ In a command, the vector between
+edge endpoints is used in <a href="model.htm#quadratic-model">quadratic model</a>
+or <a href="model.htm#Lagrange-model">lagrange model</a>.  But when used in an
+integral, the tangent is evaluated at the Gaussian integration points.
+Not defined in the
+<a href="model.htm#simplex-model">simplex model</a>. Example to list nearly
+vertical edges:
+<pre>   list edges where z^2 &gt; 10*(x^2 + y^2)
+   print edge[1].edge_vector * edge[2].edge_vector
+</pre>
 <hr>
 <!--============================== Edge no_refine ============================-->
 
-<a   id="no_refine,-edge"></a><h2>边no_refine</h2>
-<a href="#edges">边</a>和<a href="#facets">面</a>
-可读写布尔属性。防止在细化操作中对
-边或面进行细化。不影响约束细化。
-示例：
-<pre>set edge no_refine
-set edge no_refine on boundary 3
-refine edge where not no_refine
+<a   id="no_refine,-edge"></a><h2>Edge no_refine</h2>
+<a href="#edges">Edge</a> and <a href="#facets">facet</a>
+read-write Boolean attribute.  An edge with the "no_refine" attribute
+will not be refined by the <a href="single.htm#r">r</a> command.
+This is useful for avoiding needless refining of lines or planes
+that are used only for display.  The <code>no_refine</code> attribute
+may be specified on the datafile line for an edge, or
+the <a href="commands.htm#set" class="keyword">set</a> command may be used.
+Examples:
+<pre>  set edge no_refine where fixed
+  unset edge[2] no_refine
+  list edge where no_refine
+  print edge[3].no_refine
 </pre>
-<hr>
-<!--============================== Edge no_transform ============================-->
 
-<a   id="no_transform,-edge"></a><h2>边no_transform</h2>
-<a href="#edges">边</a>和<a href="#facets">面</a>可读写布尔属性。带有"no_transform"属性的边或面不会被view_transform机制复制；只会出现原始元素。例如，您可能有一些边构成坐标轴的显示，而您不希望它们被复制。示例：<pre>   set edge no_transform where valence == 0
+<hr>
+<!--============================ edge no_transform =============================-->
+
+<a   id="no_transform,-edge"></a><h2>Edge no_transform</h2>
+<a href="#edges">Edge</a> and <a href="#facets">facet</a>
+read-write Boolean attribute. An edge or facet with the
+"no_transform" attribute will not be duplicated by the view_transform
+mechanism; only the original element will occur.  For example, you might
+have edges that form a display of coordinate axes, which you would not want
+duplicated.
+Example:
+<pre>   set edge no_transform where valence == 0
 </pre>
+
 <hr>
 <!--============================== Edge wrap ============================-->
 
-<a   id="wrap_list"></a><h2>边wrap_list</h2>
-<a href="#edges">边</a>可读写整数数组属性。
-当使用<a href="model.htm#symmetry-groups">对称群</a>时，
-此数组保存环绕列表：
-长度为适当群元素编号+1的数组，每个元素是
-边穿过基本域边界时从尾到头的穿越方向的群元素编号。
-对于给定索引i，显示的元素是列表中的第i个元素。
-非零值只有在基本域边缘有多个路径时才相关。
-此属性也可以作为"wrap"访问。
-示例：
-<pre>set edge[2] wrap_list 3
-set edge wrap_list 5 where on_constraint 1
+<a   id="wrap"></a><h2>Edge wrap</h2>
+<a href="#edges">Edge</a> read-write attribute. When a 
+<a href="model.htm#symmetry-groups">symmetry group</a>
+is in effect (such as the <a href="model.htm#torus-model">torus model</a>)
+ and an edge crosses the boundary of a fundamental domain,
+the edge is labelled with the group element that moves the edge head
+vertex to its proper position relative to the tail vertex.  The label
+is internally encoded as an integer, the encoding peculiar 
+to each symmetry group. 
+Edge wrappings are set in the <a href="datafile.htm#edges-section">datafile</a>.
+The <a href="model.htm#torus-model">torus model</a>
+ has its own peculiar wrap representation in the datafile:
+<code>*</code> for no wrap, <code>+</code> for positive wrap, and <code>-</code>
+for negative wrap.
+Wraps are maintained automatically by Evolver during surface manipulations.
+The numeric edge wrap values can be queried with attribute syntax. Example:
+<pre>
+  list edge where wrap != 0
 </pre>
-<hr>
-<!--============================== Edge show ============================-->
+Unfortunately, the torus model wraps come out rather opaquely, since
+one cannot print hex.  The torus wrap number is the sum of numbers
+for the individual directions: +x = 1; -x = 31; +y = 64; -y = 1984;
++z = 4096; -z = 127040.
+Caution: even though this attribute can be written by the user at runtime,
+only gurus should try it.
 
-<a   id="wrap"></a><h2>边wrap</h2>
-<a href="#edges">边</a>可读写属性。
-当使用<a href="model.htm#symmetry-groups">对称群</a>时，
-边穿过基本域边界时，
-边被标记为移动边头顶点到相对于尾顶点的正确位置的群元素。
-该群元素的编号存储在边的wrap属性中。
-wrap默认为0（单位元素）。在<a href="datafile.htm#edges-section">边部分</a>的
-<a href="datafile.htm">数据文件</a>中设置wrap，方法是在
-定义边的行中列出群元素的编号，前面加上关键字<code>wrap</code>。
-参见<a href="model.htm#symmetry-groups">对称群</a>。
-在<a href="model.htm#torus-model">环面模型</a>中，
-值从1到2*n，
-其中n是维度，负方向和正方向的穿越各一个。
-请注意，边顶点值和表面外观可能不会立即更新。
-示例：
-<pre>set edge wrap 3 where id == 1
-set edge[2] wrap 3
-</pre>
+
 
 <hr>
 <!--============================== Edge wrap_list ============================-->
 
-<a   id="show,-edge"></a><h2>边show</h2>
-<a href="#edges">边</a>和<a href="#facets">面</a>
-只读布尔属性。是否在图形中显示。参见
-<a href="commands.htm#show">show</a>命令。
-<br><a   id="color,-facet"></a>
-
-<a href="#facets">面</a>可读写属性。<a href="syntax.htm#colors">颜色</a>用于图形的面的两侧。默认为白色。数据文件示例：<pre>  Faces
-  1   1 2 3 color red
-</pre>命令示例：<pre>  list facets where color == red
-  set facet[3] color green
-  set facet color red where area &gt; 2
+<a   id="wrap_list"></a> <h2>Edge wrap_list</h2>
+<a href="#edges">Edge</a> read-write integer array attribute. 
+In a torus or symmetry model, this holds the
+integer used to encode the wrap of an edge. Note that this is implemented
+as an array of length 1 rather than just a value; I forget why, maybe so
+it could be length 0 if not needed.
+Example:  
+<pre>  print edge[3].wrap_list[1] 
 </pre>
+
+
+<!--============================== Edge show ============================-->
+
+<hr>
+<a   id="show,-edge"></a><h2>Edge show</h2>
+<a href="#edges">Edge</a> and <a href="#facets">facet</a> 
+read-only Boolean attribute giving the current status of an
+edge or facet according to the <a href="commands.htm#show">show edge</a>
+ or <a href="commands.htm#show">show facet</a>
+criterion in effect.
+
 <hr>
 <!--============================== Edge orientation ============================-->
 
-<a   id="orientation,-edge"></a><h2>边orientation</h2>
-<a href="#edges">边</a>整数可读写属性。控制边上定向积分的符号。值为+1或-1。当三角化操作创建了方向错误的边时很有用。示例：<pre>  set edge[2] orientation -1
+<a   id="orientation,-edge"></a><h2>Edge orientation</h2>
+<a href="#edges">Edge</a> integer read-write attribute. 
+              Controls  the sign of oriented integrals on
+	      an edge.  Value +1 or -1.  Useful when triangulation
+manipulations create an edge going the wrong way.
+Example:
+<pre>  set edge[2] orientation -1
 </pre>
+
+
 <hr>
 <!--============================== Edge frontbody ============================-->
 
-<a   id="frontbody,-edge"></a><h2>边frontbody</h2>
-<a href="#edges">边</a>只读整数属性。
-在<a href="model.htm#string-model">弦模型</a>中，
-这是连接到边"前面"的<a href="#bodies">体</a>的id编号。
-"前面"指的是与边正方向一致的方向。
-通常是一个<a href="#bodies">体</a>的
-<a href="#facets">面</a>生成器的一部分，该面的
-正方向与边方向一致。
-如果该边没有相邻的体，值为0。
-示例：
-<pre>print edge[3].frontbody
-list edge where frontbody == 1
-</pre>
+<a   id="frontbody,-edge"></a><h2>Edge frontbody</h2>
+<a href="#edges">Edge</a> read-only integer attribute. In the 
+<a href="model.htm#string-model">string model</a>, this is the id number
+of the body attached to the front of the edge, that is, the body on the 
+facet that has positive orientation with respect to the edge.  Invalid
+in the <a href="model.htm#soapfilm-model">soapfilm model</a>.
 
 <hr>
 <!--============================== Edge backbody ============================-->
 
-<a   id="backbody,-edge"></a><h2>边backbody</h2>
-<a href="#edges">边</a>只读整数属性。
-在<a href="model.htm#string-model">弦模型</a>中，
-这是连接到边"后面"的<a href="#bodies">体</a>的id编号。
-"后面"指的是与边负方向一致的方向。
-通常是一个<a href="#bodies">体</a>的
-<a href="#facets">面</a>生成器的一部分，该面的
-负方向与边方向一致。
-如果该边没有相邻的体，值为0。
-示例：
-<pre>print edge[3].backbody
-</pre>
+<a   id="backbody,-edge"></a><h2>Edge backbody</h2>
+<a href="#edges">Edge</a> read-only integer attribute. In the 
+<a href="model.htm#string-model">string model</a>, this is the id number
+of the body attached to the back of the edge, that is, the body on the 
+facet that has negative orientation with respect to the edge.  Invalid
+in the <a href="model.htm#soapfilm-model">soapfilm model</a>.
 
-<hr>
 <!--============================== Edge dihedral ============================-->
 
-<a   id="dihedral,-edge"></a><h2>边dihedral</h2>
-<a href="#edges">边</a>只读实数属性。
-边两个面法线之间的角度（弧度）。
-对于裸边或只有一个面的边，角度为0。
-示例：
-<pre>histogram(edge where not bare, dihedral)
-list edge where dihedral > .1
-</pre>
+<a   id="dihedral,-edge"></a><h2>Edge dihedral</h2>
+<a href="#edges">Edge</a> read-only real attribute.
+The angle in radians between the normals of two facets on an edge. Zero if there
+are not exactly two facets.  This attribute is not stored, but
+recalculated each time it is used.  If there are not exactly two facets on
+the edge, the value is 0.  
+
+
 
 <hr>
 <!--============================== Edge noncontent ============================-->
 
-<a   id="noncontent,-edge"></a><h2>边noncontent</h2>
-<a href="#edges">边</a>可读写布尔属性。设置后，表示此面不应用于皂膜模型中的体积计算或弦模型中的面面积计算。例如，如果您希望边作为体边界的一部分用于显示目的，但希望使用约束被积函数以在体积计算中获得更高精度，这很有用。示例：<pre>   set edge noncontent where on_constraint 1
+<a   id="noncontent,-edge"></a><h2>Edge noncontent</h2>
+<a href="#edges">Edge</a> read-write boolean attribute.  When set, indicates
+this facet should not be used in volume calculations in the soapfilm model
+or facet area calculations in the string model.  Useful, for example,
+if you want to have edges be part of a body boundary for display purposes,
+but want to use constraint integrands for greater accuracy in volume
+calculations.
+Example:
+<pre>   set edge noncontent where on_constraint 1
 </pre>
-<hr>
-<!--============================== Edge named quantities ============================-->
 
-<a   id="edge-on_quantity"></a>
-<a   id="edge-named-quantity"></a>
-<a   id="e_method_list"></a><h2>边e_method_list</h2>
-<a href="#edges">边</a>只读整数数组属性。
-边拥有的内部方法实例列表。
-e_method_list[1]是列表中方法实例的数量，后跟
-方法实例的编号。请注意，这是一个内部列表，方法实例
-有内部编号，在此使用。
+<!--============================= Edge named quantity =========================-->
+<hr>
+<a   id="edge-named-quantity"></a><h2>Edge named quantity</h2>
+See <a href="#quantity-attribute">named quantities</a> for general elements.
+
+<!--============================= Edge on_quantity =========================-->
+<hr>
+<a   id="edge-on_quantity"></a><h2>Edge on_quantity</h2>
+See <a href="#on_quantity">on_quantity</a> for general elements.
+
+
+<!--======================= Edge named method instances =========================-->
+<hr>
+<a   id="edge-named-instances"></a><h2>Edge named method instances</h2>
+See <a href="#quantity-attribute">named quantities</a> for general elements.
+
+<!--============================= Edge on_method_instance =========================-->
+<hr>
+<a   id="edge-on_method_instance"></a><h2>Edge on_method_instance</h2>
+See <a href="#on_method_instance">on_method_instance</a> for general elements.
+
 
 <hr>
-<!--============================== Edge extra attributes ============================-->
+<!--============================== Edge e_method_list ============================-->
 
-<a   id="edge-extra-attributes"></a><h2>边额外属性</h2>
-参见<a href="#extra-attributes" class="keyword">额外属性</a>
-通用元素。<!--============================== Facet attributes ============================-->
+<a   id="e_method_list"></a> <h2>Edge e_method_list</h2>
+<a href="#edges">Edge</a> read-only integer array attribute. 
+Internal edge attribute holding the id numbers of the method
+instances that this edge contributes to.  Size expands as needed.
+Read-only.  Use "<a href="commands.htm#set" class="shortcode">set edge method ... </a>" 
+or <a href="commands.htm#unset" class="shortcode">"unset edge method ..</a>"
+to change the status of a edge.
+
+
+<!--============================= Edge extra attributes =========================-->
+<hr>
+<a   id="edge-extra-attributes"></a><h2>Edge extra attributes</h2>
+See <a href="#extra-attributes">extra attributes</a> for general elements.
+
+
+
+<!--============================== Facet attributes ============================-->
 
 <hr>
 <hr>
-<h1>面属性</h1>
+<h1>Facet attributes</h1>
 
-<hr>
+
 <!--============================== Facet id ============================-->
 
-<H2>面id</h2> 参见<a href="#id" class="keyword">id</a>通用元素。
 <hr>
+<H2>Facet id</h2> See <a href="#id" class="keyword">id</a> for general elements.
+
 <!--============================== Facet oid ============================-->
 
-<H2>面oid</h2> 参见<a href="#oid" class="keyword">oid</a>通用元素。
+<hr>
+<H2>Facet oid</h2> See <a href="#oid" class="keyword">oid</a> for general elements.
+
 
 <!--============================== Facet original ============================-->
 
 <hr>
-<H2>面original</h2> 参见<a href="#original" class="keyword">original</a>
-通用元素。
+<H2>Facet original</h2> See <a href="#original" class="keyword">original</a> 
+for general elements.
 <hr>
-
 <!--============================== Facet tension ============================-->
 
-<a   id="density,-facet"></a><a   id="tension,-facet"></a>
-<h2>面密度或张力</h2>
-<a href="#facets">面</a>可读写实数属性。
-单位面积的能量密度，即表面张力。在
-<a href="model.htm#string-model">弦模型</a>中默认为 0，在
-<a href="model.htm#soapfilm-model">皂膜模型</a>中默认为 1。
-可以在<a href="datafile.htm#facets-section">数据文件</a>中定义该面的行里
-添加 "<code>tension</code> <em>value</em>" 来设置。
-细化产生的面会继承其密度。
-"张力"和"密度"是同义词。
-示例：
+<a   id="density,-facet"></a>
+<a   id="tension"></a>
+<a   id="tension,-facet"></a><h2>Facet tension or density</h2>
+<a href="#facets">Facet</a> read-write attribute.  
+Energy per unit
+area of facet; surface tension. 
+Default 0 in <a href="model.htm#string-model">string model</a>,
+ 1 in <a href="model.htm#soapfilm-model">soapfilm model</a>.
+ May be set in the datafile by adding "<code>tension</code> <em>value</em>"
+ to the line defining the facet.  The density is inherited by any
+ facets generated by refining.  "Tension" and "density" are synonyms.
+Examples:
 <pre>
   set facet tension 3 where original == 1
   list facet where density &lt; .4
 </pre>
-<hr>
+
 <!--============================== Facet area ============================-->
 
-<a   id="area,-facet"></a><h2>面面积</h2>
-<a href="#facets">面</a>只读属性。面的面积。示例：<pre>  list facet where area &lt; .1
+<hr>
+<a   id="area,-facet"></a><h2>Facet area</h2>
+<a href="#facets">Facet</a> read-only attribute.
+The area of the facet.  Example:
+<pre>  list facet where area &lt; .1
 </pre>
+
 <hr>
 <!--============================== Facet fixed ============================-->
 
-<a   id="fixed,-facet"></a><h2>固定面</h2>
-<a href="#facets">面</a>可读写属性。
-对于"固定"的面，由面细化创建的任何边或顶点将继承"固定"属性。
-可以在<a href="datafile.htm#facets-section">面部分</a>的
-<a href="datafile.htm">数据文件</a>中声明面为固定，
-方法是在定义面的行中添加<code>fixed</code>。
-可以从命令提示符使用<a href="commands.htm#fix" class="keyword">fix</a>和
-<a href="commands.htm#unfix" class="keyword">unfix</a>命令固定或取消固定面。
-<a   id="facet-vertices"></a><h2>面顶点</h2>
-<a href="#facets">面</a>只读属性。
-<a href="commands.htm#generators">生成</a>
-面的顶点，按面周界顺序排列，以与给定面方向一致的顺序。
-示例：
-<pre>
-list facet[2].vertices
-foreach facet ff where ff.vertex[1].on_constraint 1 do
-  { refine ff; }
+<a   id="fixed,-facet"></a><h2>Facet fixed</h2>
+<a href="#facets">Facet</a> read-write attribute.
+For a facet to be "fixed" means that any vertex, edge, or facet created
+by refining a facet will inherit the fixed attribute.  Fixing a facet
+in the datafile or at the command prompt does not fix any edges or
+vertices.
+A face may be declared fixed in the datafile
+by putting <code>fixed</code> on the line defining the face, after the
+coordinates.  From the command prompt, one can fix or unfix facets
+with the <a href="commands.htm#fix">fix</a> and
+<a href="commands.htm#unfix">unfix</a> commands.
+<hr>
+<!--============================== Facet vertices ============================-->
+
+<a   id="facet-vertices"></a><h2>Facet vertices</h2>
+<a href="#facets">Facet</a> read-only attribute. 
+<a href="commands.htm#generators">Generates</a>
+vertices
+around a facet, oriented as the facet boundary. "vertex" and
+"vertices" are synonymous.  In the string model, if the facet is not
+a closed loop of edges, the vertices will be generated in order
+from one end.  If the given facet has negative orientation, then
+the vertices will be generated accordingly. Example:
+<pre>  list facet[3].vertex
 </pre>
 <hr>
 <!--============================== Facet edges ============================-->
 
-<a   id="facet-edges"></a><h2>面边</h2>
-<a href="#facets">面</a>只读属性。
-<a href="commands.htm#generators">生成</a>
-面的边，按面周界顺序排列。边的方向与面方向一致。
-示例：
-<pre>
-list facet[2].edges
-list facet ff where sum(ff.edges,length) > 10
+<a   id="facet-edges"></a><h2>Facet edges</h2>
+<a href="#facets">Facet</a> read-only attribute. 
+<a href="commands.htm#generators">Generates</a>
+edges
+around a facet, oriented as the facet boundary.  "edge" and "edges"
+are synonymous. In the string model, if the edges of the facet do not 
+make a closed loop, then the edges will be listed in order starting
+from one end.  If the given facet has negative orientation, the edges will
+be listed accordingly.  Example:
+<pre>  list facet[3].edges
+  list facet[-3].edges
 </pre>
-<hr>
-<!--============================== Facet bodies ============================-->
 
-<a   id="facet-bodies"></a><h2>面体</h2>
-<a href="#facets">面</a>的体生成器属性。
-按 frontbody-backbody 顺序生成与面相邻的<a href="#bodies">体</a>。
-示例：
+<hr>
+<!--============================== Facet bodies============================-->
+
+<a   id="facet-bodies"></a><h2>Facet bodies</h2>
+<a href="#facets">Facet</a> body generator attribute.  
+<a href="commands.htm#generators">Generates</a> the bodies
+adjacent to a facet, in frontbody-backbody order.
+Example:
 <pre>
    list facet[2] bodies
 </pre>
 <hr>
 <!--============================== Facet frontbody ============================-->
 
-<a   id="frontbody,-facet"></a><h2>面frontbody</h2>
-<a href="#facets">面</a>只读整数属性。
-在<a href="model.htm#soapfilm-model">皂膜模型</a>中，
-<a href="#bodies">体</a>的id编号，位于面"前面"。
-"前面"是法线的方向。如果该面没有相邻体，
-值为0。
-示例：
-<pre>list facet where frontbody == 1
-list facet where frontbody == 1 and backbody == 2
-print facet[3].frontbody
+<a   id="frontbody,-facet"></a><h2>Frontbody</h2>
+<a href="#facets">Facet</a> read-write attribute. 
+The id of the body of which the facet is on the
+		 positively oriented boundary.  Useful
+after creating a new body with the <a href="commands.htm#new_body">
+new_body</a> command. As a read attribute, the value is 0 if
+there is no such body. Examples:
+<pre>
+  newb := new_body; set facet frontbody newb where color == red
+  print facet[2].frontbody
 </pre>
+Frontbody also works for adding edges to a facet in the string model,
+but the added edge must be attach to one end of the edge arc, or
+close the arc.
 
 <hr>
 <!--============================== Facet backbody ============================-->
 
-<a   id="backbody,-facet"></a><h2>面backbody</h2>
-<a href="#facets">面</a>只读整数属性。
-在<a href="model.htm#soapfilm-model">皂膜模型</a>中，
-<a href="#bodies">体</a>的id编号，位于面"后面"。
-"后面"是法线的相反方向。
-如果该面没有相邻体，值为0。
-示例：
-<pre>list facet where backbody == 2
-list facet where frontbody == 1 and backbody == 2
-print facet[3].backbody
+<a   id="backbody,-facet"></a><h2>Backbody</h2>
+<a href="#facets">Facet</a> read-write attribute. 
+The id of the body of which the facet is on the
+		 negatively oriented boundary.  Useful
+after creating a new body with the <a href="commands.htm#new_body">
+new_body</a> command. As a read attribute, the value is 0 if
+there is no such body. Examples:
+<pre>
+  newb := new_body; set facet[1] frontbody newb;
+  set facet backbody newb where id == 2 or id == 4;
+  print facet[4].backbody
 </pre>
+Backbody also works for adding edges to a facet in the string model,
+but the added edge must be attach to one end of the edge arc, or
+close the arc.
 <hr>
 <!--============================== Facet f_body_list ============================-->
 
-<a   id="f_body_list"></a><h2>面f_body_list</h2>
-<a href="#facets">面</a>内部数组属性。包含面的frontbody和backbody id。不太直接有用；在此列出是因为它会出现在<a href="commands.htm#list-attributes" class="keyword">list_attributes</a>中。
+<a   id="f_body_list"></a>
+<h2>f_body_list</h2>
+<a href="#facets">Facet</a> internal array attribute. 
+Contains the frontbody and backbody ids of the facet.  Not too useful directly;
+listed here because it shows up in <a href="commands.htm#list-attributes"
+class="keyword">list_attributes</a>.
+
+
 <hr>
 <!--============================== Facet valence ============================-->
 
-<a   id="valence,-facet"></a><h2>面价</h2>
-<a href="#facets">面</a>只读整数属性。
-面的价是边的数量。
-例：
-<pre>list facets where valence &gt; 3
-list facet where valence == 2
+<a   id="valence,-facet"></a><h2>Facet valence</h2>
+<a href="#facets">Facet</a> read-only attribute.
+The valence of a facet is the number of edges (or vertices)
+that it contains.  Most useful in the 
+<a href="model.htm#string-model">string model</a>.  Example:
+<pre>
+  list facets where valence != 3
 </pre>
-
 <hr>
 <!--============================== Facet constraints ============================-->
 
-<a   id="constraints,-facet"></a><h2>面约束</h2>
-<a href="#facets">面</a>可读写属性。
-面可以放在<a href="constrnt.htm#level-set-constraints">
-水平集约束</a>上。
-对于这样的面，细化面生成的任何边和顶点将继承该约束。
-面可以在<a href="datafile.htm#facet-attributes">面属性</a>的
-<a href="datafile.htm">数据文件</a>中设置约束，
-方法是在定义面的行中列出约束编号，前面加上关键字<code>constraint</code>。
-将面放在约束上不会将其现有边和顶点放在约束上。
-在命令中，面的状态可以使用
-属性读取。状态可以使用
-<a href="commands.htm#set">set</a>或<a href="commands.htm#unset">unset</a>
-命令更改。
-示例：
+<a   id="constraints,-facet"></a><h2>Facet constraints</h2>
+<p>
+<a href="#facets">Facet</a> read-write attribute.
+Putting a facet on a 
+<a href="constrnt.htm#level-set-constraints">constraint</a>
+ means that every vertex, edge, or facet
+generated by refining the facet will inherit that constraint.  Setting
+a facet on a constraint does not set any of its existing edges or vertices
+on the constraint.  Facets may be put on constraints in the 
+<a href="datafile.htm#faces-section">datafile</a> by listing the 
+constraint numbers after the keyword <code>constraint</code> on the line
+defining the facet, or with the
+<a href="commands.htm#set">set</a> command.  They may be removed
+with the <a href="commands.htm#unset">unset</a> command.
+Examples:
 <pre>
-list facet where on_constraint 2
-set facet constraint 1 where id == 4 or id == 6
-unset facet constraint 3
+  list facets where on_constraint 1
+  set facet[2] constraint 2
+  unset facet constraint 1
 </pre>
 <hr>
 <!--============================== Facet on_constraint ============================-->
 
-<a   id="f_constraint_list"></a><h2>面f_constraint_list</h2>
-此只读属性提供面所受约束的列表。f_constraint_list[1]是
-列表中约束的数量，后跟约束的编号。请注意，对于
-命名约束，使用内部指定的编号。
+<a   id="facet-on_constraint"></a><h2>Facet on_constraint</h2>
+See the <a href="#on_constraint" class="keyword">on_constraint</a>
+attribute for general elements.
+<hr>
+<!--============================== Facet f_constraint_list ============================-->
+
+<a   id="f_constraint_list"></a><h2>f_constraint_list</h2>
+This read-only attribute gives access to the list of constraints a
+facet is on. f_constraint_list[1] is the number of constraints in
+the list, followed by the numbers of the constraints.  Note that for
+named constraints, the internally assigned numbers are used.
+
 
 <hr>
 <!--============================== Facet boundary ============================-->
 
-<a   id="boundary,-facet"></a><h2>面边界</h2>
-<a href="#facets">面</a>可读写属性。
-如果面在<a href="constrnt.htm#boundary">参数边界</a>上，
-则从面生成的任何面、边和顶点将继承该边界。
-默认情况下，新顶点参数值通过从面的一角外推来计算。
-这避免了插值参数值会产生的环绕问题。但是，如果
-interp_bdry_param开关打开，则使用插值。
-面是否在边界上的状态可以使用
-查询。面可以从边界<a href="commands.htm#unset">取消设置</a>，
-也可以设置到边界上（但需要小心正确操作）。
-示例：
+<a   id="boundary,-facet"></a><h2>Facet boundary</h2>
+<a href="#facets">Facet</a> read-write attribute.
+          If a facet is on a 
+<a href="constrnt.htm#boundary">parametric boundary</a>,
+ then any facets, edges, and vertices
+          generated from the facet will inherit the boundary. By default,
+          new vertex parameter values are calculated by extrapolating
+          from one vertex of the facet.  This avoids wrap-around problems
+          that would arise from interpolating parameter values.  But if
+          the interp_bdry_param toggle is on, then interpolation is used.
+The status of whether a facet is on a 
+boundary can be
+queried with the <a href="syntax.htm#boolean-ops">Boolean</a> attribute 
+<a href="#on_boundary">on_boundary</a>.  The actual boundary number is stored in
+the attribute f_boundary, which can be read but should not be written
+directly.
+  Facets can be <a href="commands.htm#unset">unset</a>
+from boundaries, and set on them (but care is needed to do this properly).
+Examples:
 <pre>
-list facets where on_boundary 1
-unset facet boundary 2
+  list facets where on_boundary 1
+  unset facet[2] boundary 2
 </pre>
 
 <hr>
-<!--============================== Facet on_boundary ============================-->
+<!--============================== Facet f_boundary ============================-->
 
-<a   id="f_boundary"></a> <h2>面f_boundary</h2>
-<a href="#facets">面</a>只读整数属性。
-内部面属性，保存面所在边界的id编号。请注意，命名边界
-有内部id编号，在此使用。
+<a   id="f_boundary"></a><h2>Facet f_boundary</h2>
+<a href="#facets">Facet</a> read-only integer attribute.  The number of any 
+<a href="constrnt.htm#boundary">parameterized boundary</a>
+ the facet is on.  Note that named boundaries have internal
+numbers, and those are used here.
+
 
 <hr>
 <!--============================== Facet color ============================-->
 
-<a   id="frontcolor"></a><h2>面frontcolor</h2>
-<a href="#facets">面</a>可读写属性。
-面"前面"的颜色，即法线方向。
-默认使用面的一般颜色。
-可以与backcolor结合使用以获得双面颜色。
-示例：
-<pre>set facet frontcolor white
-set facet backcolor red
+<a   id="color,-facet"></a><h2>Facet color</h2>
+<a href="#facets">Facet</a> read-write attribute.   
+<a href="syntax.htm#colors">Color</a> of both sides of facet for graphics.
+Default is white.
+Datafile example:
+<pre>  Faces
+  1   1 2 3 color red
+</pre>
+Command examples:
+<pre>  list facets where color == red
+  set facet[3] color green
+  set facet color red where area &gt; 2
+</pre>
+<hr>
+<!--============================== Facet frontcolor ============================-->
+
+<a   id="frontcolor"></a><h2>Facet frontcolor</h2>
+<a href="#facets">Facet</a> read-write attribute.   
+<a href="syntax.htm#colors">Color</a> of positive side of facet for graphics.
+Default is white.
+Datafile example:
+<pre>  Faces
+  1   1 2 3 frontcolor green backcolor red
+</pre>
+Command examples:
+<pre>  list facets where frontcolor == red
+  set facet[3] frontcolor green
+  set facet frontcolor red where area &gt; 2
 </pre>
 <hr>
 <!--============================== Facet backcolor ============================-->
 
-<a   id="backcolor"></a><h2>面backcolor</h2>
-<a href="#facets">面</a>可读写属性。
-面"后面"的颜色，即法线的相反方向。
-默认使用面的一般颜色。
-可以与frontcolor结合使用以获得双面颜色。
-示例：
-<pre>set facet backcolor blue
-set facet frontcolor red
+<a   id="backcolor"></a><h2>Facet backcolor</h2>
+<a href="#facets">Facet</a> read-write attribute.   
+<a href="syntax.htm#colors">Color</a> of negative side of facet for graphics.
+Default is white.  Set also when the "color" attribute is set.
+Datafile example:
+<pre>  Faces
+  1   1 2 3 frontcolor green backcolor red
 </pre>
+Command examples:
+<pre>  list facets where backcolor == red
+  set facet[3] backcolor green
+  set facet backcolor red where area &gt; 2
+</pre>
+
 <hr>
 <!--============================== Facet opacity ============================-->
 
-<a   id="opacity"></a><h2>面opacity</h2>
-<a href="#facets">面</a>可读写属性。
-面的不透明度。值为0表示完全透明，1表示完全不透明。
-默认为1。用于部分透明的彩色图形。
-
-示例：
-<pre>set facet opacity .4
+<a   id="opacity"></a><h2>Facet opacity</h2>
+<a href="#facets">Facet</a> read-write attribute for transparency. Syntax:
+   set facet opacity value where condition
+where value is between 0 (clear) and 1 (opaque).  Screen graphics will
+show transparency, but PostScript output will not.   Hitting the 'O'
+key in the graphics window will toggle transparency, if the opacity
+attribute has been assigned values.
+Datafile example:
+<pre>  Faces
+  1   1 2 3  opacity 0.5
 </pre>
+Command examples:
+<pre> 
+  set facet opacity 0.6
+  set facet opacity 0.6 where original == 2
+</pre>
+
 <hr>
 <!--============================== Facet facet_normal ============================-->
 
-<a   id="facet_normal"></a><h2>面facet_normal</h2>
-<a href="#facets">面</a>只读属性。在<a href="model.htm#linear-model">线性模型</a>中，面法向向量的分量可以称为x,y,z或x1,x2,x3或x[1],x[2],x[3]。长度等于面面积。facet_normal是该属性的内部名称，在诸如点积的数组表达式中用于引用整个向量很有用。在<a href="model.htm#quadratic-model">二次模型</a>或<a href="model.htm#Lagrange-model">拉格朗日模型</a>中，仅使用三个面角顶点来计算法线。在积分中使用时，法线在每个积分点处计算。在<a href="model.htm#simplex-model">单纯形模型</a>中未定义。
+<a   id="facet_normal"></a>
+<a   id="facet-normal"></a><h2>Facet facet_normal</h2>
+<a href="#facets">Facet</a> read-only attribute. 
+The components of the facet normal vector may be referred to as
+x,y,z or x1,x2,x3 or x[1],x[2],x[3]
+in the <a href="model.htm#linear-model">linear model</a>.  Length is equal
+to facet area.  facet_normal is the internal name of the attribute,
+and is useful to refer to the entire vector in array expressions
+such as dot product.
+In <a href="model.htm#quadratic-model">quadratic model</a>
+or <a href="model.htm#Lagrange-model">lagrange model</a>, only the three facet
+corner vertices are used to calculate the normal.  When used in 
+integrals, the normal is calculated at each integration points.
+  Not defined in 
+<a href="model.htm#simplex-model">simplex model</a>. 
+
+
+
+
+
+
 <hr>
 <!--============================== Facet no_display ============================-->
 
-<a   id="no_display"></a><h2>面no_display</h2>
-<a href="#facets">面</a>可读写布尔属性。
-防止面在图形中显示。
-与使用<a href="commands.htm#show">show</a>命令不同，
-面在每次显示更新后不会丢失此标志。
-但是，仍然使用<a href="commands.htm#show">show</a>命令来实际显示东西；
-no_display标志只是一个额外的过滤器。
-示例：
-<pre>set facet no_display
-set facet no_display on boundary 1
-unset facet no_display where id &lt; 10
+<a   id="no_display"></a>
+<a   id="nodisplay"></a><h2>Facet no_display</h2>
+<a href="#facets">Facet</a> read-write attribute.   
+When set, suppresses the display of the facet in graphics.  Can
+be set in the <a href="datafile.htm#faces-section">datafile</a>
+by adding <code>nodisplay</code> to the line defining the facet. Can
+also be manipulated by the <a href="commands.htm#set">set</a>
+and <a href="commands.htm#unset">unset</a> commands. <code>No_display</code>
+is a synonym provided since that's what I kept typing in.
+ Example:
+<pre>   set facet nodisplay where color != red
 </pre>
 <hr>
 <!--============================== Facet no_refine ============================-->
 
-<a   id="no_refine,-facet"></a><h2>面no_refine</h2>
-参见<a href="#no_refine,-edge" class="keyword">no_refine</a>边属性。
+<a   id="no_refine,-facet"></a><h2>Facet no_refine</h2>
+<a href="#facets">Facet</a>
+read-write Boolean attribute.  Giving a facet the <code>no_refine</code>
+attribute has no effect except that edges created within the
+facet by refining will inherit the <code>no_refine</code> attribute.  So to
+avoid refinement of a plane, all edges and facets in the plane
+must be given the <code>no_refine</code> attribute.  The <code>no_refine</code> attribute
+may be specified on the datafile line for a facet, or
+the <a href="commands.htm#set" class="keyword">set</a> command may be used.
+Examples:
+<pre>  set facet no_refine where fixed
+  unset facet[2] no_refine
+  list facet where no_refine
+  print facet[3].no_refine
+</pre>
 
 <hr>
-<!--============================== Facet no_transform ============================-->
+<!--============================ facet no_transform =============================-->
 
-<a   id="no_transform,-facet"></a><h2>面no_transform</h2>
-参见<a href="#no_transform,-edge" class="keyword">no_transform</a>
-边属性。
+<a   id="no_transform,-facet"></a><h2>Facet no_transform</h2>
+<a href="#edges">Edge</a> and <a href="#facets">facet</a>
+read-write Boolean attribute. An edge or facet with the
+"no_transform" attribute will not be duplicated by the view_transform
+mechanism; only the original element will occur.  For example, you might
+have facets that form a display of outer walls which you would not want
+duplicated.
+Example:
+<pre>   set facet no_transform where color == brown
+</pre>
 
 <hr>
 <!--============================== Facet orientation ============================-->
 
-<a   id="orientation,-facet"></a><h2>面orientation</h2>
-<a href="#facets">面</a>可读写属性。控制面上定向积分的符号。值为+1或-1。当三角化操作创建了具有不需要方向的面时很有用。示例：<pre>   set facet[123] orientation -1
-</pre>另见<a href="commands.htm#reverse_orientation" class="keyword">reverse_orientation</a>命令以物理上反转面的方向。
+<a   id="orientation,-facet"></a><h2>Facet orientation</h2>
+<a href="#facets">Facet</a> read-write attribute. 
+              Controls  the sign of oriented integrals on
+	      a facet.  Value +1 or -1.  Useful when triangulation
+manipulations create a facet with an undesired orientation.
+Example:
+<pre>   set facet[123] orientation -1
+</pre>
+Also see the <a href="commands.htm#reverse_orientation" class="keyword">
+reverse_orientation</a> command to physically reverse a facet's orientation.
+
 <hr>
 <!--============================== Facet noncontent ============================-->
 
-<a   id="noncontent,-facet"></a><h2>面noncontent</h2>
-<a href="#facets">面</a>可读写属性。设置后，表示此面不应用于体积计算。例如，如果您希望面作为体边界的一部分用于显示目的，但希望使用约束被积函数以在体积计算中获得更高精度，这很有用。示例：<pre>   set facet noncontent where on_constraint 1
+<a   id="noncontent,-facet"></a>
+<a   id="facet-noncontent"></a><h2>Facet noncontent</h2>
+<a href="#facets">Facet</a> read-write attribute.  When set, indicates
+this facet should not be used in volume calculations.  Useful, for example,
+if you want to have facets be part of a body boundary for display purposes,
+but want to use constraint integrands for greater accuracy in volume
+calculations.
+Example:
+<pre>   set facet noncontent where on_constraint 1
 </pre>
+
 <hr>
 <!--============================== Facet phase ============================-->
 
-<a   id="phase,-facet"></a><h2>面phase</h2>
-<a href="#facets">面</a>可读写属性。如果有<a href="datafile.htm#phase-decl">phasefile</a>，此属性决定弦模型中两个面之间的边的张力。示例：<pre>   list facet where phase == 1
+<a   id="phase,-facet"></a><h2>Facet phase</h2>
+<a href="#facets">Facet</a> read-write attribute. 
+     If there is a <a href="datafile.htm#phase-decl">phasefile</a>,
+      this attribute determines the
+edge tension of an edge between two facets in the string model.
+Example:
+<pre>   list facet where phase == 1
 </pre>
-<hr>
-<!--============================== Facet named quantities ============================-->
 
-<a   id="named-quantity,facet"></a>
-<a   id="on_quantity-facet"></a>
-<a   id="extra-attributes,-facet"></a><h2>面额外属性</h2>
-参见<a href="#extra-attributes" class="keyword">额外属性</a>
-通用元素。
-
+<!--============================= Facet named quantity =========================-->
 <hr>
+<a   id="named-quantity,-facet"></a><h2>Facet named quantity</h2>
+See <a href="#quantity-attribute">named quantities</a> for general elements.
+
+<!--============================= Facet on_quantity =========================-->
+<hr>
+<a   id="on_quantity-facet"></a><h2>Facet on_quantity</h2>
+See <a href="#on_quantity">on_quantity</a> for general elements.
+
+
+<!--======================= Facet named method instances =========================-->
+<hr>
+<a   id="named-instances,-facet"></a><h2>Facet named method instances</h2>
+See <a href="#quantity-attribute">named quantities</a> for general elements.
+
+<!--============================= Facet on_method_instance =========================-->
+<hr>
+<a   id="facet-on_method_instance"></a><h2>Facet on_method_instance</h2>
+See <a href="#on_method_instance">on_method_instance</a> for general elements.
+
+
+
+<!--============================= Facet extra attributes =========================-->
+<hr>
+<a   id="extra-attributes,-facet"></a><h2>Facet extra attributes</h2>
+See <a href="#extra-attributes">extra attributes</a> for general elements.
+
 <!--============================== Facet f_method_list ============================-->
 
-<a   id="f_method_list"></a><h2>面f_method_list</h2>
-<a href="#facets">面</a>只读整数数组属性。
-面拥有的内部方法实例列表。
-f_method_list[1]是列表中方法实例的数量，后跟
-方法实例的编号。请注意，这是一个内部列表，方法实例
-有内部编号，在此使用。
+<hr> <a   id="f_method_list"></a><h2>Facet f_method_list</h2>
+<a href="#facets">Facet</a> array attribute.  Internal name
+for the array holding the id numbers of the method instances
+to which this facet contributes.  Read-only.
 
 <hr>
 <!--============================== Facet f_next_bfacet ============================-->
 
-<a   id="f_next_bfacet"></a><h2>面f_next_bfacet</h2>
-<a href="#facets">面</a>只读整数属性。
-          这是一个用于遍历围绕体的面的内部属性。
-对于<a href="#bodies">体</a>的每个面，
-f_next_bfacet是体的面列表中下一个面的id。
-这对于想要手动遍历体面的用户编写脚本很有用。
-示例：
-<pre>body[1].facet.f_next_bfacet[1].id
-</pre>
+<a   id="f_next_bfacet"></a><h2>Facet f_next_bfacet</h2>
+<a href="#facets">Facet</a> read-only attribute.  Used internally
+when iterating over the facets comprising a body.
+ 
 
-<hr>
 <!--============================== Facet f_next_vfacet ============================-->
 
-<a   id="f_next_vfacet"></a><h2>面f_next_vfacet</h2>
-<a href="#vertices">顶点</a>整数属性。
-用于遍历与顶点相邻的面时所用链表的内部属性。
-由于使用内部元素 id 类型，用户无法访问。
+<hr> <a   id="f_next_vfacet"></a><h2>Facet f_next_vfacet</h2>
+<a href="#vertices">Vertex</a> integer attribute.  Internal attribute
+used for the linked list that is used when iterating over the facets
+adjacent to a vertex.  Not accessible to user since it uses internal 
+element id type.
+
+
+
+
 <!--============================== Body attributes ============================-->
 
-<hr>
-<hr>
-<h1>体属性</h1>
 
 <hr>
+<hr>
+<h1>Body attributes</h1>
 <!--============================== Body id ============================-->
 
-<H2>体id</h2> 参见<a href="#id" class="keyword">id</a>通用元素。
-<hr>
-<!--============================== Body oid ============================-->
 
-<H2>体oid</h2> 参见<a href="#oid" class="keyword">oid</a>通用元素。
 <hr>
+<H2>Body id</h2> See <a href="#id" class="keyword">id</a> for general elements.
+
 <!--============================== Body original ============================-->
 
-<H2>体original</h2> 参见<a href="#original" class="keyword">original</a>
-通用元素。
+<hr>
+<H2>Body original</h2> See <a href="#original" class="keyword">original</a> 
+for general elements.
+
 
 <hr>
 <!--============================== Body facets ============================-->
 
-<a   id="body-facets"></a><h2>体面</h2>
-<a href="#bodies">体</a>只读属性。
-<a href="commands.htm#generators">生成</a>
-体的面。
-示例：
-<pre>list body[2].facets
-list body bb where sum(bb.facets,area) &gt; 10
+
+<a   id="body-facets"></a><h2>Body facets</h2>
+<a href="#bodies">Body</a> read-only attribute. 
+<a href="commands.htm#generators">Generates</a>
+facets
+bounding a body, with proper facet orientation with respect to the body. 
+Example:
+<pre>  list body[1].facets
 </pre>
 <hr>
 <!--============================== Body density ============================-->
 
-<a   id="density,-body"></a><h2>体密度</h2>
-<a href="#bodies">体</a>可读写属性。
-用于重力势能的密度。可以在数据文件的
-<a href="datafile.htm#bodies-section">体部分</a>中设置，
-也可以用 <a href="commands.htm#set">set</a> 命令设置，或通过赋值设置。
-命令示例：
+<a   id="density,-body"></a><h2>Body density</h2>
+<a href="#bodies">Body</a> read-write attribute. 
+              Density used for gravitational potential energy.
+It can be set in the <a href="datafile.htm#bodies-section">bodies section</a>
+of the datafile, or with the <a href="commands.htm#set">set</a> command,
+or by assignment.  Command examples:
 <pre>  print body[2].density
   set body density 3
   body[2].density := 5
 </pre>
+
 <hr>
 <!--============================== Body volume ============================-->
 
-<a   id="target-volume"></a><h2>体target</h2>
-<a href="#bodies">体</a>可读写实数属性。
-          <a href="constrnt.htm#volume-constraints">体积约束</a>
-的目标体积。可以使用
-<a href="commands.htm#set">set</a>命令设置，也可以在
-<a href="datafile.htm#bodies-section">体部分</a>的
-<a href="datafile.htm">数据文件</a>中设置。
-          在<a href="datafile.htm#bodies-section">数据文件</a>中，target是默认关键字，但如果需要，
-可以使用单词"target"。请参见下面的示例。
-          请注意，target必须与实际体积和
-<b>volconst</b>的符号相同。如果约束的体积为0，则必须
-用正的target和volconst创建，因为实际体积（至少对于自相交的
-<a href="model.htm#torus-model">环面</a>网格）可能在符号上振荡。
-示例：
-<pre>set body target 10 where id == 1
-set body target volume
-set body target 0 where target == 0
+<a   id="volume"></a>
+<a   id="body-volume"></a><h2>Body volume</h2>
+<a href="#bodies">Body</a> read-only attribute. 
+               Actual volume of a body.  This is the sum of three
+parts, in the soapfilm model:
+<ul>
+<li> An integral over the facets bounding the body. This is 
+\int z dx dy normally, but \int (x dy dz + y dz dx + z dx dy)/3
+if <a href="datafile.htm#symmetric_content" class="keyword">symmetric_content</a>
+ is in effect.
+<li> Any constraint content edge integrals applying to the body.
+<li> The body's volconst attribute.
+</ul>
+In the string model, the parts are
+<ul>
+<li> An integral over the edges bounding the body's facet. This is 
+\int -y dx.
+<li> Any constraint content vertex integrals applying to the body.
+<li> The body's volconst attribute.
+</ul>
+Body volumes can be displayed with the <a href="single.htm#v">v</a>
+command, or with standard attribute syntax. Example:
+<pre>  print body[1].volume
+  foreach body where volume &gt; 2 do print id
 </pre>
-<hr>
-<!--============================== Body volfixed ============================-->
 
-<a   id="body-volume"></a><h2>体体积</h2>
-<a href="#bodies">体</a>只读实数属性。
-          体的当前体积。
-在<a href="model.htm#torus-model">环面模型</a>中，
-此值通过<a href="torus.htm#method">环面方法</a>计算。
-          请注意，在环面模型中，如果体在基本域中有任何
-三角形，则基于解纠缠三角形计算体积，
-          因此体积可能与您从纠缠网格看到的明显不同。
-示例：
-<pre>list body where target &gt; volume
-list body bb where bb.target &gt; bb.volume
-histogram(body,volume)
-</pre>
+
 <hr>
 <!--============================== Body target ============================-->
 
-<a   id="volfixed"></a><h2>体volfixed</h2>
-<a href="#bodies">体</a>布尔只读属性。如果体的体积固定，值为1，否则为0。
+<a   id="target"></a>
+<a   id="target-volume"></a><h2>Body target</h2>
+<a href="#bodies">Body</a> read-write attribute. 
+           The target volume of a volume constraint.  May be set in 
+the 
+<a href="datafile.htm#bodies-section">datafile</a>,
+ by the <a href="single.htm#b">b</a> command, or the 
+<a href="commands.htm#set">set</a> command.
+A volume constraint may be removed by the 
+<a href="commands.htm#unset">unset</a>, or with the 
+<a href="single.htm#b">b</a> command.
+Command examples:
+<pre>  set body[1] target 23
+  unset body target where id == 2
+  print body[2].target
+</pre>
+<hr>
+
+<!--============================== Body volfixed ============================-->
+
+<a   id="volfixed"></a><h2>Body volfixed</h2>
+<a href="#bodies">Body</a> Boolean read-only attribute. 
+Value is 1 if the volume of the body is fixed, 0 if not.
+
 <hr>
 <!--============================== Body volconst ============================-->
 
-<a   id="volconst"></a><h2>体volconst</h2>
-<a href="#bodies">体</a>可读写属性。添加到计算体积的常数。用于校正体边界中遗漏的部分。还在<a href="model.htm#torus-model">环面模型</a>中内部用作校正，该模型将使用目标体积在内部计算volconst。在环面模型中，每个体的目标体积应设置在相对于实际体积的1/12环面体积以内，以便可以计算正确的volconst。当通过改变周期公式改变基本环面域的体积时，每个volconst将按比例调整。volconst可以在数据文件的<a href="datafile.htm#bodies-section">体部分</a>中设置，或通过<a href="commands.htm#set">set</a>命令或赋值交互式设置。示例：<pre>  print body[1].volconst
+<a   id="volconst"></a>
+<a   id="body-volconst"></a><h2>Body volconst</h2>
+<a href="#bodies">Body</a> read-write attribute. 
+     A constant added to the calculated volume. Useful for 
+correcting for omitted parts of body boundaries.  Also used 
+internally as a correction in the <a href="model.htm#torus-model">torus model
+</a>, which will use the target volume to calculate volconst internally.  
+In the torus model, the target volume should be set within 1/12 of a
+torus volume of the actual volume for each body, so the correct volconst
+can be computed.  Each volconst will be adjusted proportionately when
+the volume of a fundamental torus domain is change by changing the
+period formulas.
+Volconst can be set
+ in the datafile <a href="datafile.htm#bodies-section">bodies section</a>,
+or interactively by the <a href="commands.htm#set">set</a> command or
+by assignment.  Examples:
+<pre>  print body[1].volconst
   set body[2] volconst 1.2
   body[2].volconst := 1.2
-</pre>最好避免在环面模型之外使用volconst。相反，使用<a href="datafile.htm#constraint-decl">边内容积分</a>，以便在移动表面边界或执行<a href="commands.htm#rebody">rebody</a>时进行适当的调整。
+</pre>
+It is best to avoid using volconst except in the torus model.  Rather,
+use <a href="datafile.htm#constraint-decl">edge content integrals</a>
+so that the proper adjustments will be made if the boundary
+of the surface is moved, or <a href="commands.htm#rebody">rebody</a>
+is done.
+
+
 <hr>
 <!--============================== Body actual_volume ============================-->
 
-<a   id="actual_volume"></a><h2>体actual_volume</h2>
-<a href="#bodies">体</a>数据文件属性。actual_volume是一个数字，可以在体的数据文件定义中指定，用于环面模型体积volconst计算给出错误答案的罕见情况；volconst将被调整以给出体的此体积。
+<a   id="actual_volume"></a><h2>Body actual_volume</h2>
+<a href="#bodies">Body</a> datafile attribute. 
+ Actual_volume is a number that can be specified in the
+ datafile definition of a body
+ in the rare circumstances where the  torus model volume
+  volconst calculation gives the wrong answer; volconst
+  will be adjusted to give this volume of the body.
+
 <hr>
 <!--============================== Body pressure ============================-->
 
-<a   id="pressure,-body"></a><h2>体pressure</h2>
-<a href="#bodies">体</a>可读写实数属性。如果体具有规定的体积，则这是只读属性，是体积约束的拉格朗日乘子。如果给体规定了压力，则存在一个等于压力乘以体积的能量项。体不能同时具有规定的体积和规定的压力。规定的体积或压力可以在数据文件的<a href="datafile.htm#bodies-section">体部分</a>中设置。如果规定了压力，则该值可以使用<a href="single.htm#b">b</a>命令、<a href="commands.htm#set">set</a>命令或赋值交互式更改。示例：<pre>  print body[2].pressure
+<a   id="pressure,-body"></a><h2>Body pressure</h2>
+<a href="#bodies">Body</a> read-write real attribute. 
+        If a body has a prescribed volume, this is a read-only attribute,
+which is the Lagrange multiplier for the volume constraint.
+If a body is given a prescribed pressure, then there is an energy
+term equal to pressure times volume.  A body cannot have a prescribed
+volume and a prescribed pressure at the same time.  Prescribed 
+volume or pressure
+can be set in the <a href="datafile.htm#bodies-section">bodies section</a>
+of the datafile.  If pressure is prescribed, then the value can be
+changed interactively with the <a href="single.htm#b">b</a> command,
+the  <a href="commands.htm#set">set</a> command, or by assignment.
+Examples:
+<pre>  print body[2].pressure
   body[2].pressure := 1.3
   set body[2] pressure 1.3
 </pre>
+
+
 <hr>
 <!--============================== Body phase ============================-->
 
-<a   id="phase,-body"></a><h2>体phase</h2>
-<a href="#bodies">体</a>可读写属性。如果有<a href="datafile.htm#phase-decl">phasefile</a>，此属性决定皂膜模型中两个体之间的边的面张力。示例：<pre>   list body where phase == 1
+<a   id="phase,-body"></a><h2>Body phase</h2>
+<a href="#bodies">Body</a> read-write attribute. 
+     If there is a <a href="datafile.htm#phase-decl">phasefile</a>,
+      this attribute determines the
+facet tension of an edge between two bodies in the soapfilm model.
+Example:
+<pre>   list body where phase == 1
 </pre>
+
+
 <hr>
 <!--============================== Body centerofmass ============================-->
 
-<a   id="centerofmass"></a><h2>体centerofmass</h2>
-<a href="#bodies">体</a>可读写布尔属性。
-适用于<a href="model.htm#torus-model">环面模型</a>
-中图形显示的"连接"体模式。当为此设置一个体时，
-体显示的质心被记住，下次绘制体时，
-其环绕使得其新质心接近其先前质心。
-这防止了靠近基本域边界的体在演化过程中
-轻微移动时来回跳跃。默认开启。
-示例：
-<pre>set bodies centerofmass </pre>
+<a   id="centerofmass"></a><h2>Body centerofmass</h2>
+<a href="#bodies">Body</a> read-write boolean attribute. 
+Boolean body attribute.  Applies to the "connected" bodies mode of graphical
+display in the torus model. When this is set for a body, the center of mass
+of the body as displayed is remembered, and the next time a body is graphed,
+its wrap is such that its new center of mass is near its previous center
+of mass.  This prevents bodies near the boundaries of the fundamental
+region from jumping back and forth as they shift slightly during evolution.
+Default on.  Example:
+<pre> set bodies centerofmass </pre>
 
 <!--============================== Body quantity ============================-->
 <a   id="named-quantity,body"></a>
 <a   id="method-instance,body"></a>
 <a   id="on_quantity,body"></a>
 <a   id="on_method_instance,body"></a>
-<hr> <a   id="b_method_list"></a><h2>体量</h2>
-目前没有为体实现命名方法，因此命名量和方法不适用。
+<hr> <a   id="b_method_list"></a><h2>Body quantities</h2>
+There are no named methods currently implemented for bodies, so named quantities
+and methods do not apply.
 
 <!--============================== Facetedge attributes ============================-->
 
 <hr>
 <hr>
-<h1>面边属性</h1>
+<h1>Facetedge attributes</h1>
 
 <!--============================== Facetedge id ============================-->
 
 <hr>
-<H2>面边id</h2> 参见<a href="#id" class="keyword">id</a>通用元素。
+<H2>Facetedge id</h2> See <a href="#id" class="keyword">id</a> for general elements.
 
 <!--============================== Facetedge oid ============================-->
 
 <hr>
-<H2>面边oid</h2> 参见<a href="#oid" class="keyword">oid</a>通用元素。
+<H2>Facetedge oid</h2> See <a href="#oid" class="keyword">oid</a> for general elements.
 
 <!--============================== Facetedge edge ============================-->
 
-<a   id="facetedge-edge"></a><h2>面边edge</h2>
-<a href="#facetedges">面边</a>只读属性。
-<a href="commands.htm#generators">生成</a>
-面边的单个边。
-示例：
-<pre>print facetedge[1].edge[1].id
+<a   id="facetedge-edge"></a><h2>Facetedge edge</h2>
+<a href="#facetedges">Facetedge</a> read-only attribute. 
+<a href="commands.htm#generators">Generates</a> the single  edge
+of the facetedge.
+Example:
+<pre>  print facetedge[1].edge[1].id
 </pre>
 <hr>
 
 <!--============================== Facetedge facet ============================-->
 
-<a   id="facetedge-facet"></a><h2>面边facet</h2>
-<a href="#facetedges">面边</a>只读属性。
-<a href="commands.htm#generators">生成</a>
-面边的单个面。
-示例：
-<pre>print facetedge[1].facet[1].id
+<a   id="facetedge-facet"></a><h2>Facetedge facet</h2>
+<a href="#facetedges">Facetedge</a> read-only attribute. 
+<a href="commands.htm#generators">Generates</a> the single  facet
+of the facetedge.
+Example:
+<pre>  print facetedge[1].facet[1].id
 </pre>
 <hr>
 
+
 <!--============================== Facetedge nextedge ============================-->
 
-<a   id="nextedge"></a><h2>面边nextedge</h2>
-<a href="#facetedges">面边</a>内部属性。
-面边循环中下一个面边的定向id编号。在
-弦模型中，面的最后一条边的值可能为0。用户不可用，
-除非在"list facetedges ... "命令的输出中。
+
+<a   id="nextedge"></a><h2>Facetedge nextedge</h2>
+<a href="#facetedges">Facetedge</a> internal attribute. 
+Oriented id number of the next facetedge in the facet edge loop.  May be 0 in
+the string model for the last edge of a facet. Not available
+to users except in the output of a "list facetedges ... " command.
 <hr>
 
 <!--============================== Facetedge prevedge ============================-->
 
-<a   id="prevedge"></a><h2>面边prevedge</h2>
-<a href="#facetedges">面边</a>内部属性。
-面边循环中上一个面边的定向id编号。在
-弦模型中，面的第一条边的值可能为0。用户不可用，
-除非在"list facetedges ... "命令的输出中。
+<a   id="prevedge"></a><h2>Facetedge prevedge</h2>
+<a href="#facetedges">Facetedge</a> internal attribute. 
+Oriented id number of the previous facetedge in the facet edge loop.  May be 0 in
+the string model for the first edge of a facet. Not available
+to users except in the output of a "list facetedges ... " command.
 <hr>
 
 <!--============================== Facetedge nextfacet ============================-->
 
-<a   id="nextfacet"></a><h2>面边nextfacet</h2>
-<a href="#facetedges">面边</a>内部属性。
-围绕边的面循环中下一个面边的定向id编号。用户不可用，
-除非在"list facetedges ... "命令的输出中。
+<a   id="nextfacet"></a><h2>Facetedge nextfacet</h2>
+<a href="#facetedges">Facetedge</a> internal attribute. 
+Oriented id number of the next facetedge in the loop of facets around the edge.  Not available
+to users except in the output of a "list facetedges ... " command.
 <hr>
 
 <!--============================== Facetedge prevfacet ============================-->
 
-<a   id="prevfacet"></a><h2>面边prevfacet</h2>
-<a href="#facetedges">面边</a>内部属性。
-围绕边的面循环中上一个面边的定向id编号。用户不可用，
-除非在"list facetedges ... "命令的输出中。
+<a   id="prevfacet"></a><h2>Facetedge prevfacet</h2>
+<a href="#facetedges">Facetedge</a> internal attribute. 
+Oriented id number of the previous facetedge in the loop of facets around an edge.  Not available
+to users except in the output of a "list facetedges ... " command.
 <hr>
+
 
 <hr>
 
-<script src="nav-panel.js"></script>
+
+<a href="evolver.htm#doc-top">Back to top of Surface Evolver documentation.</a>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="index.htm">Index.</a>
+</body>
+</html>

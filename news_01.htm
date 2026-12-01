@@ -1,219 +1,252 @@
-<!DOCTYPE html>
-<link rel="stylesheet" href="evdoc-style.css">
+<!DOCTYPE HTML>
+<HEAD><TITLE>Surface Evolver Documentation - Newsletter 1</title>
+<link rel="stylesheet" type="text/css" href="evdoc-style.css" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" >
+</head>
+
+<BODY>
 <a   id="newsletter-1"></a>
-<h1>Surface Evolver 通讯第1期</h1>
+<h1>Surface Evolver Newsletter no. 1</h1>
+<a href="evolver.htm#doc-top">Back to top of Surface Evolver documentation.</a>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="index.htm">Index.</a>
 <hr><pre>
-		      Surface Evolver 通讯第1期
-			      1993年1月25日
 
-             编辑: Ken Brakke, brakke@geom.umn.edu
+		      Surface Evolver Newsletter Number 1
+			      January 25, 1993
 
-目录:
-  引言
-  公告
-  参考文献
-  最新功能
+             Editor: Ken Brakke, brakke@geom.umn.edu
 
-引言:
+Contents:
+  Introduction
+  Announcement
+  Bibliography
+  Latest features
 
-  本通讯的目的是让Surface Evolver用户（及其他相关方）了解最新动态，
-  并促进有共同兴趣者之间的交流。内容将包括：
-     Evolver的最新功能。
-     新功能的未来计划。
-     新功能建议，其添加可能性与需求成正比。
-     使用Evolver的论文参考文献，希望附有简要摘要。
-     即将举办的研讨会、讲座等。
-     正在使用Evolver的项目描述。
-     用户已将Evolver移植到的系统列表。
-     任何人希望贡献的任何其他内容。
+Introduction:
 
-  请将投稿发送至 brakke@geom.umn.edu。
-  如果您不在通讯邮件列表中但希望加入，请发送电子邮件至 brakke@geom.umn.edu。
+  The purpose of this Newsletter is to keep Surface Evolver users
+  (and other interested parties) up to date and to promote interaction
+  between those with like interests.  Contents will include:
+     Latest features added to Evolver.
+     Future plans for new features.
+     Suggestions for new features, with the likelihood of their being
+        added proportional to demand.
+     Bibliography of papers using Evolver, hopefully with brief abstracts.
+     Workshops, talks, etc. to be given.
+     Descriptions of projects underway using Evolver.
+     List of systems users have ported Evolver to.
+     Anything else anybody would wish to contribute.
 
-公告:
+  Send contributions to brakke@geom.umn.edu.
+  If you are not on the Newsletter mailing list and would like to be,
+  send email to brakke@geom.umn.edu.
 
-  有可能将Evolver移植到CM5，这是一台大规模并行计算机。
-  主要好处在于加速具有数千个面片的迭代过程。如果任何人
-  有项目可能受益，请告知我。即使您自己从未计划在CM5上运行，
-  我们也希望能够引用在申请CM5时间进行移植时可能受益的应用类型。
-   -- Ken Brakke
+Announcement:
 
-参考文献:
+  The possibility has arisen of porting Evolver to a CM5, which
+  is a massively parallel machine.  The main benefit would be in
+  speeding up iteration with many thousands of facets.  If anyone
+  has a project which might benefit, please let me know.  Even if
+  you never plan to run on a CM5 yourself, we would like to be able
+  to cite types of applications that could benefit when requesting
+  CM5 time to do the port.   -- Ken Brakke
+
+
+Bibliography:
 
 K. A. Brakke, The Surface Evolver Manual, version 1.87.  Research
    Report GCG45, The Geometry Center, 1300 South Second Street,
    Minneapolis, MN 55454. October, 1992.
 
-     几何中心定期印刷并装订一批手册副本。这是最新版本。
-     当然，它不如ftp包中的版本更新。
+     Every so often, The Geometry Center prints and binds a bunch
+     of copies of the manual.  This is the latest.  Of course, it
+     is not as up to date as the version in the ftp package.
 
 K. A. Brakke, "The Surface Evolver," Experimental Mathematics, vol. 1 (1992),
      no. 2, pp 141-165.
 
-     一篇期刊文章，给出了Evolver的一般描述和一些示例。
-     这是适合在您的论文中引用的好文章。
+     A journal article giving a general description of the Evolver
+     and some examples.  Good article to cite in your papers.
 
 K. A. Brakke, "The Opaque Cube Problem," Am. Math. Monthly, vol. 99,
     no. 9 (November, 1992), pp 866-871.
 
-     使用Evolver计算不透明立方体问题的拟议解决方案的面积，
-     该问题是要找到与立方体中所有直线相交的最小面积表面。
+     Uses the Evolver to compute the area of a proposed solution to
+     the Opaque Cube Problem, which is to find the least area surface
+     that intersects all lines through a cube.
 
 K. A. Brakke, "Grain growth with the Surface Evolver,"
       Video Proceedings of the Workshop on Computational Crystal Growing, 
       J. E. Taylor, ed., American Mathematical Society, Providence RI, 1992.
 
-      Evolver从一个正方形中的100个单元开始，通过平均曲率演化直至平衡。
+      Evolver starts with 100 cells in a square and evolves by mean
+      curvature until equilibrium.
 
 M. Callahan, P. Concus and R. Finn, "Energy minimizing capillary surfaces 
       for exotic containers,"  Computing Optimal Geometries, 
       American Mathematical Society, Providence RI, 1991.
 
-      去年进行的航天飞机实验模拟。
-      参见1992年8月22日的《科学新闻》（我认为）关于航天飞机实验的报告。
+      Simulation of a Space Shuttle experiment done last year.
+      See Science News for Aug. 22 1992 (I think) for a report 
+      on the Shuttle experiment.
 
 H. Mittelmann, "Symmetric capillary surfaces in a cube" and  
      "Symmetric capillary surfaces in a cube Part 2: Near the
       limit angle," preprints.
 
-      Evolver处理立方体内部具有各种接触角的固定体积体的族。
+      Evolver does families of fixed-volume bodies inside a cube
+      with various contact angles.
 
 L. M. Racz, J. Szekely, and K. A. Brakke, "On some meniscus
       problems in materials processing," to appear in  Trans. Iron and
 	    Steel Inst. vol. 33(1993) no. 2.
 
-      Evolver的一般描述以及一些在材料加工中的应用，
-      例如液态焊料。
+      General description of Evolver and some applications to 
+      materials processing, such as liquid solder.
 
 J. Tegart, "Three-dimensional fluid interfaces in cylindrical
       containers," AIAA paper AIAA-91-2174, 27th Joint Propulsion Conference,
       Sacramento, CA, June 1991.
 
-      Martin-Marietta的工程师使用Evolver模拟失重状态下
-      航天飞机小型燃料箱中的液体燃料形状。
-
-最新功能:
-
-最新的ftp版本是1.88a，1993年1月6日。对于那些有一段时间没有下载的用户，
-这里是过去一年手册中的历史列表：
-
-版本1.76 1992年3月20日
-
-     用于自动演化的字符串模型中的自动弹出和自动切割功能。
-
-     相位相关的晶界能。
-
-     近似多面体曲率。
-
-     近似曲率的稳定性测试。
-
-     高斯曲率的平方仅作为能量的一部分，而不是力。
-
-     ``system'' 命令用于执行shell命令。
-
-     ``check_increase'' 用于防止迭代过程中的爆炸。
-
-     ``effective_area'' 仅计算对垂直于表面运动的阻力。
-
-     Runge-Kutta迭代。
-
-版本1.80 1992年7月25日
-
-      命令和查询语言得到大幅扩展。
-
-      添加了geomview接口。（SGI机器必备。geomview可通过ftp从geom.umn.edu获取。
-      使MinneView过时。）
-
-      添加了固定面积作为约束。
-
-      可以在数据文件中指定多个视图变换，
-      因此对称表面的一个基本区域可以显示为整个表面。
-
-      命令可以包含在数据文件的末尾，由关键字READ引入。
-
- 版本1.83 1992年9月9日
-
-      添加了一些曲率平方的替代定义。
-      通过 ``effective_area ON | OFF'' 或 
-      ``normal_curvature ON  | OFF'' 调用。
-
-版本1.84 1992年9月10日
-
-      为xgraph和cheygraph添加了阴影颜色。
-
-版本1.85 1992年9月29日
-
-      添加了将运动限制在表面法线方向的功能。切换 
-      ``normal_motion''。
-
-      平均曲率平方、高斯曲率和高斯曲率平方
-      扩展到具有边界的表面。
-
-      为soapfilm模型中的顶点和边添加了数据文件元素属性 ``bare''，
-      以便它们不会产生错误的警告。
-
-      为高斯曲率平方添加了力计算，以便
-      可以在能量中使用。
-
-      所有需要实数值响应的提示现在都接受
-      任意表达式。
-
- 版本1.86 1992年10月19日
-
-      添加了用户定义的迁移率，包括标量和张量形式。
-
-      默认曲率平方适用于$R^n$中的2维表面。
-
- 版本1.87 1992年10月27日
-
-      添加了 ``close_show'' 命令以关闭显示窗口（本地图形窗口，
-      而不是geomview）。
-
-      图形命令在执行任何变换之前检查字符串中的非法字符。
-
-      二面角现在适用于任何维度中的2维表面。
-
-      可以使用 ``\tt ::='' 而不是 ``:='' 进行永久变量赋值。
-      这样的赋值在开始新表面时不会被遗忘。
-
-      添加了C形式的条件表达式：expr ? expr : expr。
-      对于将约束拼接在一起很有用。
-
-版本1.88 1992年12月16日
-
-      为本机图形添加了 ``SET BACKGROUND color'' 命令。
-
-      添加了视图变换生成器和表达式。
-
-      为PostScript文件计算精确的边界框。
-
-版本1.88a 1993年1月6日
-
-      默认constraint_tolerance从1e-5降低到1e-12。
-
-      修复了在1.88中引入的体积约束计算错误。
-
-版本1.88b （尚未在ftp中） 
-
-      Postscript在表面内部绘制固定边和边界边。
-      所有内部图形在它们绘制的特殊边（裸边、三重边等）方面应保持一致。
-
-      视图矩阵可以从数据文件读取并转储。
-      关键字 VIEW_MATRIX
-
-      添加了模运算符 `%'，以及函数floor()、ceil()。
-
-      添加了 `rebody' 命令，用于在颈部收缩和任何其他主体破坏后
-      重新计算连接的主体。
-
-通讯结束。
+      Engineer at Martin-Marietta uses Evolver to simulate liquid fuel
+      shape in weightlessness for Shuttle small fuel tank.
 
 
+
+Latest features:
+
+Latest ftp version is 1.88a, Jan. 6, 1993.  For those of you who
+haven't downloaded in a while, here's the history list from the manual
+for the past year:
+
+Version 1.76  March 20, 1992
+
+     Autopopping and autochopping in string model for automatic
+     evolution.
+
+     Phase-dependent grain boundary energies.
+
+     Approximate polyhedral curvature.
+
+     Stability test for approximate curvature.
+
+     Squared Gaussian curvature as part of energy only, not force.
+
+     ``system'' command to execute shell commands.
+
+     ``check_increase'' to guard against blowup during interation.
+
+     ``effective_area'' to count only resistance to motion normal to surface.
+
+      Runge-Kutta iteration.
+
+Version 1.80 July 25, 1992
+
+      Command and query language much extended.
+
+      geomview interface added. (A MUST HAVE for SGI machines. geomview
+	 available by ftp from geom.umn.edu.  Obsoletes MinneView.)
+
+      Fixed area added as a constraint.
+
+      Multiple viewing transforms can be specified in the datafile
+      so one fundamental region of a symmetric surface can be
+      displayed as the whole surface.
+
+      Commands can be included at the end of the datafile, introduced
+      by the keyword READ.
+
+ Version 1.83 September 9, 1992
+
+      Some alternate definitions of squared curvature added.
+      Invoked by ``effective_area ON | OFF'' or 
+      ``normal_curvature ON  | OFF''.
+
+Version 1.84 September 10, 1992
+
+      Shaded colors added to xgraph and cheygraph.
+
+Version 1.85 September 29, 1992
+
+      Restriction of motion to surface normal added. Toggle 
+      ``normal_motion''.
+
+      Squared mean curvature, gaussian curvature, and squared gaussian
+	curvature extended to surfaces with boundary.
+ 
+      Datafile element attribute ``bare'' added for vertices and edges 
+      in soapfilm model so they won't generate erroneous warnings.
+
+      Force calculation added for squared gaussian curvature, so it
+      can be used in the energy.
+
+      All prompts that require real value responses now accept
+      arbitrary expressions.
+
+ Version 1.86 October 19, 1992
+ 
+      User-defined mobility added, both scalar and tensor forms.
+
+      Default squared curvature works for 2-surfaces in $R^n$.
+
+ Version 1.87 October 27, 1992
+
+      ``close_show'' command added to close show window (the native
+	graphics window, not geomview).
+
+      Graphics command checks string for illegal characters
+	before doing any transformations.
+
+      Dihedral angles now work for 2-surfaces in any dimension.
+
+      Permanent variable assignments may be made with ``\tt ::=''
+      instead of ``:=''.  Such assignments will not be forgotten
+      when  a new surface is begun.
+
+      Conditional expressions of C form added: expr ? expr : expr.
+      Useful for patching constraints  together.
+
+Version 1.88    December 16, 1992
+
+      ``SET BACKGROUND color'' command added for native graphics.
+
+      View transformation generators and expressions added.
+
+      Exact bounding box calculated for PostScript files.
+
+Version 1.88a   January 6, 1993
+
+      Default constraint_tolerance lowered from 1e-5 to 1e-12.
+
+      Fixed bug in volume constraint calculation introduced in 1.88.
+
+Version 1.88b   (not in ftp yet) 
+
+      Postscript draws fixed and boundary edges in interior of surface.
+      All internal graphics should be consistent in the special edges they
+      draw (bare edges, triple edges, etc.).
+
+      Viewing matrix can be read from datafile and will be dumped.
+      Keyword VIEW_MATRIX
+
+      Mod operator `%' added, and functions floor(), ceil().
+
+      `rebody' command added to recalculate connected bodies
+      after neck pinching and any other body disruption.
+
+End of newsletter.
+
+    
 
 </pre>
 
 <hr>
-<script src="nav-panel.js"></script>
-
+<a href="evolver.htm#doc-top">Back to top of Surface Evolver documentation.</a>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="index.htm">Index.</a>
+</body>
+</html>
     
+
 

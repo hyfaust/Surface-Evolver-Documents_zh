@@ -1,119 +1,209 @@
-<!DOCTYPE html>
-<link rel="stylesheet" href="evdoc-style.css">
+<!DOCTYPE HTML>
+<HEAD><TITLE>Surface Evolver Documentation - Energies</title>
+<link rel="stylesheet" type="text/css" href="evdoc-style.css" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" >
+</head>
+
+<BODY>
 <!--NewPage-->
+
+<h1 class="center">
+    <a href="http://www.susqu.edu/brakke/evolver/evolver.htm" class="comic">
+Surface Evolver</a> Documentation</h1>
+
+<a href="evolver.htm#doc-top">Back to top of Surface Evolver documentation.</a>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="index.htm">Index.</a>
+
 
 <a   id="energies"></a>
 <a   id="energy"></a>
-<h1>能量</h1>
+<h1>Energies</h1>
 
-         Evolver 通常通过最小化表面的总能量来工作，同时受到约束。
-该能量可以包含多个分量：
+         The Evolver usually works by minimizing the total energy of the
+         surface, subject to constraints.  
+This energy can have several components:
 <ul>
-<li> <a href="#surface-tension">表面张力</a>
-<li> <a href="#gravity-energy">重力势能</a>
-<li> <a href="#constraint-energy-integrals">约束能量积分</a>
-<li> <a href="#named-quantity-energy">命名量能量</a>
-<li> <a href="#gap-energy">凸约束间隙能量</a>
-<li> <a href="#pressure-energy">指定压力能量</a>
-<li> <a href="#compressibility-energy">可压缩性能量</a>
-<li> <a href="#crystalline-energy">晶体能量</a>
+<li> <a href="#surface-tension">Surface tension</a>
+<li> <a href="#gravity-energy">Gravitational potential energy</a>
+<li> <a href="#constraint-energy-integrals">Constraint energy integrals</a>
+<li> <a href="#named-quantity-energy">Named quantity energies</a>
+<li> <a href="#gap-energy">Convex constraint gap energy</a>
+<li> <a href="#pressure-energy">Prescribed pressure energy</a>
+<li> <a href="#compressibility-energy">Compressibility energy</a>
+<li> <a href="#crystalline-energy">Crystalline energy</a>
 </ul>
 <hr>
 
-<a   id="surface-tension"></a><h2>表面张力能量</h2>
+<a   id="surface-tension"></a><h2>Surface tension energy</h2>
 
-	  肥皂膜和不同流体之间的界面具有与其面积成正比的能量。
-因此它们会收缩以最小化能量。
-单位面积的能量也可以看作是表面张力，或单位长度的力。
-每个面片都有一个表面张力，除非数据文件另有指定，否则其值为 1
-（参见 <a href="datafile.htm#faces-section">TENSION</a> 属性）。
-不同的面片可以具有不同的表面张力。
-面片张力可以通过 <a href="commands.htm#set"><code>set facet tension ...</code></a> 命令交互式地更改。
-对总能量的贡献是所有面片面积乘以各自表面张力的总和。
-面片的表面张力也可以指定为依赖于它所分隔的体的 <a href="elements.htm#phase,-facet">相</a>。
-在 <a href="model.htm#string-model">弦模型</a> 中，张力存在于边而不是面片上。
-<p> 示例数据文件：<a href="cube.htm">cube.fe</a>
+
+	  Soap  films and interfaces
+         between different fluids have an energy content proportional
+         to their area.  Hence they shrink to minimize energy. The
+         energy per unit area can also be regarded as a surface
+         tension, or force per unit length. Each facet has a surface
+         tension, which is 1 unless the datafile specifies otherwise
+         (see <a href="datafile.htm#faces-section">TENSION</a> attribute
+          for faces).  
+         Different facets may have different surface tensions.
+	 Facet tensions may be changed interactively with the
+	 <a href="commands.htm#set"><code>set facet tension ...</code></a> command.
+         The contribution to the total energy is the sum
+         of all the facet areas times their respective surface
+         tensions. The surface tension of a facet may also be specified
+         as depending on the <a href="elements.htm#phase,-facet">phases</a> 
+     of the bodies it separates.
+     In the <a href="model.htm#string-model">string model</a>, the
+     tension resides on edges instead of facets.
+<p> Example datafile: <a href="cube.htm">cube.fe</a>
 <hr>
-<a   id="gravity-energy"></a><h2>重力势能</h2>
-          如果一个体具有 <a href="elements.htm#density,-body">密度</a>，
-则该体将其重力势能贡献给总能量。
-重力加速度 <a href="syntax.htm#G-value">G</a> 可以通过 <a href="single.htm#G">G</a> 命令由用户控制。
-设 $\rho$ 为体密度，则能量定义为：
-$$E = \iiint_{\text{body}} G \rho z \, dV$$
-         但使用散度定理计算为：
-$$E = \iint_{\text{body surface}} G\rho \frac{z^2}{2} \vec{k} \cdot d\vec{S}.$$
-         该积分在包围体的每个面片上进行。
-如果面片包围两个不同密度的体，则使用适当的密度差。
-位于 z = 0 平面上的面片没有贡献，如果其他方面不需要，可以省略。
-位于约束中的面片，如果其对重力势能的贡献包含在 <a href="#constraint-energy-integrals">约束能量积分</a> 中，则可以省略。
-在 <a href="model.htm#string-model">弦模型</a> 中，所有这些都低一维进行。
-<p> 示例数据文件：<a href="mound.htm">mound.fe</a>
+<a   id="gravity-energy"></a><h2>Gravitational potential energy</h2>
+          If a body has  
+         a <a href="elements.htm#density,-body">density</a>,
+         then that body contributes its gravitational
+         energy to the total.  The acceleration of gravity 
+<a href="syntax.htm#G-value">G</a> is
+         under user control with the <a href="single.htm#G">G</a> command.
+  Letting \rho be the body density,
+         the energy is defined as
+<pre>
+  E = \int\int\int_{body} G \rho  z  dV 
+</pre>
+         but is calculated using the Divergence Theorem as
+<pre>
+  E =  \int\int_{body surface} G\rho {z^2\over 2} \vec k \cdot \vec{dS}.  
+</pre> 
+         This integral is done over each facet that bounds a body.
+         If a facet bounds two bodies of different density, then
+         the appropriate difference in density is used.  Facets
+         lying in the z = 0 plane make no contribution, and may be
+         omitted if they are otherwise unneeded.  Facets lying
+         in constraints may be omitted if their contributions to
+         the gravitational energy are contained in 
+<a href="#constraint-energy-integrals">constraint energy integrals</a>.
+         In the <a href="model.htm#string-model">string model</a>,
+         all this happens in one lower dimension.
+<p> Example datafile: <a href="mound.htm">mound.fe</a>
 <hr>         
-<a   id="constraint-energy-integrals"></a><h2>约束能量积分</h2>
-         位于 <a href="constrnt.htm#level-set-constraints">水平集约束</a> 上的边可以通过在定向边上积分向量场 <b>F</b> 来获得能量：
-$$E = \int_{\text{edge}} \mathbf{F} \cdot d\mathbf{l}.$$
-被积函数在数据文件的 <a href="datafile.htm#constraint-decl">约束声明</a> 中定义。
-该积分使用边的固有方向，但如果边的方向属性为负，则值取反。
-这对于壁上的指定接触角很有用（代替具有等效张力的壁面片），
-以及对于否则需要约束中面片的重力势能也很有用。
-<a href="mound.htm">mound 示例</a> 说明了这一点。
+<a   id="constraint-energy-integrals"></a><h2>Constraint energy integrals</h2>
+         An edge on a <a href="constrnt.htm#level-set-constraints">
+level-set constraint</a>
+         may have an energy given by integrating a vectorfield
+         <b>F</b> over the oriented edge:
+  <pre>
+           E = \int_{edge} <b>F . dl</b>. 
+  </pre>
+ The integrand is defined in the <a href="datafile.htm#constraint-decl">
+constraint declaration</a> in the datafile.
+	 The integral uses the innate orientation of the edge,
+	 but if the orientation attribute of the edge is negative,
+	 the value is negated.
+         This is useful for prescribed contact angles on walls
+         (in place of wall facets with equivalent tension)
+         and for gravitational potential energy that would
+         otherwise require facets in the constraint.
+         The <a href="mound.htm">mound example</a> illustrates this.
 
 <hr>
-<a   id="named-quantity-energy"></a><h2>命名量能量</h2>
- 有大量 <a href="quants.htm">命名方法</a> 可用于计算各种量，它们都遵循相同的语法。
-这些可以通过在 <a href="datafile.htm#named-quantity-decl">数据文件</a> 中定义 <a href="quants.htm#energy-quantity">能量类型</a> 的 <a href="quants.htm#named-quantities">命名量</a> 来用作能量。
-<p> 示例数据文件：<a href="ringblob.htm">ringblob.fe</a>
+<a   id="named-quantity-energy"></a><h2>Named quantity energies</h2>
+ There are a large number of <a href="quants.htm">named methods</a>
+for calculating various quantities, which all follow the same syntax.
+These may be used as energy by defining an 
+<a href="quants.htm#energy-quantity">energy-type</a>
+<a href="quants.htm#named-quantities">named quantity</a> in the 
+<a href="datafile.htm#named-quantity-decl">datafile</a>.
+<p> Example datafile: <a href="ringblob.htm">ringblob.fe</a>
 <hr>
-<a   id="gap-energy"></a><h2>凸约束间隙能量</h2>
-         考虑一个跨越圆柱体的肥皂膜。
-Evolver 必须用一组面片来近似这个表面。
-这些面片的直线边无法与表面壁贴合，因此计算出的表面积忽略了外边缘与壁之间的间隙。
-Evolver 自然会通过移动外顶点来最小化面积，从而增加间隙，最终导致表面坍塌成一条线。
-这并不好。因此提供了"间隙能量"来阻止这种情况。
-<a href="constrnt.htm#level-set-constraints">水平集约束</a> 可以在数据文件中声明为 CONVEX。
-对于此类约束上的边，能量计算为：
-$$E = k \left\| \vec{S} \times \vec{Q} \right\| / 6$$
-         其中 $\vec{S}$ 是边向量，$\vec{Q}$ 是边在约束在边尾顶点处的切平面上的投影。
-常数 $k$ 是称为"间隙常数"的全局常数。
-间隙常数为 1 给出实际间隙面积的最佳近似。
-较大的值最小化间隙并使顶点很好地分布在约束上。
-你可以在 <a href="datafile.htm#gap-constant-decl">数据文件</a> 中或通过 <a href="single.htm#k">k</a> 命令设置 <i>k</i> 的值。
+<a   id="gap-energy"></a><h2>Convex constraint gap energy</h2>
+         Consider a soap film spanning
+         a circular cylinder.  The Evolver must approximate
+         this surface with a collection of facets.  The straight
+         edges of these facets cannot conform to the curved wall,
+         and hence the computed area of the surface leaves out
+         the gaps between the outer edges and the wall.  The
+         Evolver will naturally try to minimize area by moving
+         the outer vertices around so the gaps increase, ultimately
+         resulting in a surface collapsed to a line.  This is not
+         good.  Therefore there is provision for a "gap energy"
+         to discourage this.  A 
+<a href="constrnt.htm#level-set-constraints">level-set constraint</a>
+ may be declared CONVEX
+         in the <a href="datafile.htm#constraint-decl">datafile</a>.  
+For an edge on such a constraint, an
+         energy is calculated as
+ <pre>  E = <i>k</i>\left\Vert \vec S \times \vec Q \right\Vert / 6
+    </pre> 
+         where \vec S is the edge vector and \vec Q is the 
+         projection of the edge on the tangent plane 
+         of the constraint at the tail vertex of the edge.
+         The constant <i>k</i> is a global constant called the "gap
+         constant".  A gap constant of 1 gives the best
+         approximation to the actual area of the gap.  A larger
+         value minimizes gaps and gets vertices nicely spread
+         out along a constraint.  You can set the 
+         value of <i>k</i> in the 
+<a href="datafile.htm#gap-constant-decl">datafile</a> or
+ with the <a href="single.htm#k">k</a> command.
 <p>
-         随着表面的细化，间隙能量按二次方衰减。
-即细化一次将间隙能量减少四倍。
-你可以通过更改间隙常数来查看此能量是否对表面有显著影响。
-<p> 注意：间隙能量仅在 <a href="model.htm#linear-model">线性模型</a> 中有效。
-<p> 示例数据文件：tankex.fe
+         The gap energy falls off quadratically as the surface
+         is refined.  That is, refining once reduces the gap
+         energy by a factor of four.  You can see if this energy
+         has a significant effect on the surface by changing the
+         gap constant.
+<p> Note: gap energy is effective only in the 
+<a href="model.htm#linear-model">linear model</a>.
+<p> Example datafile: tankex.fe
 
 <hr>
-<a   id="pressure-energy"></a><h2>指定压力能量</h2>
-          每个具有指定压力 $P$ 的体贡献能量 $E = PV$，
-其中 $V$ 是体的实际体积。
-这可用于生成指定平均曲率的表面，因为平均曲率与压力成正比。
-压力可以在数据文件的 <a href="datafile.htm#bodies-section">体部分</a> 中指定，并且可以通过 <a href="single.htm#b">b</a> 命令或通过为体的 <a href="elements.htm#pressure,-body" class="keyword">pressure</a> 属性赋值来更改。
+<a   id="pressure-energy"></a><h2>Prescribed pressure energy</h2>
+          Each body with a prescribed
+         pressure P contributes energy E = PV.
+           where V is the actual volume of the body.
+         This can be used to generate surfaces of prescribed
+         mean curvature, since mean curvature is proportional
+         to pressure.   Pressure can be prescribed in the
+<a href="datafile.htm#bodies-section">bodies section</a> of the
+datafile, and can be changed with the <a href="single.htm#b">b</a>
+command, or by assigning a value to the
+ <a href="elements.htm#pressure,-body" class="keyword">
+pressure</a> attribute of a body.
 <hr>
 
-<a   id="compressibility-energy"></a><h2>可压缩性能量</h2>
-如果理想气体模式有效（通过数据文件中的 <a href="toggle.htm#ambient_pressure">PRESSURE</a> 关键字设置），
-则每个体贡献能量：
-$$E = PV_0 \ln(V/V_0)$$
-其中 $P$ 是环境压力，$V_0$ 是体的目标体积，$V$ 是实际体积。
-为了考虑对抗环境压力所做的功，每个体还贡献负值：
-$$E = -PV$$
-环境压力可以在数据文件中或通过 <a href="single.htm#p">p</a> 命令设置。
-此能量仅针对给定目标体积的体进行计算。
+<a   id="compressibility-energy"></a><h2>Compressibility energy</h2>
+If the ideal gas mode is in effect (set by the 
+<a href="toggle.htm#ambient_pressure">PRESSURE</a> keyword
+in the datafile), then each body contributes an energy 
+<pre>
+         E = P*V_0*ln(V/V_0)  </pre>
+where P is the ambient pressure, V_0 is the target volume of the body,
+and V is the actual volume.  To account for work done against the
+ambeint pressure, each body also makes a negative contribution of 
+<pre> 
+	 E = -P*V. </pre>
+The ambient pressure can be set in the datafile or with the
+<a href="single.htm#p">p</a> command.  This energy is calculated
+only for bodies given a target volume.
+
 
 <hr>
-<a   id="crystalline-energy"></a><h2>晶体能量</h2>
-         Evolver 可以模拟晶体表面的能量。
-这些能量与面片的面积成正比，但也取决于法线的方向。
-能量由表面法线与一组称为 Wulff 向量的向量的最大点积给出。
-表面积可以看作是一个晶体被积函数，其 Wulff 向量是单位球。
-有关更多信息，请参阅数据文件中关于 Wulff 向量的部分。
-表面具有晶体能量或表面张力，两者不能同时具有。
-不建议使用，因为不光滑性会使 Evolver 工作不佳。
-<p> 示例数据文件：crystal.fe
+<a   id="crystalline-energy"></a><h2>Crystalline energy</h2>
+         The Evolver can model energies of crystalline
+         surfaces.  These energies are proportional to the
+         area of a facet, but they also depend on the direction
+         of the normal.  The energy is given by the largest dot
+         product of the surface normal with a set of vectors known
+         as the Wulff vectors.  Surface area can be regarded as
+         a crystalline integrand whose Wulff vectors are the unit sphere.
+         See the datafile section on Wulff vectors 
+         for more.  A surface has either crystalline energy
+         or surface tension, not both.  Use is not recommended since
+	 nonsmoothness makes Evolver work poorly.
+<p> Example datafile: crystal.fe
 
 <hr>
-<script src="nav-panel.js"></script>
-
+<a href="evolver.htm#doc-top">Back to top of Surface Evolver documentation.</a>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="index.htm">Index.</a>
+</body>
+</html>

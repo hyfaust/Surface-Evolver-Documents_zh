@@ -1,51 +1,76 @@
-<!DOCTYPE html>
-<link rel="stylesheet" href="evdoc-style.css">
-<br>
-<a href="catenoid.htm">下一个悬链面示例。</a><br>
-<a href="tutorial.htm#tutorial">返回教程顶部。</a>
+<!DOCTYPE HTML>
+<html>
+<head>
+<link rel="stylesheet" type="text/css" href="evdoc-style.css" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" >
+<title>Surface Evolver mound example</title>
+</head>
+<BODY>
+
+<h1 class="center">
+<a href="http://www.susqu.edu/brakke/evolver/evolver.htm" class="comic">
+Surface Evolver</a> Documentation</h1>
+
+<a href="evolver.htm#doc-top">Back to top of Surface Evolver documentation.</a>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="index.htm">Index.</a><br>
+<a href="catenoid.htm">Next Catenoid example.</a><br>
+<a href="tutorial.htm#tutorial">Back to top of tutorial.</a>
 
 <a   id="mound-example"></a>
-<h1> 示例：受重力作用的液滴。 </h1>
+<h1> Example: Mound with gravity. </h1>
 
-         本示例展示一个放置在桌面上的液体液滴，受到重力作用。
-         液滴表面与桌面之间的接触角是可调的，用以模拟液体
-         对桌面不同程度的润湿情况。
-         本示例演示了宏（macros）、变量、带能量的约束条件以及
-         从物体表面中省略面的方法。<P>
+         This example is a mound of liquid sitting on a tabletop
+         with gravity acting on it.  The contact angle between
+         the drop surface and the tabletop is adjustable, to simulate
+         the different degrees to which the liquid wets the table.
+         This example illustrates macros, variables,
+         constraints with energy, and omitting faces from body
+         surfaces. <P>
 
-         液滴的初始形状为一个立方体，其中一个面（立方体示例中的面 6）
-	 位于桌面上（即 z = 0 平面）。
-         指定接触角最直接的方法是
-         声明面 6 被约束在桌面上，
-         并赋予它一个不同于默认值 1 的表面张力。
-         但这会导致下文所述的问题。
-         实际处理接触角的方法是省略面 6，并给面 6 周围的边赋予
-         一个能量积分，使其产生的能量与包含面 6 时相同。
-         如果令面 6 的界面能量密度为 T，则我们需要一个向量场 <b>w</b> 使得
-$$
-\int_{\text{face 6}} T\,\mathbf{k}\cdot d\mathbf{S}
-= \int_{\partial(\text{face 6})} \mathbf{w}\cdot d\mathbf{l}
-$$
-         因此根据格林定理（Green's Theorem），
-         我们只需 curl <b>w</b> = T<b>k</b>，这里取
-         <b>w</b> = -Ty<b>i</b>。其中 <b> i j k</b> 是标准单位基向量。
-  在实践中，我不会特意去想格林定理；
-  我只是写下一个线积分，将表面的条带累加起来。<P>
+         The drop starts as a cube with one face (face 6 of the cube example)
+	 on the tabletop (the z = 0 plane).
+         The most straightforward way to specify a contact angle is to
+	 declare face 6 to be constrained to stay on the tabletop
+	 and give it a surface tension different than the default of 1.
+	 But this leads to problems described below.
+	  The way the contact angle is handled instead is to omit
+	  face 6 and give the edges
+         around face 6 an energy integrand that results in the same
+         energy we would get if we did include face 6.
+          If we let the interface energy density for face 6
+         be T, then we want a vectorfield <b>w</b> such that
+<pre>  
+        /             /
+        |  T <b>k . dS</b> = | <b>w . dl</b>
+        / face 6      / bdry of face 6
 
-         我选择将接触角参数化为桌面与液滴内部表面之间的
-         角度（以度为单位）。该角度可以在运行时通过给变量
-         "angle" 赋新值来调整。
-         我本可以直接将 <code>WALLT</code> 作为参数，
-         但那样就没有理由展示宏的用法了。<P>
+</pre>
+         So by Green's Theorem,
+	 all we need is curl <b>w</b> = T<b>k</b>, and I will use
+         <b>w</b> = -Ty<b>i</b>.  Here <b> i j k</b> are the standard
+unit basis vectors.
+  In practice, I don't think about
+  Green's Theorem as such; I just write down a line integral
+ that sums up strips of surface. <P>
 
-<table align="center">
-<tr>
-<td style="text-align: center;">
-<img src="moundbare.gif"  alt="液滴骨架"></td></tr>
-<tr><td style="text-align: center; padding-top: 10px;"> 初始液滴骨架，顶点和边已编号。 </td></tr>
+         I have chosen to parameterize the contact angle as the angle
+         in degrees between the table and the surface on the interior
+         of the drop.  This angle can be adjusted by assigning a new
+         value to the variable "angle" at runtime. 
+          I could have made <code>WALLT</code> the parameter
+         directly, but then I wouldn't have had an excuse to show
+         a macro. <P>
+
+<table>
+<tr><td>
+<img src="moundbare.gif"  alt="mound skeleton"></td>
+<td>  The initial mound skeleton, with
+vertices and edges numbered. </td></tr>
 </table>
 
-         以下是数据文件 <code>mound.fe</code>：
+
+         Here is the datafile  <code>mound.fe</code>:
 <pre>
 // mound.fe
 // Evolver data for drop of prescribed volume sitting on plane with gravity.
@@ -56,13 +81,13 @@ PARAMETER angle = 90    // interior angle between plane and surface, degrees
 gravity_constant 0  // start with gravity off
 
 #define WALLT  (-cos(angle*pi/180))  // virtual tension of facet on plane
-
+ 
 constraint 1   /* the table top */
 formula: x3 = 0
 energy:  // for contact angle
 e1: -(WALLT*y)
 e2: 0
-e3: 0
+e3: 0 
 
 vertices
 1   0.0  0.0 0.0  constraint 1  /* 4 vertices on plane */
@@ -84,12 +109,12 @@ edges  /* given by endpoints and attribute */
 3   3 4    constraint 1
 4   4 1    constraint 1
 5   5 6
-6   6 7
-7   7 8
+6   6 7  
+7   7 8 
 8   8 5
-9   1 5
-10  2 6
-11  3 7
+9   1 5   
+10  2 6  
+11  3 7 
 12  4 8
 13  9 10   fixed  /* for table top */
 14 10 11   fixed
@@ -111,39 +136,57 @@ read
 re := refine edges where on_constraint 1
 </pre>
 
-         液滴本身基本上是从 <code>cube.fe</code> 复制而来，只是
-         删除了面 6。原因是面 6 不是必需的，实际上反而会妨碍计算。
-         由于面 6 始终位于 z = 0，因此它对体积的表面积分
-         没有贡献，在体积计算中不需要它。
-         侧面底边被约束在 z = 0 平面上，所以面 6 也不需要用来
-         防止它们灾难性地收缩。我们本可以通过包含面 6 并赋予它
-         等于液体与表面之间界面能量密度的表面张力来处理接触角，
-         但如果面 6 周围的边试图向内迁移，就会导致问题。
-         经过几次细化后，原始面 6 的内部顶点上没有力作用，
-         因此它们不会移动。所以当面 6 的外侧顶点碰到内侧顶点时，
-         面 6 就很难继续收缩。桌面面（面 7）与计算完全无关，
-         它的唯一用途是让显示效果更好。你可以删除它以及它所有的
-         顶点和边，而不会影响液滴的形状。对液滴而言，真正起作用的是
-         约束 1。要查看保留底面时的效果，请加载
-         <a href="http://www.susqu.edu/brakke/evolver/downloads/moundB.fe">moundB.fe</a>
-         然后执行 "run"。<P>
+         The mound itself was basically copied from <code>cube.fe</code>, but
+         with face 6 deleted.  The reason for this is that face 6 is
+         not needed, and would actually get in the way.  It is not
+         needed for the volume calculation since it would always be
+         at z = 0 and thus not contribute to the surface integral
+	 for volume. 
+         The bottom edges of the side faces are constrained to lie in
+         the plane z = 0, so face 6 is not needed to keep them from
+         catastrophically shrivelling up.  We could have handled the
+         contact angle by including face 6 with a surface tension equal
+         to the interface energy density between the liquid and
+         surface, but that can cause problems if the edges around face
+         6 try to migrate inward.  After refinement a couple of times,
+         interior vertices of the original
+	 face 6 have no forces acting on them, so
+         they don't move.  Hence it would be tough for face 6 to shrink
+         when its outer vertices ran up against its inner vertices. 
+         The tabletop face, face 7, is entirely extraneous to the
+         calculations.  Its only purpose is to make a nice display. 
+         You could remove it and all its vertices and edges without
+         affecting the shape of the mound.  It's constraint 1 that is
+         the tabletop as far as the mound is concerned. To see what
+	 happens with the bottom face present, load
+	 <a href="http://www.susqu.edu/brakke/evolver/downloads/moundB.fe">moundB.fe</a> and do "run".<P>
 
-         现在在 <code>mound.fe</code> 上运行 Evolver。
-         数据文件末尾定义的命令 "<code>re</code>" 适合首先使用，
-         以便对需要细化的边进行细化。先细化，再迭代一段时间。
-         你会得到一个漂亮的液滴。它不是一个半球体，因为重力
-         默认是开启的，<code>G</code> = 1。如果你使用
+         Now run Evolver on <code>mound.fe</code>. 
+        The command "<code>re</code>" defined at the
+         end of the datafile is good to use first in order to refine
+         some edges that need it. Refine and iterate a while.
+         You should get a nice mound.  It's not a hemisphere, since
+         gravity is on by default with <code>G</code> = 1.  If you use the 
          <a href="single.htm#G" class="keyword">G</a>
-         命令设置 "<code>G 0</code>" 并迭代一段时间，就会得到一个
-         半球体。试着改变接触角，例如设为 45 度（使用命令
-         "<code>angle := 45</code>"）或 135 度。
-         你也可以调整重力。设置 "<code>G 10</code>" 可以得到一个
-         扁平的液滴，或者 "<code>G -5</code>" 可以得到一个悬挂在
-         天花板上的液滴。"<code>G -10</code>" 会导致液滴试图脱落，
-         但由于它的顶点仍受约束，所以无法脱落。<P>
+         command to set "<code>G 0</code>" and iterate a while, you get a
+         hemisphere.  Try changing the
+         contact angle, to 45 degrees (with the 
+         command "<code>angle := 45</code>"}
+         or 135 degrees for example.
+         You can also play with gravity.  Set "<code>G 10</code>" to get a
+         flattened drop, or "<code>G -5</code>" to get a drop hanging from the
+         ceiling. "<code>G -10</code>" will 
+          cause the drop to try to break loose,
+	 but it can't, since its vertices are still constrained. <P>
+
 
 <hr>
-<a href="catenoid.htm">下一个悬链面示例。</a><br>
-<a href="tutorial.htm#tutorial">返回教程顶部。</a>
+<a href="catenoid.htm">Next Catenoid example.</a><br>
+<a href="tutorial.htm#tutorial">Back to top of tutorial.</a>
 <br>
-<script src="nav-panel.js"></script>
+<a href="evolver.htm#doc-top">Back to top of Evolver documentation.</a>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="index.htm">Index.</a>
+
+</body>
+</html> 

@@ -1,100 +1,142 @@
-<!DOCTYPE html>
-<link rel="stylesheet" href="evdoc-style.css">
-<br>
-<a href="column.htm">下一节：液柱示例。</a> <br>
-<a href="tutorial.htm#tutorial">返回教程顶部。</a>
+<!DOCTYPE HTML>
+<HEAD><title>Surface Evolver Documentation - Torus Example</title>
+<link rel="stylesheet" type="text/css" href="evdoc-style.css" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" >
+</head>
+<body>
+
+<h1 class="center">
+<a href="http://www.susqu.edu/brakke/evolver/evolver.htm" class="comic">
+Surface Evolver</a> Documentation</h1>
+
+<a href="evolver.htm#doc-top">Back to top of Surface Evolver documentation.</a>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="index.htm">Index.</a><br>
+<a href="column.htm">Next: Liquid column example.</a> <br>
+<a href="tutorial.htm#tutorial">Back to top of tutorial.</a>
 
 <a   id="spinning-ring-example"></a>
-<a   id="ringblob"></a> <h1>示例：环绕旋转杆的环</h1>
+<a   id="ringblob"></a> <h1>Example:  Ring around rotating rod</h1>
 
-本示例由一个液体环组成，该液体环在无重力环境中围绕一根沿其长轴（z 轴）旋转的杆形成环面（torus）。液体与杆之间具有可控的接触角。有趣的问题是，随着旋转速度增大，环的稳定性如何变化。
+
+This example consists of a ring of liquid forming a torus around a
+rod rotating along its long axis (z axis) in weightlessness.  The liquid has
+controllable contact angle with the rod.  The interesting question is
+the stability of the ring as the spin increases.
 <p>
-旋转的影响通过散度定理（Divergence Theorem）的积分形式纳入能量计算中：
-$$
-\begin{aligned}
-E &= -\iiint_B \frac{1}{2} p r^2 w^2 \, dV \\
-  &= -\iint_{\partial B} \frac{1}{2} p w^2 (x^2+y^2) z \,\mathbf{k}\cdot d\mathbf{A}
-\end{aligned}
-$$
-其中 B 是液体区域，r 是到旋转轴的径向距离，p 是流体密度，w 是角速度。
-注意能量为负值，因为旋转使液体倾向于向外移动。
-这需要由将液体保持在杆上的表面张力来平衡。
-如果 p 为负值，则相当于旋转液体中的一个环形气泡（toroidal bubble），
-高转速将稳定环面形状。
-旋转能量在数据文件中使用命名量语法（named quantity syntax）定义（见下文）。
-"<code>centrip</code>" 是用户为该量选择的名称，"<code>energy</code>" 声明该量是总能量的一部分，
-"<code>global_method</code>" 表示以下方法将应用于整个表面，
-"<code>facet_vector_integral</code>" 是预定义的方法名称，用于在面上积分矢量场，
-而 "<code>vector_integrand</code>" 引入矢量场的分量。
-<p>
-杆表面定义为约束 1，方程为 x^2 + y^2 = R^2，其中 R 是杆的半径。
-液体与杆之间的接触能通过液体表面与杆相交的边上的边积分来处理：
-$$
-\begin{aligned}
-E &= \int_S -T\cos(a)\, dA \\
-  &= -T\cos(a)\int_{\partial S} z\, ds \\
-  &= T\cos(a)\int_{\partial S} \frac{z}{R}(y\,\mathbf{i} - x\,\mathbf{j})\cdot d\mathbf{s}
-\end{aligned}
-$$
-这里 S 是杆表面（未作为 bdry B 中的面包含在内），T 是自由表面的表面张力，a 是内接触角。
-推导此积分的一个更直观的方法是使用柱坐标系，将杆上接触线与 z = 0 之间的替换表面想象为被分割成许多高为 z、宽为 R dtheta 的竖直薄条带。
-每个条带的能量为 <code>-T cos(a) z R dtheta</code>。转换回笛卡尔坐标系，dtheta = (x dy - y dx)/(x^2 + y^2)，因此
-$$
-\begin{aligned}
-E &= -T\cos(a)\iint zR \frac{x\,dy-y\,dx}{R^2} \\
-  &= -T\cos(a)\iint \frac{z}{R}(x\,dy-y\,dx)
-\end{aligned}
-$$
-<p>
-约束 2 是一个水平对称面。
-通过对称性假设，我们只需完成一半的工作量。
-<p>
-约束 3 是一个单侧约束，用于防止液体侵入杆内。
-仅在杆上设置约束 1 的边界边是不够的，特别是当接触角接近 180 度且液体体积较大时。
-约束 3 可以施加在任何可能试图侵入杆内部的顶点、边或面上。
-但需要注意的是，如果只在部分顶点和边上施加约束 3，
-具有不同约束的面之间的等角化（equiangulation）将会被阻止。
-<p>
-约束 4 是一种使杆表面上的顶点均匀分布的装置。
-弯曲约束上的边往往变得非常不均匀，
-因为绕过曲线的长边可以节省能量。
-因此需要一种方法使顶点沿圆周方向均匀分布，同时允许其在垂直方向自由移动。
-一种方法是使用另一个约束，其等值面（level sets）为通过 z 轴的等角度间隔的竖直平面。
-约束 4 使用实数取模函数（modulus function）与反正切函数（arctangent）来创建周期性约束。
-每次细分时，参数需要减半以将周期减半。
-这通过在数据文件末尾重新定义 "<code>r</code>" 细分命令来实现。
-注意自动重算（autorecalc）被临时关闭，以防止在约束处于无效状态时将顶点投影到约束上。
-另请注意 pi/6 的偏移量是为了避免取模函数的不连续性。
-pi/6 的选择经过巧妙设计，使得所有细分也能避开不连续点。
-<p>
-检测稳定性的一种方法是对环面施加扰动，观察其是否能演化回平衡状态。
-数据文件定义了一个命令：
+The effect of the rotation is incorporated in the energy through an integral
+using the Divergence Theorem:
 <pre>
-perturb := set vertex y y+.01 where not on_constraint 1
-</pre>
-这将每个顶点的 y 坐标设置为 y+.01。
-此命令在数据文件末尾的 "<code>read</code>" 部分定义，
-您可以在该部分放置数据文件加载后希望立即执行的任意命令。
-为了检测微小扰动并获得扰动大小的数值，
-在命名量 "<code>ymoment</code>" 中计算液体的 y 方向矩（y moment）。
-如 <code>info_only</code> 关键字所示，它不是能量的一部分。
-您可以使用 `<a href="single.htm#v"><code>v</code></a>' 命令查看其值。
-<p>
-检查稳定性的更好方法是检查海森矩阵（Hessian matrix）的特征值。
-首先，正常演化到接近平衡状态。
-然后使用 <a href="commands.htm#hessian-command">hessian</a> 命令数次以精确收敛到平衡状态。
-接着使用命令 "<code><a href="commands.htm#ritz">ritz</a>(0,5)</code>" 显示海森矩阵中最接近 0 的 5 个特征值。
-通过逐步提高转速并追踪最小特征值，可以检测到不稳定性的出现——
-即最小特征值变为 0 的时刻。
-请注意，数据文件中开启了 <a href="toggle.htm#hessian_normal">hessian_normal</a>，
-这样海森矩阵只考虑法向于表面的扰动。
+        ///                    
+  E = - ||| (1/2) p r^2 w^2 dV 
+	///B                   
 
-<table align="center">
-<tr>        <td style="text-align: center;">
-<img src="ringblobbare.gif"  alt="ringblob"></td><tr/><tr>
-<td style="text-align: center; padding-top: 10px;">  初始环形液滴骨架，顶点和边已编号。
-利用对称性，仅表示上半部分。</td></tr>
+        //
+    = - ||       (1/2) p w^2 (x^2+y^2) z <b>k&middot;dA</b>
+        //bdry B
+
+</pre>
+where B is the region of the liquid, r is radius from the axis,
+p is the fluid density and w is the angular velocity.
+Note the energy is negative, because spin makes the liquid want to move
+outward.  This has to be countered by surface tension forces holding
+the liquid on the rod.  If p is negative, then one has a toroidal
+bubble in a rotating liquid, and high spin stabilizes the torus.
+The spin energy is put in the datafile using the named quantity syntax
+(see below).
+"<code>centrip</code>" is a user-chosen name for the quantity, "<code>energy</code>"
+declares that this quantity is part of the total energy, 
+"<code>global_method</code>"
+says that the following method is to be applied to the whole surface,
+"<code>facet_vector_integral</code>"  is the pre-defined name of the method
+that integrates vector fields over facets, and "<code>vector_integrand</code>"
+introduces the components of the vectorfield.
+<p>
+The rod surface is defined to be constraint 1 with equation x^2 + y^2 = R^2,
+where R is the radius of the rod.  The contact energy of the liquid with
+the rod is taken care of with an edge integral over the edges where the
+liquid surface meets the rod:
+<pre>
+      //                          /                  /
+  E = || -T cos(a) dA = -T cos(a) |  z ds = T cos(a) | (z/R)(y<b>i</b> - x<b>j</b>)<b>&middot;ds</b>
+      //S                         /bdry S            / bdry S
+</pre>
+Here S is the rod surface not included as facets in bdry B,
+T is the surface tension of the free surface, and a is the
+internal contact angle.  A more intuitive way to arrive at this integral
+is to think in cylindrical coordinates and
+ imagine the replaced surface of the rod between the contact line and
+z = 0 to be divided into thin vertical strips of height z and width R dtheta.
+The energy of a strip is <code>-T cos(a) z R dtheta</code>.  Converting back
+to Cartesian coordinates, dtheta = (x dy - y dx)/(x^2 + y^2), so
+<pre> 
+                 //                                   //
+  E =  -T cos(a) || z R (x dy - y dx)/R^2 = -T cos(a) || (z/R)(x dy - y dx)
+                 //                                   //
+</pre>
+<p>
+Constraint 2 is a horizontal symmetry
+plane.  By assuming symmetry, we only have to do half the work.
+<p>
+Constraint 3 is a one-sided constraint that keeps the liquid outside the
+rod.  Merely having boundary edges on the rod with constraint 1 is not
+enough in case the contact angle is near 180 degrees and the liquid volume
+is large.  Constraint 3 may be put on any vertices, edges, or faces
+likely to try to invade the rod.  However, it should be noted that
+if you put constraint 3 on only some vertices and edges, equiangulation
+will be prevented between facets having different constraints.
+<p>
+Constraint 4 is a device to keep the vertices on the rod surface evenly
+spaced.  Edges on curved constraints often tend to become very uneven,
+since long edges short-cutting the curve can save energy.  Hence the
+need for a way to keep the vertices evenly spread circumferentially, but
+free to move vertically.  One way to do that is with another constraint
+with level sets being vertical planes through the z axis 
+at evenly spaced angles.  Constraint 4 uses the real modulus
+function with arctangent to create a periodic constraint.  Each refinement,
+the parameters need to be halved to cut the period in half.  This is done
+by redefining the "<code>r</code>" refinement command at the end of the datafile.
+Note that autorecalc is temporarily turned off to prevent projecting
+vertices to the constraint when it is in an invalid state.  Also note the
+pi/6 offset to avoid the discontinuity in the modulus function.
+pi/6 was cleverly chosen so that all refinements would also avoid
+the discontinuity.
+<p>
+One way of detecting stability is to perturb the torus and seeing if
+it evolves back to equilibrium. The datafile defines a command
+<pre>
+    perturb := set vertex y y+.01 where not on_constraint 1
+</pre>
+This sets the y coordinate of each vertex to y+.01.
+This command is defined in the "<code>read</code>" section
+at the end of the datafile, where you can put whatever commands you
+want to execute immediately after the datafile is loaded.
+To detect small perturbations, and get numerical values for the size
+of perturbations, the y moment of the liquid is calculated in the
+named quantity "<code>ymoment</code>".  It is not part of the energy, as
+indicated by the <code>info_only</code> keyword.  You can see the value
+with the `<a href="single.htm#v"><code>v</code></a>' command.
+<p>
+A better way to check stability is to examine the eigenvalues of
+the Hessian matrix.  First, evolve normally to reasonably near
+an equilibrium.  Then use the <a href="commands.htm#hessian-command">hessian</a>
+command several times to converge exactly to the equilibrium. Then
+use the command "<code><a href="commands.htm#ritz">ritz</a>(0,5)</code>"
+to display the 5 eigenvalues of
+the Hessian nearest 0.  By gradually raising the spin and tracking
+the lowest eigenvalue, one can detect the onset of instability, where
+the lowest eigenvalue becomes 0.  Note that the datafile toggles on
+<a href="toggle.htm#hessian_normal">hessian_normal</a> so that the
+Hessian only considers perturbations normal to the surface.
+
+<table>
+<tr><td>
+<img src="ringblobbare.gif"  alt="ringblob"></td>
+<td>  The initial ringblob skeleton, with
+vertices and edges numbered.  Taking advantage 
+of symmetry, just the top half is represented.</td></tr>
 </table>
+
 
 <pre>
 // ringblob.fe
@@ -102,7 +144,7 @@ perturb := set vertex y y+.01 where not on_constraint 1
 // Toroidal liquid ring on a rotating rod in weightlessness.
 // Half of full torus
 // Using second periodic constraint surface intersecting rod to
-// confine vertices on rod to vertical motion.
+// confine vertices on rod to vertical motion. 
 
 // Important note to user: Use only the 'rr' command defined at
 // the end of this file to do refinement.  This is due to the
@@ -112,7 +154,7 @@ perturb := set vertex y y+.01 where not on_constraint 1
 view_transforms 1
 1 0 0 0
 0 1 0 0
-0 0 -1 0
+0 0 -1 0 
 0 0 0 1
 
 // Basic parameters.  These may be adjusted at runtime with the
@@ -142,18 +184,18 @@ q3: y*z
 // with integral for blob area on rod
 constraint 1
 formula: x^2 + y^2 = rodr^2
-energy:
+energy: 
 e1: -rode*z*y/rodr
 e2: rode*z*x/rodr
 e3: 0
 
 // Horizontal symmetry plane
-constraint 2
+constraint 2 
 formula: z = 0
 
 // Rod surface as one-sided constraint, to keep stuff from caving in
 // Can be added to vertices, edges, facets that try to cave in
-constraint 3 nonnegative
+constraint 3 nonnegative 
 formula: x^2 + y^2 = rodr^2
 
 // Constraint to force vertices on rod to move only vertically.
@@ -162,7 +204,7 @@ formula: x^2 + y^2 = rodr^2
 // modulus discontinuity at 0.
 parameter pp = pi/2    /* to be halved each refinement */
 parameter qq = pi/6    /* to be halved each refinement */
-constraint 4
+constraint 4 
 formula:  (atan2(y,x)+pi/6) % pp = qq
 
 //initial dimensions
@@ -177,7 +219,7 @@ vertices
 5  0   -wd ht                 // upper outer corners
 6  wd    0 ht
 7  0    wd ht
-8  -wd   0 ht
+8  -wd   0 ht 
 9  0 -rodr ht constraints 1,4   // vertices on rod
 10 rodr  0 ht constraints 1,4
 11 0  rodr ht constraints 1,4
@@ -188,7 +230,7 @@ edges
 2   2 3 constraint 2
 3   3 4 constraint 2
 4   4 1 constraint 2
-5   5 6               // upper outer edges
+5   5 6               // upper outer edges 
 6   6 7
 7   7 8
 8   8 5
@@ -201,9 +243,9 @@ edges
 15   3  7
 16   4  8
 17   5  9        // cutting up top face
-18   6 10
-19   7 11
-20   8 12
+18   6 10 
+19   7 11 
+20   8 12 
 
 faces  /* given by oriented edge loop */
 1   1 14 -5 -13 tension tens // side faces
@@ -213,7 +255,7 @@ faces  /* given by oriented edge loop */
 5   5 18 -9 -17 tension tens  // top faces
 6   6 19 -10 -18 tension tens
 7   7 20 -11 -19 tension tens
-8   8 17 -12 -20 tension tens
+8   8 17 -12 -20 tension tens 
 
 bodies  /* one body, defined by its oriented faces */
 1   1 2 3 4 5 6 7 8  volume 25.28
@@ -228,11 +270,15 @@ r :::= { autorecalc off;  pp := pp/2; qq := qq % pp; 'r'; autorecalc on; }
 perturb := set vertex y y+.01 where not on_constraint 1
 
 hessian_normal // to make Hessian well-behaved
-linear_metric  // to normalize eigenvalues
+linear_metric  // to normalize eigenvalues 
 
 </pre>
 <hr>
-<a href="column.htm">下一节：液柱示例。</a> <br>
-<a href="tutorial.htm#tutorial">返回教程顶部。</a>
+<a href="column.htm">Next: Liquid column example.</a> <br>
+<a href="tutorial.htm#tutorial">Back to top of tutorial.</a>
 <br>
-<script src="nav-panel.js"></script>
+<a href="evolver.htm#doc-top">Back to top of Evolver documentation.</a>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="index.htm">Index.</a>
+</body>
+</html>

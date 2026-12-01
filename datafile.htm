@@ -1,123 +1,158 @@
-<!DOCTYPE html>
-<link rel="stylesheet" href="evdoc-style.css">
+<!DOCTYPE HTML>
+<html><head><TITLE>Surface Evolver Documentation - Datafile format</title>
+<link rel="stylesheet" type="text/css" href="evdoc-style.css" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" >
+</head>
+
+<BODY>
 <!--NewPage-->
+<h1 class="center">
+<a href="http://www.susqu.edu/brakke/evolver/evolver.htm" class="comic">
+Surface Evolver</a> Documentation</h1>
 
-<h1> Evolver 数据文件格式 </h1>
+<a href="evolver.htm#doc-top">Back to top of Surface Evolver documentation.</a>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="index.htm">Index.</a>
 
-             表面的初始构型从一个 ASCII 数据文件中读取。
-         参见 <a href="cube.htm">cube</a>
-         或 <a href="mound.htm">mound</a> 示例获取样例。
-         数据文件分为六个部分：
+<h1> Evolver datafile format </h1>
+
+             The initial configuration of the surface is read
+         from an ASCII datafile.  See the <a href="cube.htm">cube</a>
+         or <a href="mound.htm">mound</a> examples for samples.
+         The datafile is organized into six parts:
 <ul>
-         <li> <a href="#datafile-header">定义和选项</a>
-         <li> <a href="#vertices-section">顶点</a>
-         <li> <a href="#edges-section">边</a>
-         <li> <a href="#faces-section">面</a>
-         <li> <a href="#bodies-section">体</a>
-         <li> <a href="#read-section">初始命令</a>
+         <li> <a href="#datafile-header">Definitions and options</a>
+         <li> <a href="#vertices-section">Vertices</a>
+         <li> <a href="#edges-section">Edges</a>
+         <li> <a href="#faces-section">Faces</a>
+         <li> <a href="#bodies-section">Bodies</a>
+         <li> <a href="#read-section">Initial commands</a>
 </ul>
-通用数据文件主题：
+General datafile topics:
 <ul>
-<li><a href="syntax.htm">通用语法</a>（适用于数据文件和命令）
-<li><a href="#include-files">包含文件</a>
-<li><a href="#macros">宏</a>
+<li><a href="syntax.htm">General syntax </a> (for datafiles and commands)
+<li><a href="#include-files">Include files</a>
+<li><a href="#macros">Macros</a>
 </ul>
-         在下面的语法描述中，关键字将使用大写。
-         <i>constexpr</i> 表示常量表达式，
-         <i>expr</i> 表示任意表达式。<i>n</i> 或 <i>k</i> 表示整数，
-         如果用作有向元素标签，则可以带符号。
-         方括号表示可选项。'|' 表示"或"。
+         In the syntax descriptions below, keywords will be in
+         upper case.  <i>constexpr</i> means a constant expression,
+         and <i>expr</i> means any expression. <i>n</i> or <i>k</i> means an integer,
+         which may be signed if it is being used as an oriented
+         element label.
+         Square brackets denote optional items. '|' means 'or'.
+
 
 <p>
-<b>注意：</b>通常公式可以出现在数字合法的任何位置（元素编号、约束编号等除外）。某些公式以公式形式存储，在每次使用时重新求值；例如约束、边界和量的公式。其他公式，如顶点坐标，在读取数据文件时求值，只存储数值。因此，如果用户将顶点坐标定义为 <code>3*width</code>，那么在运行时改变变量 <code>width</code> 的值不会影响该顶点。如果你不清楚某个位置适用哪种解释，请 <a href="commands.htm#dump">dump</a> 数据文件并查看该位置是转储了公式还是数字。
+<b>NOTE:</b> Usually a formula can occur anyplace a number is legal (except 
+element numbers, constraint numbers, etc).  Some formulas are stored as
+formulas and re-evaluated at each use; examples include constraint, 
+boundary, and quantity formulas.  Others, such as vertex coordinates,
+are evaluated when the datafile is read, and only the numeric value stored.  
+Thus if a user defines a vertex coordinate as <code>3*width</code>, then
+changing the value of the variable <code>width</code> at runtime will not
+affect the vertex.  If you are not clear on which interpretation applies in
+a certain spot, <a href="commands.htm#dump">dump</a> the datafile and
+look at the spot to see if a formula or number was dumped.
 <hr>
-<a   id="include-files"></a><h2>包含文件</h2>
-	可以使用标准 C 语言方法包含其他文件。
-	文件名必须用双引号括起来。如果文件不在当前目录中，
-将搜索 <a href="install.htm#EVOLVERPATH">EVOLVERPATH</a>。
-	包含可以嵌套到 10 层。
-	示例：<pre>
-#include  "common.stuff"
+<a   id="include-files"></a><h2>Include files</h2>
+	The standard C language method of including other files is
+	available.  The file name must be in double quotes.  If the file is
+	not in the current directory, 
+<a href="install.htm#EVOLVERPATH">EVOLVERPATH</a> will be searched.
+	Includes may be nested to 10 deep.
+	Example:<pre>
+	#include  "common.stuff"
 </pre>
 <hr>
-<a   id="macros"></a><h2>宏</h2>
-宏是在解析之前将标识符替换为字符串的文本替换。宏仅在数据文件中定义，在命令提示符下不起作用。
-         简单宏（无参数）可以像 C 语言中那样定义：
-<pre>#DEFINE  <em>identifier  string</em>
+<a   id="macros"></a><h2>Macros</h2>
+Macros are text substitutions done by replacing an identifier by
+a string of characters before parsing.  Macros are only defined
+in the datafile, and do not work from the command prompt.
+         Simple macros (no parameters) may be defined as in C:
+<pre>         #DEFINE  <em>identifier  string</em>
 </pre>
-       <em>identifier</em> 必须是对解析器没有其他特殊含义的标识符。
-         <em>string</em> 是逻辑行的其余部分，不包括注释。
-         当 <em>identifier</em> 后续作为标记出现时，它将被替换为 <em>string</em>。
-         替换会重新扫描。不进行递归检查。
-         宏定义有最大长度限制（当前为 500 个字符）。注意：宏
-         标识符是独立的标记，因此如果 "-M" 翻译为 "-2"，这将被读作两个标记，而不是一个带符号的数字。
+       <em>identifier</em> must be an identifier without 
+         other special meaning to the parser.
+         <em>string</em> is the rest of the logical line, not including
+         comments.  It will be
+         substituted for <em>identifier</em> whenever <em>identifier</em> occurs as a token
+         subsequently.  Substitutions are re-scanned.  No checks
+         for recursiveness are made.  There is a maximum length
+         (currently 500 characters) on a macro definition. Note: macro
+         identifiers are separate tokens, so if "-M" translates
+         into "-2", this will be read as two tokens, not a signed number.
 <a   id="keep_macros"></a>
-        数据文件中的关键字 <code>keep_macros</code> 将使宏定义在运行时保持有效，
-         直到加载下一个数据文件。
+        The keyword <code>keep_macros</code> in the datafile will keep macro
+         definitions active during runtime, until the next datafile is
+         loaded.
+
 
 <hr>
 <hr>
 
-<a   id="datafile-header"></a> <h2>数据文件顶部区域</h2>
+<a   id="datafile-header"></a> <h2>Datafile top section</h2>
 
-数据文件以可选的定义和规范开始。
-这些是需要在定义几何元素之前做出的定义，或者是命令语法缺少或不方便的定义。
-其他初始化可以在数据文件末尾的 <a href="#read-section">read</a> 部分
-使用命令语言完成。
-         每行以关键字开头。顺序无关紧要，
-         但遵循通常的规则，即项目必须在使用前定义。
-         如果你愿意接受各种默认值，则这些都不是必需的。
-         这里按使用频率大致排序列出；第一列中的你应该知道，
-         第二列中的你可能一辈子都不会用到。
-<table>
-<tr ><td>
+The datafile begins with optional definitions and specifications.
+These are definitions that need to be made before the geometric
+elements are defined, or for which command syntax is lacking or 
+awkward.  Other initializations can be made at the
+end of the datafile in the <a href="#read-section">read</a> section
+using the command language.
+         Each line starts with a keyword.  The order is immaterial,
+         except for the usual rule that items must be defined before use.
+         None of these are required if you are willing to accept various
+defaults.  They are listed here in rough order of frequency of use; those
+in the first column you should know, those in the second column you might never
+use in a lifetime.
+<table> 
+<tr ><td style="vertical-align:text-top">
 <ul>
-<li><a href="#datafile-variables">变量</a>
-<li><a href="#constraint-decl">水平集约束</a>
-<li><a href="#boundary-decl">参数化边界</a>
-<li><a href="#named-quantity-decl">命名量</a>
-<li><a href="#method-instance-decl">命名方法实例</a>
-<li><a href="#surface-dimension-decl">表面维度</a>
-<li><a href="#space-dimension-decl">空间维度</a>
-<li><a href="#extra-decl">额外属性</a>
-<li><a href="#quadratic-decl">二次模型</a>
-<li><a href="#gravity_constant-decl">重力常数</a>
-<li><a href="#torus-declaration">环面模型</a>
+<li><a href="#datafile-variables">Variables</a>
+<li><a href="#constraint-decl">Level set constraints</a>
+<li><a href="#boundary-decl">Parametric boundaries</a>
+<li><a href="#named-quantity-decl">Named quantities</a>
+<li><a href="#method-instance-decl">Named method instances</a>
+<li><a href="#surface-dimension-decl">Surface dimension</a>
+<li><a href="#space-dimension-decl">Space dimension</a>
+<li><a href="#extra-decl">Extra attributes </a>
+<li><a href="#quadratic-decl">Quadratic model</a>
+<li><a href="#gravity_constant-decl">Gravity constant </a> 
+<li><a href="#torus-declaration">Torus model</a>
 <li><a href="#torus_filled-decl">Torus_filled</a>
-<li><a href="#torus-periods">环面周期</a>
-<li><a href="#viewing-matrix">视图矩阵</a>
-<li><a href="#view-transforms">视图变换</a>
-<li><a href="#view-generators">视图变换生成器</a>
+<li><a href="#torus-periods">Torus periods</a>
+<li><a href="#viewing-matrix">Viewing matrix</a> 
+<li><a href="#view-transforms">View transforms</a>
+<li><a href="#view-generators">View transform generators</a>
 <li><a href="#scale_limit">Scale_limit</a>
-<li><a href="#functions">函数和过程</a>
-<li><a href="#optimizing_parameter">优化参数</a>
-<li><a href="#gap-constant-decl">间隙常数</a>
-<li><a href="#symmetric_content">对称内容</a>
-<li><a href="#keep_originals">保留原始 ID</a>
+<li><a href="#functions">Functions and procedures</a>
+<li><a href="#optimizing_parameter">Optimizing Parameters</a>
+<li><a href="#gap-constant-decl">Gap constant </a>
+<li><a href="#symmetric_content">Symmetric content</a>
+<li><a href="#keep_originals">Keep original ids</a>
 
 </ul></td> <td><ul>
-<li><a href="#squared_curvature">平方平均曲率</a>
-<li><a href="#constraint_tolerance-decl">约束容差</a>
-<li><a href="#version">版本</a>
-<li><a href="#metric-decl">度量</a>
-<li><a href="#simplex-decl">单纯形模型</a>
-<li><a href="#symmetry-decl">对称群</a>
-<li><a href="#length_method_name">长度方法</a>
-<li><a href="#area_method_name">面积方法</a>
-<li><a href="#volume_method_name">体积方法</a>
-<li><a href="#hessian_special_normal_vector">Hessian 特殊法向量</a>
-<li><a href="#wulff-decl">结晶被积函数</a>
-<li><a href="#diffusion-decl">扩散</a>
-<li><a href="#phase-decl">相文件</a>
-<li><a href="#ideal-gas-decl">理想气体模型</a>
-<li><a href="#interp_bdry-decl">边界参数插值</a>
-<li><a href="#mobility-decl">迁移率</a>
-<li><a href="#merit_factor">品质因数</a>
-<li><a href="#sqgauss">平方高斯曲率</a>
+<li><a href="#squared_curvature">Squared mean curvature</a>
+<li><a href="#constraint_tolerance-decl">Constraint tolerance</a>
+<li><a href="#version">Version</a>
+<li><a href="#metric-decl">Metric </a> 
+<li><a href="#simplex-decl">Simplex model </a>
+<li><a href="#symmetry-decl">Symmetry group</a>
+<li><a href="#length_method_name">Length method</a>
+<li><a href="#area_method_name">Area method</a>
+<li><a href="#volume_method_name">Volume method</a>
+<li><a href="#hessian_special_normal_vector">Hessian special normal vector</a>
+<li><a href="#wulff-decl">Crystalline integrands</a>
+<li><a href="#diffusion-decl">Diffusion</a>
+<li><a href="#phase-decl">Phase file </a>
+<li><a href="#ideal-gas-decl">Ideal gas model</a>
+<li><a href="#interp_bdry-decl">Interpolation of boundary parameters</a>
+<li><a href="#mobility-decl">Mobility </a>
+<li><a href="#merit_factor">Merit factor</a>
+<li><a href="#sqgauss">Squared Gaussian curvature</a>
 <li><a href="#zoom_vertex">Zoom_vertex</a>
 <li><a href="#zoom_radius">Zoom_radius</a>
-<li><a href="#load_library">动态加载库</a>
-<li><a href="#suppress_warning">抑制警告</a>
+<li><a href="#load_library">Dynamic load library </a>
+<li><a href="#suppress_warning">Suppressing warnings </a>
 <li><a href="#vertices_predicted">vertices_predicted</a>
 <li><a href="#edges_predicted">edges_predicted</a>
 <li><a href="#facets_predicted">facets_predicted</a>
@@ -129,43 +164,54 @@
 
 <hr>
 
-<a   id="datafile-variables"></a><h2>变量定义</h2>
+<a   id="datafile-variables"></a><h2>Definitions of variables</h2>
 <a   id="on_assign_call"> </a>
-可以在数据文件顶部区域使用以下语法定义变量：
+Variables may be defined in the datafile top section with this syntax:
 <pre>
-PARAMETER <em>identifier</em> = <em>constexpr</em>
+      PARAMETER <em>identifier</em> = <em>constexpr</em>
 </pre>
-             这将声明 <em>identifier</em> 为具有给定初始值的变量。
-              该值可以在运行时使用
-<a href="single.htm#A">A</a> 命令或通过
-<a href="commands.htm#assignment">赋值</a>来更改。变量
-              可以在任何后续表达式或常量表达式中使用。
-	     更改此处定义的变量会在
-<a href="toggle.htm#autorecalc">autorecalc</a> 开启时
-	     导致表面自动重新计算。
-	     因此，只有在其他顶部区域声明中需要的变量才应在此处定义。
+             This declares <em>identifier</em> to be a variable
+              with the given initial value. The value may
+              be changed at runtime with the 
+<a href="single.htm#A">A</a> command, or by 
+<a href="commands.htm#assignment">assignment</a>.  Variables
+              may be used in any subsequent expression or constant expression.
+	     Changing variables defined here
+	     results in automatic recalculation of 
+	     the surface when
+<a href="toggle.htm#autorecalc">autorecalc</a> is been toggled on.
+	     Hence only variables needed in other top section declarations
+	     should be defined here.
 
 <p>
-可以指定一个过程，在变量值每次更改时调用。数据文件顶部的语法为
+A procedure may be designated to be called whenever the value of the 
+variable is changed.  The syntax in the top of the datafile is
 <pre>
-PARAMETER <em>identifier</em> = <em>constexpr</em> ON_ASSIGN_CALL <em>procedure_name</em>
+      PARAMETER <em>identifier</em> = <em>constexpr</em> ON_ASSIGN_CALL <em>procedure_name</em>
 </pre>
-此功能的目的是允许改变变量值时产生副作用。该值是一个无参数的过程，只能在数据文件的顶部区域赋值。但是，过程本身可以随时重新定义。示例（在数据文件顶部区域）：
+The purpose of this feature is to permit side-effects of changing
+a variable value.  The value is a procedure without arguments, and can only
+be assigned in the top of the datafile.  However, the procedure itself may
+be redefined at will.  Example (in the top of the datafile):
 <pre>
-procedure tester();
-parameter aaa = 4
-parameter bbb = 5 on_assign_call tester
-procedure tester() { aaa := bbb; }
+  procedure tester();
+  parameter aaa = 4
+  parameter bbb = 5 on_assign_call tester
+  procedure tester() { aaa := bbb; }
 </pre>
-注意，首先声明了 "tester"，这样 Evolver 在声明 "bbb" 时能将 "tester" 识别为过程名。但 "tester" 的完整声明可以位于数据文件的顶部区域或数据文件的 "read" 部分。
+Note that there is a declaration of "tester" first, so Evolver recognizes
+"tester" as a procedure name during the declaration of "bbb".  But the full
+declaration of "tester" may be in the top of the datafile or in the "read"
+section of the datafile.
 
 <hr>
 <a   id="nonpositive"></a>
 <a   id="nonnegative"></a>
 <a   id="nonwall"></a>
-<a   id="constraint-decl"></a><h2>水平集约束声明</h2>
-在数据文件顶部区域声明
-<a href="constrnt.htm#level-set-constraints">水平集约束</a>的格式为
+<a   id="constraint-decl"></a><h2>Level set constraint declarations</h2>
+The format for declaring a 
+<a href="constrnt.htm#level-set-constraints">level set constraint</a>
+ in the top section of the datafile is
 <pre>
 CONSTRAINT <em>n</em> [GLOBAL] [CONVEX] [NONNEGATIVE] [NONPOSITIVE] [NONWALL] [CONTENT_RANK <em>n</em>]
 FORMULA FUNCTION  <em>expr</em>
@@ -178,154 +224,210 @@ FORMULA FUNCTION  <em>expr</em>
  C2: <em>expr</em>
  C3: <em>expr</em>]
 </pre>
-可以使用 <code>EQUATION</code> 或 <code>FUNCTION</code> 作为 <code>FORMULA</code> 的同义词。
-   这定义了约束编号 <em>n</em>，其中 <em>n</em> 是正整数。
-   可选关键字 <code>GLOBAL</code> 表示约束自动应用于所有顶点（但不自动应用于边或面）。
-   <code>GLOBAL</code> 约束计入数量限制。如果指定 <code>CONVEX</code>，
-   则会在约束上的边附加一个额外的 <a href="energies.htm#gap-energy">间隙能量</a>，
-   以防止它们试图短路凸边界。
-   <code>NONWALL</code> 表示此约束在顶点和边弹出时将被忽略，
-   各种 "star" 平方平均曲率方法不会将此约束视为镜像平面。
-  如果指定 <code>NONNEGATIVE</code> 或 <code>NONPOSITIVE</code>，则这是一个
-   <a href="constrnt.htm#one-sided-constraints">单侧约束</a>，
-   所有顶点将在每次迭代中被强制适当地满足约束。
-   <code>FORMULA</code> 表达式定义了实际约束的零水平集。
-   它可以写成方程形式，因为 '=' 被解析为低优先级的减号。
-              公式可以包含任何 Evolver 已知值的表达式，
-              给定特定顶点。最常用的只是顶点的坐标 (x,y,z)，
-              但可以使用变量、量值或顶点额外属性。
-              使用顶点额外属性是将一个公式自定义到各个顶点的好方法。
-              例如，如果有一个名为 zfix 的顶点额外属性，
-              可以使用一个约束 z = zfix 将顶点强制到各个 z 值，
-              当然要先为每个顶点分配正确的 zfix 值
-             （在细化或以其他方式创建顶点后确保修复 zfix）。
-    不要使用 '&gt;' 或 '&lt;' 表示不等式；使用
-   <code>NONNEGATIVE</code> 或 <code>NONPOSITIVE</code>。
-   C 语言中的条件表达式对于定义由多个表面平滑连接的约束非常有用，
-   例如带有半球形端盖的圆柱体。可以在表达式开头对变量赋值，
-   主要目的是在被积函数中仅对公共子表达式求值一次。
-   此类复合表达式的语法为
+You may use <code>EQUATION</code> or <code>FUNCTION</code> as synonyms for <code>FORMULA</code>.
+   This defines constraint number <em>n</em>, where <em>n</em> is a
+   positive integer.  The optional
+   keyword <code>GLOBAL</code> means the constraint automatically applies to all
+   vertices (but not automatically to edges or faces).  <code>GLOBAL</code>
+   constraints count in the number limit.  If <code>CONVEX</code> is given,
+   then an additional <a href="energies.htm#gap-energy">gap energy</a>
+   is attributed to edges on the
+   constraint to prevent them from trying to short-circuit a convex
+   boundary.  <code>NONWALL</code> indicates this constraint is to be ignored
+    in vertex and edge popping, and the various ``star'' squared mean
+   curvature methods will not regard this constraint as a mirror plane.
+  If <code>NONNEGATIVE</code> or <code>NONPOSITIVE</code> is given, then this is
+   a <a href="constrnt.htm#one-sided-constraints">one-sided constraint</a>, and
+  all vertices will be forced to conform appropriately to the
+   constraint at each iteration.  The <code>FORMULA</code> expression defines
+   the zero level set which is the actual constraint.  It may be
+   written as an equation, since '=' is parsed as a low-precedence
+   minus sign.  
+              The formula may include any expressions whose values
+                are known to the Evolver, given the particular vertex.
+                Most commonly one just uses the coordinates (x,y,z) of the
+                vertex, but one can use variables, quantity values,
+                or vertex extra attributes.  Using a vertex extra
+                attribute is a good way to customize one formula to
+                individual vertices.  For example, if there were a
+                vertex extra attribute called zfix, one could force
+                vertices to individual z values with one constraint 
+                with the formula z = zfix, after of course assigning
+                proper values to zfix for each vertex (be sure to
+fix up zfix after refining or otherwise creating vertices). 
+    Do not use '&gt;' or '&lt;' to indicate inequalities; use
+   <code>NONNEGATIVE</code> or <code>NONPOSITIVE</code>. 
+   Conditional expressions, as in C
+   language, are useful for defining constraints composed of several
+   surfaces joined smoothly, such as a cylinder with hemispherical
+   caps. Assignments to variables may be made at the start of expressions, mainly for
+   the purpose of evaluating common subexpressions only once in 
+   the integrands.  The syntax for such a compound expression is
 <pre>
-variable :=  expr, expr
+    variable :=  expr, expr
 </pre>
-   表达式的值是第二个表达式的值。
+   The value of the expression is the value of the second expression.
 
+<p>               
+   The optional <code>ENERGY</code> section signifies that vertices or edges on the
+                constraint are deemed to have an energy.  
+                In the 
+<a href="model.htm#soapfilm-model">soapfilm model</a>,
+ the next lines give
+                components of a vectorfield that will be integrated
+                along each edge on the constraint.  In the 
+<a href="model.htm#string-model">string model</a>, 
+just one component is needed, which is  
+                evaluated at each vertex on the constraint.
+                The main purpose of this is to permit facets
+                entirely on the constraint to be omitted.  Any
+                energy they would have had should be included here.
+                One use is to get prescribed contact angles at
+                a constraint.  This energy should also include
+     <a href="energies.htm#gravity-energy">gravitational potential energy</a>
+ due to omitted facets.
+		Integrals are now also evaluated on <code>fixed</code> edges, which
+is a change from earlier versions of Evolver.
 <p>
-   可选的 <code>ENERGY</code> 部分表示约束上的顶点或边被认为具有能量。
-                在 <a href="model.htm#soapfilm-model">soapfilm 模型</a>中，
-                后续行给出将沿约束上的每条边积分的向量场的分量。
-                在 <a href="model.htm#string-model">string 模型</a>中，
-                只需要一个分量，在约束上的每个顶点处求值。
-                这样做的主要目的是允许完全在约束上的面被省略。
-                它们本应具有的任何能量应在此处包含。
-                一种用途是在约束处获得规定的接触角。
-                此能量还应包括因省略的面而产生的
-     <a href="energies.htm#gravity-energy">重力势能</a>。
-		积分现在也在 <code>fixed</code> 边上求值，
-这与 Evolver 早期版本不同。
-<p>
-可选的 <code>CONTENT</code> 部分表示约束上的顶点
-（<a href="model.htm#string-model">string 模型</a>）或
-      边（<a href="model.htm#soapfilm-model">soapfilm 模型</a>）对体的面积或体积有贡献。
-                如果体边界在约束上的部分没有由面定义，
-                那么体体积必须从内容积分中获得贡献。
-	  理解内容如何添加到体中以获得正确的符号是很重要的。
-	  积分沿边的正方向求值。如果边在一个面上正向定向，
-	  且该面在一个体上正向定向，则积分被添加到该体中。
-	  这可能最终给出与你认为的自然方向相反的积分符号。
-	  始终在加载新数据文件时检查以确保积分结果正确。
+The optional <code>CONTENT</code> section signifies that vertices 
+(<a href="model.htm#string-model">string model</a> ) or
+      edges (<a href="model.htm#soapfilm-model">soapfilm model</a>) on the
+                constraint contribute to the area or volume of bodies.
+                If the part of a body boundary that is on a constraint
+                is not defined by facets, then the body volume must
+                get a contribution from a content integral.
+	  It is important to understand how the content is added to the
+	  body in order to get the signs right.  The integral is evaluated
+	  along the positive direction of the edge. If the edge is positively
+	  oriented on a facet, and the facet is positively oriented on a body,
+	  then the integral is added to the body.  This may wind up giving
+	  the opposite sign to the integrand from what you think may be natural.
+	  Always check a new datafile when you load it to be sure the integrals
+	  come out right.
 
-约束属性 content_rank 与内容积分配合使用。
-如果一个顶点（string 模型）或一条边（soapfilm 模型）位于多个具有内容积分的约束上
-（例如墙壁相交处），如果存在内容等级，
-则等级最低的内容积分将贡献给负侧体的内容，
-等级最高的内容积分将贡献给正侧体的内容。
-
+The constraint attribute content_rank is used in conjunction with content integrals.
+If a vertex (string model) or an edge (soapfilm model) is on multiple
+constraints with content integrals (say where walls meet) then if content
+ranks are present, the content integral with the least rank will contribute
+to the content on the negative side body and the highest rank content
+will contribute to the content of the positive side body.
+ 
 <p>
 <hr>
-<a   id="boundary-decl"></a><h2>参数化边界声明</h2>
-可以在数据文件的顶部区域使用以下语法声明参数化边界：
+<a   id="boundary-decl"></a><h2>Parameterized boundary declaration</h2>
+A parameterized boundary may be declared in the top section of the
+datafile with the syntax
 <pre>
-BOUNDARY <em>n</em> PARAMETERS <em>k</em> [CONVEX]
-X1: <em>expr</em>
+BOUNDARY <em>n</em> PARAMETERS <em>k</em> [CONVEX] 
+X1: <em>expr</em> 
 X2: <em>expr</em>
 X3: <em>expr</em>
 </pre>
 
-   这定义了边界编号 <em>n</em>，其中 <em>n</em> 是正整数，
-   <em>k</em> 是参数数量。如果指定 <code>CONVEX</code>，
-                则会在边界上的边附加一个额外的
-<a href="energies.htm#gap-energy">间隙能量</a>，
-                以防止它们试图短路凸边界。
-后续行包含用参数 <code>P1</code> 以及可能的 <code>P2</code>、<code>P3</code>、... 表示的坐标函数。
-参见 <a href="catenoid.htm">悬链面示例</a>。
-  边界的能量和内容积分已实现，
-		语法与 <a href="#constraint-decl">
-		水平集约束</a>相同。
+   This defines boundary number <em>n</em>, where <em>n</em> is a positive
+   integer and <em>k</em> is the 
+                number of parameters.  If <code>CONVEX</code> is
+                given, then an additional 
+<a href="energies.htm#gap-energy">gap energy</a> is attributed to 
+                edges on the boundary to prevent them from trying
+                to short-circuit a convex boundary. 
+The following lines have
+                the functions for the coordinates in terms
+                of the parameters <code>P1</code> and maybe <code>P2</code>, <code>P3</code>,....
+See the <a href="catenoid.htm">catenoid example</a>.
+  Energy and
+                content integrals for boundaries are implemented, with 
+		the same syntax as for <a href="#constraint-decl">
+		level set constraints</a>.
 
-<hr><h2><a   id="named-quantity-decl">命名量</a></h2>
+
+<hr><h2><a   id="named-quantity-decl">Named quantities</a></h2>
 <a   id="lagrange_multiplier"></a>
-在数据文件中定义 <a   id="info_only"></a>
-<a href="quants.htm#named-quantities">命名量</a>的语法为：
+The syntax for defining a  <a   id="info_only"></a>
+<a href="quants.htm#named-quantities">named quantity</a> in the data file is:
 <p><pre> QUANTITY <i>name</i>   ENERGY|FIXED=<i>value</i>|CONSERVED|INFO_ONLY [LAGRANGE_MULTIPLIER <i>constexpr</i>]
 [TOLERANCE <i>constexpr</i>]  [MODULUS <i>constexpr</i>] <i>methodlist</i> | FUNCTION <i>methodexpr</i>
 </pre>
 <p>
-这里 <i>name</i> 是用户分配的标识符，用于引用该量。
-任何量必须声明为三种类型之一：
+Here <i>name</i> is an identifier assigned by the user in order
+to refer to the quantity. 
+Any quantities must be declared to be one of three types:
 <ul>
-<li><code>ENERGY</code> 量被添加到表面的总能量中；
-<li><code>FIXED</code> 量被约束到固定的目标<i>值</i>；
-<li><code>CONSERVED</code> 量类似于 FIXED，运动被投影以保持该量守恒，但实际值不会被投影到给定值。
-<li><code>INFO_ONLY</code> 量的值仅报告给用户。
+<li><code>ENERGY</code> quantities are added to the overall
+energy of the surface; 
+<li><code>FIXED</code> quantities that are constrained to a
+fixed target <i>value</i>;
+<li><code>CONSERVED</code> quantities are like FIXED in that the motion is
+projected to conserve the quantity, but the actual value is not projected
+to a given value.
+<li><code>INFO_ONLY</code> quantities whose values are merely reported to the user.
 </ul>
-对于固定量，可选的拉格朗日乘数值提供拉格朗日乘数的初始值（量的 "pressure" 属性）。
-这是为转储文件设计的，因此在重新加载时无需进行迭代即可拥有有效的拉格朗日乘数。
+For fixed quantities, the optional Lagrange multiplier value supplies
+the initial value of the Lagrange multiplier (the "pressure" attribute
+of the quantity).  It is meant for dump
+files, so on reloading no iteration need be done to have a valid
+Lagrange multiplier.
 <p>
-对于固定量，容差属性用于判断收敛性。
-当所有量偏差与容差的比率之和小于 1 时，表面被视为已收敛。
-此求和还包括固定体积的体。如果容差未设置或为负，
-则使用变量 target_tolerance 的值，其默认值为 0.0001。
+For fixed quantities, the tolerance attribute is used to judge convergence.
+A surface is deemed converged when the sum of all ratios of quantity
+discrepancies to tolerances is less than 1.  This sum also includes
+bodies of fixed volume.  If the tolerance is not set or is negative, 
+the value of
+the variable target_tolerance is used, which has a default value of 0.0001.
 <p>
-每个量都有一个模量，它只是整个量的标量乘数。
-模量为 0 将关闭能量量。默认模量为 1。
+Each quantity has a modulus, which is just a scalar multiplier of
+the whole quantity. A modulus of 0 will turn off an energy quantity.
+The default modulus is 1.
 
 <a   id="global_method"></a>
-量定义的 <i>methodlist</i> 版本可以包含一个或多个 <a href="quants.htm#method-instances">方法实例</a>。
-要包含先前明确定义的实例，请包含
-<code>METHOD</code> <i>instancename</i>。
-可以使用 <code>GLOBAL_METHOD</code> 代替 <code>METHOD</code>，
-表示该方法适用于适当类型的所有元素；它等同于在方法定义中使用 <code>GLOBAL</code>。
-要在量定义中实例化方法，你基本上是包含
-<a href="#method-instance-decl">实例定义</a>，但没有实例名称。
-一个量包含一个预定义方法实例和一个隐式定义实例的示例：
-<pre>method_instance qwerty method facet_scalar_integral
-  scalar_integrand: x^2
-quantity foobar energy method qwerty method edge_scalar_integral
-  scalar_integrand: y^3
+The <i>methodlist</i> version of the quantity definition may  
+contain one or more <a href="quants.htm#method-instances">method instances</a>. 
+To incorporate a previously explicitly defined instance, include
+<code>METHOD</code> <i>instancename</i>.  <code>GLOBAL_METHOD</code> may be used
+instead of <code>METHOD</code> to indicate the method applies to all elements
+of the appropriate type; it is equivalent to using <code>GLOBAL</code> in
+the method definition.
+To instantiate a method in the quantity definition, 
+you essentially
+incorporate the <a href="#method-instance-decl">instance definition</a>, 
+but without an instance name.  Example of a quantity with one predefined
+method instance and one implicitly defined instance:
+<pre>   method_instance qwerty method facet_scalar_integral
+     scalar_integrand: x^2
+   quantity foobar energy method qwerty method edge_scalar_integral
+     scalar_integrand: y^3
 </pre>
 <p>
-通常第二种隐式定义更方便。
-可以在一个 <i>methodlist</i> 中包含多个方法实例
-（当前上限为 50），它们的值相加后乘以量的模量得到量的值。
-<code>FUNCTION</code> <i>methodexpr</i> 变体将量定义为先前定义的方法实例的函数。示例：
-<pre>method_instance qwerty method facet_scalar_integral
-  scalar_integrand: x^2
-quantity foobar energy function qwerty^3
+Usually the second, implicit definition will be more convenient.
+Several method instances may be included in one <i>methodlist</i>
+(up to a current limit of 50), and their values are added together
+and multiplied by the quantity modulus to get the quantity value.
+The <code>FUNCTION</code> <i>methodexpr</i> variant
+ defines the quantity as a function of 
+previously defined method instances.  Example:
+<pre>   method_instance qwerty method facet_scalar_integral
+     scalar_integrand: x^2
+   quantity foobar energy function qwerty^3
 </pre>
 <p>
-非全局量可以通过在定义元素的数据文件行中添加量名称来逐个应用于元素。
-它们也可以在运行时使用
-<a href="commands.htm#set">set</a> 和
-<a href="commands.htm#unset">unset</a> 命令应用或取消应用。
-可定向方法可以通过在数据文件中方法名称后加破折号来以负方向应用。
-"set" 命令中的方向遵循元素生成时的方向。
+Non-global quantities may
+ be applied to elements individually by adding the quantity
+name to the datafile line defining an element.  They
+may also be applied or unapplied at runtime with the
+<a href="commands.htm#set">set</a> and 
+<a href="commands.htm#unset">unset</a> commands.
+Orientable methods can be applied with negative orientation in the datafile by
+following the method name with a dash.  The orientation in a "set" command
+follows the orientation the element is generated with.
 
 <p>
-应用于不同元素类型的方法可以在一个量中组合。
-如果将这样的量应用于一个元素，那么该量的所有适当类型的方法实例都将应用于该元素。
-量的原始附加关系会被记住，
-因此如果将边方法应用于面，那么从该面细化创建的边将继承该边方法。
+Methods applying to different types of elements may be combined
+in one quantity.
+If such a quantity is applied to an element, then
+all method instances of that quantity of the appropriate type are applied
+to the element. Original attachments of quantities are remembered,
+soIf an edge method is applied to a facet, then edges created from 
+refining that facet will inherit the edge method.
 
 <hr>
 <a   id="scalar_integrand"></a>
@@ -336,187 +438,226 @@ quantity foobar energy function qwerty^3
 <a   id="global"></a>
 <h2>
 <a   id="method_instance"></a>
-<a   id="method-instance-decl">命名方法实例声明</a></h2>
-<a href="quants.htm#method-instances">方法实例</a>
-通常作为 <a href="quants.htm#named-quantities">命名量</a>的
-<a href="#named-quantity-decl">定义</a>的一部分来定义，
-但在某些情况下，量由多个方法实例组成，需要单独引用这些方法实例；
-也许用户想知道各个实例的值。
-在数据文件中定义命名方法实例的通用语法为：
-<pre>METHOD_INSTANCE <i>name</i> METHOD <i>methodname</i> [MODULUS <i>constexpr</i>]
- [ELEMENT_MODULUS <i>attrname</i>]  [GLOBAL] [<i>parameters</i>]
-</pre>
-这里，<i>name</i> 是用户分配的名称，用于引用此特定实例。
-<i>methodname</i> 是 Evolver 中的
-<a href="quants.htm#methods">预定义方法</a>之一。
-模量值乘以方法值得到实例值。默认模量为 1。
-可以通过为元素类型指定一个 <a href="elements.htm#extra-attributes">额外属性</a>
-<i>attrname</i> 来给各个元素赋予乘数；该属性必须先前已定义。
- <code>GLOBAL</code> 使该方法适用于适当类型的所有元素。
-非全局实例可以通过在定义元素的数据文件行中添加实例名称来逐个应用于元素。
-它们也可以在运行时使用
-<a href="commands.htm#set">set</a> 和
-<a href="commands.htm#unset">unset</a> 命令应用或取消应用。
-可定向方法可以通过在名称后加破折号在数据文件中以负方向应用。
-各个元素的方向可以在运行时使用 "set" 命令设置，例如
-<pre>set facet[123] orientation -1 </pre>
+<a   id="method-instance-decl">Named method instances declaration</a></h2>
+<a href="quants.htm#method-instances">Method instances</a>
+ are usually defined as part of the 
+<a href="#named-quantity-decl">definition</a>
+of a <a href="quants.htm#named-quantities">named quantity</a>, 
+but there are circumstances where a quantity
+is composed of several method instances and the method instances
+need to be referred to individually; perhaps the user wants to
+know the values of the individual instances. 
+The general syntax for defining an instance of a named method in
+a datafile is:
+<pre>  METHOD_INSTANCE <i>name</i> METHOD <i>methodname</i> [MODULUS <i>constexpr</i>] 
+   [ELEMENT_MODULUS <i>attrname</i>]  [GLOBAL] [<i>parameters</i>]
+</pre> 
+Here, <i>name</i> is a user-assigned name for referring to this
+particular instance. <i>methodname</i> is one of the 
+<a href="quants.htm#methods">pre-defined methods</a> in Evolver.
+The modulus value multiplies the method value to give the 
+ instance value.  The default modulus is 1.
+Individual elements may be given multipliers by specifying an
+<a href="elements.htm#extra-attributes">extra attribute</a>
+<i>attrname</i> for the type of element; the attribute must have been
+defined earlier.
+ <code>GLOBAL</code> makes the method apply to all 
+ elements of the appropriate type.  
+Non-global instances may
+ be applied to elements individually by adding the instance
+name to the datafile line defining an element.  They
+may also be applied or unapplied at runtime with the
+<a href="commands.htm#set">set</a> and 
+<a href="commands.htm#unset">unset</a> commands.
+Orientable methods can be applied with negative orientation in the datafile by 
+following the name with a dash.  The orientation of individual elements
+may be set at runtime with the "set" command, for example
+<pre> set facet[123] orientation -1 </pre>
 
 <p>
- 每个方法可以有各种参数来针对实例进行特化。
- 当前指定的唯一参数是：
+ Each method may have various parameters to specialize
+ it to an instance.  Currently the only parameters  specified are:
 <dl><dt> <code>SCALAR_INTEGRAND: <i>expr</i> </code></dt>
-<p>其中 <i>expr</i> 是坐标的标量函数
-（在 <a href="quants.htm#edge_general_integral">edge_general_integral</a>
-或 <a href="quants.htm#facet_general_integral">facet_general_integral</a> 中也可以是切向量或法向量分量的函数）。
-适当类型元素的元素属性也可以使用。<p></p>
+<dd> where <i>expr</i> is a scalar function of coordinates
+(and of tangent or normal vector components in 
+<a href="quants.htm#edge_general_integral">edge_general_integral</a>
+or <a href="quants.htm#facet_general_integral">facet_general_integral</a>).
+ Element attributes of the appropriate type
+element may also be used.<p></dd>
 <dt><code>
 VECTOR_INTEGRAND:  <br>
 Q1: <i>expr</i> <br>
 Q2: <i>expr</i> <br>
 Q3: <i>expr</i> <br> </code></dt>
-<p>其中表达式是坐标的函数。
-适当类型元素的元素属性也可以使用。<p></p>
+<dd> where the expressions are functions of the coordinates.
+ Element attributes of the appropriate type
+element may also be used.<p></dd>
 <dt><code>
 FORM_INTEGRAND: <br>
 Q1: <i>expr</i> <br>
 Q2: <i>expr</i> <br>
 Q3: <i>expr</i> <br>
 ...<br></code></dt>
-<p>其中表达式是坐标的函数。
-适当类型元素的元素属性也可以使用。当在
-<a href="quants.htm#facet_2form_integral">facet_2form_integral</a> 方法中使用时，
-形式分量按字典序排列，
-即在 4D 中六个分量 12,13,14,23,24,34 将被列为 <code>Q1</code> 到 <code>Q6</code>。<p></p>
+<dd> where the expressions are functions of the coordinates.
+ Element attributes of the appropriate type
+element may also be used. When used in the 
+<a href="quants.htm#facet_2form_integral">facet_2form_integral</a> method.
+The form components are listed in lexicographic order,
+i.e. in 4D the six components 12,13,14,23,24,34 would be listed
+as <code>Q1</code> through <code>Q6</code>.<p></dd>
 <dt><code>PARAMETER_1 <i>constexpr</i></code></dt>
-<p>用于向某些方法指定杂项数值参数。<p></p>
+<dd> For specifying miscellaneous numeric parameters to 
+certain methods.<p></dd>
 <dt><code>K_FORM_ORDER <i>constexpr</i></code></dt>
-<p>对于使用微分 k-形式的方法，这指定 k 的值。
-当需要时，应出现在 <code>FORM_INTEGRAND</code> 之前。</p>
+<dd>For methods that use differential k-forms, this specifies the value of k.
+Should occur before <code>FORM_INTEGRAND</code> when needed.</dd>
 </dl>
 <hr>
 
 <a   id="string"></a>
 <a   id="soapfilm"></a>
-<a   id="surface-dimension-decl"></a><h2>表面维度</h2>
-表面的默认维度为 2。如果不是，必须在数据文件的顶部区域声明。
-对于一维表面（<a href="model.htm#string-model">string 模型</a>），只需包含一行
-<pre>STRING
+<a   id="surface-dimension-decl"></a><h2>Surface dimension</h2>
+The default dimension of the surface is 2.  If not, it must be declared in the 
+top section of the datafile. For a 1-dimensional surface (the
+<a href="model.htm#string-model">string model</a>), simply include the line
+<pre> STRING
 </pre>
-默认维度 2 的 <a href="model.htm#soapfilm-model">soapfilm 模型</a>
-等同于使用
-<pre>SOAPFILM
+The default dimension 2 <a href="model.htm#soapfilm-model">soapfilm model</a>
+is equivalent to using
+<pre> SOAPFILM
 </pre>
-一般地，行
-<pre>SURFACE_DIMENSION <i>n</i>
+In general, the line   
+<pre> SURFACE_DIMENSION <i>n</i>
 </pre>
-定义表面具有维度 <i>n</i>。
-超过 2 的维度仅在 <a href="model.htm#simplex-model">simplex 模型</a>中有效。
-表面维度可以在运行时通过只读变量
-<a href="syntax.htm#surface_dimension">surface_dimension</a> 访问。
+defines the surface to have dimension <i>n</i>.
+ Dimension over 2 is valid only in the 
+<a href="model.htm#simplex-model">simplex model</a>.
+The surface dimension may be accessed at runtime through the read-only variable 
+<a href="syntax.htm#surface_dimension">surface_dimension</a>.
 
 <hr>
-<a   id="space-dimension-decl"></a><h2>空间维度</h2>
-空间的默认维度为 3。否则必须在数据文件的顶部区域声明，语法为
+<a   id="space-dimension-decl"></a><h2>Space dimension</h2>
+The default dimension of space is 3. Otherwise it must be declared
+in the top section of the datafile, with syntax
 <pre>SPACE_DIMENSION <em>n</em>
 </pre>
-维度必须不超过 model.h 中 MAXCOORD 的值，
-分发版本中为 4。
-空间维度可以在运行时通过只读变量
-<a href="syntax.htm#space_dimension">space_dimension</a> 访问。
+The dimension must be at most the value of MAXCOORD in
+model.h, which is 4 in the distributed version.  
+The space dimension may be accessed at runtime through the read-only variable 
+<a href="syntax.htm#space_dimension">space_dimension</a>.
 
 <hr>
-<a   id="extra-decl"></a><h2>额外属性声明</h2>
+<a   id="extra-decl"></a><h2>Extra attribute declarations</h2>
 <a   id="integer"></a>
 <a   id="real"></a>
 <a   id="ulong"></a>
 <a   id="self"></a>
-用户可以为元素定义
-<a href="elements.htm#extra-attributes">额外属性</a>，
-可以是单个值或最多八维数组。
-  如果这些属性要包含在数据文件中，
-则数据文件的顶部区域必须包含适当的定义。
-定义语法与 <a href="commands.htm#define">define</a> 运行时命令使用的相同：
-<pre>DEFINE <em>elementtype</em> ATTRIBUTE <em>name</em> <em>type</em> [<em>dim</em>]...
+It is possible for the user to define 
+<a href="elements.htm#extra-attributes">extra attributes</a> for elements,
+which may be single values or up to eight-dimensional arrays.
+  If these attributes are to
+be included in the datafile, then the top section of the datafile
+must contain appropriate definitions.  The definition syntax is
+the same as used by the <a href="commands.htm#define">define</a> runtime
+command:
+<pre> DEFINE <em>elementtype</em> ATTRIBUTE <em>name</em> <em>type</em> [<em>dim</em>]...
 </pre>
-其中 <em>elementtype</em> 是 <code>vertex</code>、<code>edge</code>、<code>facet</code>
-或 <code>body</code>，<em>name</em>
-是你选择的标识符，<em>type</em> 是 <code>REAL</code> 或
-<code>INTEGER</code>（内部还有一个 <code>ULONG</code> 无符号长整型），
-<em>dim</em> 是向量维度的可选表达式。
-目前实数和整数类型之间没有实际区别，因为内部一切都存储为实数。
-但将来可能会添加更多数据类型。
-额外属性通过细分生成的同类型元素继承。
-<em>type</em> 后面可以跟 <code>FUNCTION</code>，
-再跟一个括号中的过程，在读取属性值时求值；在公式中，
-可以使用 <code>self</code> 来引用相关元素以使用其属性，
-特别是为了在某个点为属性赋值。
-<a href="commands.htm#print">print</a> 命令可用于以括号形式打印属性数组或数组切片。
- 示例：
-<pre>define edge attribute charlie real
-define vertex attribute newx real[3]
-define facet attribute knots real[5][5][5]
-define edge attribute bbb real function { self.bbb := self.x+self.y }
+where <em>elementtype</em> is  <code>vertex</code>, <code>edge</code>, <code>facet</code>,
+ or <code>body</code>, <em>name</em>
+is an identifier of your choice, <em>type</em> is <code>REAL</code> or
+<code>INTEGER</code>  (internally, there is also a <code>ULONG</code> unsigned
+long type also),
+and <em>dim</em> is an optional expression
+for the vector dimension.  There is no practical distinction between real
+and integer types at the moment, since everything is stored internally
+as reals.  But there may be more datatypes added in the future.
+Extra attributes are inherited by elements of the same type generated
+by subdivision.
+The <em>type</em> may be followed by <code>FUNCTION</code>
+ followed by a procedure in brackets to be
+evaluated whenever the value of the attribute is read; in the formula,
+<code>self</code> may be used to refer to the element in question to use its
+attributes, in particular to at some point assign a value to the attribute.
+The <a href="commands.htm#print">print</a> command may be used to print
+attribute arrays or array slices in bracketed form.
+ Examples:
+<pre>  define edge attribute charlie real 
+  define vertex attribute newx real[3] 
+  define facet attribute knots real[5][5][5] 
+  define edge attribute bbb real function { self.bbb := self.x+self.y }
 </pre>
-警告：如果你打算在数据文件的顶部区域定义独立函数并将其放在属性声明之后，存在语法歧义。
-你应该在属性之前定义独立函数，或者用其他类型的声明将它们分开。
+WARNING: there is a syntax ambiguity if you mean to define a stand-alone
+function in the top of the datafile and put it after an attribute 
+declaration.  You should define stand-alone functions before attributes,
+or separate them with some other kind of declaration.
 
 <hr>
-<a   id="quadratic-decl"></a><h2>二次模型声明</h2>
-要声明数据文件以 <a href="model.htm#quadratic-model">二次模型</a>列出表面，
-数据文件的顶部区域应包含行
+<a   id="quadratic-decl"></a><h2>Quadratic declaration</h2>
+To declare that the datafile lists a surface in the 
+<a href="model.htm#quadratic-model">quadratic model</a>,
+the top section of the datafile should contain the line
 <pre>
 QUADRATIC
 </pre>
-对数据文件语法的唯一影响是
-<a href="#edges-section">边部分</a>可以列出边中点顶点。
+The only effect on datafile syntax is that the 
+<a href="#edges-section">edge section</a> may
+list edge midpoint vertices. 
 
 <hr>
-<a   id="gravity_constant-decl"></a><h2>重力常数声明</h2>
-<a href="energies.htm#gravity-energy">重力常数</a>
-的初始值可以在数据文件中使用以下语法设置
-<pre>GRAVITY_CONSTANT <i>value</i> </pre>
-默认值为 1。
+<a   id="gravity_constant-decl"></a><h2>Gravity constant declaration</h2>
+The initial value of the 
+<a href="energies.htm#gravity-energy">gravitational constant</a>
+may be set in the datafile with the syntax
+<pre>  GRAVITY_CONSTANT <i>value</i> </pre>
+The default value is 1.
 
 <hr>
-<a   id="torus-declaration"></a><h2>环面模型声明</h2>
+<a   id="torus-declaration"></a><h2>Torus model declaration</h2>
 <a   id="torus_filled-decl"></a>
-要声明周期性边界条件（即将域设为平坦的
-<a href="model.htm#torus-model">环面</a>），
-在数据文件的顶部区域包含行
+To declare periodic boundary conditions (i.e. make the domain a flat
+<a href="model.htm#torus-model">torus</a>), 
+include in the top section of the datafile the line
 <pre>
 TORUS
 </pre>
-所有空间维度将是周期性的，周期向量在
-<a href="#torus-periods">周期</a>声明中给出。
-如果域被具有规定体积的体完全填充，则应使用行
+All space dimensions will be periodic, with the period vectors given
+in the <a href="#torus-periods">periods</a> declaration.  
+If the domain is completely filled by bodies with prescribed volumes,
+then the line
 <pre>
 TORUS_FILLED
 </pre>
-以防止退化的体积约束。
+should be used instead to prevent degenerate volume constraints.
 <hr>
 <a   id="periods"></a>
-<a   id="torus-periods"></a><h2>环面周期</h2>
-如果使用周期性边界条件
-（<a href="model.htm#torus-model">环面模型</a>），
-基本单元平行六面体的周期向量可以在数据文件的顶部区域定义。
-默认是单位立方体。语法是关键字 <code>PERIODS</code> 后跟每个周期向量的分量表达式：
-<pre>PERIODS
+<a   id="torus-periods"></a><h2>Torus periods</h2>
+If periodic boundary conditions are used
+(the <a href="model.htm#torus-model">torus model</a>) ,
+the period vectors of the fundamental unit cell parallelpiped
+may be defined in the top section of the datafile. Default is the unit cube. 
+The syntax
+is the keyword <code>PERIODS</code> followed by expressions for the components
+of each period vector:
+<pre>PERIODS 
 <em>expr expr expr</em>
 <em>expr expr expr</em>
 <em>expr expr expr</em>
 </pre>
-此矩阵的大小取决于空间维度。
-		 表达式中可以使用变量，
-                 因此可以通过给变量赋新值来交互式地改变基本域。
-		 每次更改此类变量时，请确保给出
-<a href="commands.htm#recalc">recalc</a> 命令，
-		 以便重新计算周期矩阵。
+The size of this matrix depends on the space dimension.  
+		 Variables may be used in the expressions,
+                 so the fundamental domain may be changed interactively
+		 by assigning new values to the variables.  Be sure to 
+		 give a 
+<a href="commands.htm#recalc">recalc</a> command whenever you change such a
+		 variable, in order to get the period matrix
+		 re-evaluated.
 <hr>
 
+
 <a   id="view_matrix"></a>
-<a   id="viewing-matrix"></a><h2>视图矩阵</h2>
-数据文件的顶部区域可以包含初始的
-<a href="graphics.htm#view-matrix">视图矩阵</a>：
+<a   id="viewing-matrix"></a><h2>Viewing matrix</h2>
+The top section of the datafile may contain an initial 
+<a href="graphics.htm#view-matrix">viewing matrix</a>:
 <pre>
 VIEW_MATRIX
 <em>  constexpr constexpr constexpr constexpr</em>
@@ -524,25 +665,28 @@ VIEW_MATRIX
 <em>  constexpr constexpr constexpr constexpr</em>
 <em>  constexpr constexpr constexpr constexpr</em>
 </pre>
-矩阵采用齐次坐标，平移分量在最后一列。
-矩阵的大小比空间维度大一。
-此矩阵将包含在所有转储文件中，因此视图可以在会话之间保存。
-此矩阵由原生屏幕图形（'s' 命令）使用和设置，
-仅适用于内部图形（Postscript、Xwindows 等），
-不适用于外部图形（geomview）。
-元素可以在运行时通过 <code>view_matrix[i][j]</code> 读取或设置，
-其中索引从 1 开始。
-特别地，可以编写命令脚本来保存和重新加载特定的视图矩阵；
-参见分发包中的 <code>saveview.cmd</code>。
+The matrix is in homogeneous
+ coordinates with translations in the last column.
+ The size of the matrix is one more than the space dimension.
+ This matrix will be part of all dump files, so the view
+ can be saved between sessions.  This matrix is used and set
+ by native screen graphics ('s' command) and only applies
+ to internal graphics (Postscript, Xwindows, etc.) but
+ not external graphics (geomview).  The elements may be
+ read or set at runtime by <code>view_matrix[i][j]</code>, where
+ the indices start at 1.  In particular, one can write
+ command scripts to save and reload particular view matrices;
+ see <code>saveview.cmd</code> in the distribution package.
 <hr>
 
 <a   id="swap_colors"></a>
 <a   id="view_transforms"></a>
-<a   id="view-transforms"></a> <h2>视图变换</h2>
-  为了同时显示表面的多个变换，
-   可以在数据文件的顶部区域给出若干视图变换矩阵：
+<a   id="view-transforms"></a> <h2>View transforms</h2>
+  For the display of several transformations of the surface
+   simultaneously, a number of viewing transformation matrices
+   may be given in the top section of the datafile:
 <pre>
-VIEW_TRANSFORMS <em>n</em>
+VIEW_TRANSFORMS <em>n</em> 
 COLOR <em>color</em>
 SWAP_COLORS
 <em>  constexpr constexpr constexpr constexpr</em>
@@ -551,36 +695,50 @@ SWAP_COLORS
 <em>  constexpr constexpr constexpr constexpr</em>
     ...
 </pre>
-     变换适用于所有图形（内部和外部），
-   对于内部图形，变换优先于
-<a href="graphics.htm#view-matrix">视图矩阵</a>。
-   恒等变换始终执行，因此不需要指定。
- 矩阵的数量跟在关键字 <code>VIEW_TRANSFORMS</code> 后面。
-   每个矩阵采用齐次坐标，平移分量在最后一列。
-   每个矩阵的大小比空间维度大一。
-   各个矩阵不需要特殊的分隔；Evolver 会持续读取表达式直到获取所需的所有数字。
-   每个矩阵前面可以有一个可选的 <a href="syntax.htm#colors">颜色</a>，
-   适用于由该矩阵变换的面。颜色仅适用于一个变换；
-   它不会延续到下一个颜色规范。
-  如果存在 SWAP_COLORS，则在此矩阵应用时交换面的正面颜色和背面颜色。
-   变换可以通过
-<a href="toggle.htm#transforms">transforms</a> 切换交互式地激活或停用。
-    内部变量 <code>transform_count</code> 记录变换的数量，
-   变换矩阵可以在运行时作为三维矩阵 view_transforms[][][] 访问。
-   <a href="#view-generators">视图变换生成器</a>是控制视图变换的更高级方式。
+     The transforms apply to all graphics, internal
+   and external, and are prior to the  
+<a href="graphics.htm#view-matrix">viewing matrix</a> for internal graphics. 
+   The identity transform is always done, so
+   it does not need to be specified. 
+ The number of matrices
+   follows the keyword <code>VIEW_TRANSFORMS</code>.  Each matrix is
+   in homogeneous coordinates, with translation in the last column. 
+   The size of each matrix is one more than the space dimension.
+   Individual matrices need no
+   special separation; Evolver just goes on an expression reading
+   frenzy until it has all the numbers it wants.  Each matrix may
+   be preceded by an optional <a href="syntax.htm#colors">color</a>
+ that applies to facets transformed
+   by that matrix. The color applies to one transform only; it does not
+   continue until the next color specification.
+  If SWAP_COLORS is present instead, facet frontcolor and backcolor will be
+   swapped when this matrix is applied. Transforms may
+   be activated or deactivated interactively 
+   with the 
+<a href="toggle.htm#transforms">transforms</a> toggle.
+    The internal variable <code>transform_count</code> records the number
+    of transforms, and
+   the transform matrices are accessible at runtime as a three-dimensional
+   matrix view_transforms[][][].
+   <a href="#view-generators">View transform generators</a> are
+    a more sophisticated way to control
+   view transforms.
 <hr>
 <a   id="view_transform_generators"></a>
-<a   id="view-generators"></a><h2>视图变换生成器</h2>
-  列出所有 <a href="#view-transforms">视图变换</a>既繁琐又不灵活。
-  另一种方法是只列出几个可以生成变换的矩阵。参见
-<a href="commands.htm#transform_expr">transform_expr</a> 命令了解
-  输入生成实际变换的表达式的说明。
-  特别注意：在 <a href="model.htm#torus-model">环面模型</a>中，
-周期平移会自动添加到列表末尾。
-  因此在环面模型中，即使数据文件中没有 view_transform_generators，
-  这些也总是可用的。数据文件顶部的语法：
+<a   id="view-generators"></a><h2>View transform generators</h2>
+  Listing all the <a href="#view-transforms">view transforms</a> is tedious
+  and inflexible.  An alternative is to list just a few matrices that
+  can generate transforms.  See the 
+<a href="commands.htm#transform_expr">transform_expr</a> command for 
+  instructions on entering the expression that generates the actual
+  transforms. Special Note: in the <a href="model.htm#torus-model">torus model</a>,
+ the period translations
+  are automatically added to the end of the list. So in the torus model,
+  these are always available, even if you don't have 
+  view_transform_generators in the datafile.  Syntax in the top of
+  the datafile:
 <pre>
-VIEW_TRANSFORM_GENERATORS <em>n</em>
+VIEW_TRANSFORM_GENERATORS <em>n</em> 
 SWAP_COLORS
 <em>  constexpr constexpr constexpr constexpr</em>
 <em>  constexpr constexpr constexpr constexpr</em>
@@ -588,147 +746,181 @@ SWAP_COLORS
 <em>  constexpr constexpr constexpr constexpr</em>
     ...
 </pre>
- 矩阵的数量跟在关键字 <code>VIEW_TRANSFORM_GENERATORS</code> 后面。
-   每个矩阵采用齐次坐标，平移分量在最后一列。
-   每个矩阵的大小比空间维度大一。
-   各个矩阵不需要特殊的分隔；Evolver 会持续读取表达式直到获取所需的所有数字。
-如果存在 SWAP_COLORS，则在此矩阵应用时交换面的正面颜色和背面颜色。
-    内部变量 <code>transform_count</code> 记录变换的数量，
-   变换矩阵可以在运行时作为三维矩阵 view_transforms[][][] 访问。
+ The number of matrices
+   follows the keyword <code>VIEW_TRANSFORM_GENERATORS</code>.  Each matrix is
+   in homogeneous coordinates, with translation in the last column. 
+   The size of each matrix is one more than the space dimension.
+   Individual matrices need no
+   special separation; Evolver just goes on an expression reading
+  frenzy until it has all the numbers it wants.
+If SWAP_COLORS is present, facet frontcolor and backcolor will be
+   swapped when this matrix is applied.
+    The internal variable <code>transform_count</code> records the number
+    of transforms, and
+   the transform matrices are accessible at runtime as a three-dimensional
+   matrix view_transforms[][][].
 
 <hr>
-<a   id="scale_limit"></a><h2>缩放限制</h2>
-要设置梯度下降
-<a href="iterate.htm#scale-factor">缩放因子</a>的上界 <i>value</i>，
-在数据文件的顶部区域包含行
+<a   id="scale_limit"></a><h2>Scale limit</h2>
+To set an upper bound of <i>value</i>on the gradient descent
+<a href="iterate.htm#scale-factor">scale factor</a>,
+include the line
 <pre>
-SCALE_LIMIT <i>value</i>
+   SCALE_LIMIT <i>value</i>
 </pre>
-上界可以在运行时使用 <a href="single.htm#m">m</a> 命令
-或设置 <code>scale_limit</code> 变量来更改。
-如果表面张力是主要能量，scale_limit 应设置为表面张力的倒数。
+in the top section of the datafile.  The upper bound can be changed
+at runtime with the <a href="single.htm#m">m</a> command, or by
+setting the <code>scale_limit</code> variable.  If surface tension is
+the main energy, the scale_limit should be set to the inverse of
+the surface tension.
+
+<hr> 
+<a   id="functions"></a><h2>Functions and procedures</h2>
+Usually stand-alone user-defined 
+<a href="commands.htm#function-definition">functions</a> 
+and 
+<a href="commands.htm#procedure-definition">procedures</a> 
+are defined
+in the <a href="datafile.htm#read-section">read section</a> of the
+datafile, but sometimes it is necessary to define them in the top section
+of the datafile so they may be used in other top section declarations.
+It is possible to define them in the top section with the same syntax
+as in the read section.  Note this applies to the parameter-passing
+variety of functions and procedures, denoted by the leading keyword
+"function" or "procedure", and not command definitions like "gg := {...}".
+WARNING: there is a syntax ambiguity if you mean to define a stand-alone
+function in the top of the datafile and put it after an attribute 
+declaration.  You should define stand-alone functions before attributes,
+or separate them with some other kind of declaration.
 
 <hr>
-<a   id="functions"></a><h2>函数和过程</h2>
-通常独立的用户定义
-<a href="commands.htm#function-definition">函数</a>
-和
-<a href="commands.htm#procedure-definition">过程</a>
-在数据文件的 <a href="datafile.htm#read-section">read 部分</a>中定义，
-但有时需要在数据文件的顶部区域定义它们，
-以便在其他顶部区域声明中使用。
-可以在顶部区域使用与 read 部分相同的语法定义它们。
-注意，这适用于带参数传递的函数和过程，
-用前导关键字 "function" 或 "procedure" 标记，
-而不是像 "gg := {...}" 这样的命令定义。
-警告：如果你打算在数据文件的顶部区域定义独立函数并将其放在属性声明之后，存在语法歧义。
-你应该在属性之前定义独立函数，或者用其他类型的声明将它们分开。
-
-<hr>
-<a   id="optimizing_parameter"></a> <a   id="optimising_parameter"></a>
-  <a id="pdelta"></a> <a   id="pscale"></a>
+<a   id="optimizing_parameter"></a> <a   id="optimising_parameter"></a> 
+  <a id="pdelta"></a> <a   id="pscale"></a> 
 <a id="p_force"></a> <a id="p_velocity"> </a>
 <a   id="parameter-scale"></a>
-<h2>优化参数</h2>
-可以通过数据文件声明使变量在
-<a href="iterate.htm#iteration-step">迭代</a>
-或 <a href="commands.htm#hessian-command">hessian</a> 命令期间接受优化：
+<h2>Optimizing parameter</h2>
+A variable may be made subject to optimization during 
+<a href="iterate.htm#iteration-step">iteration</a>
+or <a href="commands.htm#hessian-command">hessian</a> commands
+with the datafile declaration
 <pre>
-OPTIMIZING_PARAMETER <em>identifier</em> = <em>constexpr</em> PDELTA = <em>constexpr</em> PSCALE = <em>constexpr</em>
+      OPTIMIZING_PARAMETER <em>identifier</em> = <em>constexpr</em> PDELTA = <em>constexpr</em> PSCALE = <em>constexpr</em>
 </pre>
-此类变量作为独立变量在优化过程中加入顶点坐标。
-然而，它与坐标的不同之处在于关于它的梯度是数值计算的，
-而不是解析计算的。因此它可以在允许使用变量的任何地方使用。
-带优化参数的 Hessian 矩阵已实现。
-可选的 pdelta 值是有限差分中使用的参数差异；默认值为 0.0001。
-可选的 pscale 值是参数运动的乘数，用于对参数与表面能量进行"阻抗匹配"。
-这些属性可以设置在任何参数上，以备作为优化参数使用。
-在运行时，可以使用 FIX 和 UNFIX 命令切换参数是否优化。
-即 <code>fix radius</code>
-将使 radius 变量变为非优化（固定值）。
-此外，pdelta 和 pscale 属性可以在运行时访问，如
+Such a variable joins the vertex coordinates as an independent variable
+during optimization.  However, it differs from a coordinate in that
+gradients with respect to it are calculated numerically,
+rather than analytically.  Thus it may be used anywhere a variable is 
+permitted.  Hessians with optimizing parameters are 
+implemented. The optional pdelta value is the parameter
+difference to use in finite differences; the default value is 0.0001.
+The optional pscale value is a multiplier for the parameter's motion,
+to do "impedance matching" of the parameter to the surface energy.
+These attributes may be set on any parameter, for potential use
+as an optimizing parameter.
+At runtime, a parameter may be toggled to be optimizing or
+         not with the FIX and UNFIX commands.  That is, <code>fix radius</code>
+         would make the radius variable non-optimizing (fixed value).
+Also, the pdelta and pscale attributes may be accessed at runtime, as in
 <pre>
 height.pscale := 2*height.pscale
 </pre>
-在运行时，可以使用变量的 p_force 属性来查找约束校正前能量关于变量的变化率，
-使用 p_velocity 属性来查找变量关于 'g' 命令缩放因子的变化率。
-示例：
+At runtime, one may use the p_force attribute of the variable
+to find the rate of change of energy with respect to the variable before
+constraint corrections, and the p_velocity attribute to find the rate
+of change of the variable with respect to the scale factor of the 'g' command.
+Example:
 <pre>
-g
-print height.p_velocity
+    g
+    print height.p_velocity
 </pre>
 <p>
- "Optimising_parameter" 是同义词。
+ "Optimising_parameter" is a synonym.
 
 <hr>
 <a   id="gap_constant"></a>
 <a   id="spring_constant"></a>
-<a   id="gap-constant-decl"></a><h2>间隙常数声明</h2>
-<a href="energies.htm#gap-energy">间隙能量</a>的间隙常数初始值
-可以在数据文件中使用以下语法设置
-<pre>GAP_CONSTANT <i>value</i> </pre>
-默认值为 1。同义词：spring_constant。
+<a   id="gap-constant-decl"></a><h2>Gap constant declaration</h2>
+The initial value of the gap constant for 
+<a href="energies.htm#gap-energy">gap energy</a> may be set
+in the datafile with the syntax
+<pre>  GAP_CONSTANT <i>value</i> </pre>
+The default value is 1. Synonym: spring_constant.
 
 <hr>
-<a   id="symmetric_content"></a><h2>对称内容</h2>
-数据文件关键字 <code>SYMMETRIC_CONTENT</code> 触发使用
-替代的表面积分来计算体体积，即向量场 (x,y,z)/3。
-如果体的未建模侧面是从原点径向的，或者约束内容积分（通过近似求值）
-在应为对称的表面上导致不对称结果，则此功能非常有用。
+<a   id="symmetric_content"></a><h2>Symmetric content</h2>
+The datafile keyword <code>SYMMETRIC_CONTENT</code> triggers the use of
+an alternate surface integral for calculating body volumes,
+namely the vectorfield (x,y,z)/3.  It is useful if unmodelled sides of a body are radial from the origin, or if constraint content
+   integrals (which is evaluated by an approximation) lead
+   to asymmetric results on what should be a symmetric surface.
 
 <hr>
-<a   id="keep_originals"></a><h2>保留原始 ID</h2>
-数据文件顶部出现关键字
+<a   id="keep_originals"></a><h2>Keep original ids</h2>
+The presence of the keyword
 <pre>
 keep_originals
 </pre>
-的效果与 -i 命令行选项相同，
-即内部保留与数据文件中相同的 ID 号，而不是按读取顺序重新编号。
+in the top of the datafile has the same effect as the -i command line
+option, which is to keep the id numbers internally the same as in the
+datafile, instead of renumbering them in the order they are read in.
 
 <hr>
 <a   id="evolver_version"></a>
-<a   id="version"></a><h2>版本</h2>
+<a   id="version"></a><h2>Version</h2>
 
-如果数据文件包含仅在 Evolver 某个版本之后才有的功能，
-数据文件可以包含以下形式的行 <br>
+If a datafile contains features present only after a certain version of
+the Evolver, the datafile can contain a line of the form <br>
 <code> evolver_version "2.10"</code><br>
-如果当前版本较早，这将生成版本错误消息，
-或者如果在早于 2.10 的 Evolver 版本上运行，则只产生语法错误。
+This will generate a version error message if the current version is earlier,
+or just a syntax error if run on an Evolver version earlier than 2.10.
 
 <hr>
 
-<a   id="constraint_tolerance-decl"></a><h2>约束容差</h2>
-这是数据文件中关于顶点被视为满足
-<a href="constrnt.htm#level-set-constraints">水平集约束</a>的容差声明。
- 默认值为 1e-12。语法：
-<pre>CONSTRAINT_TOLERANCE <i>const_expr</i> </pre>
-设置内部变量
-<a href="syntax.htm#constraint_tolerance">constraint_tolerance</a> 的值。
+
+
+
+
+
+
+
+
+<a   id="constraint_tolerance-decl"></a><h2>Constraint tolerance</h2>
+This is datafile declaration of the tolerance within which a vertex is deemed to satisfy a
+<a href="constrnt.htm#level-set-constraints">level-set constraint</a>. 
+ Default is 1e-12.  Syntax:
+<pre>  CONSTRAINT_TOLERANCE <i>const_expr</i> </pre>
+Sets the value of the internal variable 
+<a href="syntax.htm#constraint_tolerance">constraint_tolerance</a>.
 
 <hr>
-<a   id="symmetry-decl"></a><h2>对称群声明</h2>
-要声明域是 <a href="model.htm#symmetry-groups">对称群</a>的商空间，
-数据文件的顶部区域必须包含以下形式的行
+<a   id="symmetry-decl"></a><h2>Symmetry group declaration</h2>
+To declare that the domain is the quotient space of a 
+<a href="model.htm#symmetry-groups">symmetry group</a>, the
+top section of the datafile must contain a line of the form
 <pre>
-SYMMETRY_GROUP "<em>name</em>"
-</pre>  "<em>name</em>" 是一个双引号括起来的名称，
-与 <a href="model.htm#implemented-symmetries">已定义的对称群</a>列表匹配。
+SYMMETRY_GROUP "<em>name</em>" 
+</pre>  "<em>name</em>" is a double-quoted name that is matched 
+against the list of 
+<a href="model.htm#implemented-symmetries">defined symmetry groups</a>.
+
 
 <hr>
-<a   id="length_method_name"></a><h2>长度方法</h2>
- 此项 <code>length_method_name</code> 指定用作计算边长度的
-预定义方法的名称，代替默认的
-<a href="quants.htm#edge_length">edge_length</a> 方法。
-它是可选的。开发此功能是为了在二维泡沫中使用圆弧。
-当前合理的方法是 <a href="quants.htm#circular_arc_length">circular_arc_length</a>
-和 <a href="quants.htm#spherical_arc_length">spherical_arc_length</a>。
-使用意味着转换为 <a href="#everything_quantities">
-everything_quantities</a> 模式。
-语法：
+<a   id="length_method_name"></a><h2>Length method</h2>
+ This item, <code>length_method_name</code>, specifies
+the name of the pre-defined method to use as the
+method to compute edge length in place of the default 
+<a href="quants.htm#edge_length">edge_length</a> method.
+It is optional. Developed so circular arcs can be
+used in two-dimensional foams.  Current reasonable methods
+are <a href="quants.htm#circular_arc_length">circular_arc_length</a>
+and <a href="quants.htm#spherical_arc_length">spherical_arc_length</a>.
+Usage implies converting to <a href="#everything_quantities">
+everything_quantities</a> mode.
+Syntax: 
 <pre>
 length_method_name <em>quoted_method_name</em>
 </pre>
-例如，
+For example,
 <pre>
 string
 space_dimension 2
@@ -736,23 +928,25 @@ length_method_name "circular_arc_length"
 </pre>
 
 <hr>
-<a   id="area_method_name"></a><h2>面积方法</h2>
- 此项 <code>area_method_name</code> 指定用作计算面面积的
-预定义方法的名称，代替 string 模型中默认的
-<a href="quants.htm#edge_area">edge_area</a> 方法
-或 soapfilm 模型中的 <a href="quants.htm#facet_area">facet_area</a> 方法。
-它是可选的。开发此功能是为了在二维泡沫中使用圆弧。
-当前合理的方法是 <a href="quants.htm#circular_arc_area">circular_arc_area</a>
-和 <a href="quants.htm#spherical_arc_area_n">spherical_arc_area</a>。
- 在 string 模型中与 <a href="#volume_method_name">
-volume_method_name</a> 同义。
-使用意味着转换为 <a href="#everything_quantities">
-everything_quantities</a> 模式。
- 语法：
+<a   id="area_method_name"></a><h2>Area method</h2>
+ This item, <code>area_method_name</code>, specifies
+the name of the pre-defined method to use as the
+method to compute facet areas in place of the default 
+<a href="quants.htm#edge_area">edge_area</a> method in the string model
+or <a href="quants.htm#facet_area">facet_area</a> method in the 
+soapfilm model.  It is optional. Developed so circular arcs can be
+used in two-dimensional foams.  Current reasonable methods
+are <a href="quants.htm#circular_arc_area">circular_arc_area</a>
+and <a href="quants.htm#spherical_arc_area_n">spherical_arc_area</a>.
+ Synonymous with <a href="#volume_method_name">
+volume_method_name</a> in the string model.
+Usage implies converting to <a href="#everything_quantities">
+everything_quantities</a> mode.
+ Syntax: 
 <pre>
 area_method_name <em>quoted_method_name</em>
 </pre>
-例如，
+For example,
 <pre>
 string
 space_dimension 2
@@ -760,21 +954,22 @@ area_method_name "circular_arc_area"
 </pre>
 
 <hr>
-<a   id="volume_method_name"></a><h2>体积方法</h2>
- 此项 <code>volume_method_name</code> 指定用作计算体体积的
-预定义方法的名称，代替 string 模型中默认的
-<a href="quants.htm#edge_area">edge_area</a> 方法
-或 soapfilm 模型中的 <a href="quants.htm#facet_volume">facet_volume</a> 方法。
-它是可选的。开发此功能是为了在二维泡沫中使用圆弧。
- 在 string 模型中与 <a href="#area_method_name">
-area_method_name</a> 同义。
-使用意味着转换为 <a href="#everything_quantities">
-everything_quantities</a> 模式。
- 语法：
+<a   id="volume_method_name"></a><h2>Volume method</h2>
+ This item, <code>volume_method_name</code>, specifies
+the name of the pre-defined method to use as the
+method to compute body volumes in place of the default 
+<a href="quants.htm#edge_area">edge_area</a> method in the string model
+or <a href="quants.htm#facet_volume">facet_volume</a> method in the 
+soapfilm model.  It is optional. Developed so circular arcs can be
+used in two-dimensional foams.  Synonymous with <a href="#area_method_name">
+area_method_name</a> in the string model.
+Usage implies converting to <a href="#everything_quantities">
+everything_quantities</a> mode.
+ Syntax: 
 <pre>
 volume_method_name <em>quoted_method_name</em>
 </pre>
-例如，
+For example,
 <pre>
 string
 space_dimension 2
@@ -782,602 +977,709 @@ volume_method_name "circular_arc_area"
 </pre>
 
 <hr>
-<a   id="hessian_special_normal_vector"></a><h2>Hessian 特殊法向量</h2>
+<a   id="hessian_special_normal_vector"></a><h2>Hessian special normal vector</h2>
 
-当 <a href="toggle.htm#hessian_special_normal">hessian_special_normal</a>
-开启时，hessian 命令使用特殊的向量场作为扰动方向，
-而不是通常的表面法向量。向量场以以下格式指定
+When <a href="toggle.htm#hessian_special_normal">hessian_special_normal</a>
+is on, hessian commands use  
+a special vectorfield for the direction of the perturbation, rather
+than the usual surface normal.  The vectorfield is specified in the
+format
 <pre>
 HESSIAN_SPECIAL_NORMAL_VECTOR
 c1: <em>expr</em>
 c2: <em>expr</em>
 c3: <em>expr</em>
 </pre>
-可以在表达式中使用顶点属性。注意
-hessian_special_normal 也适用于
-<a href="elements.htm#vertex_normal">vertex_normal</a> 属性计算的法向量
-和常规 <a href="commands.htm#vertex_average">顶点平均</a>使用的法向量。
+One can use vertex attributes in the expressions.  Beware that
+hessian_special_normal also applies to the normal calculated by
+the  <a href="elements.htm#vertex_normal">vertex_normal</a> attribute and the normal
+ used by regular <a href="commands.htm#vertex_average">vertex averaging</a>. 
 <hr>
-<a   id="simplex-decl"></a><h2>单纯形模型声明</h2>
-要声明数据文件以 <a href="model.htm#simplex-model">单纯形模型</a>列出表面，
-数据文件的顶部区域应包含行
+<a   id="simplex-decl"></a><h2>Simplex model declaration</h2>
+To declare that the datafile lists a surface in the 
+<a href="model.htm#simplex-model">simplex model</a>,
+the top section ot the datafile should contain the line
 <pre>
 SIMPLEX_REPRESENTATION
 </pre>
-对数据文件的主要影响是
-<a href="#faces-section">面</a>由有向顶点列表而不是边列表定义。
+The main effect on the datafile is that 
+<a href="#faces-section">faces</a> are defined by oriented
+vertex lists rather than edge lists.
 
 <hr>
-<a   id="diffusion-decl"></a><h2>扩散</h2>
+<a   id="diffusion-decl"></a><h2>Diffusion</h2>
 
-Evolver 可以模拟现实生活中相邻气泡之间的气体扩散现象。
-这种扩散由穿过表面的压差驱动。
-这通过数据文件第一部分中的关键字 DIFFUSION 调用，
-后跟扩散常数的值，即内部变量 diffusion_coeff。
+The Evolver can simulate the real-life phenomenon of gas diffusion between
+neighboring bubbles. This diffusion is driven by the pressure difference
+across a surface. This is invoked by the keyword DIFFUSION in the first
+part of the datafile, followed by the value of the diffusion constant,
+which is the internal variable diffusion_coeff. 
 <pre>
-DIFFUSION 0.1
+    DIFFUSION 0.1
 </pre>
-迭代期间穿过面的扩散量计算为
-scale*diffusion_coeff*facet_area*pressure_difference。
-缩放因子作为迭代的时间步长包含在内。
-该量被添加到或从面两侧的规定体积的体中减去。
+The amount diffused across a facet during an iteration is calculated as
+scale*diffusion_coeff*facet_area*pressure_difference. The scale factor
+is included as the time step of an iteration. The amount is added to or
+subtracted from the prescribed volumes of the bodies on either side of the
+facet.
 <p>
-如果你想对穿过各种表面的扩散速率进行更精细的控制，
-可以在 string 模型中定义 edge_diffusion 边属性
-或在 soapfilm 模型中定义 facet_diffusion 面属性，
-并根据需要为边或面给出单独的值。
-如果定义了该属性，则使用其值代替全局扩散常数。
+If you want finer control over the rate of diffusion across various
+surfaces, you can define the edge_diffusion edge attribute in the string
+model or the facet_diffusion facet attribute in the soapfilm model and give
+individual values for edges or facets as you desire. If the attribute is
+defined, then its value is used instead of the global diffusion constant.
 <p>
-扩散可以在运行时使用 "diffusion" 切换命令切换。
+Diffusion can be toggled at runtime with the "diffusion" toggle command.
 <p>
 
 <hr>
-<a   id="load_library"></a><h2>动态加载库</h2>
-要加载编译函数的 <a href="misc.htm#dynamic-load-library">动态库</a>，
-语法为
+<a   id="load_library"></a><h2>Dynamic load library</h2>
+To load a <a href="misc.htm#dynamic-load-library">dynamic library</a>
+ of compiled functions, the syntax is 
 <pre>
-LOAD_LIBRARY "<em>filename</em>"
+ LOAD_LIBRARY "<em>filename</em>"
 </pre>
-其中双引号括起来的文件名是库。将在当前目录和
-<a href="install.htm#EVOLVERPATH">EVOLVERPATH</a> 中搜索该库。
+where the double-quoted filename is the library.  The current
+directory and the <a href="install.htm#EVOLVERPATH">EVOLVERPATH</a>
+will be searched for the library.
 
 <hr>
 <a   id="wulff"></a> <a   id="hemisphere"></a> <a   id="lens"></a>
-<a   id="wulff-decl"></a><h2>结晶被积函数</h2>
-要声明表面积能应使用结晶被积函数计算，
-数据文件的顶部区域应包含以下形式的行
+<a   id="wulff-decl"></a><h2>Crystalline integrands</h2>
+To declare that surface area energy should be calculated with
+a crystalline integrand, the top section of the datafile should
+contain a line of the form
 <pre>
-WULFF "<em>filename</em>"
+ WULFF "<em>filename</em>"
 </pre>
 
-双引号括起来的文件名（带路径）指向一个文件，
-                          该文件给出被积函数的 Wulff 向量。
-                          文件格式是每行一个 Wulff 向量，
-                          其分量以 ASCII 十进制格式用空格分隔。
-                          第一个空行结束规范。
-                          一些特殊的被积函数可以通过给出特殊名称
-                          代替文件名来使用。
-                          目前，"hemisphere" 表示上单位半球的
-                          Wulff 形状，"lens" 表示两个厚度为 1/2 的
-                          单位球冠在水平面上粘合在一起。
-                          这两个不需要单独的文件。
+The double-quoted filename (with path) refers to a file
+                          giving the Wulff vectors of the integrand.
+                          The format of the file is one Wulff vector
+                          per line with its components in ASCII
+                          decimal format separated by spaces.  The
+                          first blank line ends the specification.
+                          Some special integrands  can be used by giving a 
+                          special name in place of the file name.
+                          Currently, these are "hemisphere" for a
+                          Wulff shape that is an upper unit hemisphere,
+                          and  "lens" for two unit spherical caps of
+                          thickness 1/2 glued together on a horizontal
+                          plane.  These two don't need separate files.
 <hr>
 <a   id="phasefile"></a>
 <a   id="phase"></a>
-<a   id="phase-decl"></a><h2>相文件声明</h2>
-要声明边或面的
-<a href="energies.htm#surface-tension">表面张力</a>取决于
-其相邻 <a href="elements.htm#phase,-facet">面</a>或
-<a href="elements.htm#phase,-body">体</a>的相，
-数据文件的顶部区域应包含以下形式的行
+<a   id="phase-decl"></a><h2>Phase file declaration</h2>
+To declare that the 
+<a href="energies.htm#surface-tension">surface tension</a>
+ of an edge or facet depends on
+the phases of its adjacent 
+<a href="elements.htm#phase,-facet">facets</a> or 
+<a href="elements.htm#phase,-body">bodies</a>, the top section of the datafile
+should contain a line of the form
 <pre>
-PHASEFILE "<em>filename</em>"
+ PHASEFILE "<em>filename</em>" 
 </pre>
-信息从 ASCII 文件中读取，文件名在双引号字符串中给出。
-                     文件的第一行是不同相的数量。
-                     之后每行由两个相编号和它们之间的表面张力组成。
-                     不以一对数字开头的行被视为注释。
-                     如果未提及一对相，则它们之间的表面张力取为 1.0。
-                     string 模型中的面或 soapfilm 模型中的体
-                     可以在数据文件中使用 <code>PHASE</code> <i>n</i> 短语标记相。
+The information is read from an ASCII file, whose name is given in 
+a double-quoted string.
+                     The first line of the file has the number of different
+                     phases.  Each line after consists of two phase numbers
+                     and the surface tension between them.  Lines not starting
+		     with a pair of numbers are taken to be comments.
+		     If a pair of
+                     phases is not mentioned, the surface tension between
+                     them is taken to be 1.0.  Facets in the string model
+                     or bodies in the soapfilm model can be labelled with
+                     phases with the <code>PHASE</code> <i>n</i> phrase
+in the datafile.
 <hr>
-<a   id="ideal-gas-decl"></a><h2>理想气体模型</h2>
-数据文件顶部区域中以下形式的行
+<a   id="ideal-gas-decl"></a><h2>Ideal gas model</h2>
+A line in the top section of the datafile of the form
 <pre>
 PRESSURE <em>constexpr</em>
 </pre>
 
-指定体是可压缩的，环境压力为 <em>constexpr</em> 的值。
-       默认情况下，具有给定体积的体是不可压缩的。
+specifies that bodies are compressible
+     and the ambient pressure is the value of <em>constexpr</em>.
+       The default is that bodies with given volume
+              are not compressible.
 <hr>
-<a   id="interp_bdry-decl"></a><h2>参数插值</h2>
-要在细化期间计算边中点的
-<a href="constrnt.htm#parametric-boundaries">参数</a>
-时使用插值而不是外推，使用关键字
-<pre>INTERP_BDRY_PARAM
+<a   id="interp_bdry-decl"></a><h2>Interpolation of parameters</h2>
+To use interpolation instead of extrapolation in calculating the 
+<a href="constrnt.htm#parametric-boundaries">parameters</a>
+ of edge midpoints during refining, use the keyword
+<pre>   INTERP_BDRY_PARAM
 </pre>
-仅在没有周期参数时才应这样做。
+This should be done only if there are no periodic parameters.
 
 <hr>
 <a   id="everything_quantities"></a><h2>Everything_quantities</h2>
-数据文件顶部区域的关键字。导致所有面积、体积等
-被转换为命名量和方法。等同于命令行
-<a href="general.htm#options">选项 -q</a>，
-或 <a href="commands.htm#convert_to_quantities">
-convert_to_quantities</a> 命令。
+Keyword in top section of the datafile.  Causes all areas, volumes,
+etc. to be converted to named quantities and methods. Equivalent
+to the command line <a href="general.htm#options">option -q</a>,
+or the <a href="commands.htm#convert_to_quantities">
+convert_to_quantities</a> command.
 <hr>
 <a   id="mobility_tensor"></a>
-<a   id="mobility-decl"></a><h2>迁移率声明</h2>
-可以在数据文件的顶部区域通过以下语法定义
-<a href="model.htm#mobility">迁移率</a>矩阵
+<a   id="mobility-decl"></a><h2>Mobility declaration</h2>
+A <a href="model.htm#mobility">mobility</a>
+ matrix may be defined in the top section of the datafile
+by the syntax
 <pre>
 MOBILITY_TENSOR
 <em>expr expr expr</em>
 <em>expr expr expr</em>
 <em>expr expr expr</em>
-</pre>
-或
+</pre>               
+or
 <pre>
 MOBILITY <em>expr</em>
 </pre>
-第一种形式给出完整的迁移率矩阵，第二种形式
-给出矩阵为单位矩阵的标量倍数。
-公式在每次迭代的每个顶点处求值，
-因此公式可以依赖于顶点位置和任何顶点属性。
+The first form gives the full mobility matrix, and the second form
+gives the matrix as a scalar multiple of the identity matrix.
+The formulas are evaluated at each vertex at each iteration, and 
+so formulas may depend on vertex position and any vertex attributes.
 <hr>
 <a   id="conformal_metric"></a>
 <a   id="klein_metric"></a>
-<a   id="metric-decl"></a><h2>度量声明</h2>
-可以在数据文件的顶部区域声明环境空间上的
-<a href="model.htm#Riemannian-metric">黎曼度量</a>，
-语法为
+<a   id="metric-decl"></a><h2>Metric declaration</h2>
+A <a href="model.htm#Riemannian-metric">Riemannian metric</a>
+ on the ambient space may be declared in the
+top section of the datafile with the syntax
 <pre>METRIC
 <em>expr expr expr</em>
 <em>expr expr expr</em>
 <em>expr expr expr</em>
-</pre>
-或
+</pre>               
+or
 <pre>
 CONFORMAL_METRIC <em>expr</em>
 </pre>
-或
+or
 <pre>
 KLEIN_METRIC
 </pre>
-关键字 <code>METRIC</code> 后面是度量张量的 N^2 个分量，
-              其中 N 是空间维度。分量不必遵循特定的行布局；
-              它们可以全部在一行上，或每个在单独一行上，或任意组合。
-              由用户维护对称性。
-              <a href="model.htm#conformal-metric">共形度量</a>是单位矩阵的标量倍数，
-              只需给出倍数即可。共形度量的运行速度约为两倍。
-	      <a href="model.htm#Klein-hyperbolic-metric">Klein 度量</a>
-是基于单位圆盘或球体建模的双曲 n-空间的内置度量。
+The keyword <code>METRIC</code> is followed by the N^2
+              components of the metric tensor, where N is the dimension
+              of space.  The components do not have to obey any particular
+              line layout; they may be all on one line, or each on its
+              own line, or any combination.  It is up to the user to
+              maintain symmetry.  A 
+<a href="model.htm#conformal-metric">conformal metric</a> is a scalar multiple
+              of the identity matrix, and only the multiple need be given.
+              A conformal metric will run about twice as fast.
+	      The <a href="model.htm#Klein-hyperbolic-metric">Klein metric</a>
+ is a built-in metric for hyperbolic
+	      n-space modelled on the unit disk or ball.
 
 <hr>
-<a   id="merit_factor"></a> <h2>品质因数</h2>
-如果存在关键字 <code>MERIT_FACTOR</code>，则
-<a href="single.htm#i">i</a> 命令将打印比率
-total_area^3/total_volume^2，该比率衡量面积包围体积的效率。
-这是早期试图超越 Kelvin 空间分割时的遗留功能。
+<a   id="merit_factor"></a> <h2>Merit factor</h2>
+If the keyword <code>MERIT_FACTOR</code> is present, then the
+<a href="single.htm#i">i</a> command will print the ratio
+total_area^3/total_volume^2, which measures the efficiency of 
+area enclosing volume.  A holdover from the early days of trying
+to beat Kelvin's partition of space.
 <hr>
+
 
 <a   id="square_curvature"></a> <a   id="curvature_power"></a>
 <a   id="square_gauss_modulus"></a>
-<a   id="squared_curvature"></a><h2>平方平均曲率</h2>
+<a   id="squared_curvature"></a><h2>Squared mean curvature</h2>
 
-要添加平方平均曲率能量，在数据文件顶部包含一行
-<pre>SQUARED_CURVATURE modulus
+To add an energy of squared mean curvature, include a line in the
+top of the datafile
+<pre>  SQUARED_CURVATURE modulus
 </pre>
-模量是能量的乘数，在运行时可通过读写变量 sq_curvature_modulus 访问。
-这是原始的平方平均曲率能量；后续版本在平方曲率命名方法中。
+The modulus is a multiplier for the energy, and is available at
+runtime in the read-write variable sq_curvature_modulus.  This is the original
+squared mean curvature energy; later versions are in the squared
+curvature named methods.
 <p>
-在 string 模型中，曲率的幂由内部读写变量 curvature_power 控制。
+In the string model, the power of the curvature is controlled by
+the internal read-write variable curvature_power.
 <hr>
 <a   id="sqgauss"></a>
 <a   id="square_gaussian_curvature"></a>
-<a   id="squared_gaussian_curvature"></a><h2>平方高斯曲率</h2>
+<a   id="squared_gaussian_curvature"></a><h2>Squared Gaussian curvature</h2>
 
-要添加平方高斯曲率能量，在数据文件顶部包含一行
-<pre>SQUARED_GAUSSIAN_CURVATURE modulus
+To add an energy of squared Gaussian curvature, include a line in the
+top of the datafile
+<pre>  SQUARED_GAUSSIAN_CURVATURE modulus
 </pre>
-模量是能量的乘数，在运行时可通过读写变量 square_gauss_modulus 访问。
-同义词：<code>square_gaussian_curvature</code>、<code>sqgauss</code>
+The modulus is a multiplier for the energy, and is available at runtime
+in the read-write variable square_gauss_modulus. Synonyms:
+Synonyms: <code>square_gaussian_curvature</code>, <code>sqgauss</code>
 
 <hr>
 <a   id="zoom_vertex"></a><h2>Zoom_vertex</h2>
-数据文件关键字，设置当前 <a href="commands.htm#zoom">zoom</a> 顶点。
-在给出 zoom 命令后用于转储文件中。
+Datafile keyword setting the current <a href="commands.htm#zoom">zoom</a>
+vertex.  Used in dump files after a zoom command has been given.
 
 <hr>
 <a   id="zoom_radius"></a><h2>Zoom_radius</h2>
-数据文件关键字，设置当前 <a href="commands.htm#zoom">zoom</a> 半径。
-在给出 zoom 命令后用于转储文件中。
+Datafile keyword setting the current <a href="commands.htm#zoom">zoom</a>
+radius.  Used in dump files after a zoom command has been given.
+
 
 <hr>
 <a   id="unsuppress_warning"></a>
-<a   id="suppress_warning"></a><h2>抑制警告</h2>
-数据文件关键字，指示 Evolver 不打印某个警告。语法：
+<a   id="suppress_warning"></a><h2>Suppress_warning</h2>
+Datafile keyword instructing Evolver not to print a certain warning.
+Syntax:
 <pre>
-SUPPRESS_WARNING <em>number</em>
+  SUPPRESS_WARNING <em>number</em>
 </pre>
-其中 <em>number</em> 是警告的编号。用于抑制你知道无关紧要的恼人警告消息。
-可以使用以下语法恢复警告
+where <em>number</em> is the number of the warning.  Meant to suppress
+irritating warning messages that you know are irrelevant.  Warnings
+can be restored with the syntax
 <pre>
-UNSUPPRESS_WARNING <em>number</em>
+  UNSUPPRESS_WARNING <em>number</em>
 </pre>
 
 <hr>
 <a   id="vertices_predicted"></a><h2>Vertices_predicted</h2>
-数据文件顶部区域的关键字，指定顶点结构的初始分配。可选。
-目的是防止随着顶点列表增长或表面演化而反复重新分配内存。
-应该更快，并防止内存碎片化。
-由 <a href="single.htm">d</a> 或 <a href="commands.htm">dump</a> 命令
-根据当前顶点数量自动放入转储文件。
-示例：
+Datafile keyword in the top section of the datafile that specifies the
+initial allocation of vertex structures.  Optional.  The purpose is to
+prevent repeated reallocation of memory as the vertex list grows or as
+the surface evolves.  Should be faster, and prevents memory fragmentation.
+Automatically put in dump files by the <a href="single.htm">d</a> or
+ <a href="commands.htm">dump</a> commands, based on
+the current number of vertices.
+Example:
 <pre>
-vertices_predicted 3074
-edges_predicted    9216
-facets_predicted   6144
-bodies_predicted      1
-facetedges_predicted  18432
+    vertices_predicted 3074
+    edges_predicted    9216
+    facets_predicted   6144
+    bodies_predicted      1
+    facetedges_predicted  18432
 </pre>
+
 
 <hr>
 <a   id="edges_predicted"></a><h2>Edges_predicted</h2>
-数据文件顶部区域的关键字，指定边结构的初始分配。可选。
-目的是防止随着边列表增长或表面演化而反复重新分配内存。
-应该更快，并防止内存碎片化。
-由 <a href="single.htm">d</a> 或 <a href="commands.htm">dump</a> 命令
-根据当前边数量自动放入转储文件。
-示例：
+Datafile keyword in the top section of the datafile that specifies the
+initial allocation of edge structures.  Optional.  The purpose is to
+prevent repeated reallocation of memory as the edge list grows or as
+the surface evolves.  Should be faster, and prevents memory fragmentation.
+Automatically put in dump files by the <a href="single.htm">d</a> or
+ <a href="commands.htm">dump</a> commands, based on
+the current number of edges.
+Example:
 <pre>
-vertices_predicted 3074
-edges_predicted    9216
-facets_predicted   6144
-bodies_predicted      1
-facetedges_predicted  18432
+    vertices_predicted 3074
+    edges_predicted    9216
+    facets_predicted   6144
+    bodies_predicted      1
+    facetedges_predicted  18432
 </pre>
 
 <hr>
 <a   id="facets_predicted"></a><h2>Facets_predicted</h2>
-数据文件顶部区域的关键字，指定面结构的初始分配。可选。
-目的是防止随着面列表增长或表面演化而反复重新分配内存。
-应该更快，并防止内存碎片化。
-由 <a href="single.htm">d</a> 或 <a href="commands.htm">dump</a> 命令
-根据当前面数量自动放入转储文件。
-示例：
+Datafile keyword in the top section of the datafile that specifies the
+initial allocation of facet structures.  Optional.  The purpose is to
+prevent repeated reallocation of memory as the facet list grows or as
+the surface evolves.  Should be faster, and prevents memory fragmentation.
+Automatically put in dump files by the <a href="single.htm">d</a> or
+ <a href="commands.htm">dump</a> commands, based on
+the current number of facets.
+Example:
 <pre>
-vertices_predicted 3074
-edges_predicted    9216
-facets_predicted   6144
-bodies_predicted      1
-facetedges_predicted  18432
+    vertices_predicted 3074
+    edges_predicted    9216
+    facets_predicted   6144
+    bodies_predicted      1
+    facetedges_predicted  18432
 </pre>
 
 <hr>
 <a   id="bodies_predicted"></a><h2>Bodies_predicted</h2>
-数据文件顶部区域的关键字，指定体结构的初始分配。可选。
-目的是防止随着面列表增长或表面演化而反复重新分配内存。
-应该更快，并防止内存碎片化。
-由 <a href="single.htm">d</a> 或 <a href="commands.htm">dump</a> 命令
-根据当前体数量自动放入转储文件。
-示例：
+Datafile keyword in the top section of the datafile that specifies the
+initial allocation of body structures.  Optional.  The purpose is to
+prevent repeated reallocation of memory as the facet list grows or as
+the surface evolves.  Should be faster, and prevents memory fragmentation.
+Automatically put in dump files by the <a href="single.htm">d</a> or
+ <a href="commands.htm">dump</a> commands, based on
+the current number of bodies.
+Example:
 <pre>
-vertices_predicted 3074
-edges_predicted    9216
-facets_predicted   6144
-bodies_predicted      1
-facetedges_predicted  18432
+    vertices_predicted 3074
+    edges_predicted    9216
+    facets_predicted   6144
+    bodies_predicted      1
+    facetedges_predicted  18432
 </pre>
+
 
 <hr>
 <a   id="facetedges_predicted"></a><h2>Facetedges_predicted</h2>
-数据文件顶部区域的关键字，指定面边结构的初始分配。可选。
-目的是防止随着面边列表增长或表面演化而反复重新分配内存。
-应该更快，并防止内存碎片化。
-由 <a href="single.htm">d</a> 或 <a href="commands.htm">dump</a> 命令
-根据当前面边数量自动放入转储文件。
-示例：
+Datafile keyword in the top section of the datafile that specifies the
+initial allocation of facetedge structures.  Optional.  The purpose is to
+prevent repeated reallocation of memory as the facetedge list grows or as
+the surface evolves.  Should be faster, and prevents memory fragmentation.
+Automatically put in dump files by the <a href="single.htm">d</a> or
+ <a href="commands.htm">dump</a> commands, based on
+the current number of facetedges.
+Example:
 <pre>
-vertices_predicted 3074
-edges_predicted    9216
-facets_predicted   6144
-bodies_predicted      1
-facetedges_predicted  18432
+    vertices_predicted 3074
+    edges_predicted    9216
+    facets_predicted   6144
+    bodies_predicted      1
+    facetedges_predicted  18432
 </pre>
 
 <hr>
 <a   id="quantities_predicted"></a><h2>Quantities_predicted</h2>
-数据文件顶部区域的关键字，指定命名量结构的初始分配。可选。
-目的是防止随着量列表增长而反复重新分配内存。
-如果只有几个量则不重要，但有时可能有数千个量，
-例如在大泡沫上使用 "everything_quantities" 时。
-由 "d" 或 "dump" 命令根据当前量数量自动放入转储文件。
-此声明显然应在定义任何量之前。
-示例：
+Datafile keyword in the top section of the datafile that specifies the
+initial allocation of named quantity structures.  Optional.  The purpose is
+to prevent repeated reallocation of memory as the quantity list grows.
+Not significant if there are only a few quantities,  but there are
+times when there can be thousands of quantities, such as when
+"everything_quantities" is used with a large foam. Automatically put in
+dump files by the "d" or "dump" commands, based on the current number of
+quantities.  This declaration obviously should come before any quantities
+are defined.
+Example:
 <pre>
-vertices_predicted 30748
-edges_predicted    92166
-facets_predicted   61446
-bodies_predicted    2048
-facetedges_predicted  184320
-method_instances_predicted   4098
-quantities_predicted   2050
+    vertices_predicted 30748
+    edges_predicted    92166
+    facets_predicted   61446
+    bodies_predicted    2048
+    facetedges_predicted  184320
+    method_instances_predicted   4098
+    quantities_predicted   2050
 </pre>
 
 <hr>
 <a   id="method_instances_predicted"></a><h2>Method_instances_predicted</h2>
 
-数据文件顶部区域的关键字，指定方法实例结构的初始分配。可选。
-目的是防止随着实例列表增长而反复重新分配内存。
-如果只有几个方法实例则不重要，但有时可能有数千个实例，
-例如在大泡沫上使用 "everything_quantities" 时。
-由 "d" 或 "dump" 命令根据当前方法实例数量自动放入转储文件。
-此声明显然应在定义任何量之前。
-示例：
+Datafile keyword in the top section of the datafile that specifies the
+initial allocation of method instance structures.  Optional.  The purpose is
+to prevent repeated reallocation of memory as the instance list grows.
+Not significant if there are only a few method instances,  but there are
+times when there can be thousands of instances, such as when
+"everything_quantities" is used with a large foam. Automatically put in
+dump files by the "d" or "dump" commands, based on the current number of
+method instances. This declaration obviously should come before any quantities
+are defined.
+Example:
 <pre>
-vertices_predicted 30748
-edges_predicted    92166
-facets_predicted   61446
-bodies_predicted    2048
-facetedges_predicted  184320
-method_instances_predicted   4098
-quantities_predicted   2050
+    vertices_predicted 30748
+    edges_predicted    92166
+    facets_predicted   61446
+    bodies_predicted    2048
+    facetedges_predicted  184320
+    method_instances_predicted   4098
+    quantities_predicted   2050
 </pre>
 
-<hr>
-<hr>
-<a   id="element-lists"></a><h2>元素列表</h2>
 
-几何元素的列表遵循通用格式。每个元素在一行上定义。
-行上的第一个条目是元素编号。编号不必连续，可以省略某些编号，
-但请注意内部将按顺序重新编号。
-数据文件中的原始编号可作为元素的
-<a href="elements.htm#original">original</a> 属性访问。
-元素编号后面是基本定义数据，然后是任意顺序的可选属性。
-除了下面列出的每种元素类型的特定属性外，
-还可以为先前定义的任何
-<a href="elements.htm#extra-attributes">额外属性</a>
-指定值。语法是属性名称后跟适当数量的值。
-还可以列出任意数量的
-<a href="quants.htm#named-quantities">命名量</a>或
-<a href="quants.htm#method-instances">方法实例</a>。
-	      这些将此元素的方法值添加到命名量中。
-	      命名量或实例必须已在数据文件的顶部区域中声明。
 <hr>
-<a   id="vertices-section"></a><h2>顶点列表</h2>
+<hr>
+<a   id="element-lists"></a><h2>Element lists</h2>
 
-    数据文件顶点列表由行首关键字 <code>VERTICES</code> 开始。
-              后面是每行一个顶点规范的行。如果顶点不在
-<a href="constrnt.htm#parametric-boundaries">参数化边界</a>上，语法为
+The lists of geometric elements follow a general format.  Each element
+is defined on one line.  The first entry on a line is the element number.
+Numbering need not be consecutive, and may omit numbers, but be aware
+that internally elements will be renumbered in order.  The original number
+in the datafile is accessible as the 
+<a href="elements.htm#original">original</a> attribute of an element.
+After the element number comes the basic defining data, followed by
+optional attributes in arbitrary order.  Besides the particular attributes
+for each element type listed below, one may specify values for any
+<a href="elements.htm#extra-attributes">extra attributes</a>
+ defined earlier.  The syntax is attribute name followed
+by the appropriate number of values. 
+Also an arbitrary number of 
+<a href="quants.htm#named-quantities">named quantities</a> or
+<a href="quants.htm#method-instances">method instances</a> may
+	      be listed.  These add method values for this element to the
+	      named quantity.  The named quantity or instance
+	      must have been declared in the top section of the datafile. 
+<hr>
+<a   id="vertices-section"></a><h2>Vertex list</h2>
+
+    The datafile vertex list is started by the keyword <code>VERTICES</code> at
+              the start of a line. It is followed by lines with
+              one vertex specification per line. If the vertex is
+              not on a 
+<a href="constrnt.htm#parametric-boundaries">parametric boundary</a>, the syntax is
 <pre>
 <em>k   x y ...</em> [FIXED] [CONSTRAINT <em>c1 c2 ...</em>]  [BARE]
             [<em>quantityname ...</em>] [<em>methodname ...</em>]
 </pre>
-在 <a href="constrnt.htm#parametric-boundaries">参数化边界</a>上的顶点语法为
+The syntax for a vertex on a 
+<a href="constrnt.htm#parametric-boundaries">parametric boundary</a> is
 <pre>
-<em>k p1 [p2 ...] </em> BOUNDARY <em>b</em> [FIXED] [BARE] [<em>quantityname ...</em>]
-   [<em>methodname ...</em>]
+<em>k p1 [p2 ...] </em> BOUNDARY <em>b</em> [FIXED] [BARE] [<em>quantityname ...</em>] 
+   [<em>methodname ...</em>] 
 </pre>
-          这里 <em>k</em> 是顶点编号，正整数。顶点
-              不需要按顺序列出，编号可以有间隔。
-              但是，如果不是连续顺序，则转储文件中的编号将不同。
-              <em>x y ...</em> 是坐标的常量表达式。
-              在参数化边界格式中，给出边界参数值而不是坐标。
-           如果给出 <a href="elements.htm#fixed,-vertex"><code>FIXED</code></a>，
-              则顶点永远不会移动，可能的初始投影到约束除外。
-              如果给出 <code>CONSTRAINT</code>，则后面必须跟一个或多个
-<a href="constrnt.htm#level-set-constraints">约束</a>编号。
-              你可以列出任意多个约束，
-              只要任何时刻精确适用的约束是一致且独立的。
-              给定的坐标不必精确位于约束上；它们将被投影到约束上。
-              在参数化边界上的顶点不能同时在约束上。
+          Here <em>k</em> is the vertex number, a positive integer.  Vertices
+              do not need to be listed in order, and there may be gaps
+              in the numbering.  However, if they are not in consecutive
+              order, then the numbering in dump files will be different.
+              <em>x y ...</em> are constant expressions 
+              for coordinates.
+              In the parametric boundary format, the boundary parameter
+              values are given instead of the coordinates. 
+           If <a href="elements.htm#fixed,-vertex"><code>FIXED</code></a> is given,
+              then the vertex never moves, except possibly for an
+              initial projection to constraints. If <code>CONSTRAINT</code> is 
+              given, then one or more 
+<a href="constrnt.htm#level-set-constraints">constraint</a> numbers must follow.
+              You can list as many constraints as you
+              want, as long as those that apply exactly at any time
+	      are consistent and independent.
+              The given coordinates need not lie exactly on the
+              constraints; they will be projected onto them.  A vertex
+              on a parametric boundary cannot also be on a constraint.
 <p>
-	      <a href="elements.htm#bare,-vertex"><code>BARE</code></a>
- 属性只是对检查例程的指示，
-	      表示此顶点在 soapfilm 模型中不应有相邻的面，
-	      因此不会产生虚假警告。
-	      当你想要显示裸线或勾勒基本域的轮廓时，这很有用。
-<p>可以列出任意数量的
-<a href="quants.htm#named-quantities">命名量</a>
-或 <a href="quants.htm#method-instances">方法实例</a>。
-	      这些将此元素的方法值添加到命名量中。
-	      命名量或实例必须已在数据文件的顶部区域中
-<a href="#named-quantity-decl">声明</a>。
+	      The  <a href="elements.htm#bare,-vertex"><code>BARE</code></a>
+ attribute is just an instruction to the
+	      checking routines that this vertex is not supposed to have
+	      an adjacent facet in the soapfilm model, so spurious
+	      warnings will not be generated.  This is useful when you
+	      want to show bare wires or outline fundamental domains.
+<p>An arbitrary number of 
+<a href="quants.htm#named-quantities">named quantities</a>
+ or <a href="quants.htm#method-instances">method instances</a> may
+	      be listed.  These add method values for this element to the
+	      named quantity.  The named quantity or instance
+	      must have been
+<a href="#named-quantity-decl">declared</a> in the top section of the datafile. 
 <p>
-<a href="commands.htm#list">list</a>
-<a href="commands.htm#list"> vertices</a> 命令
-以数据文件格式打印顶点列表。
+The <a href="commands.htm#list">list</a>
+<a href="commands.htm#list"> vertices</a> command
+prints the datafile format listing of vertices.
 <hr>
 
-<a   id="edges-section"></a><h2>边列表</h2>
-              数据文件边列表跟在顶点列表后面，
-              由行首关键字 <code>EDGES</code> 开始。
-              后面是每行一个边规范的行，格式如下（此处行拼接）：
+<a   id="edges-section"></a><h2>Edge list</h2>
+              The datafile edge list follows the vertex list,
+              and is started by the keyword <code>EDGES</code> at the 
+              start of a line.  It is followed by lines with one
+              edge specification per line in this format (linespliced here):
 <pre>
 <em>k v1 v2 [midv] [s1 s2 s3]</em> [WRAP <em>w</em>] [FIXED] [BOUNDARY <em>b</em>] \
    [CONSTRAINTS <em>c1 [c2 ...]</em>] [TENSION <em>constexpr</em>] [COLOR <em>n</em>] \
-     [BARE]  [<em>quantityname ...</em>] [<em>methodname ...</em>]
+     [BARE]  [<em>quantityname ...</em>] [<em>methodname ...</em>] 
 </pre>
 
-这里 <em>k</em> 是边编号，编号规则与顶点相同。
-  <em>v1</em> 和 <em>v2</em> 是边的尾顶点和头顶点的编号。
-  在 <a href="model.htm#quadratic-model">二次模型</a>中，
-边中点可以作为第三个顶点 <em>midv</em> 列出
-（否则将创建一个中点顶点）。
-  在 <a href="model.htm#torus-model">环面模型</a>中，
-后面必须跟符号 <em>s1 s2 s3</em>，
-指示边如何环绕每个单元方向：+ 表示正向一次，
-* 表示无环绕，- 表示负向一次。
-  在非环面 <a href="model.htm#symmetry-groups">对称群</a>中，
-每条边应有一个 <code>WRAP</code> 对称群元素编码为整数。
-<a href="elements.htm#fixed,-edge"><code>FIXED</code></a> 表示
-细分此边产生的所有顶点和边将具有 <code>FIXED</code> 属性；
-它不意味着端点将自动被固定。
-  同样，
-<a href="constrnt.htm#parametric-boundaries"><code>BOUNDARY</code></a> 和
+Here <em>k</em> is the edge number, with numbering following the same
+rules as for vertices.  <em>v1</em> and <em>v2</em> are the numbers of
+the tail and head vertices of the edge.  In the 
+<a href="model.htm#quadratic-model">quadratic model</a>, the
+edge midpoint may be listed as a third vertex <em>midv</em> (otherwise a
+midpoint vertex will be created).  In the 
+<a href="model.htm#torus-model">torus model</a>, there must
+follow signs <em>s1 s2 s3</em> indicating how the edge
+wraps around each unit cell direction: + for once
+positive, * for none, and - for once negative.  In non-torus
+<a href="model.htm#symmetry-groups">symmetry groups</a>, each edge 
+should have a <code>WRAP</code> symmetry group element encoded as an integer.
+<a href="elements.htm#fixed,-edge"><code>FIXED</code></a> means that
+all vertices and edges resulting from subdividing this edge will have
+the <code>FIXED</code> attribute; it does not mean that the
+endpoints will be automatically fixed.  Likewise the  
+<a href="constrnt.htm#parametric-boundaries"><code>BOUNDARY</code></a> and 
 <a href="constrnt.htm#level-set-constraints"><code>CONSTRAINT</code></a>
- 属性将由此边派生的所有边和顶点继承。
-  如果约束具有能量或内容被积函数，将为此边执行。
-  重要：如果约束编号为负，边能量和内容积分将按相反方向执行。
-  在 <a href="model.htm#string-model">string 模型</a>中，
-默认张力为 1，在 <a href="model.htm#soapfilm-model">soapfilm 模型</a>中，
-默认张力为 0。但是，可以在 soapfilm 模型中给边赋予非零张力，
-它们将对能量有贡献。
+ attributes will be inherited by all edges and vertices
+derived from this edge.  If a constraint has energy or content
+integrands, these will be done for this edge.  IMPORTANT: If a
+constraint number is given as negative, the edge energy and content
+integrals will be done in the opposite orientation.  In the 
+<a href="model.htm#string-model">string model</a>, 
+the default tension is 1, and in the 
+<a href="model.htm#soapfilm-model">soapfilm model</a>, the default
+tension is 0.  However, edges may be given nonzero tension in the
+soapfilm model, and they will contribute to the energy.
 <p>
- 如果 <a href="model.htm#simplex-model">单纯形模型</a>
- 生效，边比面低一个维度，
-	      由有序顶点列表给出。
-	      只有在具有积分的约束上的边才需要列出。
+ If the <a href="model.htm#simplex-model">simplex model</a>
+ is in effect, edges are one less dimension
+	      than facets and given by an ordered list of vertices. 
+	      Only edges on constraints with integrals need be listed.
 <p>
-     <a href="elements.htm#bare,-edge"><code>BARE</code></a>
- 属性只是对检查例程的指示，
-	      表示此边在 soapfilm 模型中不应有相邻的面，
-	      因此不会产生虚假警告。
-	      当你想要显示裸线或勾勒基本域的轮廓时，这很有用。
+     The <a href="elements.htm#bare,-edge"><code>BARE</code></a>
+ attribute is just an instruction to the
+	      checking routines that this ede is not supposed to have
+	      an adjacent facet in the soapfilm model, so spurious
+	      warnings will not be generated.  This is useful when you
+	      want to show bare wires or outline fundamental domains.
 
-<p>可以列出任意数量的
-<a href="quants.htm#named-quantities">命名量</a>
-或 <a href="quants.htm#method-instances">方法实例</a>。
-	      这些将此元素的方法值添加到命名量中。
-	      命名量或实例必须已在数据文件的顶部区域中
-<a href="#named-quantity-decl">声明</a>。
-如果量或实例具有方向相关的方法，名称后可以加破折号来反转应用的方向。
+<p>An arbitrary number of 
+<a href="quants.htm#named-quantities">named quantities</a>
+ or <a href="quants.htm#method-instances">method instances</a> may
+	      be listed.  These add method values for this element to the
+	      must have been
+<a href="#named-quantity-decl">declared</a> in the top section of the datafile. 
+If the quantity or instance has orientation-dependent methods, the name
+may be followed by a dash to reverse the applied orientation.
 <p>
-<a href="commands.htm#list">list</a>
-<a href="commands.htm#list">edges</a> 命令
-以数据文件格式打印边列表。
+The <a href="commands.htm#list">list</a>
+<a href="commands.htm#list">edges</a> command
+prints the datafile format listing of edges.
 <hr>
 
-<a   id="faces-section"></a><a   id="face"></a><a   id="faces"></a>
-<h2>   面列表</h2>
+<a   id="faces-section"></a><a   id="face"></a><a   id="faces"></a>  
+<h2>   Face list</h2>
 
-       数据文件面列表跟在边列表后面，
-       由行首关键字 <code>FACES</code> 开始。
-       后面是每行一个面规范的行，格式如下：
+       The datafile face list follows the edge list, 
+       and is started by the keyword <code>FACES</code> at the 
+       start of a line.  It is followed by lines with one
+         facets specification per line in this format:
 <pre>
-<em>k   e1 e2 ...</em>  [FIXED] [TENSION <em>constexpr</em>] [BOUNDARY <em>b</em>] \
-[CONSTRAINTS <em>c1 [c2 ...]</em>]     [NODISPLAY]   \
- [COLOR <em>n</em>]} [FRONTCOLOR <em>n</em>] [BACKCOLOR <em>n</em>] \
- [PHASE <em>n</em>] [<em>quantityname</em> ...] [<em>methodname</em> ...]
+  <em>k   e1 e2 ...</em>  [FIXED] [TENSION <em>constexpr</em>] [BOUNDARY <em>b</em>] \
+  [CONSTRAINTS <em>c1 [c2 ...]</em>]     [NODISPLAY]   \
+   [COLOR <em>n</em>]} [FRONTCOLOR <em>n</em>] [BACKCOLOR <em>n</em>] \
+   [PHASE <em>n</em>] [<em>quantityname</em> ...] [<em>methodname</em> ...] 
 </pre>
-              这里 <em>k</em> 是面编号，编号规则与
-<a href="#vertices-section">顶点</a>相同。后面是有向边编号的列表，
-              按逆时针方向围绕面排列。
-              负的边编号表示与边列表中定义的相反方向。
-              最后一条边的头部必须是第一条边的尾部
-             （在 <a href="model.htm#string-model">string 模型</a>中使用技巧的情况除外）。
-              边的数量没有限制。
-              在 <a href="model.htm#soapfilm-model">soapfilm 模型</a>中，
-如果面的边数超过三条，面将自动细分为三角形。
-              <a href="elements.htm#density,-facet"><code>TENSION</code></a>
-（同义词：<code>DENSITY</code>）
-值是面的单位面积能量
-             （<a href="energies.htm#surface-tension">表面张力</a>）；
-              默认值为 1。密度为 0 的面不施加力，
-              可用于定义体积或在显示中使用。
-              分数密度对于规定的接触角很有用。
+              Here <em>k</em> is the face number, with numbering following the 
+              same rules as for 
+<a href="#vertices-section">vertices</a>. There follows a list of 
+              oriented edge numbers in counterclockwise order around
+              the face.  A negative edge number means the opposite
+              orientation of the edge from that defined in the edge list.
+              The head of the last edge must be the tail of the first
+              edge (except if you're being tricky in the 
+<a href="model.htm#string-model">string model</a>).
+              There is no limit on the number of edges.  The face
+              will be automatically subdivided into triangles if it has 
+              more than three edges in the 
+<a href="model.htm#soapfilm-model">soapfilm model</a>.
+              The 
+<a href="elements.htm#density,-facet"><code>TENSION</code></a>
+ (synonym: <code>DENSITY</code>) 
+value is the energy per unit area
+              (the <a href="energies.htm#surface-tension">surface tension</a>)
+ of the facet; the default is 1.  Density 0 facets exert no
+              force, and can be useful to define volumes or in
+              displays.  Fractional density is useful for prescribed
+              contact angles.
               <a href="elements.htm#nodisplay"><code>NODISPLAY</code></a>
-防止面被显示。
-	      <a href="elements.htm#color,-facet"><code>COLOR</code></a>
- 属性适用于面的两侧；
+prevents the facet from being displayed.
+	      The  <a href="elements.htm#color,-facet"><code>COLOR</code></a>
+ attribute applies to both sides of a facet;
 	      <a href="elements.htm#frontcolor"><code>FRONTCOLOR</code></a>
- 适用于正面（边逆时针方向），
-<a href="elements.htm#backcolor"><code>BACKCOLOR</code></a> 适用于背面。
-              <a href="elements.htm#phase,-facet"><code>PHASE</code></a>
-编号在 <a href="model.htm#string-model">string 模型</a>中用于
-              确定不同相面之间边的表面张力（如果使用相）。
+ applies to the positive side (edges
+	      going counterclockwise) and 
+<a href="elements.htm#backcolor"><code>BACKCOLOR</code></a> to the 
+	      negative side.
+              The <a href="elements.htm#phase,-facet"><code>PHASE</code></a> 
+number is used in the <a href="model.htm#string-model">string model</a>
+              to determine the surface tension of edges between facets
+              of different phases, if phases are used.
 <p>
-              如果 <a href="model.htm#simplex-model">单纯形模型</a>
- 生效，边列表应替换为有向顶点编号列表。
+              If the <a href="model.htm#simplex-model">simplex model</a>
+ is in effect, the edge list should
+              be replaced by an oriented list of vertex numbers.
 
-<p>可以列出任意数量的
-<a href="quants.htm#named-quantities">命名量</a>
-或 <a href="quants.htm#method-instances">方法实例</a>。
-	      这些将此元素的方法值添加到命名量中。
-	      命名量或实例必须已在数据文件的顶部区域中
-<a href="#named-quantity-decl">声明</a>。
-如果量或实例具有方向相关的方法，名称后可以加破折号来反转应用的方向。
+<p>An arbitrary number of 
+<a href="quants.htm#named-quantities">named quantities</a>
+ or <a href="quants.htm#method-instances">method instances</a> may
+	      be listed.  These add method values for this element to the
+	      must have been
+<a href="#named-quantity-decl">declared</a> in the top section of the datafile. 
+If the quantity or instance has orientation-dependent methods, the name
+may be followed by a dash to reverse the applied orientation.
 <p>
-              面部分在 <a href="model.htm#string-model">string 模型</a>中是可选的。
+              The faces section is optional in the 
+<a href="model.htm#string-model">string model</a>.
 
 <p>
-<a href="commands.htm#list">list</a>
-<a href="commands.htm#list">facets</a> 命令
-以数据文件格式打印面列表。
+The <a href="commands.htm#list">list</a>
+<a href="commands.htm#list">facets</a> command
+prints the datafile format listing of facets.
 <hr>
 
-<a   id="bodies-section"></a><h2> 体列表</h2>
 
-              数据文件体列表跟在面列表后面，
-              由行首关键字 <code>BODIES</code> 开始。
-              后面是每行一个体规范的行，格式如下：
+<a   id="bodies-section"></a><h2> Body list</h2>
+
+              The datafile body list follows the face list, and 
+              is started by the keyword <code>BODIES</code> at the
+              start of a line.  It is followed by lines with one
+              body specification per line in this format:
 <pre>
 <em>k  f1 f2 f3 ....</em> [VOLUME <em>constexpr</em>] [VOLCONST <em>constexpr</em>] [ACTUAL_VOLUME <em>constexpr</em>] \
-[PRESSURE <em>p</em>] [DENSITY <em>constexpr</em>] [PHASE <em></em>]
+[PRESSURE <em>p</em>] [DENSITY <em>constexpr</em>] [PHASE <em></em>] 
 </pre>
 
-              这里 <em>k</em> 是体编号，
-              <em>f1 f2 f3 ...</em> 是无序的有符号面编号列表。
-              正号表示面法向量（由面列表中边顺序的右手法则给出）
-              从体向外，负号表示法向量向内。
-              给出 <code>VOLUME</code> 值 <em>constexpr</em> 表示体具有
-<a href="elements.htm#target-volume">体积约束</a>，
-              除非 <a href="datafile.htm#ideal-gas-decl">理想气体模型</a>
-生效，此时 <em>constexpr</em>
-              是环境压力下的体积。
+              Here <em>k</em> is the body number, 
+              and <em>f1 f2 f3 ...</em> is an
+              unordered list of signed facet numbers.  Positive
+              sign indicates that the facet normal (as given by
+              the right-hand rule from the edge order in the
+              facet list) is outward from the body and negative means
+              the normal is inward. Giving a 
+              <code>VOLUME</code> value <em>constexpr</em> means the body has a 
+<a href="elements.htm#target-volume">volume constraint</a>,
+              unless the
+<a href="datafile.htm#ideal-gas-decl">ideal gas model</a>
+ is in effect, in which case <em>constexpr</em>
+              is the volume at the ambient pressure. 
               <a href="elements.htm#body-volconst"><code>VOLCONST</code></a>
- 是添加到体积的值；当面和边积分的体积计算
-              与真实体积相差一个常量时（如在
-	      <a href="model.htm#torus-model">环面模型</a>中可能发生）很有用。
-<code>ACTUAL_VOLUME</code> 是一个数字，
-	       可以在环面体积 volconst 计算给出错误答案的罕见情况下指定；
-	       volconst 将被调整以给出此体的体积。
-              给出 <code>PRESSURE</code> 值表示体被认为具有恒定的内部
-              <a href="elements.htm#pressure,-body">压力</a>；
-这对于规定的平均曲率问题很有用。
-              它与规定体积不兼容。
-              给出 <a href="elements.htm#density,-body"><code>DENSITY</code></a> 值表示
-              将包含 <a href="energies.htm#gravity-energy">重力势能</a>。
+ is a value added to the volume; it is useful
+              when the volume calculation from facet and edge integrals
+              differs from the true volume by a constant amount, as may
+	      happen in the <a href="model.htm#torus-model">torus model</a>.
+<code>ACTUAL_VOLUME</code> is a number that can be specified
+	       in the rare circumstances where the torus volume
+	      volconst calculation gives the wrong answer; volconst
+					     will be adjusted to give this volume of the body.
+              Giving a <code>PRESSURE</code> value means
+              that the body is deemed to have a constant internal
+              <a href="elements.htm#pressure,-body">pressure</a>;
+ this is useful for prescribed mean
+              curvature problems.  It is incompatible with
+              prescribed volume.  Giving a 
+<a href="elements.htm#density,-body"><code>DENSITY</code></a> value means
+              that 
+<a href="energies.htm#gravity-energy">gravitational potential energy</a>
+  will be included. 
 <p>
-              要在 <a href="model.htm#string-model">string 模型</a>中
-赋予面 <code>VOLUME</code>、<code>PRESSURE</code> 或 <code>DENSITY</code> 属性，
-只需用一个面定义一个体。
+              To endow a facet with <code>VOLUME</code>, <code>PRESSURE</code>, 
+or <code>DENSITY</code>
+         attributes in the <a href="model.htm#string-model">string model</a>,
+ define a body with just the one facet.
 <p>
-              <a href="elements.htm#phase,-body"><code>PHASE</code></a>
- 编号在 <a href="model.htm#soapfilm-model">soapfilm 模型</a>中用于
-    确定不同相体之间面的 <a href="energies.htm#surface-tension">表面张力</a>（如果使用相）。
+              The 
+<a href="elements.htm#phase,-body"><code>PHASE</code></a>
+ number is used in the <a href="model.htm#soapfilm-model">soapfilm model</a>
+    to determine the <a href="energies.htm#surface-tension">surface tension</a>
+ of facets between bodies of different phases, if phases are used.
 <p>
-              <code>BODIES</code> 部分是可选的。
+              The <code>BODIES</code> section is optional.
 <p>
-<a href="commands.htm#list">list</a>
-<a href="commands.htm#list">bodies</a> 命令
-以数据文件格式打印体列表。
+The <a href="commands.htm#list">list</a>
+<a href="commands.htm#list">bodies</a> command
+prints the datafile format listing of bodies.
 <hr>
-<a   id="read-section"></a><h2> READ 部分</h2>
-  数据文件的最后部分可以包含命令。
-  这些命令被读取并立即执行，就像在命令提示符下输入的一样。
-       在数据文件中遇到关键字 <code>READ</code> 会导致
-       Evolver 从数据文件模式切换到命令模式，
-       并将数据文件的其余部分作为命令输入读取。
-       此功能对于通过细化、迭代、定义自己的命令等
-       自动初始化表面非常有用。
-        <code>READ</code> 部分是可选的。
-示例：
-<pre>bodies
-1   1 2 3 4 5 6 volume 1
+<a   id="read-section"></a><h2> READ section</h2>
+  The final section of the datafile may contain commands.
+  These commands are read and executed immediately, just as
+  if they had been entered at the command prompt.
+       Encountering the keyword  <code>READ</code> in the datafile causes
+       the Evolver to switch from datafile mode to command mode and
+       read the rest of the datafile as command input.  This feature
+       is useful for automatic initialization of the surface with
+       refining, iteration, defining your own commands, etc.
+        The <code>READ</code> section is optional.
+Example:
+<pre>  bodies
+  1   1 2 3 4 5 6 volume 1
 
-read
+  read
 
-// automatically do this when datafile is loaded
-refine edge where on_constraint 1
+  // automatically do this when datafile is loaded
+  refine edge where on_constraint 1
 
-// typical evolution
-gogo := { g 5; r; g 10; r; g 20 }
+  // typical evolution
+  gogo := { g 5; r; g 10; r; g 20 }
 
 </pre>
-<a href="commands.htm#bottominfo">list bottominfo</a> 命令
-打印转储文件中将打印的 <code>READ</code> 部分。
+The <a href="commands.htm#bottominfo">list bottominfo</a> command
+prints the <code>READ</code> section that would be printed in a dump file.
 <hr>
-<script src="nav-panel.js"></script>
-
+<a href="evolver.htm#doc-top">Back to top of Surface Evolver documentation.</a>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="index.htm">Index.</a>
+</body>
+</html>

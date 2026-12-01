@@ -1,571 +1,1019 @@
-<!DOCTYPE html>
-<html>
-<head>
-<meta charset="utf-8">
-<title>命令语言</title>
+<!DOCTYPE HTML>
+<HTML>
+<HEAD><TITLE>Surface Evolver Documentation: commands
+</title>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" >
+<link rel="stylesheet" type="text/css" href="evdoc-style.css" />
 </head>
-<body>
 
-<a name="doc_top"><h1>命令语言</h1></a>
+<BODY>
 
-<p>
-<strong>命令输入</strong>。当 Surface Evolver 处于提示
-</p>
-<pre>
-Enter command:
-</pre>
-<p>
-时，它可以接受命令输入。命令输入有三种类型：主提示命令、图形模式命令和交互式响应。本页介绍主提示命令。主提示命令的关键字不区分大小写。命令在遇到换行符或分号时终止。换行符可以通过反斜杠 <code>\</code> 转义。分号可以在引号字符串中转义。命令后的分号也会终止命令。如果命令行以反斜杠结尾，则下一行是当前命令的继续，而不是新命令的开始。如果命令语法需要数字表达式但未提供，则通常会提示输入该表达式。</p>
+<!--NewPage-->
+<h1 class="center"><a href="http://www.susqu.edu/brakke/evolver/evolver.htm" class="comic">
+Surface Evolver</a> Documentation</h1>
 
-<p>
-<strong>命令分隔符</strong>。多条命令可以用分号分隔放在同一行上。分号将被忽略为命令名称的一部分。但是，如果一个表达式后面跟着一个分号，则该分号将终止该命令，而不是被忽略。用双括号括起来的注释可以放在命令中的任何地方。</p>
+<a href="evolver.htm#doc-top">Back to top of Surface Evolver documentation.</a>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="index.htm">Index.</a>
 
-<pre>
-  g 10; r; g 10    // 三次演化，中间有细化
-</pre>
+<a id="command-language"></a><h1>Surface Evolver command language</h1>
 
-<p>
-<strong>复合命令</strong>。用花括号括起来的命令序列充当单个命令。此类序列可以出现在任何允许使用单个命令的地方。示例：</p>
-<pre>
-  { g 10; r; g 10; }
-  foreach facet ff do { refine ff; ... }
-  go := { g 10; r; g 10; }   // 定义命令
-</pre>
-
-<p>
-<strong>命令重复</strong>。命令可以在命令前面加上数字和左括号来重复给定次数。例如，命令 <code>5( r; g 10 )</code> 将执行 5 次细化和 <a href="single.htm#g" class="keyword">g</a> 10 的序列。重复数字可以是表达式，并且可以放在括号之前或之后。重复可以嵌套。</p>
-
-<p>
-<strong>赋值命令</strong>。请参阅下面的用户定义命令/过程/函数，了解命令定义语法。Evolver 2.90 新增功能：可以使用更传统的语法定义命令：</p>
-<pre>
-  commandname := { 命令序列 }
-</pre>
-<p>
-这也适用于函数和过程定义。</p>
-
-<hr>
-
-<a name="command-definition"><h2>用户定义的命令/过程/函数</h2></a>
-
-用户可以定义自己的命令、过程和函数。命令只是文本替换；过程可以有参数；函数返回一个值。定义通过键入 <code>define</code> 后跟名称和定义来输入。定义以 <code>#</code> 作为一行上的第一个字符结束。除了注释之外，定义内部不允许使用 <code>#</code>。但是，定义中允许使用 <code>define</code>，因此可以嵌套。
-
-<p>
-<strong>命令定义</strong></p>
-<pre>
-  define commandname
-  命令 1
-  命令 2
-  ...
-  #
-</pre>
-<p>
-然后通过键入命令名称来执行该命令。执行时，命令中的文本会替换定义中的文本，就像宏一样。对于带参数的命令，请使用下面的过程语法。在版本 2.96 中添加：为了兼容性，也可以使用 <code>:=</code> 语法</p>
-<pre>
-  commandname := { 命令 1; 命令 2; ... }
-</pre>
-
-<p>
-<strong>过程定义</strong></p>
-<pre>
-  define procname(arg1,arg2,...)
-  命令 1
-  命令 2
-  ...
-  #
-</pre>
-<p>
-调用过程时，文本替换用实际参数替换形式参数。</p>
-
-<p>
-<strong>函数定义</strong></p>
-<pre>
-  define real funcname(arg1,arg2,...)
-  命令 1
-  ...
-  return expr
-  #
-</pre>
-<p>
-函数在表达式中的使用方式与内置函数相同。函数使用 <code>return</code> 命令返回浮点值。字符串函数使用 <code>define string</code> 声明，并使用 <code>return</code> 返回字符串值。在版本 2.96 中添加：函数也可以使用简写定义</p>
-<pre>
-  funcname(arg1,...) := 表达式
-</pre>
-<p>
-其中表达式是一个单一表达式，可以使用参数。例如，</p>
-<pre>
-  sphere_area(r) := 4*pi*r^2
-</pre>
-
-<p>
-<strong>局部变量</strong>。函数和过程可以在其参数列表中声明局部变量。声明时用类型和名称（与参数声明相反，参数声明只有名称）。局部变量也可以在过程或函数体中使用 <code>local</code> 语句声明。变量名称是区分大小写的标识符。示例：</p>
-<pre>
-  define real test(x; real a,b; integer k)
-  a := 3.14;
-  b := x*a;
-  k := floor(b);
-  return k;
-  #
-</pre>
-<p>
-当前显示的计算值和内存不会受局部变量值影响。</p>
-
-<p>
-<strong>过程执行</strong>。过程通过键入其名称及其参数来执行，就像内置命令一样。函数可以在表达式中使用其名称及其参数来调用，就像内置函数一样。用户定义的名称优先于内置名称。用户定义的名称和内置名称都可以显示 <a href="#list-procedures" class="keyword">list procedures</a> 和 <a href="single.htm#V" class="keyword">V</a> 的文本。</p>
-
-<p>
-<strong>用户定义命令的输出</strong>。在命令执行期间，可能会出现文本输出。默认情况下，它会发送到终端。但是，<a href="#redirect" class="keyword">重定向</a>允许将其发送到文件或通过管道传输到另一个命令。此外，如果命令以反引号括起来，则输出将作为字符串值捕获，以便在命令中使用，或分配给字符串变量。示例：</p>
-<pre>
-  greet := `printf "hello\n"`
-</pre>
-<p>
-所有用户命令、函数、过程、定义的变量和约束都可以使用 <a href="#dump" class="keyword">dump</a> 命令保存到数据文件中，或通过 <a href="#list-procedures" class="keyword">list procedures</a> 命令在屏幕上列出。</p>
-
-<p>
-<strong>变量赋值</strong>。变量可以通过 <code>:=</code> 操作符赋值。示例：</p>
-<pre>
-  x := 3.5
-  y := sin(x) + 2
-</pre>
-<p>
-变量可以是整数、实数或字符串类型。变量的类型由第一次赋值确定，之后不能更改。未使用 <code>:=</code> 的赋值将被视为命令名称。</p>
-
-<p>
-<strong>局部作用域</strong>。在 <code>for</code>、<code>foreach</code> 和 <code>while</code> 循环中定义的循环变量（使用 <code>:=</code>）仅在循环体中具有作用域。示例：</p>
-<pre>
-  for ( i := 1 ; i <= 10 ; i++ )
-  { ... }
-</pre>
-<p>
-变量 <code>i</code> 仅在循环体内定义。</p>
-
-<p>
-<strong>管道和重定向</strong>。命令输出可以通过 <code>&gt;&gt;</code> 重定向追加到文件，或通过 <code>&gt;</code> 覆盖文件。示例：</p>
-<pre>
-  list vertices >> "vertices.txt"
-  printf "value: %f\n", total_area > "area.txt"
-</pre>
-<p>
-输出也可以通过管道传输到系统命令，使用 <code>|</code>。示例：</p>
-<pre>
-  list vertices | sort
-</pre>
-<p>
-有关更多信息，请参阅 <a href="#redirect" class="keyword">重定向</a>。</p>
-
-<hr>
-
-<h2>控制结构</h2>
-
-<p>
-<strong>IF/THEN/ELSE</strong>。语法：</p>
-<pre>
-  IF ( expr ) command1
-
-  IF ( expr ) command1 ELSE command2
-</pre>
-<p>
-括号是必需的。命令可以是复合命令（用花括号括起来）。<code>else</code> 部分是可选的。示例：</p>
-<pre>
-  if ( total_area > 100 ) { g 5; r; g 5; }
-  if ( total_area > 100 ) g 5 else g 10
-</pre>
-
-<p>
-<strong>WHILE</strong>。语法：</p>
-<pre>
-  WHILE ( expr ) command
-</pre>
-<p>
-只要 <code>expr</code> 为真（非零），就重复 <code>command</code>。括号是必需的。示例：</p>
-<pre>
-  while ( total_area > 100 ) { g 1; r; }
-</pre>
-
-<p>
-<strong>DO/WHILE</strong>。语法：</p>
-<pre>
-  DO command WHILE ( expr )
-</pre>
-<p>
-类似于 <code>while</code>，但命令至少执行一次。注意：在 <code>do</code> 循环内，<code>break</code> 和 <code>continue</code> 行为与 C 类似，即 <code>break</code> 退出循环，<code>continue</code> 跳到循环的测试部分。</p>
-
-<p>
-<strong>FOR</strong>。语法：</p>
-<pre>
-  FOR ( command1 ; expr ; command2 ) command3
-</pre>
-<p>
-这是 Evolver 版本的 C 语言 "for" 结构。第一个命令是初始化命令，注意它是单条命令，而不是 C 语言中的表达式。如果初始化时需要执行多条命令，可使用用花括号括起来的复合命令。中间表达式在每次循环迭代开始时求值；若其值为真（非零），则执行循环体，否则控制流转到 command3 之后的命令。command2 在每次循环迭代结束时执行，同样是单条命令。循环体是单条命令 command3，通常为复合命令。注意：command3 应以分号结尾。</p>
-
-<p>
-<strong>FOREACH</strong>。语法：</p>
-<pre>
-  FOREACH elementtype name [ WHERE expr ] command
-</pre>
-<p>
-对满足可选条件的每个元素重复命令。<code>name</code> 是一个新变量，它接收当前元素的 id 号，并且可以在命令中使用，例如 <code>name.id</code>、<code>name.valence</code> 等。示例：</p>
-<pre>
-  foreach vertex v where on_constraint 1 do
-  { ... }
-  foreach facet ff where color == red do
-  { set ff color blue; }
-</pre>
-
-<p>
-<strong>BREAK</strong>。在循环中使用，跳出最内层的 <code>for</code>、<code>foreach</code>、<code>while</code> 或 <code>do</code> 循环。</p>
-
-<p>
-<strong>CONTINUE</strong>。在循环中使用，跳到最内层循环的下一次迭代。</p>
-
-<p>
-<strong>RETURN</strong>。从用户定义的函数或过程返回。在函数中，<code>return</code> 后面必须跟一个表达式。</p>
-
-<hr>
-
-<a id="generators"></a><h2>元素生成器</h2>
-
-<p>
-许多命令（如 <a href="#set">set</a>、<a href="#delete">delete</a>、<a href="#refine">refine</a>、<a href="#fix">fix</a> 等）作用于元素集。指定元素集的表达式称为"生成器"。生成器可以是以下之一：</p>
+The Surface Evolver has an interactive command language. It has
+variables, expressions, subroutines, conditionals,iteration constructs,
+subroutines and functions with arguments, local variables, and arrays.
+But not structures or objects or pointers.
+Variables are either floating point, string, or subroutine names.
+The Evolver command language continues to grow by accretion, and it
+looks like it's headed towards a full programming language.  
+<table><tr><td style="vertical-align:text-top">
 <ul>
-  <li><code>vertices</code>、<code>edges</code>、<code>facets</code>、<code>bodies</code>、<code>facetedges</code> - 指定类型的所有元素</li>
-  <li><code>elementtype [ 表达式 ]</code> - 单个元素，id 由表达式给出</li>
-  <li><code>elementtype name [ WHERE 表达式 ]</code> - 满足表达式的所有元素（有关表达式的详细信息，请参阅 <a href="syntax.htm#where">where 表达式</a>）。<code>where</code> 是可选的。</li>
-  <li><code>elementtype [ 数字列表 ]</code> - 指定 id 的元素列表</li>
-  <li><code>elementtype [ 数字 TO 数字 ]</code> - id 在指定范围内的元素</li>
-  <li><code>name</code> - 来自活动 <code>foreach</code> 循环的变量</li>
-  <li><code>set_of_elements</code> - 以前保存的元素集</li>
+<li><a href="#input">Command input</a>
+<li><a href="#command-separator">Command separator</a>
+<li><a href="#compound-commands">Compound commands</a>
+<li><a href="#command-repetition">Command repetition</a>
+<li><a href="#command-definition">User-defined commands</a>
+<li><a href="#procedure-definition">User-defined procedures</a>
+<li><a href="#function-definition">User-defined functions</a>
+<li><a href="#assignment">Assignment commands</a>
+</ul></td><td style="vertical-align:text-top"><ul>
+<li><a href="#permanent-assignment">Permanent assignment commands</a>
+<li><a href="#local">Local scope</a>
+<li><a href="#piping">Redirecting and piping output</a>
+<li><a href="#control-structures">Control structures</a>
+<li><a href="#generators">Element generators</a>
+<li><a href="single.htm">Single letter commands</a>
+<li><a href="toggle.htm">Toggle commands</a>
+<li><a href="#command-verbs">General commands</a>
+</ul></td></tr></table>
+<hr>
+<a id="input"></a><h2>Command input</h2>
+The Surface Evolver command interpreter reads from an input
+stream, which may be from the end of the 
+<a href="datafile.htm#read-section">datafile</a>, from a
+file given on the system <a href="general.htm#options">command line</a>,
+ from stdin (the
+	terminal), or from a file given in a <a href="#read"><code>read</code></a>
+ command.
+<p>
+       The interactive command prompt is "<code>Enter command: </code>". 
+<p>
+   Commands are read one at a time, parsed, and executed.
+By  default, a line is expected to contain a complete command,
+so no special end-of-command token is needed.
+<p>
+   Multi-line commands may be entered by enclosing them in braces 
+<code>{...}</code>.
+   If a line ends while nested in braces or parenthesis, Evolver
+   will ask for more input with the prompt "<code>more&gt;</code> ".
+     It will also ask for more if the
+   line ends with certain tokens (such as `+') that cannot legally
+   end a command.  Unclosed quotes will also ask for more, and
+   embedded newlines will be omitted from the final string.
+   Explicit continuation to the next line may
+   be indicated by ending a line with a backslash 
+ (<a href="syntax.htm#line-splicing">linesplicing</a>).
+   You may want to use the 
+<a href="#read"><code>read</code></a> command to read long commands
+   from a file, since there is no command line editing.
+<p>
+   <a id="history-list"></a>
+   Successfully parsed commands are saved in a history list, up to
+   100 commands.
+   They may be accessed with  <code>!!</code> for the last command or 
+   <code>!</code><em>string</em> for the latest command with matching initial string.
+   <code>!</code><em>n</em> will repeat a command by history list number.
+   The command will be echoed.  The saved history list may be printed
+   with the <a href="#history"><code>history</code></a> command.
+<p>
+   Some 
+<a href="single.htm">single-letter commands</a>
+ require interactive input.  For those,
+   there are equivalent commands that take input
+   information as part of the command.  This is so commands may be
+   read from a script without having to put input data on additional
+   lines after the command, although that can still be done for the
+   single-letter versions.
+<p>
+             General note: Some commands will prompt you
+             for a value.  A null response (just Enter key)
+             will leave the old value unchanged and return you
+             to the command prompt.  On
+             options where a zero value is significant, the
+             zero must be explicitly entered. Commands that need
+	     a real value will accept an arbitrary expression.
+<p>
+             Many commands that change the surface or
+             change the model
+              will cause energies and volumes to be recalculated.
+	      If you suspect a command has not done this, the
+     <a href="#recalc"><code>recalc</code></a> command will recalculate everything.
+	      It will also update any automatic display.
+<p>
+   In the command syntax descriptions,
+   keywords are sometimes shown in upper case, although case is irrelevant in
+   actual commands, except for single-letter commands. 
+<hr>
+<a id="command-separator"></a><h2>Command separator</h2>
+
+      Several commands on the same line or within a 
+<a href="#compound-commands">compound
+      command</a> must be separated by a semicolon.
+      A semicolon is not needed after the last command,
+      but won't hurt.
+       Do not use a semicolon after the first command
+      in an <code>if then else</code> command. Do use a semicolon to separate
+a compound command from the next. Example:
+<pre>
+      g 10; r; g 10; u  
+      myc := { print 5;
+               g 10;
+               if qwer &lt; foo then print 3 else { print 2; print 4; };
+               aa := 23
+             }
+</pre>
+<hr>
+<a id="compound-commands"></a><h2>Compound commands</h2>
+ 
+      Curly braces group a list of commands into one command.  The 
+      commands are separated by semicolons.  A semicolon is needed
+      after a compound command within a compound command to separate
+      it from following commands (note this is different from the C language).  
+      Do not use a semicolon after the first command
+	    in an <code>if then else</code> command.   An empty compound command <code>{}</code>
+		   is legal.
+Examples:
+<pre>
+  if ( foo &gt; 4 ) then { g;g;u; } else print 4;
+  while ( xx &lt; 2 ) do { g; xx := xx + 1 }
+  aa := { g 5; 
+          foreach vertex vv do {
+              printf "id: %g  coord: %f %f %f\n",id,x,y,z;
+              count := count + 1;
+              };  // note semicolon here!
+          printf "done.\n"
+        }
+</pre>
+
+<hr>
+<a id="command-repetition"></a><h2>Command repetition</h2>
+
+      Certain types of commands can be repeated a number of times by following
+      the command with an integer.  Be sure
+      to leave a space between a single-letter command and the expression
+      lest your command be interpreted as one identifier.
+      To avoid several types of confusion, only certain types
+      of commands are repeatable:
+<ul>
+    <li> 
+<a href="single.htm">Single letter commands</a>
+ that don't have optional arguments
+		(<code>K,k,l,t,j,m,n,p,w,y,P,M,G</code> have optional arguments),
+<li> <a href="#compound-commands">Compound commands</a> in braces,
+<li> <a href="#command-definition">User-defined command</a> names.
+<li> <a href="single.htm#redefinition">Redefined single-letter commands</a>.
 </ul>
+Examples:
+<pre>   g 10
+   U 2
+   { g 20; u; V; u } 20
+   myc := { g 20; V }; myc 10
+</pre>
+
+<hr>
+<a id="assignment"></a><h2>Assignment commands</h2>
+
+The assignment operator <code>:=</code> can be used to assign values
+to various entities.
+Note that '<code>:=</code>' is used for assignment, not '<code>=</code>'.
+The C-style arithmetic assignments <code>+=</code>, <code>-=</code>, <code>*=</code>, and
+<code>/=</code> work.  For example, "<code class="shortcode">val += 2</code>"
+ is equivalent to "<code  class="shortcode">val := val + 2</code>".  These also work in other assignment situations where I
+thought they made sense, such as attribute assignment.  Possible assignments:
+
+<ul>
+<li> <a href="#command-definition">User-defined commands</a>, Ex: <code class="code"> gogo := {g 100; r; g 100}</code> 
+<li> <a href="#variable-assignment">User-defined variables</a>, Ex: <code class="code"> foo := 2.3</code>
+<li> Writable <a href="syntax.htm#internal-variables">internal variables</a>, Ex: <code class="code">scale := 0.1</code>
+<li> <a href="quants.htm#named-quantities">Named quantity</a> 
+<a href="quants.htm#quantity-modulus" class="keyword">modulus</a>, 
+<a href="quants.htm#quantity-target" class="keyword">target</a>, and 
+<a href="quants.htm#quantity-volconst" class="keyword">volconst</a>. Syntax:
+<pre>   <em>quantityname</em>.modulus := <em>expr</em>
+   <em>quantityname</em>.target := <em>expr</em>
+   <em>quantityname</em>.volconst := <em>expr</em> </pre>
+<li> <a href="quants.htm#method-instances">Method instance</a> 
+  <a href="quants.htm#instance-modulus" class="keyword">modulus</a>.
+Syntax:
+<pre>   <em>instancename</em>.modulus := <em>expr</em>
+</pre>
+</ul>
+
+<hr>
+<a id="permanent-assignment"></a><h2>Permanent assignment commands</h2>
+The permanent assignment operator <code>::=</code> can be used to make assignments
+to variables and commands that are not forgotten when a new datafile is
+loaded.  Such a command may only make reference to permanent variables,
+permanent commands, and internal variables.  See  the
+<a href="#permload" class="keyword">permload</a> 
+command for an example of use.
+
+<hr>
+<a id="command-definition"></a><h2>User-defined commands</h2>
+Users may define their own commands with the syntax
+<pre>
+   <a href="syntax.htm#identifiers"><em>identifier</em></a> <code>:=</code> <em>command</em>
+</pre>
+The shortest complete command on the right side is used.
+      Thus "<code class="shortcode">gg := g 10; u</code>" would give 
+  <code class="shortcode">gg</code> the same
+      value as "<code class="shortcode">gg := g 10</code>".  
+It is wise and strongly advised to use braces to 
+      enclose the command on the right side so the parser can tell 
+      it's a command and not an expression. Also multiline commands 
+      then don't need linesplicing. 
+Do not try to redefine single-letter
+commands this way; use  <a href="single.htm#redefinition"><code>:::=</code></a>.
+Example:
+<pre>
+   gg := {g 10; u}
+</pre>
+
+<hr>
+<a id="procedure-definition"></a><h2>User-defined procedures</h2>
+Users may define their own procedures with arguments 
+with the syntax
+<pre>
+   PROCEDURE <a href="syntax.htm#identifiers"><em>identifier</em></a> ( <em>type arg1</em>, <em>type arg2</em>, ... )
+   { <em>commands</em> }
+</pre>
+Right now the implemented types for arguments are 
+<code>real</code> and <code>integer</code>.  The argument list can be empty.
+ Example:
+<pre>
+   procedure proc1 ( real ht, real wd )
+   { 
+     prod := ht*wd;   // this would make prod a global variable
+     return; 
+   }
+</pre>
+Note that the procedure arguments act as <a href="#local">local</a>
+ variables, i.e. their scope
+is the procedure body, and they have stack storage so procedures may be
+recursive.
+Procedure prototypes may be used to declare procedures before their bodies
+are defined with the same syntax, just replacing the body of the procedure
+with a semicolon. Prototype syntax:
+<pre>
+   PROCEDURE <a href="syntax.htm#identifiers"><em>identifier</em></a> ( <em>type arg1</em>, <em>type arg2</em>, ... );
+</pre>
+Note that a procedure is used as a command, and a function is used
+as a value in a numerical expression.
+
+<hr>
+<a id="function-definition"></a><h2>User-defined functions</h2>
+Users may define their own functions that have arguments and
+return values with the syntax
+<pre>
+   FUNCTION <em>type</em> <a href="syntax.htm#identifiers"><em>identifier</em></a> ( <em>type arg1</em>, <em>type arg2</em>, ... )
+   { <em>commands</em> }
+</pre>
+Right now the implemented types for return value and arguments are 
+<code>real</code> and <code>integer</code>.  The argument list can be empty.
+The return value is given in a
+<code>return</code> <em>expr</em> statement.  Example:
+<pre>
+   function real func1 ( real ht, real wd )
+   { local prod;
+     prod := ht*wd;
+     return prod;
+   }
+</pre>
+Note that the function arguments act as <a href="#local">local</a>
+ variables, i.e. their scope
+is the function body, and they have stack storage so functions may be
+recursive.
+Function prototypes may be used to declare functions before their bodies
+are defined with the same syntax, just replacing the body of the function
+with a semicolon. Prototype syntax:
+<pre>
+   FUNCTION <em>type</em> <a href="syntax.htm#identifiers"><em>identifier</em></a> ( <em>type arg1</em>, <em>type arg2</em>, ... );
+</pre>
+Note that a procedure is used as a command, and a function is used in
+a numerical expression.
+
+<hr>
+<a id="variable-assignment"></a><h2>Variable assignment</h2>
+Values can be assigned to variables.  Values can be numeric or string.
+The variable names must be
+two or more letters, in order they not be confused with single-letter
+commands.  
+Syntax:
+<pre>
+   <a href="syntax.htm#identifiers"><em>identifier</em></a> <code>:=</code> <a href="syntax.htm#expressions"><em>expr</em></a>
+   <a href="syntax.htm#identifiers"><em>identifier</em></a> <code>:=</code> <a href="syntax.htm#stringexpr"><em>stringexpr</em></a>
+</pre>
+ If the variable does not exist, it will be created.  These are
+      the same class of variables as the adjustable parameters in
+      the datafile, hence are all of global scope and may also be
+      inspected and changed with the '<a href="single.htm#A"><code>A</code></a>'
+ command.
+      Examples:
+<pre>
+   maxlen := max(edge,length)
+   newname := sprintf "file%03d",counter 
+</pre>
+
+<hr>
+<a id="local"></a><h2>Local scope</h2>
+
+The scope of a variable name may be restricted to a compound command block
+by declaring the name to be <code>local</code>.  Example:
+<pre>
+   do_stuff := { 
+     local inx;
+     for ( inx := 1 ; inx &lt; 5 ; inx++ )
+     { local jnx;
+       jnx := inx*2;
+       print jnx;
+     };
+   }
+</pre>
+Using local variables is good for avoiding pollution of global namespace
+and for writing recursive functions (storage space for locals is allocated
+on the runtime stack).
+Note that the local declaration is a scope declaration, not a type
+declaration.  Also, it cannot be combined with initialization of the
+variable (yet).  Multiple names may be declared in one <code>local</code>
+statement, separated by commas:
+<pre>
+   local inx,jnx,knx;
+</pre>
+Array names may also be local, so their storage space is allocated on the
+stack and automatically deallocated on exit from the function or procedure,
+but the <a href="#define" class="keyword">define</a> statement for size
+must be separate:
+<pre>
+   local myvector;
+   define myvector real[32];
+</pre>
+A local array may have its dimensions be expressions that change 
+for iterations of a loop; the array will be reallocated if necessary
+each time its <code>define</code> statement is executed.
 <p>
-生成器可以附加限定条件，例如 <code>where</code> 子句或属性约束。生成器中的变量名称是区分大小写的。示例：</p>
+Function arguments also act as local variables.
+<hr>
+<a id="redirection"></a>
+<a id="piping"></a><h2>Redirecting and piping command output</h2>
+
+The output of a command can be redirected to a file with the
+unix-style append symbol '<code>&gt;&gt;</code>'.  This appends output to
+the file; it does not erase any existing file. Syntax:
 <pre>
-  refine edges where length > 0.5
-  set facets where color == red density 0.5
-  foreach vertex vv where on_constraint 1 do { ... }
+   <em>command</em> &gt;&gt; <a href="syntax.htm#stringexpr"><em>stringexpr</em></a>
 </pre>
 
-<hr>
-
-<h2>一般命令</h2>
-
+To write the file from the beginning, overwriting any existing file,
+the output of a command can be redirected  with the
+ symbol '<code>&gt;&gt;&gt;</code>'.  
+Syntax:
+<pre>
+   <em>command</em> &gt;&gt;&gt; <a href="syntax.htm#stringexpr"><em>stringexpr</em></a>
+</pre>
+ Redirection with `<code>&gt;</code>' is not available due to
+     the use of `<code>&gt;</code>' as an comparison operator.  
 <p>
-以下是一般主提示命令的列表。除非另有说明，否则所有命令都以关键字开头。命令关键字不区分大小写。有关图形命令，请参阅 <a href="graphics.htm">图形命令</a>。有关单字母命令，请参阅 <a href="single.htm">单字母命令</a>。有关交互式响应，请参阅 <a href="single.htm#interactive-responses">交互式响应</a>。</p>
-
-<table border="1" cellpadding="5">
-<tr>
-<td><a href="#abort">ABORT</a></td>
-<td><a href="#addload">ADDLOAD</a></td>
-<td><a href="#areaweed">AREAWEED</a></td>
-<td><a href="#binary_printf">BINARY_PRINTF</a></td>
-</tr>
-<tr>
-<td><a href="#body_metis">BODY_METIS</a></td>
-<td><a href="#breakpoint">BREAKPOINT</a></td>
-<td><a href="#chdir">CHDIR</a></td>
-<td><a href="#close_show">CLOSE_SHOW</a></td>
-</tr>
-<tr>
-<td><a href="#convert_to_quantities">CONVERT_TO_QUANTITIES</a></td>
-<td><a href="#define">DEFINE</a></td>
-<td><a href="#delete">DELETE</a></td>
-<td><a href="#delete_text">DELETE_TEXT</a></td>
-</tr>
-<tr>
-<td><a href="#detorus">DETORUS</a></td>
-<td><a href="#dirichlet">DIRICHLET</a></td>
-<td><a href="#dirichlet_seek">DIRICHLET_SEEK</a></td>
-<td><a href="#display_text">DISPLAY_TEXT</a></td>
-</tr>
-<tr>
-<td><a href="#dissolve">DISSOLVE</a></td>
-<td><a href="#dump">DUMP</a></td>
-<td><a href="#dump_memlist">DUMP_MEMLIST</a></td>
-<td><a href="#edge_merge">EDGE_MERGE</a></td>
-</tr>
-<tr>
-<td><a href="#edgeswap">EDGESWAP</a></td>
-<td><a href="#edgeweed">EDGEWEED</a></td>
-<td><a href="#eigenprobe">EIGENPROBE</a></td>
-<td><a href="#eprint">EPRINT</a></td>
-</tr>
-<tr>
-<td><a href="#equiangulate">EQUIANGULATE</a></td>
-<td><a href="#errprintf">ERRPRINTF</a></td>
-<td><a href="#exec">EXEC</a></td>
-<td><a href="#exprint">EXPRINT</a></td>
-</tr>
-<tr>
-<td><a href="#facet_crosscut">FACET_CROSSCUT</a></td>
-<td><a href="#facet_merge">FACET_MERGE</a></td>
-<td><a href="#fix">FIX</a></td>
-<td><a href="#flush_counts">FLUSH_COUNTS</a></td>
-</tr>
-<tr>
-<td><a href="#free_discards">FREE_DISCARDS</a></td>
-<td><a href="#geompip">GEOMPIPE</a></td>
-<td><a href="#geomview">GEOMVIEW</a></td>
-<td><a href="#help">HELP</a></td>
-</tr>
-<tr>
-<td><a href="#hessian-command">HESSIAN</a></td>
-<td><a href="#hessian_menu">HESSIAN_MENU</a></td>
-<td><a href="#hessian_seek">HESSIAN_SEEK</a></td>
-<td><a href="#histogram">HISTOGRAM</a></td>
-</tr>
-<tr>
-<td><a href="#history">HISTORY</a></td>
-<td><a href="#lagrange">LAGRANGE</a></td>
-<td><a href="#lanczos">LANCZOS</a></td>
-<td><a href="#linear">LINEAR</a></td>
-</tr>
-<tr>
-<td><a href="#list">LIST</a></td>
-<td><a href="#list-attributes">LIST ATTRIBUTES</a></td>
-<td><a href="#list-bottominfo">LIST BOTTOMINFO</a></td>
-<td><a href="#list-procedures">LIST PROCEDURES</a></td>
-</tr>
-<tr>
-<td><a href="#list-topinfo">LIST TOPINFO</a></td>
-<td><a href="#load">LOAD</a></td>
-<td><a href="#logfile">LOGFILE</a></td>
-<td><a href="#keylogfile">KEYLOGFILE</a></td>
-</tr>
-<tr>
-<td><a href="#longj">LONGJ</a></td>
-<td><a href="#matrix_inverse">MATRIX_INVERSE</a></td>
-<td><a href="#matrix_multiply">MATRIX_MULTIPLY</a></td>
-<td><a href="#metis">METIS</a></td>
-</tr>
-<tr>
-<td><a href="#move">MOVE</a></td>
-<td><a href="#new_vertex">NEW_VERTEX</a></td>
-<td><a href="#new_edge">NEW_EDGE</a></td>
-<td><a href="#new_facet">NEW_FACET</a></td>
-</tr>
-<tr>
-<td><a href="#new_body">NEW_BODY</a></td>
-<td><a href="#notch">NOTCH</a></td>
-<td><a href="#ometis">OMETIS</a></td>
-<td><a href="#ooglfile">OOGLFILE</a></td>
-</tr>
-<tr>
-<td><a href="#optimize">OPTIMIZE</a></td>
-<td><a href="#pause">PAUSE</a></td>
-<td><a href="#permload">PERMLOAD</a></td>
-<td><a href="#pop">POP</a></td>
-</tr>
-<tr>
-<td><a href="#pop_edge_to_tri">POP_EDGE_TO_TRI</a></td>
-<td><a href="#pop_quad_to_quad">POP_QUAD_TO_QUAD</a></td>
-<td><a href="#pop_tri_to_edge">POP_TRI_TO_EDGE</a></td>
-<td><a href="#postscript-command">POSTSCRIPT</a></td>
-</tr>
-<tr>
-<td><a href="#print">PRINT</a></td>
-<td><a href="#printf">PRINTF</a></td>
-<td><a href="#quadratic">QUADRATIC</a></td>
-<td><a href="#quit">QUIT</a></td>
-</tr>
-<tr>
-<td><a href="#rawv">RAWV</a></td>
-<td><a href="#rawestv">RAWESTV</a></td>
-<td><a href="#raw_vertex_average">RAW_VERTEX_AVERAGE</a></td>
-<td><a href="#rawest_vertex_average">RAWEST_VERTEX_AVERAGE</a></td>
-</tr>
-<tr>
-<td><a href="#read">READ</a></td>
-<td><a href="#rebody">REBODY</a></td>
-<td><a href="#recalc">RECALC</a></td>
-<td><a href="#refine">REFINE</a></td>
-</tr>
-<tr>
-<td><a href="#replace_load">REPLACE_LOAD</a></td>
-<td><a href="#renumber_all">RENUMBER_ALL</a></td>
-<td><a href="#reorder_storage">REORDER_STORAGE</a></td>
-<td><a href="#reset_counts">RESET_COUNTS</a></td>
-</tr>
-<tr>
-<td><a href="#reverse_orientation">REVERSE_ORIENTATION</a></td>
-<td><a href="#ritz">RITZ</a></td>
-<td><a href="#saddle">SADDLE</a></td>
-<td><a href="#set">SET</a></td>
-</tr>
-<tr>
-<td><a href="#shell">SHELL</a></td>
-<td><a href="#show">SHOW</a></td>
-<td><a href="#show_expr">SHOW_EXPR</a></td>
-<td><a href="#show_trans">SHOW_TRANS</a></td>
-</tr>
-<tr>
-<td><a href="#showq">SHOWQ</a></td>
-<td><a href="#simplex_to_fe">SIMPLEX_TO_FE</a></td>
-<td><a href="#sobolev">SOBOLEV</a></td>
-<td><a href="#sprintf">SPRINTF</a></td>
-</tr>
-<tr>
-<td><a href="#subcommand">SUBCOMMAND</a></td>
-<td><a href="#system">SYSTEM</a></td>
-<td><a href="#transform_depth">TRANSFORM_DEPTH</a></td>
-<td><a href="#transform_expr">TRANSFORM_EXPR</a></td>
-</tr>
-<tr>
-<td><a href="#t1_edgeswap">T1_EDGESWAP</a></td>
-<td><a href="#unfix">UNFIX</a></td>
-<td><a href="#unset">UNSET</a></td>
-<td><a href="#vertex_average">VERTEX_AVERAGE</a></td>
-</tr>
-<tr>
-<td><a href="#vertex_merge">VERTEX_MERGE</a></td>
-<td><a href="#whereami">WHEREAMI</a></td>
-<td><a href="#wrap_vertex">WRAP_VERTEX</a></td>
-<td><a href="#zoom">ZOOM</a></td>
-</tr>
-</table>
-
-<hr>
-<a name="abort"></a><h2 class="kw">ABORT</h2>
-<a href="commands.htm#command-language">主提示命令</a>。如果在脚本中运行，<code>ABORT</code> 命令会停止执行。在运行时使用 <a href="single.htm#q" class="keyword">q</a> 命令或 Ctrl-C 也能达到相同的效果，但在脚本中，<code>ABORT</code> 能确保在特定点停止。退出循环命令（<code>break</code>）也可以用于此目的。
-<pre>
-  abort
-</pre>
-
-<hr>
-<a name="addload"></a><h2 class="kw">ADDLOAD</h2>
-<a href="commands.htm#command-language">主提示命令</a>。用于将另一个表面添加到当前表面。在不删除当前表面的情况下加载新数据文件，从而可以同时加载同一数据文件的多份副本或不同的数据文件。
-<pre>
-  ADDLOAD <i>filenamestring</i>
-</pre>
-<code>filenamestring</code> 是数据文件的名称，可以是带引号的字符串或字符串变量。这不会重新初始化任何内容，而是将新文件中的元素添加到当前表面中。适用于脚本中需要组合多个表面的场景。
-有关加载新表面并重新初始化的信息，请参阅 <a href="#load">load</a>。
-有关在不完全重新初始化的情况下替换表面的信息，请参阅 <a href="#replace_load">replace_load</a>。
-通配符匹配在某些系统上有效（Windows、Linux，可能还有其他系统），但使用通配符时要非常小心，因为可能会出现意外的匹配。
-
-<hr>
-<a name="areaweed"></a><h2 class="kw">AREAWEED</h2>
-<a href="commands.htm#command-language">主提示命令</a>。删除面积小于给定值的面片。
-<pre>
-  AREAWEED <i>expr</i>
-</pre>
-删除面积小于 <i>expr</i> 的面片。可用于清理演化过程中产生的小面积面片。另请参阅 <a href="#edgeweed">edgeweed</a>。
-
-<hr>
-<a name="binary_printf"></a><h2 class="kw">BINARY_PRINTF</h2>
-<a href="commands.htm#command-language">主提示命令</a>。用于以二进制格式输出数据。
-<pre>
-  BINARY_PRINTF <i>string,expr,expr,...</i>
-</pre>
-使用二进制格式写入文件。格式字符串指定输出格式。这与 <a href="#printf">printf</a> 类似，但输出为二进制格式。
-
-<hr>
-<a name="body_metis"></a><h2 class="kw">BODY_METIS</h2>
-<a href="commands.htm#command-language">主提示命令</a>。使用 METIS 库对体进行分区。
-<pre>
-  BODY_METIS <i>n</i>
-</pre>
-将体集划分为 <i>n</i> 个部分，使用 Karypis 和 Kumar 的 <a href="http://www.cs.umn.edu/~karypis/metis/metis/index.html">METIS</a> 库（如果该库已编译到 Evolver 中）。
-分区号存储在体的额外属性 <code>bpart</code> 中（如果尚不存在，则会创建该属性）。
-示例：
-<pre>  body_metis 20;
-  set body color (bpart imod 15) + 1;
-</pre>
-有关对面片进行分区的信息，请参阅 <a href="#metis" class="keyword">metis</a>。
-
-<hr>
-<a name="breakpoint"></a><h2 class="kw">BREAKPOINT</h2>
+Standard redirection does not apply to error messages, including
+output done with "errprintf", on the assumption that the user wants
+them visible on the screen while a script runs.  However, error
+messages can be redirected using '<code>&gt;&gt;2</code>' and '<code>&gt;&gt;&gt;2</code>'.  The "2" comes
+from the fact that in popular operating systems the standard
+error output is internally file number 2.  Redirection of error
+messages could be useful for example in saving the output of the
+"C" or "chack" commands.
 <p>
-<a href="commands.htm#command-language">主提示命令</a>。
-用户可以在已加载的脚本或函数或过程的给定行号处设置断点。语法是
-</p>
+The output of a command can be piped to a system  command using
+the unix-style pipe symbol `<code>|</code>'. Syntax:
 <pre>
-  BREAKPOINT <i>scriptname</i> <i>linenumber</i>
+   <em>command</em> | <a href="syntax.htm#stringexpr"><em>stringexpr</em></a>
 </pre>
-<p>
-其中 <i>scriptname</i> 是函数或过程的名称，<i>linenumber</i> 是文件中
-设置断点所在的行号。该行上必须存在可执行代码，否则你会得到一个错误。
-<i>linenumber</i> 可以是表达式。
-</p>
-<p>
-断点可以逐个用
-</p>
+  The <em>stringexpr</em> is interpreted as a system command.
+  <p>
+
+      Examples:
 <pre>
-  UNSET BREAKPOINT <i>scriptname</i> <i>linenumber</i>
+   list facets | "more"
+   list vertices | "tee vlist" ; g 10 | "tee g.out"
+   { {g 10; u } 20 } &gt;&gt; "logfile"
+   {foreach facet do print area} | "cat &gt; areafile"
 </pre>
+<hr>
+<a id="control-structures"></a><h2>Control structures</h2>
+The following control structures are available in the Evolver commmand
+language:
+<ul>
+<li><a href="#if-then-else">if ... then ... else</a>
+<li><a href="#do">do ... while ....</a>
+<li><a href="#while">while .... do ...</a>
+<li><a href="#for">for</a>
+<li><a href="#foreach">foreach</a>
+<li><a href="#break">break</a>
+<li><a href="#continue">continue</a>
+<li><a href="#return">return</a>
+</ul>
+<hr>
+<a id="if"></a><a-id="then"></a><a id="else"></a>
+<a id="if-then-else"></a><h2 class="kw">IF ... THEN ... ELSE</h2>
+Commands may be conditionally executed by the syntax
+<pre>
+   IF <em>expr</em> THEN <em>command</em> 
+
+   IF <em>expr</em> THEN <em>command</em> ELSE <em>command</em>
+</pre>
+   <a href="syntax.htm#expressions"><em>expr</em></a>
+ is true if nonzero.  Parentheses around <em>expr</em>
+   are not needed, but do not hurt.
+      Do not use a semicolon to end the first command.
+      Examples;
+<pre>
+   if vertex[1].z &gt; 1 then vertex[1].z := 0 else vertex[1].z := 2;
+   if max(edges,length) &gt; 0.02 then {r; g 100} else g 4 
+</pre>
+
+<hr>
+<a id="while"></a><h2 class="kw">WHILE ... DO ... </h2>
+Command syntax for pretest iteration loop. Syntax:
+<pre>
+  WHILE <em>expr</em> DO <em>command</em>
+</pre>
+   <a href="syntax.htm#expressions"><em>expr</em></a>
+   is true if nonzero.  Parentheses around <em>expr</em>
+   are not needed, but do not hurt.
+    Example:
+<pre>
+   count := 0
+   while count &lt; 10 do { g 10; u; print total_energy; count := count + 1 }
+</pre>
+
+<hr>
+<a id="do"></a><h2-class="kw">DO ... WHILE ...</h2>
+Command syntax for posttest iteration loop. Syntax:
+<pre>
+   DO <em>command</em> WHILE <em>expr</em>
+</pre>
+   <a href="syntax.htm#expressions"><em>expr</em></a>
+   is true if nonzero.  Parentheses around <em>expr</em>
+   are not needed, but do not hurt.
+    Example:
+<pre>
+   do { oldenergy := total_energy; g 10 } 
+   while (oldenergy-total_energy &lt; 1e-6)
+</pre>
+
+
+<hr>
+<a id="for"></a><h2 class="kw">FOR</h2>
+This is the Evolver's version of the C language "for" construct. Syntax:
+<pre>
+  FOR ( <em>command1</em> ; <em>expr</em> ; <em>commmand2</em> ) <em>command3</em>
+</pre>
+The first
+command is the initialization command; note that it is a single command,
+rather than an expression as in C.  If you want multiple commands in the
+initialization, use a compound command enclosed in curly braces. The
+middle expression is evaluated at the start of each loop iteration; if its
+value is true (i.e. nonzero) then the loop is executed; otherwise the
+flow of control passes to the command after command3. The command2 is
+executed at the end of each loop iteration; again, it is a single command.
+The body of the loop is the single command command3, often a compound
+command.  Note: Command3 should end with a semicolon, unless it is
+the <code>if</code> clause of an <code>if-then</code> statement. Examples:
+<pre>
+   for ( inx := 1 ; inx &lt; 3 ; inx++ )
+      print facet[inx].area;
+   for ( {inx := 1; factorial := 1; } ; inx &lt; 7 ; inx++ )
+   { factorial *= inx;
+     printf "factorial %d is %d\n",inx,factorial;
+   };
+</pre>
+
+
+<hr>
+<a id="foreach"></a><h2 class="kw">FOREACH</h2>
+
+Repeat a command for each element produced by an 
+<a href="commands.htm#generators">element generator</a>.
+Syntax:
+<pre>
+   FOREACH <em>generator</em> DO <em>command</em>  
+</pre>Examples:
+<pre>
+ foreach vertex do print x^2 + y^2 + z^2
+
+ foreach edge ee where ee.dihedral &gt; .4 do {
+   printf "id %g\n",id; 
+   foreach ee.vertex do printf " %g %g %g\n",x,y,z; 
+ }
+</pre>
+<hr>
+<a id="break"></a><h2 class="kw">BREAK</h2>
+Command syntax for exiting loops. 
+Syntax:
+<pre>
+   BREAK
+
+   BREAK <em>n</em>
+</pre>
+The first form exits the innermost current loop.  The second form
+exits <em>n</em> loops.  Note: Commands with
+repetition counts do not qualify as loops.
+Example:
+<pre>
+   foreach vertex do { print x; if y &lt; 0 then break; print z }
+</pre>
+
+<hr>
+<a id="continue"></a><h2 class="kw">CONTINUE</h2>
+
+Command syntax for skipping the rest of the body of the current loop, 
+    and going to the next iteration of the loop.
+<pre>
+   CONTINUE
+
+   CONTINUE <em>n</em>
+</pre> 
+    The second form exits the innermost <em>n</em>-1 loops, 
+    and skips to the loop control of the <em>n</em>th innermost loop.
+    Note: Commands with
+    repetition counts do not qualify as loops.
+Example:
+<pre>
+   foreach vertex vv do {
+       foreach vv.edge do {
+         print length; if length &lt; .4 then continue 2; 
+       }
+   }
+ </pre>
+<hr>
+<a id="return"></a><h2 class="kw">RETURN</h2>
+Command syntax for exiting the current command or procedure or function.
+Syntax:
+<pre>
+   RETURN
+
+   RETURN <em>expr</em>
+</pre>
+  This is essentially
+a return from a subroutine.  If the current command is a user-defined
+command called  by another command, the parent command continues.
+Example:
+<pre>  if ( acc &lt; 1.e-10 ) then return;
+</pre>
+If one is returning from a procedure, then one needs a numeric return value,
+e.g.
+<pre>
+   return changecount;
+</pre>
+<hr>
+<a id="where"></a>
+<a id="indexed-elements"></a>
+<a id="generators"></a><h2>Element generators</h2>
+
+One feature different from ordinary C is the presence of generators
+of sets of geometric elements.  These occur wherever an element type
+(<code>vertices, edges, facets, bodies,</code> singular or plural) appears in a
+command.  Attributes of the iteration element may be used later in the
+command.  The general syntax of a generator is 
+<pre>
+  <em>elementgen name</em> WHERE <em>expr</em>
+</pre>
+<em>elementgen</em> may be
+<ul><li> a multiple element generator, which can be
+<ul><li> an element type, <code>vertex, edge, facet,</code> or <code>body</code>,
+which generates all elements of that type in the surface.  But new
+elements created during a loop will not be generated, so
+"<code>refine edges</code>" will refine all existing edges just once.
+<li> a single element subelement. The implemented subelements are:
+<ul> <li> of a vertex: <code>edge, facet</code> (in no particular order),
+<li> of an edge: <code>vertex</code> (in tail, head order), <code>facet</code> (in geometric order),
+<li> of a facet: <code>vertex, edge, body</code> (all in order around the facet),
+<li> of a body: <code>facet</code> (in no particular order).
+</ul> </ul>
+<li> a single element, which can be
+<ul>
+<li> an element name of an active generator.
+<li> an indexed element type, <code>vertex, edge, facet,</code> or <code>body</code>.
+Indexing starts at 1.
+The index may be negative, in which case the generated element has
+negative orientation. 
+<li> an indexed subelement of an element (error if no element of
+that index). Indexing starts at 1.  The indexing is the same as the
+order produced by the <a href="#foreach">foreach</a> generator.  Indexed
+subelements of an edge or facet follow the orientation of the edge or facet.
+</ul>
+</ul>
+<em>name</em> is an optional <a href="syntax.htm#identifiers">identifier</a>
+which can be used in the body of a loop to refer to the generated element.
+<a href="syntax.htm#expressions"><em>expr</em></a> is interpreted as
+a boolean expression, zero for false, nonzero for true. Only elements
+for which <em>expr</em> is true are generated.  The <code class="code">where</code> <em>expr</em>
+clause is optional.  The innermost generator generates a default element,
+which can have its 
+<a href="elements.htm#attributes">attributes</a> 
+referred to just by attribute name.
+But be sure to remember that
+in a nested iteration, an unqualified element type generates all elements
+of that type, not just those associated with the parent element. 
+Examples:
+<pre>
+   list facet where color == red
+
+   foreach edge ee where ee.length &lt; .3 do list ee.vertex
+
+   print facet[2].edge[1].vertex[2].id
+
+   foreach facet ff do { printf "facet %g:\n"; list ff.edge }
+
+   print max(edge where on_constraint 1, length)
+</pre>
+
+
+<hr>
+<a id="command-verbs"></a>         <h2>General commands</h2>
+Many commands in the Evolver <a href="#command-language">command language</a>
+have a sentence-like structure and start with a verb.  
+
+<table border>
+<tr><td style="vertical-align:text-top"><ul>
+<li><a href="#abort" class="keyword">ABORT</a>
+<li><a href="#addload" class="keyword">ADDLOAD</a>
+<li><a href="#areaweed" class="keyword">AREAWEED</a>
+<li><a href="#binary_printf" class="keyword">BINARY_PRINTF</a>
+<li><a href="#body_metis" class="keyword">BODY_METIS</a>
+<li><a href="#breakpoint" class="keyword">BREAKPOINT</a>
+<li><a href="#chdir" class="keyword">CHDIR</a>
+<li><a href="#close_show" class="keyword">CLOSE_SHOW</a>
+<li><a href="#define" class="keyword">DEFINE</a>
+<li><a href="#delete" class="keyword">DELETE</a>
+<li><a href="#delete_text" class="keyword">DELETE_TEXT</a>
+<li><a href="#detorus" class="keyword">DETORUS</a>
+<li><a href="#dirichlet" class="keyword">DIRICHLET</a>
+<li><a href="#dirichlet_seek" class="keyword">DIRICHLET_SEEK</a>
+<li><a href="#display_text" class="keyword">DISPLAY_TEXT</a>
+<li><a href="#dissolve" class="keyword">DISSOLVE</a>
+<li><a href="#dump" class="keyword">DUMP</a>
+<li><a href="#dump_memlist" class="keyword">DUMP_MEMLIST</a>
+<li><a href="#edge_merge" class="keyword">EDGE_MERGE</a>
+<li><a href="#edgeswap" class="keyword">EDGESWAP</a>
+<li><a href="#edgeweed" class="keyword">EDGEWEED</a>
+<li><a href="#eigenprobe" class="keyword">EIGENPROBE</a>
+<li><a href="#equiangulate" class="keyword">EQUIANGULATE</a>
+<li><a href="#errprintf" class="keyword">ERRPRINTF</a>
+<li><a href="#exec" class="keyword">EXEC</a>
+<li><a href="#exprint" class="keyword">EXPRINT</a>
+<li><a href="#facet_crosscut" class="keyword">FACET_CROSSCUT</a>
+<li><a href="#facet_merge" class="keyword">FACET_MERGE</a>
+<li><a href="#fix" class="keyword">FIX</a>
+<li><a href="#flush_counts" class="keyword">FLUSH_COUNTS</a>
+<li><a href="#free_discards" class="keyword">FREE_DISCARDS</a>
+<li><a href="#geompipe" class="keyword">GEOMPIPE</a>
+<li><a href="#geomview-command" class="keyword">GEOMVIEW</a>
+<li><a href="#help" class="keyword">HELP</a>
+<li><a href="#hessian-command" class="keyword">HESSIAN</a>
+</ul></td><td><ul>
+<li><a href="#hessian_menu" class="keyword">HESSIAN_MENU</a>
+<li><a href="#hessian_seek" class="keyword">HESSIAN_SEEK</a>
+<li><a href="#histogram" class="keyword">HISTOGRAM</a>
+<li><a href="#history" class="keyword">HISTORY</a>
+<li><a href="#kmetis" class="keyword">KMETIS</a>
+<li><a href="#lagrange" class="keyword">LAGRANGE</a>
+<li><a href="#lanczos" class="keyword">LANCZOS</a>
+<li><a href="#linear" class="keyword">LINEAR</a>
+<li><a href="#list" class="keyword">LIST</a>
+<li><a href="#list-attributes" class="keyword">LIST ATTRIBUTES</a>
+<li><a href="#list-bottominfo" class="keyword">LIST BOTTOMINFO</a>
+<li><a href="#list-procedures" class="keyword">LIST PROCEDURES</a>
+<li><a href="#list-topinfo" class="keyword">LIST TOPINFO</a>
+<li><a href="#load" class="keyword">LOAD</a>
+<li><a href="#longj" class="keyword">LONGJ</a>
+<li><a href="#matrix_inverse" class="keyword">MATRIX_INVERSE</a>
+<li><a href="#matrix_multiply" class="keyword">MATRIX_MULTIPLY</a>
+<li><a href="#metis" class="keyword">METIS</a>
+<li><a href="#move" class="keyword">MOVE</a>
+<li><a href="#new_vertex" class="keyword">NEW_VERTEX</a>
+<li><a href="#new_edge" class="keyword">NEW_EDGE</a>
+<li><a href="#new_facet" class="keyword">NEW_FACET</a>
+<li><a href="#new_body" class="keyword">NEW_BODY</a>
+<li><a href="#notch" class="keyword">NOTCH</a>
+<li><a href="#ometis" class="keyword">OMETIS</a>
+<li><a href="#ooglfile" class="keyword">OOGLFILE</a>
+<li><a href="#optimize" class="keyword">OPTIMIZE</a>
+<li><a href="#pause" class="keyword">PAUSE</a>
+<li><a href="#permload" class="keyword">PERMLOAD</a>
+<li><a href="#pop" class="keyword">POP</a>
+<li><a href="#pop_edge_to_tri" class="keyword">POP_EDGE_TO_TRI</a>
+<li><a href="#pop_quad_to_quad" class="keyword">POP_QUAD_TO_QUAD</a>
+<li><a href="#pop_tri_to_edge" class="keyword">POP_TRI_TO_EDGE</a>
+<li><a href="#postscript-command" class="keyword">POSTSCRIPT</a>
+<li><a href="#print" class="keyword">PRINT</a>
+</ul></td><td><ul>
+<li><a href="#printf" class="keyword">PRINTF</a>
+<li><a href="#quadratic" class="keyword">QUADRATIC </a>
+<li><a href="#quit" class="keyword">QUIT</a>
+<li><a href="#rawestv" class="keyword">RAWESTV</a>
+<li><a href="#rawest_vertex_average" class="keyword">RAWEST_VERTEX_AVERAGE</a>
+<li><a href="#rawv" class="keyword">RAWV</a>
+<li><a href="#raw_vertex_average" class="keyword">RAW_VERTEX_AVERAGE</a>
+<li><a href="#read" class="keyword">READ</a>
+<li><a href="#rebody" class="keyword">REBODY</a>
+<li><a href="#recalc" class="keyword">RECALC</a>
+<li><a href="#refine" class="keyword">REFINE</a>
+<li><a href="#replace_load" class="keyword">REPLACE_LOAD</a>
+<li><a href="#reset_counts" class="keyword">RESET_COUNTS</a>
+<li><a href="#reverse_orientation" class="keyword">REVERSE_ORIENTATION</a>
+<li><a href="#ritz" class="keyword">RITZ</a>
+<li><a href="#renumber_all" class="keyword">RENUMBER_ALL</a>
+<li><a href="#reorder_storage" class="keyword">REORDER_STORAGE</a>
+<li><a href="#saddle" class="keyword">SADDLE</a>
+<li><a href="#set" class="keyword">SET</a>
+<li><a href="#shell" class="keyword">SHELL</a>
+<li><a href="#show" class="keyword">SHOW</a>
+<li><a href="#show_expr" class="keyword">SHOW_EXPR</a>
+<li><a href="#showq" class="keyword">SHOWQ</a>
+<li><a href="#simplex_to_fe" class="keyword">SIMPLEX_TO_FE</a>
+<li><a href="#sobolev" class="keyword">SOBOLEV</a>
+<li><a href="#sprintf" class="keyword">SPRINTF</a>
+<li><a href="#subcommand" class="keyword">SUBCOMMAND</a>
+<li><a href="#system" class="keyword">SYSTEM</a>
+<li><a href="#t1_edgeswap" class="keyword">T1_EDGESWAP</a>
+<li><a href="#unfix" class="keyword">UNFIX</a>
+<li><a href="#unset" class="keyword">UNSET</a>
+<li><a href="#vertex_average" class="keyword">VERTEX_AVERAGE</a>
+<li><a href="#vertex_merge" class="keyword">VERTEX_MERGE</a>
+<li><a href="#whereami" class="keyword">WHEREAMI</a>
+<li><a href="#wrap_vertex" class="keyword">WRAP_VERTEX</a>
+<li><a href="#zoom" class="keyword">ZOOM</a>
+</ul></td></tr></table>
+
+<hr>
+<a id="abort"></a><h2 class="kw">ABORT</h2>
+<a href="#command-language">Main prompt command</a>.
+Causes immediate termination of the executing command
+and any enclosing commands
+and returns to the command prompt.  Meant for stopping
+execution of a command when an error condition is found.
+There will be an error message output, giving the file
+and line number where the abort occurred, but
+it is still wise to have a script or procedure or function
+ print an error message using 
+<a href="commands.htm#errprintf"><code>errprintf</code></a>
+before doing the <code>abort</code> command, so the 
+user knows why.
+
+
+<hr>
+<a id="addload"></a><h2 class="kw">ADDLOAD</h2>
+<a href="#command-language">Main prompt command</a>.
+
+Loads a new datafile without deleting the current surface,
+permitting the simultaneous loading of multiple copies of the
+same datafile or different datafiles.  Syntax:
+<pre>
+   ADDLOAD <em>filenamestring</em>
+</pre>
+where <em>filenamestring</em> is either a sting literal in double quotes,
+or a string variable name such as 
+<a href="syntax.htm#datafilename"><code>datafilename</code></a>.
+Elements in the new datafile are re-numbered to not conflict with
+existing elements.  This is actually the same as the default
+behavior of Evolver when loading a single datafile.  Thus the
+<a href="general.htm#options"> -i 
+command line option</a> or the 
+<a href="datafile.htm#keep_originals"><code>keep_originals</code></a> keyword is
+ not obeyed for the new datafile.  The 
+<a href="datafile.htm#read-section"><code>read</code></a> section of the new
+datafile is not executed; this permits a datafile to use the <code>addload</code>
+command in its <code>read</code> section to load more copies of itself.
+The loading script is responsible for all  initialization that would
+ordinarily be done in the <code>read</code> section of the new datafile.
+Declarations in the top section of the new datafile will overwrite
+any existing declarations.  This is usually not a problem when
+loading multiple copies of the same datafile, but requires attention
+when loading different datafiles.  For example, numbered constraints
+are a bad idea; use named constraints instead.  
+For variables you don't want
+written, you can set the <code>no_dump</code> property of a variable to prevent it
+from being dumped in the top of the datafile; it will be dumped in the
+bottom section instead.
+Example (as commands, not in the top of the datafile):
+<pre>
+  htvar := 2.3
+  htvar.no_dump on
+</pre>
+See the sample
+datafile addload_example.fe for
+an example of how to load and distinguish between multiple copies
+of the same surface.
+
+
+
+
+
+
+<hr>
+<a id="areaweed"></a><h2 class="kw">AREAWEED</h2>
+<a href="#command-language">Main prompt command</a>.
+
+For deleting facets with less than a given area. Syntax:
+<pre>   AREAWEED <em>expr</em></pre>
+ Same as the '<a href="single.htm#w" class="keyword">w</a>' command, 
+  except does not need interactive response.
+ Also the same as "<code class="code">delete facets where area &lt;  <em>expr</em></code>".
+Examples:
+<pre>   areaweed 0.001
+   areaweed 2*min(facet,area)
+</pre>
+
+
+<hr>
+<a id="binary_printf"></a><h2 class="kw">BINARY_PRINTF</h2>
+<a href="#command-language">Main prompt command</a>.
+For printing formatted binary output to files.  Syntax:
+<pre>
+   BINARY_PRINTF <em>string,expr,expr,...</em>
+</pre>
+  Prints to standard output using a binary interpretation
+  of the standard C formats:  
+<ul>
+<li> %c one byte
+<li> %d two byte integer
+<li> %ld four byte integer
+<li> %f four byte float
+<li> %lf eight byte float
+<li> %s  string, without the trailing null
+<li> non-format characters are copied verbatim as single bytes.
+</ul>
+  The byte order for numbers can be set with the 
+  <a href="toggle.htm#big_endian" class="keyword">big_endian</a> or
+  <a href="toggle.htm#little_endian" class="keyword">little_endian</a> toggles. 
+  NOTE: Either <code>big_endian</code> or <code>little_endian</code> must be set for <code>binary_printf</code>
+   to work!
+  The format string can be a string variable or a quoted string.
+  There is a limit of 1000 characters on the format string, otherwise
+  there is no limit on the number of arguments.  Meant to be use
+  with redirection to a file. In Microsoft Windows, the output file type is 
+   temporarily changed from TEXT to BINARY
+ so newline bytes don't get converted.
+ Example:
+<pre>
+  binary_printf "%ld%ld%ld",vertex_count,edge_count,facet_count &gt;&gt;"out.bin"
+</pre>
+
+<hr>
+<a id="body_metis"></a>
+<h2 class="kw">BODY_METIS</h2>
+<a href="#command-language">Main prompt command</a>.
+Partitions the set of bodies into n parts using the 
+<a href="http://www.cs.umn.edu/~karypis/metis/metis/index.html">METIS</a>
+library of Karypis and Kumar, if this library has been compiled into
+the Evolver.  
+The partition number of each body is left in its extra attribute
+<code>bpart</code> (which will be created if it does not already exist).
+<code>Body_metis</code> works only in the soapfilm model; for the string model,
+partition facets using <a href="#metis" class="keyword">metis</a> or
+<a href="#kmetis" class="keyword">kmetis</a>.
+<code>Body_metis</code> uses the PMETIS algorithm.  
+Meant for experiments in partitioning the surface for
+multiprocessors. 
+Syntax: <pre>   BODY_METIS <i>n</i>
+</pre>
+Example: <pre>
+   body_metis 50;  // supposing we have thousands of bodies, say
+   for each body bb do set bb.facet frontcolor (bb.bpart imod 15)+1;
+</pre>
+
+<hr>
+<a id="breakpoint"></a><h2 class="kw">BREAKPOINT</h2>
+<a href="#command-language">Main prompt command</a>.
+The user may set a breakpoint in an already loaded script
+or function or procedure at a given line number.
+The syntax is
+<pre>
+  BREAKPOINT <em>scriptname</em> <em>linenumber</em>
+</pre>
+where <em>scriptname</em> is the name of the function or
+procedure and <em>linenumber</em> is the line number in
+the file where the breakpoint is to be set. There must be
+executable code on the line, or you will get an error.
+<em>linenumber</em> may be an expression.
 <p>
-取消，或用
-</p>
+Breakpoints may be unset individually with
+<pre>
+  UNSET BREAKPOINT <em>scriptname</em> <em>linenumber</em>
+</pre>
+or as a group with
 <pre>
   UNSET BREAKPOINTS
 </pre>
-<p>
-作为一组取消。当到达断点时，Evolver 会进入子命令提示符，此时用户可以
-输入任何 Evolver 命令（尽管某些命令，例如 <code>load</code>，这样做
-非常不明智）。要退出子命令提示符并恢复执行，使用 <code>q</code>、
-<code>exit</code> 或 <code>quit</code>。
-</p>
-<hr>
-<a name="chdir"></a><h2 class="kw">CHDIR</h2>
-<a href="commands.htm#command-language">主提示命令</a>。更改当前工作目录。
-<pre>
-  CHDIR <i>stringexpr</i>
-</pre>
-更改 Evolver 的当前工作目录。这对于加载和保存文件很有用。
-在某些系统上，也可以使用 <a href="#system" class="keyword">system</a> 命令来更改目录。
+When a breakpoint is reached, Evolver will enter into a subcommand prompt,
+at which the user may enter any Evolver commands (although some commands,
+such as <code>load</code> would be very unwise).
+To exit from the
+subcommand prompt and resume execution, use <code>q</code> or <code>exit</code> or <code>quit</code>.
 
 <hr>
-<a name="close_show"></a><h2 class="kw">CLOSE_SHOW</h2>
-<p>
-<a href="commands.htm#command-language">主提示命令</a>。
-关闭由 `<a href="single.htm#s" class="keyword">s</a>' 或
-<a href="commands.htm#show" class="keyword">show</a> 命令启动的原生图形
-窗口。不影响 geomview 版本。同义：<code>show_off</code>。
-</p>
-<hr>
-<a name="convert_to_quantities"></a><h2 class="kw">CONVERT_TO_QUANTITIES</h2>
-<a href="commands.htm#command-language">主提示命令</a>。将表面从旧式的固定约束转换为使用命名量和方法实例。
-<pre>
-  CONVERT_TO_QUANTITIES
+<a id="chdir"></a><h2 class="kw">CHDIR</h2>
+<a href="#command-language">Main prompt command</a>.
+ Changes the current directory, which is used for searching for files
+ before <a href="install.htm#evolverpath" class="keyword">EVOLVERPATH</a> is used. Syntax:
+<pre>   CHDIR <em>stringexpr</em></pre>
+In MS-Windows, use a front slash '/'
+or a double backslash '\\' instead of a single backslash as
+the path character. 
+Example:
+<pre>  chdir "/usr/smith/project" 
 </pre>
-此命令尝试自动将旧式约束转换为命名量。这对于将旧数据文件更新为新格式很有用。
 
 <hr>
-<a name="define"></a><h2 class="kw">DEFINE</h2>
-<p>
-<a href="commands.htm#command-language">主提示命令</a>。
-用于在运行时定义
-<a href="syntax.htm#variables">变量</a>、
-<a href="syntax.htm#arrays">数组</a>、
-<a href="constrnt.htm#level-set-constraints">水平集约束</a>、
-<a href="constrnt.htm#boundaries">边界</a>、
-<a href="quants.htm#named-quantities">命名量</a>、
-<a href="quants.htm#named-methods">命名方法实例</a>，以及元素的
-<a href="elements.htm#extra-attributes">额外属性</a>。
-定义单个变量的语法是
-</p>
-<pre>    DEFINE <i>variable</i> <i>type</i> </pre>
-<p>
-其中 <i>type</i> 是 <code>real</code>、<code>integer</code> 或
-<code>string</code>。注意，这种声明变量的方式不带初始值；因此它是一种
-确保变量已定义而不覆盖变量已有值的方法。
-定义<a href="syntax.htm#arrays">数组</a>和
-<a href="datafile.htm#extra-decl">额外属性</a>的语法与数据文件顶部相同；
-对于<a href="datafile.htm#constraint-decl">约束</a>、
-<a href="datafile.htm#boundary-decl">边界</a>、
-<a href="datafile.htm#named-quantity-decl">命名量</a>和
-<a href="datafile.htm#method-instance-decl">方法实例</a>，
-语法与数据文件顶部相同，只是 "define" 一词放在最前面。多行定义应括在
-括号中并以分号终止。或者可以括在引号中并交给
-<a href="commands.htm#exec">exec</a> 命令。当然，使用 exec 意味着解析器
-在 exec 执行之前并不知道该 define，因此在此之前你不能在命令中使用所定义
-的项。用不同的维数（但维数个数相同）重新定义已有的数组或数组额外属性
-是合法的；数据会在重新调整大小的数组中尽可能保留。
-数组可以被赋予维数 0 以释放其内存分配。
-示例：
-</p>
+<a id="show_off"></a>
+<a id="close_show"></a><h2 class="kw">CLOSE_SHOW</h2>
+
+<a href="#command-language">Main prompt command</a>.
+   Closes the native graphics window started by the 
+   `<a href="single.htm#s" class="keyword">s</a>' or
+   <a href="commands.htm#show" class="keyword">show</a> commands.  Does not affect geomview
+ version. Synonym: <code>show_off</code>.
+
+
+<hr>
+<a id="convert_to_quantities"></a><h2 class="keyword">CONVERT_TO_QUANTITIES</h2>
+
+<a href="#command-language">Main prompt command</a>.
+This will do an automatic
+ conversion of old-style energies to new-style named quantities.
+  This has the same effect as the <a href="general.htm#options">-q</a>
+ command line option, but
+  can be done from the Evolver command prompt.  Useful when
+ <a href="commands.htm#hessian-command">hessian</a> complains about not being able to do a type of energy.
+  A few energies don't convert yet.  It is my intention that
+    this will be the default sometime in the near future,
+ if it can be made sufficiently fast and reliable.
+ If everything has been converted to quantities one way or
+another, the internal variable everything_quantities} is set to 1.
+Convert_to_quantities} cannot be undone. Useful when hessian complains
+about not being able to do a type of energy. It is also useful when
+setting up a datafile, since the `Q' command will show all the internal
+quantities individually (when the show_all_quantities toggle is on), so
+you can tell what each constraint integral is and so forth.
+
+
+
+<hr>
+<a id="define"></a><h2 class="kw">DEFINE</h2>
+<a href="#command-language">Main prompt command</a>.
+For runtime defining of 
+<a href="syntax.htm#variables">variables</a>,
+<a href="syntax.htm#arrays">arrays</a>,
+<a href="constrnt.htm#level-set-constraints">level set constraints</a>,
+<a href="constrnt.htm#boundaries">boundaries</a>,
+<a href="quants.htm#named-quantities">named quantities</a>,
+<a href="quants.htm#named-methods">named method instances</a>, and
+<a href="elements.htm#extra-attributes">extra attributes</a > of elements. 
+The syntax for defining single variables is 
+<pre>    DEFINE <em>variable</em> <em>type</em> </pre>
+where <em>type</em> is <code>real</code>, <code>integer</code>, or <code>string</code>.  
+Note that this
+way of declaring a variable does not take an initial value; thus it is
+a way of making sure a variable is defined without overwriting an existing
+value of the variable.
+The syntax for defining
+<a href="syntax.htm#arrays">arrays</a>
+ and
+<a href="datafile.htm#extra-decl">extra attributes</a>
+ is the same as in
+the top of the datafile;
+for
+<a href="datafile.htm#constraint-decl">constraints</a>,
+<a href="datafile.htm#boundary-decl">boundaries</a>,
+<a href="datafile.htm#named-quantity-decl">named quantities</a>, and
+<a href="datafile.htm#method-instance-decl">method instances</a>,
+it is the same as in the top of the datafile except
+the word "define" comes first.   Multi-line definitions should be
+enclosed in brackets and terminated with a semicolon.  Or they can
+be enclosed in quotes and fed to the <a href="commands.htm#exec">exec</a>
+command.  Of course, using exec means the parser doesn't know about the
+define until the exec is executed, so you cannot use the defined item
+in commands until then.  It is legal to re-define an existing array or
+array extra attribute with different dimensions (but the same number
+of dimensions); data will be preserved
+as best as possible in the resized array.
+An array may be given the dimension 0 to free its memory allocation.
+ Examples:
 <pre>
   define fudge_factor real
   define pqlist real[imax][jmax]
-  define edge attribute charlie real
-  define vertex attribute newx real[3]
-  define facet attribute knots real[5][5][5]
+  define edge attribute charlie real 
+  define vertex attribute newx real[3] 
+  define facet attribute knots real[5][5][5] 
   { define constraint frontcon formula z = 0
     energy:
     e1: -y/2
@@ -577,547 +1025,1043 @@ Enter command:
     z: 3"
   exec "define quantity qarea info_only method facet_area global"
 </pre>
+
+
 <hr>
-<a name="delete"></a><h2 class="kw">DELETE</h2>
-<p>
-<a href="commands.htm#command-language">主提示命令</a>。
-用于折叠边或面片。语法：
-</p>
+<a id="delete"></a><h2 class="kw">DELETE</h2>
+<a href="#command-language">Main prompt command</a>.
+For collapsing edges or facets. Syntax:
 <pre>
-   DELETE  <i><a href="#generators">generator</a></i>
+   DELETE  <em><a href="#generators">generator</a></em>
 </pre>
-<p>
-通过把边收缩到零长度来删除边（如同 <a href="single.htm#t" class="keyword">t</a>
-或 <a href="commands.htm#edgeweed" class="keyword">edgeweed</a> 命令），
-并通过消除面片的一条边来删除面片（如同
-<a href="single.htm#w" class="keyword">t</a> 或
-<a href="commands.htm#areaweed" class="keyword">edgeweed</a> 命令）。
-面片的边会按从最短到最长的顺序尝试消除。如果两个端点都是
-<a href="elements.htm#fixed,-vertex" class="keyword">fixed</a>，或者两个端点
-具有与边不同的<a href="constrnt.htm#level-set-constraints">约束</a>或
-<a href="constrnt.htm#parametric-boundaries">参数化边界</a>，则边不会被删除。
-<code>Delete</code> 维持表面的连续性和连通性，而
-<a href="#dissolve" class="keyword">dissolve</a> 则不是。
-</p>
-<p>示例：</p>
+   Deletes edges by shrinking the edge to zero length
+   (as in the <a href="single.htm#t" class="keyword">t</a>
+    or <a href="commands.htm#edgeweed" class="keyword">edgeweed</a> commands) 
+  and facets by eliminating
+   one edge of the facet
+   (as in the <a href="single.htm#w" class="keyword">t</a>
+    or <a href="commands.htm#areaweed" class="keyword">edgeweed</a> commands).
+    Facet edges will be tried for elimination
+   in shortest to longest order.  Edges will not be deleted if both
+   endpoints are 
+<a href="elements.htm#fixed,-vertex" class="keyword">fixed</a>, 
+or both endpoints have different 
+<a href="constrnt.htm#level-set-constraints">constraints</a>
+   or <a href="constrnt.htm#parametric-boundaries">boundaries</a>
+ from the edge.  <code>Delete</code> maintains the continuity and
+   connectedness of the surface, as opposed to <a href="#dissolve" class="keyword">
+   dissolve</a>.
+
+  Example:
 <pre>
       delete facets where area &lt; 0.0001
 </pre>
-<hr>
-<a name="delete_text"></a><h2 class="kw">DELETE_TEXT</h2>
-<a href="commands.htm#command-language">主提示命令</a>。删除文本显示。
-<pre>
-  DELETE_TEXT <i>expr</i>
-</pre>
-删除编号为 <i>expr</i> 的文本显示。有关文本显示的信息，请参阅 <a href="#display_text">display_text</a>。
 
 <hr>
-<a name="detorus"></a><h2 class="kw">DETORUS</h2>
-<a href="commands.htm#command-language">主提示命令</a>。将环面模型中的表面转换为普通表面。
+<a id="delete_text"></a><h2 class="kw">DELETE_TEXT</h2>
+Command to delete a text string from the graphics display.
+Syntax:
 <pre>
-  DETORUS
+   delete_text(<em>text_id</em>)
 </pre>
-将环面模型中的表面"展开"为普通欧几里得空间中的表面。这对于可视化环面中的表面很有用。
+where <em>text_id</em> is the value returned by the
+call to <a href="#display_text"><code>display_text</code></a>
+that created the string.
 
 <hr>
-<a name="dirichlet"></a><h2 class="kw">DIRICHLET</h2>
-<a href="commands.htm#command-language">主提示命令</a>。执行一步 Dirichlet 能量最小化。
-<pre>
-  DIRICHLET
-</pre>
-使用 Dirichlet 能量（梯度的平方积分）代替面积/体积进行一步演化。这对于参数化表面很有用。
-
-<hr>
-<a name="dirichlet_seek"></a><h2 class="kw">DIRICHLET_SEEK</h2>
-<a href="commands.htm#command-language">主提示命令</a>。沿最速下降方向执行能量最小化搜索。
-<pre>
-  DIRICHLET_SEEK
-</pre>
-沿最速下降方向搜索 Dirichlet 能量的最小值。
-
-<hr>
-<a name="display_text"></a><h2 class="kw">DISPLAY_TEXT</h2>
-<a href="commands.htm#command-language">主提示命令</a>。在图形显示上显示文本。
-<pre>
-  DISPLAY_TEXT <i>stringexpr</i>
-</pre>
-在图形窗口中显示文本字符串。文本将显示在屏幕上，直到使用 <a href="#delete_text">delete_text</a> 命令删除。
-每个文本显示都有一个编号，可用于删除。返回值是文本编号。
-
-<hr>
-<a name="dissolve"></a><h2 class="kw">DISSOLVE</h2>
-<a href="commands.htm#command-language">主提示命令</a>。溶解（删除）元素集。
-<pre>
-  DISSOLVE <i>generator</i>
-</pre>
-溶解由生成器指定的元素。与 <a href="#delete">delete</a> 不同，<code>dissolve</code> 不会删除连接的低维元素。例如，溶解面片会留下其边和顶点。溶解边会合并其端点。
-示例：
-<pre>
-  dissolve vertices where valence == 0
-  dissolve edges where valence == 1
-</pre>
-
-<hr>
-<a name="dump"></a><h2 class="kw">DUMP</h2>
-<a href="commands.htm#command-language">主提示命令</a>。将当前表面保存到数据文件。
-<pre>
-  DUMP <i>stringexpr</i>
-</pre>
-将当前表面保存到由 <i>stringexpr</i> 指定的文件。文件格式为 Evolver 数据文件格式。这可用于保存中间结果或创建检查点。
-示例：
-<pre>
-  dump "checkpoint.dmp"
-</pre>
-
-<hr>
-<a name="dump_memlist"></a><h2 class="kw">DUMP_MEMLIST</h2>
-<a href="commands.htm#command-language">主提示命令</a>。转储内存分配列表以供调试。
-<pre>
-  DUMP_MEMLIST
-</pre>
-将所有当前内存分配写入文件 <code>memlist</code>。这对于调试内存泄漏很有用。
-
-<hr>
-<a name="edge_merge"></a><h2 class="kw">EDGE_MERGE</h2>
-<a href="commands.htm#command-language">主提示命令</a>。合并边。
-<pre>
-  EDGE_MERGE <i>expr</i>
-</pre>
-以并排方式将两条边合并为一条，用于连接相互接触的表面。参数是两个边的有符号整数 id，而不是元素生成器。边的尾端与头端分别合并，因此方向很重要。
-
-<hr>
-<a name="edgeswap"></a><h2 class="kw">EDGESWAP</h2>
+<a id="detorus"></a><h2 class="kw">DETORUS</h2>
+<a href="#command-language">Main prompt command</a>.
+Converts the displayed surface to a real surface.
+It is meant for situations like the 
+<a href="model.htm#torus-model">torus model</a> where one wants to unwrap
+the torus in reality in order to write an export file for some other
+program.  After detorus, the torus model is not in effect.  Detorus also
+works with <a href="graphics.htm#view-transforms">view transforms</a>. 
+ Beware that after detorus vertices and
+edges may be removed from boundaries and constraints, so considerable
+patching up may be necessary to get an evolvable surface.  
+But quantities, colors, and other attributes are inherited, and they may
+need patching up also.
 <p>
-<a href="commands.htm#command-language">主提示命令</a>。
-用于交换边的端点，即强制进行
-<a href="single.htm#equiangulation">equiangulation</a> 类型的移动。语法：
-</p>
+Simply replicating everything usually leads to duplicate vertices where
+there should only be one.  There is
+a toggle <a href="toggle.htm#detorus_sticky" class="keyword">detorus_sticky</a>
+ that makes <code>detorus</code> merge vertices, edges, and
+facets that coincide; it defaults to on.  When <code>detorus_sticky</code> is
+on, any vertices within distance <code>detorus_epsilon</code> are identified.
+The default value of <code>detorus_epsilon</code> is 1e-6.
+
+
+<hr>
+<a id="dirichlet"></a><h2 class="kw">DIRICHLET</h2>
+
+<a href="#command-language">Main prompt command</a>.
+Does one iteration of minimizing the Dirichlet integral of the 
+surface.
+The current surface is the domain, and the Dirichlet integral is of 
+the map from the current surface to the next.  This is according to
+a scheme of Konrad Polthier and Ulrich Pinkall <a href="biblio.htm#refPP">[PP]</a>.  
+At minimum Dirichlet
+integral, the area is minimized also.  Works only on area with fixed
+boundary; no volume constraints or anything else.  Seems to converge
+very slowly near minimum, so not a substitute for other iteration
+methods.  But if you have just a simple soap film far, far from
+the minimum, then this method can make a big first step.
+<a href="#dirichlet_seek" class="keyword">dirichlet_seek</a>
+  will do an energy-minimizing search in the
+direction.  
+
+<hr>
+<a id="dirichlet_seek"></a><h2 class="kw">DIRICHLET_SEEK</h2>
+<a href="#command-language">Main prompt command</a>.
+Calculates a motion as in the
+<a href="#dirichlet" class="keyword">dirichlet</a> command, but uses this as a direction
+of motion instead of as the motion itself.  <code>Dirichlet_seek</code> then uses
+a line-search along this direction to find a minimum of energy.
+
+<hr>
+<a id="display_text"></a><h2 class="kw">DISPLAY_TEXT</h2>
+<a href="#command-language">Main prompt command</a>.
+Causes the display of simple text on the graphics display.
+Currently implemented for OpenGL and PostScript graphics.
+Syntax:
 <pre>
- EDGESWAP <i><a href="#generators">edgegenerator</a></i>
+  text_id := DISPLAY_TEXT(x,y,height,string)
 </pre>
-<p>
-如果任何符合条件的边是四边形的对角线，它们会以与
-<a href="single.htm#u">equiangulation</a> 中相同的方式翻转，
-无论等角性是否得到改善。
-"<code class="code">edgeswap edge</code>" 会尝试交换所有边，不推荐使用，
-除非你喜欢奇怪的东西。
-各种条件会阻止边被交换：
-</p>
-<ul>
-<li>边是<a href="elements.htm#fixed,-edge" class="keyword">fixed</a>。
-<li>并非恰好有两个面片与该边相邻。
-<li>相邻面片的<a href="elements.htm#density,-facet" class="keyword">tension</a>
-不相等。
-<li>相邻面片不在与边相同的
-<a href="constrnt.htm#level-set-constraints">水平集约束</a>上。
-<li>相邻面片不在与边相同的
-<a href="constrnt.htm#parametric-boundaries">参数化边界</a>上。
-<li>交换会创建一条两端点相同的边（一个环）。
-<li>交换会创建两条端点相同的边（一个 "ear"）。
-</ul>
-<p>
-除前两个原因外，其余都会打印消息。这是在告知用户边为何未被交换与防止
-消息瀑布之间的折中。当边交换通过
-'<a href="single.htm#u" class="keyword">u</a>' 命令调用时，这些消息
-都不会打印。
-</p>
-<p>示例：</p>
+The x,y coordinates of the start of the string are in 
+window units, i.e. the window coordinates run from 
+(0,0) in the lower left to (1,1) in the upper right.
+"Height" is the font height in window units, so 0.04 is a
+reasonable value.
+The return value should be saved in a variable in case you
+want to <a href="#delete_text" class="keyword">delete_text</a> it later; 
+even if you don't want to  delete it, you must have something
+on the left of the assignment for syntax purposes.
+No font type or color implemented.
+Meant for captioning images, for example a timer in
+frames of a movie.
+
+
+<hr>
+<a id="dissolve"></a><h2 class="kw">DISSOLVE</h2>
+<a href="#command-language">Main prompt command</a>.
+   Removes elements from the surface without closing the gap left.
+   Syntax:
 <pre>
-   edgeswap edge[22]
+  DISSOLVE  <em><a href="#generators">generator</a></em>
+</pre>   
+   The effect is the same as if the line for the element were
+   erased from a datafile.  Hence no element will be dissolved that
+   is used by a higher dimensional element. (There are three exceptions:
+   dissolving an edge on a facet in the 
+   <a href="model.htm#string-model">string model</a>, and 
+   dissolving a facet on one body or with both adjacent bodies the same
+ in the <a href="model.htm#soapfilm-model">soapfilm model</a>.)
+Thus "<code class="code">dissolve edges; dissolve vertices</code>" is safe because
+only unused edges and vertices will be dissolved.  No error messages
+are generated by doing this.
+   Good for poking holes in a surface. Example:
+<pre>  dissolve facets where original == 2; 
+  dissolve edges; dissolve vertices;
+</pre>
+
+<hr>
+<a id="dump"></a><h2 class="kw">DUMP</h2>
+<a href="#command-language">Main prompt command</a>.
+   Dumps current surface to named file in datafile format. Syntax:
+<pre>
+  DUMP <em>filename</em>
+</pre>
+   The filename is a <a href="syntax.htm#stringexpr">string</a>.
+   With no filename, dumps to the default dump file, which is 
+   the current datafile name with a ".dmp" extension.  Same as the 
+'<a href="single.htm#d" class="keyword">d</a>' command,
+   except '<code>d</code>' requires a response from the user for the filename.
+   Examples:
+<pre>   dump "foo.dmp"
+   dump sprintf "%s.%d.dmp",datafilename,counter
+</pre>
+See <a href="toggle.htm#no_dump">no_dump</a>
+ for suppressing dumping of particular variables.
+
+<hr>
+<a id="dump_memlist"></a><h2 class="kw">DUMP_MEMLIST</h2>
+<a href="#command-language">Main prompt command</a>.
+Lists the currently allocated memory blocks.  For my own use
+in debugging memory problems.
+
+<hr>
+<a id="edge_merge"></a><h2 class="kw">EDGE_MERGE</h2>
+<a href="#command-language">Main prompt command</a>.
+Merges two edges into one in a side-by-side fashion. Meant for joining
+together surfaces that bump into each other.  Should not be used
+on edges already connected by a facet, but merging edges that
+already have a common endpoint(s) is fine. Syntax:
+<pre>
+  EDGE_MERGE(integer,integer)
+</pre>
+Note the arguments are signed integer ids for the elements, not
+element generators.
+The tails of the edges are merged, and so are the heads.  Orientation
+is important.
+Example:
+<pre>
+   edge_merge(3,-12)
+</pre>
+
+<hr>
+<a id="edgeswap"></a><h2 class="kw">EDGESWAP</h2>
+<a href="#command-language">Main prompt command</a>.
+For switching around the endpoints of edges, that is, forcing an 
+<a href="single.htm#equiangulation">equiangulation</a> type move. Syntax:
+<pre>
+ EDGESWAP <em><a href="#generators">edgegenerator</a></em>
+</pre>
+   If any of the qualifying edges are diagonals of quadrilaterals,
+   they are flipped in the same way as in 
+   <a href="single.htm#u">equiangulation</a>, 
+   regardless of whether equiangularity is improved.
+   "<code class="code">edgeswap edge</code>" will try to swap all edges, and is
+   not recommended, unless you like weird things.
+   Various conditions will prevent an edge from being swapped:
+   <ul>
+   <li> The edge is <a href="elements.htm#fixed,-edge" class="keyword">fixed</a>.
+   <li> There are not exactly two facets adjacent to the edge.
+   <li> The adjacent facets do not have equal 
+<a href="elements.htm#density,-facet" class="keyword">tension</a>. 
+   <li> The adjacent facets are not on the same
+<a href="constrnt.htm#level-set-constraints">level set constraints</a>
+        as the edge.
+   <li> The adjacent facets are not on the same 
+<a href="constrnt.htm#parametric-boundaries">parametric boundary</a> as 
+   the edge.
+   <li> Swapping would create an edge with both endpoints the same (a loop).
+   <li> Swapping would create two edges with the same endpoints (an "ear").
+   </ul>
+All but the first two reasons print messages.  This is a compromise
+between informing the user why edges were not switched and preventing
+a cascade of messages.  When edge swapping is  invoked through the 
+'<a href="single.htm#u" class="keyword">u</a>' command, none
+of these messages are printed.
+Examples:
+<pre>
+   edgeswap edge[22] 
 
    edgeswap edge where color == red
 </pre>
 <hr>
-<a name="edgeweed"></a><h2 class="kw">EDGEWEED</h2>
-<a href="commands.htm#command-language">主提示命令</a>。删除长度小于给定值的边。
+<a id="edgeweed"></a><h2 class="kw">EDGEWEED</h2>
+<a href="#command-language">Main prompt command</a>.
+ Deletes edges shorter than given value. Syntax:
 <pre>
-  EDGEWEED <i>expr</i>
+   EDGEWEED <em>expr</em>
 </pre>
-删除长度小于 <i>expr</i> 的边。对于固定顶点，不做任何操作。
-示例：
-<pre>
-  edgeweed 0.01
-</pre>
+ Same as the '<a href="single.htm#t" class="keyword">t</a>' command, 
+except it does not need an interactive response.
+ Same as "<code class="code">delete edge where length &lt; <em>expr</em></code>".
 
 <hr>
-<a name="eigenprobe"></a><h2 class="kw">EIGENPROBE</h2>
-<a href="commands.htm#command-language">主提示命令</a>。
-用于求能量 <a href="eigentut.htm">Hessian</a> 的特征值中小于、等于和大于给定值的个数。
-语法：
+<a id="eigenprobe"></a><h2 class="kw">EIGENPROBE</h2>
+<a href="#command-language">Main prompt command</a>.
+For finding the number of eigenvalues of the energy
+<a href="eigentut.htm">Hessian</a>
+that are less than, equal to, and greater than a given value.
+Syntax:
 <pre>
    EIGENPROBE <em>expr</em>
    EIGENPROBE(<em>expr</em>,<em>expr</em>)
 </pre>
-第一种形式打印能量 Hessian 中小于、等于和大于 <em><a href="syntax.htm#expr">expr</a></em> 的特征值个数。
-使用精确的特征值（比如 0，经常如此）作为该值是可行的，但不太推荐。
-可用于探测稳定性。
-第二种形式会进一步做逆幂迭代以寻找一个特征向量。第二个参数是迭代次数的上限。
-特征值将存储在
-<a href="syntax.htm#last_eigenvalue"><code>last_eigenvalue</code></a>
-内部变量中，特征向量可以
-被 <code><a href="#move">move</a></code> 命令使用。
-如果能量梯度非零，
-特征向量的方向被选为能量下降的方向。
-<hr>
-<a name="eprint"></a><h2 class="kw">EPRINT</h2>
-<a href="commands.htm#command-language">主提示命令</a>。打印表达式及其值。
-<pre>
-  EPRINT <i>expr</i>
-</pre>
-打印表达式及其值。通常用于调试命令定义，以查看表达式求值的中间结果。
+The first form prints the number of
+  eigenvalues of the energy Hessian that are less than, equal to, and
+   greater than <em><a href="syntax.htm#expr">expr</a></em>. 
+    It is OK to use an exact eigenvalue
+    (like 0, often) for the value, but not really recommended. 
+      Useful for probing stability.
+    Second form will further do inverse power iteration to find an
+    eigenvector.  The second argument is the limit on the number
+    of iterations.  The eigenvalue will be stored in the
+    <a href="syntax.htm#last_eigenvalue"><code>last_eigenvalue</code></a>
+internal variable, and the eigenvector can
+    be used by the <code><a href="#move">move</a></code> command.
+      The direction of the 
+    eigenvector is chosen to be downhill in energy, if the 
+    energy gradient is nonzero.
 
 <hr>
-<a name="equiangulate"></a><h2 class="kw">EQUIANGULATE</h2>
-<a href="commands.htm#command-language">主提示命令</a>。对三角形进行等角化细分。
+<a id="eprint"></a><h2 class="kw">EPRINT</h2>
+<a href="#command-language">Main prompt function</a>.
+Same as <a href="#print" class="keyword">print</a>, except 
+it acts as a function and evaluates to the value of the printed expression.
+Syntax:
 <pre>
-  EQUIANGULATE
+   EPRINT <em>expr</em>
 </pre>
-对网格进行操作，通过边翻转来优化三角形网格。此命令尝试最小化三角形对之间的最大角度。对于给定的一对共享一条边的三角形，<code>equiangulate</code> 会检查是否可以通过切换对角线来减小最大角度，如果可以则进行切换。
-这是提高三角形网格质量的一个重要操作。另请参阅 <a href="#refine">refine</a>。
+Example:
+<pre>
+     print max(vertex, eprint (x^2+y^2+z^2) );
+</pre>
 
 <hr>
-<a name="errprintf"></a><h2 class="kw">ERRPRINTF</h2>
-<a href="commands.htm#command-language">主提示命令</a>。向错误输出打印格式化文本。
+<hr>
+<a id="equiangulate"></a><h2 class="kw">EQUIANGULATE</h2>
+<a href="#command-language">Main prompt command</a>.
+
+  This command tests the given edges to see if flipping them would improve
+equiangularity.  It is the <a href="single.htm" class="keyword">u</a>
+ command applied to a specified set of edges.
+It differs from the <a href="#edgeswap" class="keyword">edgeswap</a>
+ command in that only edges that pass
+the test are flipped.  Syntax:
 <pre>
-  ERRPRINTF <i>formatstring,args...</i>
+  EQUIANGULATE <em>edge_generator</em>
 </pre>
-与 <a href="#printf">printf</a> 相同，但输出到错误输出流 stderr 而不是 stdout。在输出被重定向到文件的脚本中，这可用于报告错误消息。
+Examples:
+<pre>
+  equiangulate edge[3];
+  equilangulate edge where color == red;
+</pre> 
 
 <hr>
-<a name="exec"></a><h2 class="kw">EXEC</h2>
-<a href="commands.htm#command-language">主提示命令</a>。执行命令文件。
-<pre>
-  EXEC <i>filenamestring</i>
-</pre>
-以字符串形式执行一条命令，适合在运行时生成命令。
+<a id="errprintf"></a><h2 class="kw">ERRPRINTF</h2>
+<a href="#command-language">Main prompt command</a>.
+Same as <a href="#printf" class="keyword">printf</a>, except it sends its output to
+stderr instead of stdout.  Useful in reporting error messages in 
+scripts that have their output redirected to a file.
 
 <hr>
-<a name="exprint"></a><h2 class="kw">EXPRINT</h2>
-<a href="commands.htm#command-language">主提示命令</a>。打印表达式及其值。
+<a id="exec"></a><h2 class="kw">EXEC</h2>
+<a href="#command-language">Main prompt command</a>.
+Executes a command in string form.  Good for runtime generation of commands.
+Syntax: 
 <pre>
-  EXPRINT <i>expr</i>
+   EXEC <em>stringexpr</em>
 </pre>
-打印定义用户定义命令的原始输入字符串，包括其中的注释。
+Example:
+<pre>
+   exec sprintf "define vertex attribute prop%d real",propnumber
+</pre>
 
 <hr>
-<a name="facet_crosscut"></a><h2 class="kw">FACET_CROSSCUT</h2>
-<a href="commands.htm#command-language">主提示命令</a>。用一条线切割面片。
+<a id="exprint"></a><h2 class="kw">EXPRINT</h2>
+<a href="#command-language">Main prompt command</a>.
+Prints the original input string defining a user-defined command, including
+comments.
+Syntax: 
 <pre>
-  FACET_CROSSCUT <i>f_id,x1,y1,z1,x2,y2,z2</i>
+   EXPRINT <em>commandname</em>
 </pre>
-在弦模型（string model）中，通过在给定顶点之间构造一条对角边来细分面片。返回值是新建边的 id 号。新面片与旧面片属于同一个体。
+Example:
+<pre>
+Enter command: aa := { print 5; /* this is a test */ }
+Enter command: exprint aa
+ { print 5; /* this is a test */ }
+</pre>
 
 <hr>
-<a name="facet_merge"></a><h2 class="kw">FACET_MERGE</h2>
-<p>
-<a href="commands.htm#command-language">主提示命令</a>。
-以面对面方式把两个<a href="model.htm#soapfilm-model">soapfilm 模型</a>
-面片合并为一个。用于把相互碰撞的表面连接在一起。要合并的顶点对的选择
-方式是在给定朝向下使合并对之间的距离最小化，因此算法有三种选择。
-合并已经有一些端点或边被合并的面片是合法的。
-语法：
-</p>
+<a id="facet_crosscut"></a><h2 class="kw">FACET_CROSSCUT</h2>
+Function. In the <a href="model.htm#string-model">string model</a>, 
+it subdivides a facet by constructing
+a diagonal edge between given vertices.  The return value is the
+id number of the new edge.  The new facet will be on the same body
+as the old facet.  Syntax:
+<pre>
+   newedge := FACET_CROSSCUT(facet_id,tail_id,head_id)
+</pre>
+
+<hr>
+<a id="facet_merge"></a><h2 class="kw">FACET_MERGE</h2>
+<a href="#command-language">Main prompt command</a>.
+Merges two 
+<a href="model.htm#soapfilm-model">soapfilm model</a> facets into one in a face-to-face fashion. 
+Meant for joining
+together surfaces that bump into each other.   The pairs of vertices
+to be merged are selected in a way to minimize the distance between
+merged pairs subject to the orientations given, so there are three
+choices the algorithm has to choose from.  It is legal to merge facets
+that already have some endpoints or edges merged.
+ Syntax:
 <pre>
   FACET_MERGE(integer,integer)
 </pre>
-<p>
-注意语法是一个接受有符号整数面片 id 参数的过程，而不是元素生成器。
-重要：第一个面片的
-<a href="elements.htm#frontbody" class="keyword">frontbody</a>应等于
-第二个面片的<a href="elements.htm#backbody" class="keyword">backbody</a>
-（包括没有体的情况）；这就是面片合并时会被挤出的体。如果情况不是这样，
-<code>facet_merge</code> 会尝试翻转面片的朝向，直到找到合法的匹配。
-</p>
-<p>示例：</p>
+Note the syntax is a procedure taking signed integer facet id
+ arguments, not element generators.
+IMPORTANT: The <a href="elements.htm#frontbody" class="keyword">frontbody</a>
+ of the first facet should be equal to the
+<a href="elements.htm#backbody" class="keyword">backbody</a>
+ of the second (this includes having no body); this is the 
+body that will be squeezed out
+when the facets are merged. If this is not true, then <code>facet_merge</code>
+will try flipping the facets' orientations until it finds a legal
+match.
+Example:
 <pre>
    facet_merge(3,-12)
 </pre>
-<hr>
-<a name="fix"></a><h2 class="kw">FIX</h2>
-<a href="commands.htm#command-language">主提示命令</a>。固定元素集。
-<pre>
-  FIX <i>generator</i>
-</pre>
-固定由生成器指定的元素。固定元素在演化期间不会移动。
-示例：
-<pre>
-  fix vertices where on_constraint 1
-  fix edge[5]
-</pre>
-另请参阅 <a href="#unfix">unfix</a>。
+
 
 <hr>
-<a name="flush_counts"></a><h2 class="kw">FLUSH_COUNTS</h2>
-<a href="commands.htm#command-language">主提示命令</a>。刷新操作计数器。
+<a id="fix"></a><h2 class="kw">FIX</h2>
+<a href="#command-language">Main prompt command</a>.
+For setting the <a href="elements.htm#fixed" class="keyword">fixed</a> 
+attribute of elements. Syntax:
 <pre>
-  FLUSH_COUNTS
+   FIX <em><a href="#generators">generator</a></em>
 </pre>
-打印那些已变为非零的各种内部计数器。通常随后使用 <a href="#reset_counts">reset_counts</a> 将这些计数器重置为 0。
-
-<hr>
-<a name="free_discards"></a><h2 class="kw">FREE_DISCARDS</h2>
-<a href="commands.htm#command-language">主提示命令</a>。释放已删除元素占用的内存。
+ Example:
 <pre>
-  FREE_DISCARDS
+   fix vertices where on_constraint 2
 </pre>
-释放由已删除元素（如通过 <a href="#delete">delete</a> 或 <a href="#dissolve">dissolve</a> 删除的元素）占用的内存。这也可以释放被覆盖的额外属性值。此命令在自动重编号期间自动调用。
-
-<hr>
-<a name="geompip"></a><h2 class="kw">GEOMPIPE</h2>
-<a href="commands.htm#command-language">主提示命令</a>。设置图形管道。
+Can also convert a parameter from 
+<a href="datafile.htm#optimizing_parameter">optimizing</a> to non-optimizing.
+Example:
 <pre>
-  GEOMPIPE <i>stringexpr</i>
+  fix radius
 </pre>
-将图形输出通过管道传输到外部程序。用于指定要发送几何输出的外部程序的命令行。
-示例：
-<pre>
-  geompip "geomview -c -"
-</pre>
-
-<hr>
-<a name="geomview"></a><h2 class="kw">GEOMVIEW</h2>
-<a href="commands.htm#command-language">主提示命令</a>。启动 Geomview 图形显示。
-<pre>
-  GEOMVIEW <i>stringexpr</i>
-</pre>
-不带参数时，<code>geomview</code> 会打开或关闭 geomview 显示。带参数时，该字符串会发送给一个已经启动的 geomview，字符串必须使用 geomview 命令语言。
-示例：
-<pre>
-  geomview
-  geomview "-c -wpos 100,100"
-</pre>
-
-<hr>
-<a name="help"></a><h2 class="kw">HELP</h2>
-<a href="commands.htm#command-language">主提示命令</a>。提供帮助信息。
-<pre>
-  HELP
-  HELP <i>topic</i>
-</pre>
-打印 Evolver 对某个标识符或关键字所了解的信息。用户定义的变量、命名量、命名方法、命名约束和元素属性会被指明。语法关键字的帮助信息来自 Evolver 安装目录 doc 子目录中的 evhelp.txt 文件，因此该子目录应在 EVOLVERPATH 环境变量中。
-
-<hr>
-<a name="hessian-command"></a><h2 class="kw">HESSIAN</h2>
+Can also convert a 
+<a href="quants.htm">named quantity</a> from 
+<a href="quants.htm#info_only-quantity" class="keyword">info_only</a> to <code>fixed</code>.
 <p>
-<a href="commands.htm#command-language">主提示命令</a>。
-使用能量的<a href="eigentut.htm">Hessian 矩阵</a>执行一步牛顿法。
-如果 Hessian 不是正定的，会打印警告，但移动仍会执行。如果
-<a href="toggle.htm#check_increase" class="keyword">check_increase</a>
-开关打开，则当移动会增大能量时不执行移动。
-<a href="#hessian_seek" class="keyword">Hessian_seek</a> 会使用可变的
-步长沿移动方向寻找最小能量。移动向量会被存储，可以用
-<a href="#move" class="keyword">move</a> 命令访问。并非所有能量和约束
-都已有 Hessian 计算。更多内容见<a href="eigentut.htm">Hessian 教程</a>。
-</p>
-<hr>
-<a name="hessian_menu"></a><h2 class="kw">HESSIAN_MENU</h2>
-<a href="commands.htm#command-language">主提示命令</a>。进入 Hessian 菜单。
-<pre>
-  HESSIAN_MENU
-</pre>
-进入 Hessian 菜单。此菜单提供多种与 Hessian 相关的操作。要直接执行 Hessian 步骤，请使用 <a href="#hessian-command">hessian</a> 命令。
+See also <a href="#unfix" class="keyword">unfix</a>.
 
 <hr>
-<a name="hessian_seek"></a><h2 class="kw">HESSIAN_SEEK</h2>
-<a href="commands.htm#command-language">主提示命令</a>。沿最速下降方向执行 Hessian 能量最小化搜索。
+<a id="flush_counts"></a><h2 class="kw">FLUSH_COUNTS</h2>
+<a href="#command-language">Main prompt command</a>.
+Causes the printing of various internal counters that have become nonzero.
+Syntax:
 <pre>
-  HESSIAN_SEEK
-  HESSIAN_SEEK <i>expr</i>
+   FLUSH_COUNTS
 </pre>
-沿最速下降方向搜索 Hessian 能量的最小值。参数 <i>maxscale</i> 是可选的搜索距离上界，默认值为 1，相当于普通的一次 hessian 步骤。
-这对于确保 Hessian 步骤不会"过冲"到更高能量点很有用。
-另请参阅 <a href="#hessian-command">hessian</a>、<a href="#hessian_menu">hessian_menu</a>。
+The counters are: 
+<a href="syntax.htm#fix_count" class="keyword">fix_count</a>,
+<a href="syntax.htm#unfix_count" class="keyword">unfix_count</a>,
+<a href="syntax.htm#where_count" class="keyword">where_count</a>,
+<a href="syntax.htm#equi_count" class="keyword">equi_count</a>,
+<a href="syntax.htm#edge_delete_count" class="keyword">edge_delete_count</a>,
+<a href="syntax.htm#facet_delete_count" class="keyword">facet_delete_count</a>,
+<a href="syntax.htm#edge_refine_count" class="keyword">edge_refine_count</a>,
+<a href="syntax.htm#facet_refine_count" class="keyword">facet_refine_count</a>,
+<a href="syntax.htm#notch_count" class="keyword">notch_count</a>,
+<a href="syntax.htm#vertex_dissolve_count" class="keyword">vertex_dissolve_count</a>,
+<a href="syntax.htm#edge_dissolve_count" class="keyword">edge_dissolve_count</a>,
+<a href="syntax.htm#facet_dissolve_count" class="keyword">facet_dissolve_count</a>,
+<a href="syntax.htm#body_dissolve_count" class="keyword">body_dissolve_count</a>,
+<a href="syntax.htm#vertex_pop_count" class="keyword">vertex_pop_count</a>,
+<a href="syntax.htm#edge_pop_count" class="keyword">edge_pop_count</a>,
+<a href="syntax.htm#pop_tri_to_edge_count" class="keyword">pop_tri_to_edge_count</a>,
+<a href="syntax.htm#pop_edge_to_tri_count" class="keyword">pop_edge_to_tri_count</a>,
+<a href="syntax.htm#pop_quad_to_quad_count" class="keyword">pop_quad_to_quad_count</a>,
+<a href="syntax.htm#edgeswap_count" class="keyword">edgeswap_count</a> and,
+<a href="syntax.htm#t1_edgeswap_count" class="keyword">t1_edgeswap_count</a>.
+Normally, these counts are accumulated during the execution of a command
+and printed at the end of the command.  Flush_counts can be used to 
+display them at some point within a command.  <code>Flush_counts</code> is usually
+followed by <a href="#reset_counts" class="keyword">reset_counts</a>, which resets all 
+these counters to 0.
 
 <hr>
-<a name="histogram"></a><h2 class="kw">HISTOGRAM</h2>
-<a href="commands.htm#command-language">主提示命令</a>。生成元素属性的直方图。
+<a id="free_discards"></a><h2 class="kw">FREE_DISCARDS</h2>
+<a href="#command-language">Main prompt command</a>.
+Syntax:
 <pre>
-  HISTOGRAM <i>generator,expr</i>
+   FREE_DISCARDS
 </pre>
-生成指定元素属性值的直方图。第一个参数是元素生成器，第二个参数是每个元素的表达式。
-示例：
+Frees deleted elements in internal storage.  Ordinarily,
+deleting elements does not free their memory for re-use
+until the command completes, so that element iteration
+loops do not get disrupted.  If for some reason this
+behavior leads to excess memory usage or some other
+problem, the user may use the <code>free_discards</code>
+command to free element storage of deleted elements.
+Just be sure not to do this inside any element iteration
+loop that might be affected.
+
+
+
+
+<hr>
+<a id="geompipe"></a><h2 class="kw">GEOMPIPE</h2>
+<a href="#command-language">Main prompt command</a>.
+Redirects Evolver's geomview output to a command
+ in place of sending it to geomview.  Syntax:
 <pre>
-  histogram facets where color == red, area
-  histogram edges, length
+   GEOMPIPE <em>stringexpr</em>
+</pre>
+The redirection can be closed with the command
+"<a href="single.htm#P" class="keyword">P 9</a>". 
+ <code>Geompipe</code> is useful for debugging geomview data; but
+be sure to toggle <code><a href="toggle.htm#gv_binary">gv_binary</a> OFF </code>to
+get ascii data to look at.
+<hr>
+<a id="geomview-command"></a><h2 class="kw">GEOMVIEW</h2>
+<a href="#command-language">Main prompt command</a>.
+The plain form "<code>geomview</code>" toggles the 
+<a href="graphics.htm#geomview">geomview display</a> on and off.
+The syntax
+<pre>   GEOMVIEW <a href="syntax.htm#stringexpr"><em>stringexpr</em></a>
+</pre> will send a command
+to an already started geomview. 
+ This string must be in the geomview command language, for which
+consult the geomview documentation.
+<hr>
+<a id="help"></a><h2 class="kw">HELP</h2>
+<a href="#command-language">Main prompt command</a>.
+Main prompt command.  Prints what Evolver knows about an identifier
+or keyword.  User-defined variables, named quantities, named methods,
+named constraints, and element attributes are identified as such.
+Information for syntax keywords comes from a file evhelp.txt in
+the doc subdirectory of your Evolver installation, so that subdirectory
+should be on your <a href="install.htm#evolverpath" class="keyword">EVOLVERPATH</a>
+ environment variable.
+Syntax:
+<pre>
+   HELP <em>keyword</em>
+</pre>
+The <em>keyword</em> need not be in quotes, unless there are
+embedded blanks.   After printing the help
+section exactly matching the keyword, a list of related terms
+is printed.  These are just the keywords containing your keyword
+as a substring.
+<p>
+<hr>
+<a id="hessian"></a>
+<a id="hessian-command"></a><h2 class="kw">HESSIAN</h2>
+
+<a href="#command-language">Main prompt command</a>.
+        Does one step using Newton's method
+	with the 
+<a href="eigentut.htm">Hessian matrix</a> of the energy.  If the Hessian is
+	not positive definite, a warning will be printed, but the move
+	will be made anyway.  If the <a href="toggle.htm#check_increase" class="keyword">
+	check_increase</a> toggle is on, then no move will be made if it
+	would increase energy.  <a href="#hessian_seek" class="keyword">Hessian_seek</a>
+ will use a variable
+	step size to seek minimum energy in the direction of motion.
+ The motion vector is stored, and may
+	be accessed with the <a href="#move" class="keyword">move</a> command.  Not all
+	energies and constraints have Hessian calculations yet.  See
+	the <a href="eigentut.htm">Hessian tutorial</a> for more.
+
+<hr>
+<a id="hessian_menu"></a><h2 class="kw">HESSIAN_MENU</h2>
+
+<a href="#command-language">Main prompt command</a>.
+	Brings up a menu of commands involving the energy
+<a href="eigentut.htm">Hessian
+	matrix</a>. Not all of it works well, and may disappear in future
+        versions.  A one-line prompt with options appears. Use option
+	'<code>?</code>' to get a fuller description of the choices.
+For those options that calculate an eigenvalue, the eigenvalue
+(or first, if several) is saved in the internal variable
+<a href="syntax.htm#last_eigenvalue">last_eigenvalue</a>.
+	A quick summary of the current options:
+<dl>
+<dt><code> 1. Fill in hessian matrix.
+
+</code></dt><dd>Allocation and calculation of Hessian matrix.</dd>
+
+<dt><code> 2. Fill in right side. (Do 1 first)
+
+</code></dt><dd>Calculates gradient and constraint values.</dd>
+
+<dt><code> 3. Solve. (Do 2 first) 
+
+</code></dt><dd>Solves system for a motion direction.</dd>
+
+<dt><code> 4. Move. (Do 3, A, B, C, E, K, or L  first) 
+
+</code></dt><dd>Having a motion direction, this will move some stepsize in that direction.
+Will prompt for stepsize.  The direction of motion is saved and is
+available in the <a href="#move" class="keyword">move</a> command.</dd>
+
+<dt><code> 7. Restore original coordinates. 
+
+</code></dt><dd>Will undo any moves.  So you can move without fear.</dd>
+
+<dt><code> 9. Toggle debugging. (Don't do this!) 
+
+</code></dt><dd>Prints Hessian matrix and right side as they are calculated in other
+options.  Produces copious output, and is meant for development only.
+Do NOT try this option.</dd>
+
+<dt><code> B. Chebyshev (For Hessian solution ). 
+
+</code></dt><dd>Chebyshev iteration to solve system.  This option takes care of its
+own initialization, so you don't have to do steps 1 and 2 first.
+Not too useful.</dd>
+
+<dt><code> C. Chebyshev (For most negative eigenvalue eigenvector). 
+
+</code></dt><dd>Chebyshev iteration to find most negative eigenvalue and eigenvector.
+Will ask for number of iterations, and will prompt for further
+iterations.  End by just saying 0 iterations.
+ Prints Rayleigh quotient every 50 iterations.  After finding an
+eigenpair, gives you the chance to find next lowest. Last eigenvector
+found becomes motion for step 4.  Self initializing.
+Not too useful.</dd>
+
+<dt><code> E. Lowest eigenvalue. (By factoring. Do 1 first) 
+
+</code></dt><dd>Uses factoring to probe the inertia of the shifted
+Hessian H-cI until it has
+the lowest eigenvalue located within .01.  Then uses inverse iteration
+to find eigenpair.</dd>
+<dt><code> F. Lowest eigenvalue. (By conjugate gradient. Do 1 first) 
+
+</code></dt><dd>Uses conjugate gradient to minimize the Rayleigh quotient.</dd>
+
+<dt><code> L. Lanczos. (Finds eigenvalues near probe value. ) 
+
+</code></dt><dd>Uses Lanczos method to solve for 15 eigenvalues near the probe value
+left over from menu choices 'P' or 'V'.  These are approximate
+eigenvalues, but the first one is usually very accurate. Do not
+trust apparent multiplicities.  From the main command prompt,
+you can use the <a href="#lanczos"><code>lanczos</code></a> command.</dd>
+
+<dt><code> R. Lanczos with selective reorthogonalization. 
+
+</code></dt><dd>Same as 'L', but a little more elaborate to cut down on spurious
+multiplicities by saving some vectors to reorthogonalize the
+Lanczos vectors.  Not quite the same as the official
+"selective reorthogonalization" found in textbooks.</dd>
+
+<dt><code> Z. Ritz subspace iteration for eigenvalues. (Do 1 first)</code>
+</dt><dd>
+Calculate a number of eigenpairs near a probe value.
+Will prompt for probe value and number of eigenpairs.
+Same as <a href="#ritz"><code>ritz</code></a> main command.  
+Can be interrupted gracefully by keyboard interrupt.
+Afterwards, one can use the X option to pick a particular
+eigenvector to look at.</dd>
+
+<dt><code> X. Pick Ritz vector for motion. (Do Z first)
+
+</code></dt><dd>Selects an eigenvector calculated by the Z option for use
+in motion (option 4).
+First eigenvalue listed is number 1, etc. 
+Particularly useful for discriminating among high multiplicity 
+eigenvalues, which the V option does not let you do.
+ You can enter
+the eigenvector by its number in the list from the  Z option.
+As a special bonus useful when there are multiple eigenvectors for an
+eigenvalue, you can enter the vector as a linear combination of
+eigenvectors, e.g. ``0.4 v1 + 1.3 v2 - 2.13 v3''.</dd>
+
+<dt><code> P. Eigenvalue probe. (By factoring. Do 1 first) 
+
+</code></dt><dd>Reports the inertia of the shifted Hessian H-cI
+ for user-supplied values of the shift c.
+The Hessian H includes the effects of constraints.  Will prompt
+repeatedly for c.  Null response exits.  From the main
+command prompt, you can use the <a href="#eigenprobe"><code>eigenprobe</code>
+</a> command.</dd>
+
+<dt><code> V. Eigenvalue probe with eigenvector. (By factoring. Do 1 first) 
+
+</code></dt><dd>Reports the inertia of the shifted Hessian H-cI
+ for user-supplied values of the shift c, and calculates the
+eigenvector for the eigenvalue nearest c by inverse power iteration.
+You will be prompted for c and for the maximum number of iterations
+to do.  From the main
+command prompt, you can use the <a href="#eigenprobe"><code>eigenprobe</code>
+</a> command.</dd>
+
+<dt><code> S. Seek along direction. (Do 3, A, B, E, C, K, or L first) 
+
+</code></dt><dd>Can do this instead of option 4 if you want Evolver to seek to
+lowest energy in an already found direction of motion.  Uses the
+same line search algorithm as the optimizing 
+`<a href="single.htm#g"><code>g</code></a>' command.</dd>
+
+<dt><code> Y. Toggle YSMP/alternate minimal degree factoring.
+
+</code></dt><dd>Default Hessian factoring is by Yale Sparse Matrix Package.
+The alternate is a minimal degree factoring routine of my
+own devising that is a little more aware of the surface structure,
+and maybe more efficient.  If YSMP gives problems, like running
+out of storage, try the alternate. This option is available
+at the main prompt as the <code><a href="toggle.htm#ysmp">ysmp</a></code> 
+ toggle.</dd>
+
+<dt><code> U. Toggle Bunch-Kaufman version of min deg. 
+
+</code></dt><dd>YSMP is designed for positive definite matrices, since it doesn't
+do any pivoting or anything.  The alternate minimal degree
+factoring method, though, has the option of handling negative
+diagonal elements in a special way.  This option is available
+at the main prompt as the 
+<a href="toggle.htm#bunch_kaufman"><code>bunch_kaufman</code></a> toggle.</dd>
+
+<dt><code> M. Toggle projecting to global constraints in move.
+
+</code></dt><dd>Toggles projecting to global constraints, such as volume constraints.
+Default is ON.  Don't mess with this.  Actually, I don't remember
+why I put it in.</dd>
+
+<dt><code> G. Toggle minimizing square gradient in seek.
+
+</code></dt><dd>For converging to unstable critical points.  When this is on,
+option '<code>S</code>' will minimize the square of the energy gradient
+rather than minimizing the energy.  Also the regular 
+<a href="#saddle"><code>saddle</code></a>
+and <a href="#hessian_seek"><code>hessian_seek</code></a>
+ commands will minimize square gradient
+instead of energy.</dd>
+
+<dt><code> =. Subshell.
+
+</code></dt><dd> Starts a command prompt while still in hessian_menu.
+You can do pretty much any command, but you should not do anything
+that changes the surface, thus invalidating the Hessian data.
+This is meant, for example, for creating a graphics file of
+an eigenvalue perturbation and then returning to the <code>hessian_menu</code>
+prompt.  You exit the subshell with the "<code>q</code>" command.</dd>
+
+<dt><code> 0. Exit hessian.
+
+</code></dt><dd>Exits the menu.  `<code>q</code>' also works.</dd>
+</dl>
+
+For example, to inspect what eigenvectors look like, one would do
+steps 1 and z, then repeatedly use x to pick an eigenvector, 4 to move, and
+7 to restore.
+<hr>
+<a id="hessian_seek"></a><h2 class="kw">HESSIAN_SEEK</h2>
+
+<a href="#command-language">Main prompt command</a>.
+        Seeks to minimize energy along the direction found by Newton's
+	method using the Hessian.  Otherwise same as the 
+	<a href="#hessian-command" class="keyword">hessian</a> command.
+Syntax:
+<pre> 
+  HESSIAN_SEEK <em>maxscale</em>
+</pre>
+        where <em>maxscale</em> is an optional upper
+        bound for the distance to seek.  The default maxscale is 1,
+        which corresponds to a plain 
+	<a href="#hessian-command" class="keyword">hessian</a>  step.  The seek will
+        look both ways along the direction, and will test down to
+        1e-6 of the maxscale before giving up and returning a scale of 0.
+        This command is meant to be used when the surface is far enough
+        away from equilibrium that the plain i
+	<a href="#hessian-command" class="keyword">hessian</a> 
+ command is unreliable,
+        as <code>hessian_seek</code> guarantees an energy decrease, if it moves at all.
+
+<hr>
+<a id="loghistogram"></a>
+<a id="histogram"></a><h2 class="kw">HISTOGRAM, LOGHISTOGRAM</h2>
+<a href="#command-language">Main prompt command</a>.
+For printing histograms in text form to standard output.
+Syntax:
+<pre>
+   HISTOGRAM(<em><a href="#generators">generator</a></em>, <em><a href="syntax.htm#expr">expr</a></em>)
+   LOGHISTOGRAM(<em>generator</em>, <em>expr</em>)
+</pre>
+
+Prints a histogram of the values of <em>expr</em> for the generated
+elements.  
+ It uses 20 bins evenly divided between minimum and maximum values.
+ It finds its own maximum and 
+minimum values, so the user does not have to specify binsize.
+The log version will lump all zero and negative values into one bin.
+Examples:
+<pre>
+   histogram(edge,dihedral*180/pi) 
+   loghistogram(facet where color == red, area)
+   histogram(vertex where on_constraint 1, sqrt(x^2+y^2+z^2))
 </pre>
 
 <hr>
-<a name="history"></a><h2 class="kw">HISTORY</h2>
-<a href="commands.htm#command-language">主提示命令</a>。显示命令历史记录。
+<a id="history"></a><h2 class="kw">HISTORY</h2>
+ 
+<a href="#command-language">Main prompt command</a>.
+	Print the saved <a href="#history-list">history list</a> of commands.
+  Syntax:
 <pre>
-  HISTORY
+   HISTORY
 </pre>
-显示之前输入的命令的历史记录。
 
 <hr>
-<a name="lagrange"></a><h2 class="kw">LAGRANGE</h2>
-<a href="commands.htm#command-language">主提示命令</a>。将边设置为 Lagrange 模式。
+<a id="lagrange"></a>
+<a id="lagrange-command"></a><h2 class="kw">LAGRANGE</h2>
+ 
+<a href="#command-language">Main prompt command</a>.
+   Changes to <a href="model.htm#Lagrange-model">Lagrange model</a> from 
+   <a href="model.htm#quadratic-model">quadratic</a> or 
+   <a href="model.htm#linear-model">linear models</a>.  Syntax:
 <pre>
-  LAGRANGE <i>expr</i>
+   LAGRANGE <em>n</em>
 </pre>
-将边元素设置为 Lagrange 有限元模式。参数 <i>n</i> 是 lagrange_order，取值在 1 到某个内置最大值（当前为 8）之间。这为更高阶的有限元建模提供了支持。
-示例：
+   where <em>n</em> is the <a href="syntax.htm#lagrange_order" class="keyword">
+   lagrange_order</a>, which is between 1 and some built-in maximum
+   (currently 8).   This command can also convert between Lagrange
+   models of different orders.  
+  Note that <code>lagrange 1</code>
+gives the Lagrange model of order 1, which has a different internal
+representation than the linear model.  Likewise, <code>lagrange 2</code> does
+not give the quadratic model.
+
+<hr> 
+<a id="lanczos"></a><h2 class="kw">LANCZOS</h2>
+<a href="#command-language">Main prompt command</a>.
+For finding eigenvalues of the energy 
+<a href="eigentut.htm">Hessian</a> near a given value.
+Syntax:
 <pre>
-  lagrange 2
-  lagrange 3
+   LANCZOS <em><a href="syntax.htm#expr">expr</a></em>
+
+   LANCZOS (<em>expr</em>,<em>expr</em>)
 </pre>
-另请参阅 <a href="#quadratic">quadratic</a>、<a href="#linear">linear</a>。
+ Does a little Lanczos algorithm and reports
+ the nearest approximate eigenvalues to the given probe value.  
+ In the first form, <em>expr</em> is the probe value, and 15
+ eigenvalues are found.  In the second form, the first
+  argument is the probe value, the second is the number of
+  eigenvalues desired.  The output begins with the number
+  of eigenvalues less than, equal to, and greater than the
+  probe value.  Then come the eigenvalues in distance order
+  from the probe.  Not real polished yet.  Beware that
+  multiplicities reported can be inaccurate.  The eigenvalue
+  nearest the probe value is usually very accurate, but others
+  can be misleading due to incomplete convergence.  Since the
+  algorithm starts with a random vector, running it twice can
+  give an idea of its accuracy.
+ 
+<hr>
+<a id="linear"></a><h2 class="kw">LINEAR</h2>
+ 
+<a href="#command-language">Main prompt command</a>.
+   Changes to <a href="model.htm#linear-model">linear model</a> from 
+   <a href="model.htm#quadratic-model">quadratic</a> or 
+   <a href="model.htm#Lagrange-model">Lagrange models</a>.
+Syntax:
+<pre>
+    LINEAR
+</pre>
+<hr>
+<a id="list"></a><h2 class="kw">LIST</h2>
+<a href="#command-language">Main prompt command</a>.
+   List elements on the screen in the same format as in the datafile,
+   or lists individual
+   constraint, boundary, quantity, or method instance definitions.
+   Syntax:
+   <pre>
+   LIST  <em><a href="#generators">generator</a></em>
+   LIST <em>constraintname</em>
+   LIST CONSTRAINT <em>constraintnumber</em>
+   LIST <em>boundaryname</em>
+   LIST BOUNDARY <em>boundarynumber</em>
+   LIST <em>quantityname</em>
+   LIST <em>instancename</em>
+</pre>   
+On unix and Windows systems, piping to <code>more</code> can be 
+used for long displays. Examples:
+<pre>
+   list edges where id &lt;= 12  
+   list vertices | "more"
+   list facet[3]
+   list facet[3].edges where on_constraint 1
+   list facet[3].edge[2].vertex[1]
+   list constraint 1
+</pre>
+See also
+<a href="#list-attributes" class="keyword">list attributes</a>,
+<a href="#list-bottominfo" class="keyword">list bottominfo</a>,
+<a href="#list-procedures" class="keyword">list procedures</a>, and
+<a href="#list-topinfo" class="keyword">list topinfo</a>.
 
 <hr>
-<a name="lanczos"></a><h2 class="kw">LANCZOS</h2>
-<a href="commands.htm#command-language">主提示命令</a>。使用 Lanczos 方法计算 Hessian 矩阵的特征值。
+<a id="list-attributes"></a><h2 class="kw">LIST ATTRIBUTES</h2>
+
+Prints a list of the 
+<a href="elements.htm#extra-attributes">extra attributes</a>
+ of each type of element.  Syntax:
 <pre>
-  LANCZOS
-  LANCZOS <i>expr</i>
+   LIST ATTRIBUTES
 </pre>
-使用 Lanczos 方法计算 Hessian 矩阵的特征值。它寻找接近给定探测值的近似特征值。第一种形式中 <i>expr</i> 是探测值，会找到 15 个特征值；第二种形式中第二个参数是所需特征值的个数。
-此命令需要使用二次或 Lagrange 元素，并且需要线性约束。
-输出包括找到的特征值列表以及每个特征值的特征向量范数。
+Besides user-defined extra attributes, this list also contains
+internal attributes that make use of the extra attribute
+mechanism (being of variable size),
+such as coordinates, parameters, forces, and velocities.
+It does not list permanent, fixed-size attributes such as color
+or fixedness, or possible attributes that are not used at all.
 
 <hr>
-<a name="linear"></a><h2 class="kw">LINEAR</h2>
-<a href="commands.htm#command-language">主提示命令</a>。将边设置为线性模式。
+<a id="bottominfo"></a>
+<a id="list-bottominfo"></a><h2 class="kw">LIST BOTTOMINFO</h2>
+
+<a href="#command-language">Main prompt command</a>.
+  Prints what would  be dumped in the 
+ "<a href="datafile.htm#read-section"><code>read</code></a>" section at the
+  end of a dumpfile:  command definitions and various toggle states.
+Syntax:
 <pre>
-  LINEAR
+   LIST BOTTOMINFO
 </pre>
-将边元素设置为线性模式。这意味着边在顶点之间是直线，表面由三角形组成。这是默认模式。
-另请参阅 <a href="#quadratic">quadratic</a>、<a href="#lagrange">lagrange</a>。
+<hr>
+<a id="procedures"></a>
+<a id="procedure"></a>
+<a id="list-procedures"></a><h2 class="kw">LIST PROCEDURES</h2>
+
+<a href="#command-language">Main prompt command</a>.
+Prints names of all current user-defined commands, functions, and
+procedures.  Syntax:
+<pre>
+   LIST PROCEDURES
+</pre>
 
 <hr>
-<a name="list"></a><h2 class="kw">LIST</h2>
-<a href="commands.htm#command-language">主提示命令</a>。列出元素。
-<pre>
-  LIST <i>generator</i>
-</pre>
-列出由生成器指定的元素。有关详细输出，请参阅 <a href="#show">show</a>。
-示例：
-<pre>
-  list vertices
-  list edges where on_constraint 1
-  list facets where color == red
-  list bodies
-</pre>
+<a id="topinfo"></a>
+<a id="list-topinfo"></a><h2 class="kw">LIST TOPINFO</h2>
 
-<a name="list-attributes"></a><h3 class="kw">LIST ATTRIBUTES</h3>
-列出额外属性。
+<a href="#command-language">Main prompt command</a>.
+  Prints the <a href="datafile.htm#datafile-header">first section</a>
+ of the datafile on the screen. This is 
+  everything before the vertices section.
+Syntax:
 <pre>
-  LIST ATTRIBUTES
+   LIST TOPINFO
 </pre>
-列出所有额外属性的定义。
-
-<a name="list-bottominfo"></a><h3 class="kw">LIST BOTTOMINFO</h3>
-列出底部信息。
+<hr>
+<a id="load"></a><h2 class="kw">LOAD</h2>
+<a href="#command-language">Main prompt command</a>.
+For loading a new surface. 
+ Terminates the current surface and loads a new datafile.  
+Syntax:
 <pre>
-  LIST BOTTOMINFO
-</pre>
-列出数据文件中的底部信息。
-
-<a name="list-procedures"></a><h3 class="kw">LIST PROCEDURES</h3>
-列出用户定义的过程和函数。
-<pre>
-  LIST PROCEDURES
-</pre>
-列出所有用户定义的过程、函数和命令。
-
-<a name="list-topinfo"></a><h3 class="kw">LIST TOPINFO</h3>
-列出顶部信息。
-<pre>
-  LIST TOPINFO
-</pre>
-列出数据文件中的顶部信息。
+   LOAD <em>filenamestring</em>
+</pre> 
+The <em>filenamestring</em> is
+ the datafile name, and can be either a quoted string or a string variable.
+ This completely re-initializes everything, including the command 
+ interpreter.  In particular, the currently executing command ends.
+  Wildcard matching is in effect
+on some systems (Windows, linux, maybe others), but be very careful when
+using wildcards since there can be unexpected matches.
+ Useful only as the last command in a script.  
+For loading a new surface
+ and continuing with the current command, see <a href="#replace_load" 
+class="keyword">replace_load</a>.
+For loading a new surface on top of the current surface, see
+<a href="#addload" class="keyword">addload</a>.
 
 <hr>
-<a name="load"></a><h2 class="kw">LOAD</h2>
-<a href="commands.htm#command-language">主提示命令</a>。加载数据文件。
-<pre>
-  LOAD <i>filenamestring</i>
-</pre>
-加载由 <i>filenamestring</i> 指定的 Evolver 数据文件。这会重新初始化所有内容，包括删除当前表面。如果想要在不重新初始化的情况下添加表面，请使用 <a href="#addload">addload</a>。
-通配符匹配在某些系统上有效（Windows、Linux，可能还有其他系统），但使用通配符时要非常小心，因为可能会出现意外的匹配。
-
-<hr>
-<a name="logfile"></a><h2 class="kw">LOGFILE</h2>
-<a href="commands.htm#command-language">主提示命令</a>。
-语法：
+<a id="logfile"></a><h2 class="kw">LOGFILE</h2>
+<a href="#command-language">Main prompt command</a>.
+Syntax:
 <pre>
    LOGFILE <i>filenamestring</i>
    LOGFILE OFF
 </pre>
-开始将全部输入和输出记录到由
-<i> filenamestring</i> 指定的文件，它必须是带引号的字符串、字符串变量或
-表达式。追加到已存在的文件。要结束记录，使用
-<code>logfile off</code>。要只记录输入按键，使用
-<a href="#keylogfile" class="keyword">keylogfile</a>。
-<hr>
-<a name="keylogfile"></a><h2 class="kw">KEYLOGFILE</h2>
-<a href="commands.htm#command-language">主提示命令</a>。设置按键日志文件。
-<pre>
-  KEYLOGFILE <i>stringexpr</i>
-</pre>
-设置按键日志文件的名称。按键日志文件记录用户输入的所有命令。这对于记录会话很有用。
-示例：
-<pre>
-  keylogfile "keystrokes.log"
-  keylogfile ""  // 关闭日志
-</pre>
+Starts recording all input and output to the file specified by
+<i> filenamestring</i>, which must be a quoted string or a string variable or
+expression.  Appends to an existing file.  To end logging, use
+<code>logfile off</code>.  To record just input keystrokes, use
+<a href="#keylogfile" class="keyword">keylogfile</a>.
 
 <hr>
-<a name="longj"></a><h2 class="kw">LONGJ</h2>
-<a href="commands.htm#command-language">主提示命令</a>。
-用于扰动表面。这执行一次"长跳转"（long jiggle），
-它提供长波
-扰动，可用于测试表面的稳定性。
-参数是一个波矢、一个相位和一个
-向量振幅。用户将被提示输入
-值。向量的数值应输入为
-以空格分隔，而不是逗号。空
-回复将接受默认值。回复 <code>r</code> 将
-生成随机值。任何其他回复将退出
-命令而不做跳转。在随机情况下，
-从半径等于物体尺寸的球中选取
-随机振幅 $\vec A$ 和随机波长
-$\vec L$。波长被取倒
-得到波矢 $\vec w$。随机选取一个相位 $\psi$。
-然后每个顶点 $\vec v$ 被移动
-$\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
-已过时。使用
-"<code><a href="#set">set</a> vertex x ...</code>" 类型的命令可以
-对扰动有更多控制。
+<a id="keylogfile"></a><h2 class="kw">KEYLOGFILE</h2>
+<a href="#command-language">Main prompt command</a>.
+Syntax:
+<pre>
+   KEYLOGFILE <i>filenamestring</i>
+   KEYLOGFILE OFF
+</pre>
+Starts recording all input keystrokes to the file specified by
+<i> filenamestring</i>, which must be a quoted string or a string variable or
+expression.  Appends to an existing file.  To end logging, use
+<code>keylogfile off</code>.  To record both input and output, use
+<a href="#logfile" class="keyword">logfile</a>.
+
 <hr>
-<a name="matrix_inverse"></a><h2 class="kw">MATRIX_INVERSE</h2>
-<a href="commands.htm#command-language">主提示函数</a>。用于计算
-方阵的逆。目前仅适用于全局
-矩阵，不适用于元素属性矩阵。若
-求逆成功返回值为 1，若矩阵奇异则为 0。
- 语法：
+<a id="kmetis"></a>
+<a id="metis"></a><h2 class="kw">METIS, KMETIS</h2>
+<a href="#command-language">Main prompt command</a>.
+Partitions the set of facets (or edges in the
+<a href="model.htm#string-model">string model</a>) into n parts using the 
+<a href="http://www.cs.umn.edu/~karypis/metis/metis/index.html">METIS</a>
+library of Karypis and Kumar, if this library has been compiled into
+the Evolver (it is in the Windows version).  
+
+Meant for experiments in partitioning the surface for
+multiprocessors. 
+Syntax:
+<pre>
+  <code>METIS</code> <i>n</i>
+  <code>KMETIS</code> <i>n</i>
+</pre>
+The partition number of facet is left in the facet extra attribute
+<code>fpart</code> (edge <code>epart</code> for string model), 
+which will be created if it 
+does not already exist. 
+METIS uses the PMETIS algorithm, KMETIS uses the KMETIS algorithm. 
+Example:
+<pre>  metis 20;
+  set facet color (fpart imod 15) + 1;
+</pre>
+For partitioning bodies, see <a href="#body_metis" class="keyword">body_metis</a>.
+<hr>
+<a id="longj"></a><h2 class="kw">LONGJ</h2>
+<a href="#command-language">Main prompt command</a>.
+For perturbing the surface. This does a "long jiggle", which
+provides long wavelength 
+                    perturbations that can test a surface for stability.
+                    The parameters are a wavevector, a phase, and a 
+		    vector amplitude.  The user will be prompted for
+		    values.  Numbers for vectors should be entered
+		    separated by blanks, not commas.  An empty reply
+		    will accept the defaults.  A reply of <code>r</code> will
+		    generate random values.  Any other will exit the
+		    command without doing a jiggle.  In the random cases,
+                    a random amplitude $\vec A$ and a random wavelength
+                    $\vec L$ are chosen from a sphere whose radius is
+                    the size of the object. The wavelength is inverted
+                    to a wavevector $\vec w$.  A random phase $\psi$
+                    is picked.  Then each vertex $\vec v$ is moved by
+                    $\vec A\sin(\vec v \cdot \vec w + \psi)$.  This command
+                    is archaic. More control
+		    over perturbations may be had with the 
+		    "<code><a href="#set">set</a> vertex x ...</code>" type of command.
+
+
+<hr>
+<a id="matrix_inverse"></a><h2 class="kw">MATRIX_INVERSE</h2>
+<a href="#command-language">Main prompt function</a>. For computing
+the inverse of a square matrix.  Currently applies only to global
+matrices, not element attribute matrices. Return value is 1 if
+inversion is successful, 0 if the matrix is singular.
+ Syntax:
 <pre>
    retval := MATRIX_INVERSE(<em>matrix1</em>, <em>matrix2</em>)
 </pre>
-这里 <em>matrix1</em> 是原矩阵的名称，而 <em>matrix2</em>
-是逆矩阵的名称。为得到原地求逆，它们可以是同一个矩阵。
-示例：
+Here <em>matrix1</em> is the name of the original matrix, and <em>matrix2</em>
+is the name of the inverse matrix.  They may be the same matrix to get an
+in-place inverse.
+Examples:
 <pre>  define mata real[5][5]
   define matb real[5][5]
   ...  // fill in values of mata
   retval := matrix_inverse(mata,matb)
   retval := matrix_inverse(mata,mata)  
 </pre>
+
+
 <hr>
-<a name="matrix_multiply"></a><h2 class="kw">MATRIX_MULTIPLY</h2>
-<a href="commands.htm#command-language">主提示命令</a>。用于计算
-矩阵的积。目前仅适用于独立
-矩阵，不适用于元素属性矩阵。
- 语法：
+<a id="matrix_multiply"></a><h2 class="kw">MATRIX_MULTIPLY</h2>
+<a href="#command-language">Main prompt command</a>. For computing
+the product of matrices.  Currently applies only to stand-alone
+matrices, not element attribute matrices.
+ Syntax:
 <pre>
   MATRIX_MULTIPLY(<em>matrix1</em>, <em>matrix2</em>, <em>matrix3</em>)
 </pre>
-这里 <em>matrix1</em> 和 <em>matrix2</em> 是乘矩阵的名称，
-而 <em>matrix3</em>
-是积矩阵的名称。积矩阵可以与
-乘矩阵之一（或两者）相同。矩阵可以是一维的
-或二维的，因此你可以做向量乘矩阵或
-矩阵乘向量（但你不能做向量乘向量）。
-示例：
+Here <em>matrix1</em> and <em>matrix2</em> are the names of the multiplicands,
+ and <em>matrix3</em>
+is the name of the product matrix.  The product matrix may be the same as
+one (or both) of the multiplicands.  The matrices can be one-dimensional
+or two-dimensional, so you can do vector-matrix or
+matrix-vector multiplication (but you can't do vector times vector).
+Examples:
 <pre>  define mata real[5][5]
   define matb real[5][5]
   define matc real[5][5]
@@ -1125,722 +2069,1316 @@ $\vec A\sin(\vec v \cdot \vec w + \psi)$。此命令
   matrix_multiply(mata,matb,matc)
   matrix_multiply(mata,mata,mata)  
 </pre>
-此命令已被普通的乘法
-运算符 <code>*</code> 取代，后者现在适用于矩阵，包括独立的和
-属性的矩阵。
-<hr>
-<a name="metis"></a><h2 class="kw">METIS</h2>
-<a href="commands.htm#command-language">主提示命令</a>。使用 METIS 对面片进行分区。
-<pre>
-  METIS <i>n</i>
-</pre>
-将面片集划分为 <i>n</i> 个部分，使用 Karypis 和 Kumar 的 <a href="http://www.cs.umn.edu/~karypis/metis/metis/index.html">METIS</a> 库。
-分区号存储在面片的额外属性 <code>fpart</code> 中（如果尚不存在，则会创建该属性）。
-示例：
-<pre>
-  metis 20;
-  set facet color (fpart imod 15) + 1;
-</pre>
-有关对体进行分区的信息，请参阅 <a href="#body_metis" class="keyword">body_metis</a>。
+This command has been superseded by the ordinary multiplication
+operator <code>*</code> now applying to matrices, both stand-alone and
+attribute.
 
 <hr>
-<a name="move"></a><h2 class="kw">MOVE</h2>
-<a href="commands.htm#command-language">主提示命令</a>。移动顶点。
+<a id="move"></a><h2 class="kw">MOVE</h2>
+<a href="#command-language">Main prompt command</a>.
+For moving along the current direction of motion. Syntax:
 <pre>
-  MOVE <i>generator</i> <i>dx,dy,[dz]</i>
-</pre>
-将由生成器指定的顶点移动指定的距离。
-示例：
-<pre>
-  move vertex[1] 0.5, 0.3
-  move vertices where on_constraint 1 0.1, 0.1, 0.1
-</pre>
+  MOVE <em><a href="syntax.htm#expr">expr</a></em>
+</pre> 
+ Moves the surface along the previous direction of motion by the
+ stepsize given by <em>expr</em>.  The previous direction can be
+ either from a gradient step 
+ (<a href="single.htm#g" class="keyword">g</a> command) or a hessian step 
+ (<a href="#hessian-command" class="keyword">hessian</a>, 
+<a href="#saddle" class="keyword">saddle</a>,  
+ <a href="#hessian_seek" class="keyword">hessian_seek</a>,
+  <a href="#hessian_menu" class="keyword">hessian_menu</a> option 4, etc.). 
+ The stepsize does not affect the current
+ scale factor.  A negative step is not a perfect undo, since
+ it cannot undo projections to constraints.  <code>Move</code> sometimes
+ does not work well with optimizing parameters and <code>hessian</code> together.
 
 <hr>
-<a name="new_vertex"></a><h2 class="kw">NEW_VERTEX</h2>
-<a href="commands.htm#command-language">主提示命令</a>。创建一个新顶点。
+<a id="new_vertex"></a><h2 class="kw">NEW_VERTEX</h2>
+<a href="#command-language">Main prompt command</a>. For creating
+a new vertex.  The syntax is that of a function instead of a verb,
+since it returns the id number of the new vertex.  The arguments
+are the coordinates of the vertex.  The new vertex is not connected
+to anything else; use the <a href="#new_edge" class="keyword">new_edge</a> command
+to connect it. Syntax:
 <pre>
-  NEW_VERTEX <i>x,y,[z]</i>
+  newid := NEW_VERTEX(<em><a href="syntax.htm#expr">expr</a></em>, <em><a href="syntax.htm#expr">expr</a></em>,...)
 </pre>
-创建一个具有指定坐标的新顶点。新顶点的 id 为 <code>max_vertex_id + 1</code>（或如果使用自动重编号，则为下一个可用 id）。返回值是新顶点的 id。
-示例：
-<pre>
-  v := new_vertex 1.0, 2.0, 3.0
-</pre>
-注意：通常最好在数据文件中定义顶点，但 <code>new_vertex</code> 在编写创建新几何体的脚本时很有用。
-
-<hr>
-<a name="new_edge"></a><h2 class="kw">NEW_EDGE</h2>
-<a href="commands.htm#command-language">主提示命令</a>。创建一个新边。
-<pre>
-  NEW_EDGE <i>v1_id,v2_id</i>
-</pre>
-创建一个连接两个现有顶点的新边。新边的 id 为 <code>max_edge_id + 1</code>。返回值是新边的 id。
-示例：
-<pre>
-  e := new_edge 1, 2
-</pre>
-注意：通常最好在数据文件中定义边，但 <code>new_edge</code> 在编写创建新几何体的脚本时很有用。
-
-<hr>
-<a name="new_facet"></a><h2 class="kw">NEW_FACET</h2>
-<a href="commands.htm#command-language">主提示命令</a>。创建一个新面片。
-<pre>
-  NEW_FACET <i>e1_id,e2_id,e3_id,...</i>
-</pre>
-创建一个具有指定边的新面片。新面片的 id 为 <code>max_facet_id + 1</code>。返回值是新面片的 id。
-示例：
-<pre>
-  f := new_facet 1, 2, 3
+Examples:
+<pre>  newid1 := new_vertex(0,0,1)
+  newid2 := new_vertex(pi/2,0,max(vertex,x))
 </pre>
 
 <hr>
-<a name="new_body"></a><h2 class="kw">NEW_BODY</h2>
-<a href="commands.htm#command-language">主提示命令</a>。创建一个新体。
+<a id="new_edge"></a><h2 class="kw">NEW_EDGE</h2>
+<a href="#command-language">Main prompt command</a>. For creating
+a new edge.  The syntax is that of a function instead of a verb,
+since it returns the id number of the new edge.  The arguments
+are the id's of the tail and head vertices. Syntax:
 <pre>
-  NEW_BODY
-  NEW_BODY <i>f1_id,f2_id,...</i>
+  newid := NEW_EDGE(<em><a href="syntax.htm#expr">expr</a></em>, <em><a href="syntax.htm#expr">expr</a></em>)
 </pre>
-创建一个新体，没有参数。新体创建时不含面片，使用 <code>set facet frontbody</code> 和 <code>set facet backbody</code> 命令装入面片。返回值是新体的 id。
-示例：
-<pre>
-  b := new_body 1, 2, 3, 4
-</pre>
-
-<hr>
-<a name="notch"></a><h2 class="kw">NOTCH</h2>
-<a href="commands.htm#command-language">主提示命令</a>。执行凹口操作。
-<pre>
-  NOTCH <i>expr</i>
-</pre>
-在表面的凹口处执行操作。此命令主要用于调试和研究。
-
-<hr>
-<a name="ometis"></a><h2 class="kw">OMETIS</h2>
-<a href="commands.htm#command-language">主提示命令</a>。使用有序 METIS 对面片进行分区。
-<pre>
-  OMETIS <i>n</i>
-</pre>
-已废弃。使用 METIS 库计算用于 Hessian 分解的排序，并打印排序树。参数 <i>n</i> 是最小分区大小，默认为 100。
-
-<hr>
-<a name="ooglfile"></a><h2 class="kw">OOGLFILE</h2>
-<a href="commands.htm#command-language">主提示命令</a>。设置 OOGL 输出文件。
-<pre>
-  OOGLFILE <i>stringexpr</i>
-</pre>
-设置 OOGL 格式输出文件的名称。OOGL（Object-Oriented Graphics Library）格式用于 Geomview。文件名 "" 表示关闭输出。
-示例：
-<pre>
-  ooglfile "surface.oogl"
-  ooglfile ""  // 关闭输出
+The new edge has the same default properties as if it had been created
+in the datafile with no attributes, so you will need to explicitly add
+any attributes you want.
+Example to create a set of coordinate axes in 3D:
+<pre>  newv1 := new_vertex(0,0,0); fix vertex[newv1]; 
+  newv2 := new_vertex(1,0,0); fix vertex[newv2];
+  newv3 := new_vertex(0,1,0); fix vertex[newv3];
+  newv4 := new_vertex(0,0,1); fix vertex[newv4];
+  newe1 := new_edge(newv1,newv2); fix edge[newe1]; 
+  newe2 := new_edge(newv1,newv3); fix edge[newe2];
+  newe3 := new_edge(newv1,newv4); fix edge[newe3];
+  set edge[newe1] no_refine; set edge[newe1] bare;
+  set edge[newe2] no_refine; set edge[newe2] bare;
+  set edge[newe3] no_refine; set edge[newe3] bare;
 </pre>
 
 <hr>
-<a name="optimize"></a><h2 class="kw">OPTIMIZE</h2>
-<a href="commands.htm#command-language">主提示命令</a>。执行一步能量最小化优化。
+<a id="new_facet"></a><h2 class="kw">NEW_FACET</h2>
+<a href="#command-language">Main prompt command</a>. For creating
+a new facet.  The syntax is that of a function instead of a verb,
+since it returns the id number of the new facet.  The arguments
+are the oriented id's of the edges around the boundary of the
+facet, in the same manner that a face is defined in the datafile.
+The number of edges is arbitrary, and they need not form a closed
+loop in the <a href="model.htm#string-model">string model</a>.
+In the <a href="model.htm#soapfilm-model">soapfilm model</a>, 
+if more than three edges are given, the new
+face will be triangulated by insertion of a central vertex. In that
+case, the returned value will be the <a href="elements.htm#original">
+original</a> attribute of the new facets. In
+the <a href="model.htm#simplex-model">simplex model</a>, 
+the arguments are the id's of the facet vertices.
+Syntax:
 <pre>
-  OPTIMIZE
+  newid := NEW_FACET(<em><a href="syntax.htm#expr">expr</a></em>, <em><a href="syntax.htm#expr">expr</a></em>,...)
 </pre>
-将梯度下降迭代设为优化模式，并对尺度因子设置上界。<code>Optimise</code> 是同义词。
-示例：
+The new facet has the same default properties as if it had been created
+in the datafile with no attributes, so you will need to explicitly add
+any attributes you want.
+Example:
+<pre>  newf := new_facet(1,2,-3,-4); fix facet where original == newf;
+</pre>
+<hr>
+<a id="new_body"></a><h2 class="kw">NEW_BODY</h2>
+<a href="#command-language">Main prompt command</a>. For creating
+a new body.  The syntax is that of a function instead of a verb,
+since it returns the id number of the new body.  There are no arguments.
+ Syntax:
 <pre>
-  g 10; optimize; g 10
+  newid := NEW_BODY
+</pre>
+The body is created with no facets. Use the <a href="elements.htm#frontbody,-facet">
+set facet frontbody</a> and <a href="elements.htm#backbody,-facet">
+set facet backbody</a> commands to install the body's facets.
+The new body has the same default properties as if it had been created
+in the datafile with no attributes, so you will need to explicitly add
+any attributes you want, such as density or target volume.
+Example:
+<pre>  newb := new_body
+  set facet frontbody newb where color == red
+</pre>
+<hr>
+<a id="notch"></a><h2 class="kw">NOTCH</h2>
+<a href="#command-language">Main prompt command</a>.
+For refining a surface in regions of high curvature. Syntax:
+<pre>
+ NOTCH <em><a href="syntax.htm#expr">expr</a></em>
+</pre>
+  Notches all edges with dihedral angle greater than
+  given value.  Same as '<code><a href="single.htm#n">n</a></code>' command, or 
+<pre>   foreach edge ee where ee.dihedral &gt; <em>expr</em> do refine ee.facet
+</pre>  Notching is done
+  by adding a vertex in the middle of adjacent facets.  Should be
+  followed by <a href="single.htm#u" class="keyword">equiangulation</a>.
+
+<hr>
+<a id="ometis"></a><h2 class="kw">OMETIS</h2>
+Obsolete <a href="#command-language">main prompt command</a>.
+Computes an ordering for Hessian factoring using the 
+<a href="http://www.cs.umn.edu/~karypis/metis/metis/index.html">METIS</a>
+library of Karypis and Kumar, if this library has been compiled into
+the Evolver (it is in the Windows version). 
+Prints ordering tree.  To actually use METIS ordering
+during factoring, use the toggle 
+<a href="toggle.htm#metis_factor" class="keyword">metis_factor</a>.
+Note: ometis no longer works for Metis version 3 or later, since Metis
+does not return the tree any more.  But <code>metis_factor</code> still works.
+Syntax:
+<pre>
+  <code>OMETIS</code> <i>n</i>  // n is smallest partition size
+  <code>OMETIS</code>           // defaults to n = 100
 </pre>
 
 <hr>
-<a name="pause"></a><h2 class="kw">PAUSE</h2>
-<a href="commands.htm#command-language">主提示命令</a>。暂停执行。
-<pre>
-  PAUSE
+<a id="ooglfile"></a><h2 class="kw">OOGLFILE</h2>
+<a href="#command-language">Main prompt command</a>.
+Writes a file containing OOGL-formatted graphics data for the surface as a
+POLY or CPOLY quad file.  This is a non-interactive version of the 
+<a href="single.htm#P" class="keyword">P 2</a> command.  Syntax:
+<pre> 
+   OOGLFILE <em>stringexpr</em>
 </pre>
-暂停执行，直到用户按下回车键。在脚本中可用于让用户有机会在继续之前查看某些输出。
+The string gets ".quad" appended to form the filename.
+This command does not ask any of the other questions the <code>P 2</code> command
+asks; it uses the default values, or whatever the last responses were to
+the previous use of the interactive <code>P 2</code> command. Good for use in
+scripts.  Example:
+<pre>   ooglfilename := sprintf "frame%d",framecounter;
+   ooglfile ooglfilename;
+   framecounter += 1;
+</pre>
+
 
 <hr>
-<a name="permload"></a><h2 class="kw">PERMLOAD</h2>
-<a href="commands.htm#command-language">主提示命令</a>。永久加载数据文件。
-<pre>
-  PERMLOAD <i>filenamestring</i>
-</pre>
-加载一个新数据文件，并在该数据文件的 read 段结束后继续执行当前命令。由于自动重新初始化会使 Evolver 忘记所有非常量变量，当前命令只能使用永久赋值的变量（用 <code>::=</code> 赋值）。
-
-<hr>
-<a name="pop"></a><h2 class="kw">POP</h2>
-<a href="commands.htm#command-language">主提示命令</a>。弹出（删除）三角形的边。
-<pre>
-  POP <i>generator</i>
-</pre>
-弹出单个边、顶点或边/顶点的集合，比 <code>O</code> 和 <code>o</code> 命令的通用弹出提供更精细的控制。
-另请参阅 <a href="#pop_edge_to_tri">pop_edge_to_tri</a>、<a href="#pop_tri_to_edge">pop_tri_to_edge</a>。
-
-<hr>
-<a name="pop_edge_to_tri"></a><h2 class="kw">POP_EDGE_TO_TRI</h2>
-<a href="commands.htm#command-language">主提示命令</a>。将边弹出为三角形。
-<pre>
-  POP_EDGE_TO_TRI <i>generator</i>
-</pre>
-尝试将由生成器指定的边"弹出"为三角形。这会将一条边替换为一个三角形（三个边和一个面片）。
-
-<hr>
-<a name="pop_quad_to_quad"></a><h2 class="kw">POP_QUAD_TO_QUAD</h2>
-<a href="commands.htm#command-language">主提示命令</a>。将四边形弹出为四边形。
-<pre>
-  POP_QUAD_TO_QUAD <i>generator</i>
-</pre>
-尝试将四边形（四个边的面片）弹出为另一个四边形。这是对四边形网格的一种基本操作。
-
-<hr>
-<a name="pop_tri_to_edge"></a><h2 class="kw">POP_TRI_TO_EDGE</h2>
-<a href="commands.htm#command-language">主提示命令</a>。将三角形弹出为边。
-<pre>
-  POP_TRI_TO_EDGE <i>generator</i>
-</pre>
-尝试将三角形（三个边的面片）弹出为一条边。这是 <a href="#pop_edge_to_tri">pop_edge_to_tri</a> 的逆操作。
-
-<hr>
-<a name="postscript-command"></a><h2 class="kw">POSTSCRIPT</h2>
-<a href="commands.htm#command-language">主提示命令</a>。生成 PostScript 输出。
-<pre>
-  POSTSCRIPT <i>filenamestring</i>
-</pre>
-将当前表面的 PostScript 图像保存到文件。这对于创建表面的打印版本很有用。
-示例：
-<pre>
-  postscript "surface.ps"
+<a id="optimizing"></a>
+<a id="optimise"></a>
+<a id="optimize"></a><h2 class="kw">OPTIMIZE</h2>
+<a href="#command-language">Main prompt command</a>.
+Set gradient descent iteration to
+ <a href="iterate.htm#optimizing-scale">optimizing mode</a>,
+with an upper bound on the <a href="iterate.htm#scale-factor">scale factor</a>.
+<code>Optimise</code> is a synonym.
+  Syntax:
+<pre>  OPTIMIZE <i>expr</i>
 </pre>
 
 <hr>
-<a name="print"></a><h2 class="kw">PRINT</h2>
-<a href="commands.htm#command-language">主提示命令</a>。打印表达式的值。
+<a id="pause"></a><h2 class="kw">PAUSE</h2>
+<a href="#command-language">Main prompt command</a>.
+Pauses execution until the user hits Enter.  Useful in scripts to
+give the user a chance to look at some output before proceeding.
+Syntax:
 <pre>
-  PRINT <i>expr</i>
+   PAUSE
 </pre>
-打印表达式的值。这与 <a href="#eprint">eprint</a> 和 <a href="#exprint">exprint</a> 类似，但更简单。
-示例：
+<hr>
+<a id="permload"></a><h2 class="kw">PERMLOAD</h2>
+<a href="#command-language">Main prompt command</a>.
+Loads a new datafile and continues with the current command after the
+<code>read</code> section of the datafile finishes.  The filename is
+the datafile name, and can be either a quoted string or a string variable.
+Since the automatic re-initialization makes Evolver forget all non-permanent
+variables, care should be taken that the current command only uses
+permanently assigned variables (assigned with <code>::=</code> ).  Useful for
+writing scripts that run a sequence of evolutions based on varying
+parameter values.  Using <code>permload</code> is a little tricky, since
+you don't want to be redefining your permanent commands and variables
+every time you reload the datafile, and your permanent command cannot
+refer directly to variables parameterizing the surface.  One way to do it
+is to read in commands from separate files.  For example, the catenoid
+of <code>cat.fe</code> has height controlled by the variable <code>zmax</code>.
+ You could have
+a file <code>permcat.cmd</code> containing the overall series script command
 <pre>
-  print total_area
-  print 2 + 3
-  print "Hello, world!"
+  run_series ::= {
+    for ( height ::= 0.5 ; height &lt; 0.9 ; height ::= height + .05 )
+    { permload "cat"; read "permcat.gogo"; }
+  }
+</pre>
+and a file <code>permcat.gogo</code> containing the evolution commands
+<pre>
+  u; zmax := height; recalc; r; g 10; r; g 10; hessian;
+  printf "height: %f  area: %18.15f\n",height,total_area &gt;&gt; "permcat.out";
+</pre>
+Then at the Evolver command prompt,
+<pre>
+  Enter command: read "permcat.cmd"
+  Enter command: run_series
+</pre>
+For loading a new surface and not continuing with the current command,
+see <a href="#load">load</a>.
+  Wildcard matching is in effect
+on some systems (Windows, linux, maybe others), but be very careful when
+using wildcards since there can be unexpected matches.
+
+<p>
+NOTE: permload does not work well; I suggest using 
+<a href="#replace_load">replace_load</a> instead.
+
+
+<hr>
+<a id="pop"></a><h2 class="kw">POP</h2>
+<a href="#command-language">Main prompt command</a>.
+Pops an individual edge or vertex or set of edges or vertices, 
+giving finer control than
+the universal popping of the 
+<a href="single.htm#O" class="keyword">O</a> and <a href="single.htm#o" class="keyword">o</a>
+ commands. Syntax:
+<pre>
+   POP <a href="#generators"><em>generator</em></a>
+</pre>
+  The specified vertices or edges are
+tested for not being minimal in the soap film sense. For vertices, this
+means having more than four triple edges adjacent; higher valence
+edges are automatically popped.  For edges, this means
+having more than three adjacent facets when not on constraints or
+otherwise restricted.  It tries to act properly on constrained edges
+also, but beware that my idea of proper behavior may be different from
+yours.  Normally, popping puts in new edges and facets to keep originally
+separated regions separate, but that behavior can be changed with the
+<a href="toggle.htm#pop_disjoin" class="keyword">pop_disjoin</a> toggle.  The style
+of popping a cone over a triangular prism can be controlled with
+the <a href="toggle.htm#pop_to_edge" class="keyword">pop_to_edge</a>
+and <a href="toggle.htm#pop_to_face" class="keyword">pop_to_face</a> commands.
+The <a href="toggle.htm#pop_enjoin" class="keyword">pop_enjoin</a> toggle forces
+joining cones to be popped by widening the vertex into a neck.  
+ Examples:
+<pre>
+   pop vertex[2]
+   pop edge[2]
+   pop edge where valence==5
+</pre>
+Under some circumstances, popping a vertex can leave two regions
+connected by a tunnel; if the 
+<a href="toggle.htm#septum_flag" class="keyword">septum_flag</a>
+ toggle is on, it will
+force a  surface to be placed across the tunnel.
+<p>
+The number of pops done is recorded in the 
+<a href="syntax.htm#vertex_pop_count" class="keyword">vertex_pop_count</a>,
+<a href="syntax.htm#edge_pop_count" class="keyword">edge_pop_count</a>, and
+<a href="syntax.htm#pop_count" class="keyword">pop_count</a> variables.
+<p>
+If you want more information reported on pops, including why potential
+pops did not happen, do <a href="toggle.htm#verbose" class="keyword">
+verbose on</a> before <code>pop</code>.  (And don't forget to do
+<code>verbose off</code> afterwards, or you could get inundated later.)
+
+
+
+<hr>
+<a id="pop_edge_to_tri"></a><h2 class="kw">POP_EDGE_TO_TRI</h2>
+<a href="#command-language">Main prompt command</a>.
+ This command does a particular topological transformation common in
+three-dimensional foam evolution.  Syntax:
+<pre>
+   POP_EDGE_TO_TRI <a href="#generators"><em>generator</em></a>
+</pre>
+ An edge with tetrahedral point endpoints 
+is transformed to a single facet.  A preliminary geometry check is made to
+be sure the edge satisfies the necessary conditions, one of which is that 
+the triple edges radiating from the endpoints have no common farther endpoints.
+If run in <a href="toggle.htm#verbose" class="keyword">verbose</a> mode, messages are printed
+when a specified edge fails to be transformed. This command
+ is the inverse of the
+<a href="#pop_tri_to_edge" class="keyword">pop_tri_to_edge</a> command.
+  Works in <a href="model.htm#linear-model">linear</a> and 
+<a href="model.htm#quadratic-model">quadratic</a> models. 
+Examples:
+<pre>
+   pop_edge_to_tri edge[2]
+   pop_edge_to_tri edge where valence==3 and length &lt; 0.001
+</pre>
+
+
+<hr>
+<a id="pop_quad_to_quad"></a><h2 class="kw">POP_QUAD_TO_QUAD</h2>
+<a href="#command-language">Main prompt command</a>.
+ This command does a particular topological transformation common in
+three-dimensional foam evolution. 
+Syntax:
+<pre>
+   POP_QUAD_TO_QUAD <a href="#generators"><em>generator</em></a>
+</pre>
+A quadrilateral bounded by four
+triple edges is transformed to a quadrilateral oriented in the opposite
+direction.  The shortest pair of opposite quadrilateral edges are shrunk
+to zero length, converting the quadrilateral to an edge, then the edge
+is expanded in the opposite direction to form the new quadrilateral. 
+The new quadrilateral inherits attributes such as color from the first
+quadrilateral, although all the facet numbers are different.
+A preliminary geometry check is made to
+be sure the edge satisfies the necessary conditions, one of which is that 
+the triple edges radiating from the quadrilateral corners
+ have no common farther endpoints.
+If run in <a href="toggle.htm#verbose" class="keyword">verbose</a> mode, messages are printed
+when a specified quadriteral fails to be transformed. 
+The specified facet can be any one of the facets of the quadrilateral
+with a triple line on its border.  It doesn't hurt to apply the command to
+all the facets of the quadrilateral, or to facets of multilple quadrilaterals.
+Quadrilaterals may be arbitrarily subdivided into facets; in particular,
+they may have some purely interior facets.
+  Works in <a href="model.htm#linear-model">linear</a> and 
+<a href="model.htm#quadratic-model">quadratic</a> models. 
+ Examples:
+<pre>
+   pop_quad_to_quad facet[2]
+   pop_quad_to_quad facet where color==red
+</pre>
+
+
+
+<hr>
+<a id="pop_tri_to_edge"></a><h2 class="kw">POP_TRI_TO_EDGE</h2>
+<a href="#command-language">Main prompt command</a>.
+ This command does a particular topological transformation common in
+three-dimensional foam evolution.  
+Syntax:
+<pre>
+   POP_TRI_TO_EDGE <a href="#generators"><em>generator</em></a>
+</pre>
+ A facet with three tetrahedral point vertices
+is transformed to a single facet.  A preliminary geometry check is made to
+be sure the edge satisfies the necessary conditions, one of which is that 
+the triple edges radiating from the vertices have no common farther endpoints.
+If run in <a href="toggle.htm#verbose" class="keyword">verbose</a> mode, 
+messages are printed
+when a specified edge fails to be transformed. This command 
+is the inverse of the
+<a href="#pop_edge_to_tri" class="keyword">pop_edge_to_tri</a> command.
+  Works in <a href="model.htm#linear-model">linear</a> and 
+<a href="model.htm#quadratic-model">quadratic</a> models. 
+ Examples:
+<pre>
+   pop_tri_to_edge facet[2]
+   pop_tri_to_edge facet where color == red
+</pre>
+
+
+
+<hr>
+<a id="postscript-command"></a><h2 class="kw">POSTSCRIPT</h2>
+<a href="#command-language">Main prompt command</a>.
+Creates a PostScript file of the current surface in a file. Syntax:
+<pre>  POSTSCRIPT <i>stringexpr</i> </pre>
+The string gives the name of the file; a <code>.ps</code> extension will
+be appended if it is missing.  It is the same as the 
+<a href="graphics.htm#postscript" class="keyword">P</a> option 3 command, except that
+there are no interactive responses needed.  Output options are
+controlled by the 
+<a href="toggle.htm#ps_colorflag" class="keyword">ps_colorflag</a>,
+<a href="toggle.htm#ps_gridflag" class="keyword">ps_gridflag</a>,
+<a href="toggle.htm#ps_crossingflag" class="keyword">ps_crossingflag</a>, 
+<a href="toggle.htm#ps_labelflag" class="keyword">ps_labelflag</a>, and
+<a href="toggle.htm#full_bounding_box" class="keyword">full_bounding_box</a> toggles.
+Example:
+<pre>
+   for ( frame := 1 ; frame < 1000 ; frame++ )
+   { body[1].target *= 1.001;
+     ggg; // some evolution script
+     postscript sprint "frame%04d",frame;
+   };
+</pre>
+<hr>
+<a id="warning_messages"></a>
+<a id="arrayslice"></a>
+<a id="print"></a><h2 class="kw">PRINT</h2>
+<a href="#command-language">Main prompt command</a>.
+For default-format printing of expression values, strings, commands, arrays, 
+or accumulated warning messages. Syntax:
+<pre>
+   PRINT <em><a href="syntax.htm#expr">expr</a></em>
+   PRINT <em><a href="syntax.htm#stringexpr">stringexpr</a></em>
+   PRINT <em><a href="commands.htm#command-definition">commandname</a></em>
+   PRINT <em>arrayslice</em>
+   PRINT WARNING_MESSAGES
+</pre>
+  The arrayslice option takes an array name or a partially indexed array name.
+  If more than one element results, the slice is printed in nested curly 
+  braces.  The arrayslice can also be that of an array attribute of an
+  element.  The warning_messages option is handy for reviewing warning
+  messages that occur early in the loading of a datafile but scroll off the
+  screen too rapidly to see.
+    Examples:
+<pre>
+  print datafilename;
+  print max(edge,length);
+  gg := {list vertex where id &lt; 10; g 5};
+  print gg;
+  define parts real[3][2][3];
+  print parts;
+  print parts[3][2];
+  print facet[3].edge[1].__edge_vector;
 </pre>
 
 <hr>
-<a name="printf"></a><h2 class="kw">PRINTF</h2>
-<a href="commands.htm#command-language">主提示命令</a>。格式化打印。
+<a id="printf"></a><h2 class="kw">PRINTF</h2>
+<a href="#command-language">Main prompt command</a>.
+For printing formatted output.  Syntax:
 <pre>
-  PRINTF <i>formatstring, args...</i>
+   PRINTF <em>string,expr,expr,...</em>
 </pre>
-使用 C 语言风格的格式字符串打印输出。格式说明符包括：
+  Prints to standard output using the standard C sprintf function.  
+  All string, integer, and floating point formats are valid.
+  Integer formats force numeric arguments to be converted to integer.
+  The format string can be a string variable or a quoted string.
+  There is a limit of 1000 characters on the format string, otherwise
+  there is no limit on the number of arguments.
+ Example:
+<pre>
+  printf "This is %s with total energy %f\n",datafilename,total_energy
+</pre>
+
+<hr>
+<a id="quadratic"></a><h2 class="kw">QUADRATIC </h2>
+
+<a href="#command-language">Main prompt command</a>.
+   Changes to <a href="model.htm#quadratic-model">quadratic model</a>
+    from <a href="model.htm#linear-model">linear</a>
+     or <a href="model.htm#Lagrange-model">Lagrange models</a>.
+Synonym of the <a href="single.htm#M" class="keyword">M 2</a> command.
+Syntax:
+<pre>
+   QUADRATIC
+</pre>
+<hr>
+<a id="bye"></a>
+<a id="exit"></a>
+<a id="quit"></a><h2 class="kw">QUIT, BYE, EXIT</h2>
+
+<a href="#command-language">Main prompt command</a>.
+Syntax:
+<pre>    quit
+    quit <em>expr</em>
+</pre>
+Alone, "quit" brings up a prompt to enter a new datafile.  At this prompt,
+hitting the Enter key will return to the current surface, 'q' will exit
+Evolver, and anything else will be taken to be the name of a new datafile.
+When "quit" is followed by a value, Evolver exits immediately, and uses
+the value as the exit code, which is useful when running Evolver in a
+script or from some other program.  Quitting Evolver automatically
+closes any graphics windows, and does not save anything.
+"quit", "bye", and "exit" are synonyms.
+ Same as 
+ `<code><a href="single.htm#q">q</a></code>' command.  
+
+<hr>
+<a id="rawestv"></a><h2 class="kw">RAWESTV</h2>
+
+<a href="#command-language">Main prompt command</a>.
+Does <a href="single.htm#V">vertex averaging</a> 
+for all vertices without regard for conserving volume or
+whether averaged vertices have like constraints.   But doesn't
+move vertices on boundaries. Syntax:
+<pre>
+   RAWESTV
+</pre>
+To do a selected group of vertices, use
+<a href="#rawest_vertex_average" class="keyword">rawest_vertex_average</a>.
+
+<hr>
+<a id="rawest_vertex_average"></a><h2 class="kw">RAWEST_VERTEX_AVERAGE</h2>
+
+<a href="#command-language">Main prompt command</a>.
+Does <a href="single.htm#V">vertex averaging</a>
+on selected vertices
+ without conserving volume on each side of surface,
+ or attention to being on like constraints.
+Doesn't move vertices on boundaries.
+Using the <a href="toggle.htm#verbose" class="keyword">verbose</a> toggle
+will print messages.
+Syntax:
+<pre>
+   RAWEST_VERTEX_AVERAGE <em><a href="#generators">generator</a></em>
+</pre>
+Example:
+<pre>
+   rawest_vertex_average vertex[3]
+</pre>
+
+<hr>
+<a id="rawv"></a><h2 class="kw">RAWV</h2>
+
+<a href="#command-language">Main prompt command</a>.
+Does <a href="single.htm#V">vertex averaging</a>
+for all vertices without conserving volume on each side of surface.
+Will only average vertices with those of like type of constraints.
+Doesn't move vertices on boundaries. Syntax:
+<pre>
+   RAWV
+</pre>
+To do a selected group of vertices, use
+<a href="#raw_vertex_average" class="keyword">raw_vertex_average</a>.
+
+<hr>
+<a id="raw_vertex_average"></a><h2 class="kw">RAW_VERTEX_AVERAGE</h2>
+
+<a href="#command-language">Main prompt command</a>.
+Does <a href="single.htm#V">vertex averaging</a>
+on selected vertices
+ without conserving volume on each side of surface.
+Will only average vertices with those of like type of constraints.
+Doesn't move vertices on boundaries.
+Using the <a href="toggle.htm#verbose" class="keyword">verbose</a> toggle
+will print messages.
+Syntax:
+<pre>
+   RAW_VERTEX_AVERAGE <em><a href="#generators">generator</a></em>
+</pre>
+Example:
+<pre>
+   raw_vertex_average vertex where valence == 6
+</pre>
+
+<hr>
+<a id="read"></a><h2 class="kw">READ</h2>
+
+<a href="#command-language">Main prompt command</a>.
+For reading commands from a file. Syntax:
+<pre>
+   READ <em>filename</em>
+</pre>
+   The filename can be either a quoted string or a string variable.
+   The effect is as if the file were typed in at the keyboard.
+   Hence main commands, responses to commands, and graphics mode
+   commands can be included.  <code>Read</code> commands may be nested,
+   i.e. a file being read in can have <code>read</code> commands in it.
+   On the occurence of an error, input reverts to the original
+   standard input.  Example:
+<pre>   read "zebra.cmd"
+</pre>
+
+<hr>
+<a id="rebody"></a><h2 class="kw">REBODY</h2>
+
+<a href="#command-language">Main prompt command</a>.
+Recalculates connected bodies.  Syntax:
+<pre>
+   REBODY
+</pre>
+  Useful after a body has been disconnected
+by a neck pinching off.  Facets of an old body are divided into 
+edge-connected sets, and each set defines a new body (one of which gets
+the old body <a href="elements.htm#id" class="keyword">id</a>).  
+The new bodies inherit the attributes of the
+old body.  If the original body volume was fixed, 
+then the new bodies' target volumes become the
+new actual volumes.  If the original body had a 
+<a href="elements.htm#body-volconst" class="keyword">volconst</a>, the new bodies will
+inherit the same value.  This will likely lead to incorrect values,
+so you will have to adjust the volconsts by hand.
+  In commands, you may specify the new bodies 
+descended from an original body by using the 
+<a href="elements.htm#original" class="keyword">original</a> atttribute.
+
+<hr>
+<a id="recalc"></a><h2 class="kw">RECALC</h2>
+
+<a href="#command-language">Main prompt command</a>.
+   Recalculates and redisplays everything. 
+Syntax:
+<pre>
+   RECALC
+</pre>
+ Useful after changing some variable
+   or something and recalculation is not automatically done.  Evolver tries
+   to automatically recalculate when some significant change is made,
+   but doesn't always know.  Also see 
+   <a href="toggle.htm#autorecalc" class="keyword"> autorecalc</a>.
+
+<hr>
+<a id="refine"></a><h2 class="kw">REFINE</h2>
+
+<a href="#command-language">Main prompt command</a>.
+For subdividing  sets of edges or facets. Syntax:
+<pre>
+   REFINE <em><a href="#generators">generator</a></em>
+</pre>
+Subdivides the generated edges or facets.
+   Subdivides edges by putting a vertex in the middle
+   of each edge, and splitting neighboring facets in two in the 
+   <a href="model.htm#soapfilm-model">soapfilm model</a>. It is the
+   same action as the long edge subdivide command (command 
+   <a href="single.htm#l" class="keyword">l</a>).
+   Facets will be subdivided by putting a vertex in the center and
+   creating edges out to the old vertices.  It is strongly suggested
+   that you follow this with 
+   <a href="single.htm#u" class="keyword">equiangulation</a> to groom
+   the triangulation.
+   Edge refinement is better than facet refinement as facet refinement
+   can leave long edges even after equiangulation.  This command does not 
+   respect the <a href="elements.htm#no_refine,-edge" class="keyword">
+no_refine</a> attribute.
+   Example:
+<pre>
+       refine edges where not fixed and length &gt; .1 
+</pre>
+
+
+<hr>
+<a id="replace_load"></a><h2 class="kw">REPLACE_LOAD</h2>
+<a href="#command-language">Main prompt command</a>.
+ Replaces the current surface with a new surface
+from a datafile without a total re-initialization.  Syntax:
+<pre> replace_load  <em>filename</em>
+</pre>
+where filename is a double-quoted string or a string variable.  The
+replace_load command actually dissolves all the elements of the current
+surface and then does the addload command to read in the desired datafile.
+Thus only the top section and the elements of the new file are read in;
+the "read" section of the new datafile is not read.   All variables,
+constraints, quantities, and commands from the original file are remembered,
+although they may be re-initialized in the top of the new datafile.  This
+command can be used in loops to repeatedly evolve a surface under different
+conditions, for example
+<pre>    run := { printf "Height     Energy\n" >>> "results.txt";
+             for ( htvar := 1.0 ; htvar <= 2.0 ; htvar += 0.1 )
+             { replace_load datafilename;
+               height := htvar;
+               gogo;
+               printf "%f     %f\n",height,total_energy >> "results.txt";
+             }
+           }
+</pre>
+It is necessary that htvar NOT appear in the top of the datafile, so that
+it does not get re-initialized when replace_load is done.  You can set the
+<a href="toggle.htm#no_dump">no_dump</a>
+ property of a variable to prevent it from being dumped in the
+top of the datafile; it will be dumped in the bottom section instead.
+Example (as commands, not in the top of the datafile):
+<pre>
+  htvar := 2.3
+  htvar.no_dump on
+</pre>
+Replace_load is
+meant as a replacement for 
+<a href="#permload">permload</a>, which I never have been able to get
+to work right.
+
+
+
+
+<hr>
+<a id="reset_counts"></a><h2 class="kw">RESET_COUNTS</h2>
+<a href="#command-language">Main prompt command</a>.
+Resets to 0 various internal counters.
+The counters are: 
 <ul>
-<li><code>%d</code> - 整数</li>
-<li><code>%f</code> - 浮点数</li>
-<li><code>%e</code> - 科学计数法</li>
-<li><code>%g</code> - 紧凑浮点数</li>
-<li><code>%s</code> - 字符串</li>
-<li><code>\n</code> - 换行符</li>
-<li><code>\t</code> - 制表符</li>
+<li><a href="syntax.htm#fix_count" class="keyword">fix_count</a>,
+<li><a href="syntax.htm#unfix_count" class="keyword">unfix_count</a>,
+<li><a href="syntax.htm#where_count" class="keyword">where_count</a>,
+<li><a href="syntax.htm#equi_count" class="keyword">equi_count</a>,
+<li><a href="syntax.htm#edge_delete_count" class="keyword">edge_delete_count</a>,
+<li><a href="syntax.htm#facet_delete_count" class="keyword">facet_delete_count</a>,
+<li><a href="syntax.htm#edge_refine_count" class="keyword">edge_refine_count</a>,
+<li><a href="syntax.htm#facet_refine_count" class="keyword">facet_refine_count</a>,
+<li><a href="syntax.htm#notch_count" class="keyword">notch_count</a>,
+<li><a href="syntax.htm#vertex_dissolve_count" class="keyword">vertex_dissolve_count</a>,
+<li><a href="syntax.htm#edge_dissolve_count" class="keyword">edge_dissolve_count</a>,
+<li><a href="syntax.htm#facet_dissolve_count" class="keyword">facet_dissolve_count</a>,
+<li><a href="syntax.htm#body_dissolve_count" class="keyword">body_dissolve_count</a>,
+<li><a href="syntax.htm#vertex_pop_count" class="keyword">vertex_pop_count</a>,
+<li><a href="syntax.htm#edge_pop_count" class="keyword">edge_pop_count</a>,
+<li><a href="syntax.htm#pop_tri_to_edge_count" class="keyword">pop_tri_to_edge_count</a>,
+<li><a href="syntax.htm#pop_edge_to_tri_count" class="keyword">pop_edge_to_tri_count</a>,
+<li><a href="syntax.htm#pop_quad_to_quad_count" class="keyword">pop_quad_to_quad_count</a>,
+<li><a href="syntax.htm#edgeswap_count" class="keyword">edgeswap_count</a>,
+<li><a href="syntax.htm#t1_edgeswap_count" class="keyword">t1_edgeswap_count</a>.
 </ul>
-示例：
-<pre>
-  printf "Area: %f\n", total_area
-  printf "Vertices: %d\n", vertex_count
-  printf "Energy: %12.6e\n", total_energy
-</pre>
-另请参阅 <a href="#sprintf">sprintf</a>、<a href="#errprintf">errprintf</a>。
+Normally, a count is set to 0 at the start of a command that
+potentially affects it, 
+ accumulated during the execution of the command,
+and printed at the end of the command.  To be precise, each counter has
+a "reported" bit associated with it, and if the "reported" bit is set when
+the appropriate command (such as '<a href="single.htm#u" class="keyword">u</a>'
+ for <code>equi_count</code>) is encountered, the counter will
+be reset to 0 and the "reported" bit cleared. The "reported" bit is set by
+either <a href="#flush_counts" class="keyword">flush_counts</a> or the end of a command.  
+The idea is to have the counts from previous commands available to 
+subsequent commands as long as possible, but still have the counter
+reflect recent activity.
+
 
 <hr>
-<a name="quadratic"></a><h2 class="kw">QUADRATIC</h2>
-<a href="commands.htm#command-language">主提示命令</a>。将边设置为二次模式。
-<pre>
-  QUADRATIC
-</pre>
-将边元素设置为二次模式。在二次模式下，每条边有一个中间顶点，允许更精确地表示表面。这对于 Hessian 能量最小化和优化很有用。
-另请参阅 <a href="#linear">linear</a>、<a href="#lagrange">lagrange</a>。
+<a id="reverse_orientation"></a><h2 class="kw">REVERSE_ORIENTATION</h2>
 
-<hr>
-<a name="quit"></a><h2 class="kw">QUIT</h2>
-<a href="commands.htm#command-language">主提示命令</a>。退出 Surface Evolver。
+<a href="#command-language">Main prompt command</a>.
+For reversing the orientation of  sets of edges or facets. Syntax:
 <pre>
-  QUIT
+   REVERSE_ORIENTATION <em><a href="#generators">generator</a></em>
 </pre>
-单独使用 <code>quit</code> 会给出一个提示符以输入新的数据文件；<code>quit</code> 后跟一个值时，Evolver 立即退出并把该值用作退出码。<code>quit</code>、<code>bye</code>、<code>exit</code> 是同义词。
-
-<hr>
-<a name="rawv"></a><h2 class="kw">RAWV</h2>
-<a href="commands.htm#command-language">主提示命令</a>。原始顶点平均。
+Reverses the internal orientation of selected edges or facets,
+as if they had been entered in the datafile with the opposite
+orientation.  Useful, for example, when edges come in contact
+with a constraint and you want to get them all oriented in the
+same direction.  Relative orientations of constraint and quantity
+integrals change to compensate, so energy, volumes, etc. should
+be the same after the command, but it would be wise to check in
+your application.  Examples:
 <pre>
-  RAWV
-</pre>
-执行原始顶点平均。这将每个顶点移动到其相邻顶点的质心。此命令不考虑约束或边界，因此主要用于调试和研究。
-另请参阅 <a href="#raw_vertex_average">raw_vertex_average</a>。
-
-<hr>
-<a name="rawestv"></a><h2 class="kw">RAWESTV</h2>
-<a href="commands.htm#command-language">主提示命令</a>。最原始的顶点平均。
-<pre>
-  RAWESTV
-</pre>
-执行最原始形式的顶点平均。这与 <a href="#rawv">rawv</a> 类似，但甚至不考虑元素权重。仅用于调试和研究。
-
-<hr>
-<a name="raw_vertex_average"></a><h2 class="kw">RAW_VERTEX_AVERAGE</h2>
-<a href="commands.htm#command-language">主提示命令</a>。原始顶点平均。
-<pre>
-  RAW_VERTEX_AVERAGE
-</pre>
-执行原始顶点平均。这与 <a href="#rawv">rawv</a> 相同，但使用更明确的名称。
-
-<hr>
-<a name="rawest_vertex_average"></a><h2 class="kw">RAWEST_VERTEX_AVERAGE</h2>
-<a href="commands.htm#command-language">主提示命令</a>。最原始的顶点平均。
-<pre>
-  RAWEST_VERTEX_AVERAGE
-</pre>
-执行最原始形式的顶点平均。这与 <a href="#rawestv">rawestv</a> 相同，但使用更明确的名称。
-
-<hr>
-<a name="read"></a><h2 class="kw">READ</h2>
-<a href="commands.htm#command-language">主提示命令</a>。从文件读取命令。
-<pre>
-  READ <i>filenamestring</i>
-</pre>
-从文件读取命令并执行它们。文件中的命令就像在终端上输入它们一样。
-示例：
-<pre>
-  read "commands.txt"
+   reverse_orientation edge[7]
+   reverse_orientation facets where backbody != 0
 </pre>
 
-<hr>
-<a name="rebody"></a><h2 class="kw">REBODY</h2>
-<a href="commands.htm#command-language">主提示命令</a>。重新分配面片到体。
-<pre>
-  REBODY
-</pre>
-根据面片的几何位置重新分配面片到体。这对于修复拓扑错误很有用。
+
 
 <hr>
-<a name="recalc"></a><h2 class="kw">RECALC</h2>
-<a href="commands.htm#command-language">主提示命令</a>。重新计算所有量。
-<pre>
-  RECALC
-</pre>
-重新计算所有几何量（面积、体积、能量等）。通常在修改表面后自动调用，但也可以手动调用以确保所有量都是最新的。
+<a id="ritz"></a><h2 class="kw">RITZ</h2>
 
-<hr>
-<a name="refine"></a><h2 class="kw">REFINE</h2>
-<a href="commands.htm#command-language">主提示命令</a>。细化元素集。
-<pre>
-  REFINE <i>generator</i>
-</pre>
-细化由生成器指定的元素。对于边，这会在边的中点插入一个新顶点。对于面片，这会将三角形细分为四个三角形。细化是自适应网格生成的关键操作。
-示例：
-<pre>
-  refine edges where length > 0.5
-  refine facets where area > 0.1
-  refine edges where on_constraint 1
-</pre>
-另请参阅 <a href="#equiangulate">equiangulate</a>。
-
-<hr>
-<a name="replace_load"></a><h2 class="kw">REPLACE_LOAD</h2>
-<a href="commands.htm#command-language">主提示命令</a>。替换当前表面。
-<pre>
-  REPLACE_LOAD <i>filenamestring</i>
-</pre>
-用另一个数据文件替换当前表面，但不完全重新初始化。这与 <a href="#addload">addload</a> 不同，后者会添加到当前表面。与 <a href="#load">load</a> 不同，<code>replace_load</a> 不会重置用户定义的变量和约束。
-
-<hr>
-<a name="renumber_all"></a><h2 class="kw">RENUMBER_ALL</h2>
-<a href="commands.htm#command-language">主提示命令</a>。重新编号所有元素。
-<pre>
-  RENUMBER_ALL
-</pre>
-重新编号所有顶点、边、面片和体的 id。这会将所有 id 重新分配为从 1 开始的连续整数。这对于删除大量元素后清理 id 很有用。
-
-<hr>
-<a name="reorder_storage"></a><h2 class="kw">REORDER_STORAGE</h2>
-<a href="commands.htm#command-language">主提示命令</a>。重新排列存储顺序。
-<pre>
-  REORDER_STORAGE
-</pre>
-重新排列元素的存储顺序，以提高内存访问效率。这对于大型表面可以提高性能。
-
-<hr>
-<a name="reset_counts"></a><h2 class="kw">RESET_COUNTS</h2>
-<a href="commands.htm#command-language">主提示命令</a>。重置计数器。
-<pre>
-  RESET_COUNTS
-</pre>
-重置所有内部计数器（如细化计数、边翻转计数等）。将各种内部计数器重置为 0。
-
-<hr>
-<a name="reverse_orientation"></a><h2 class="kw">REVERSE_ORIENTATION</h2>
-<a href="commands.htm#command-language">主提示命令</a>。反转面片的方向。
-<pre>
-  REVERSE_ORIENTATION <i>generator</i>
-</pre>
-反转由生成器指定的面片的方向。这会改变面片的法线方向。这对于修复拓扑错误很有用。
-
-<hr>
-<a name="ritz"></a><h2 class="kw">RITZ</h2>
-<a href="commands.htm#command-language">主提示命令</a>。
-用于求能量 Hessian 在给定值附近的特征值。
-语法：
+<a href="#command-language">Main prompt command</a>.
+For finding eigenvalues of the energy Hessian near a given value.
+Syntax:
 <pre>
    RITZ(<em>expr</em>,<em>expr</em>)
 </pre>
-将逆移位 Hessian 的幂作用于一个随机子空间，
-以计算移位值附近的特征值。第一个参数
-是移位值。第二个参数是子空间的维数，
-即所需特征值的个数。
-它首先打印出小于、等于和
-大于移位值的特征值个数，与
-<a href="#eigenprobe" class="keyword">eigenprobe</a> 命令一样。
-随着特征值收敛到机器精度，将其打印出来。
-这可能发生得很慢，因此你可以通过按
-你的中断键（例如 CTRL-C）来中断它，剩余特征值的当前
-值将被打印出来。这
-对于检查特征值的重数很有用。移位到
-精确的特征值是合法的，但不明智，因为它们将
-不会被打印。更多信息见 <a href="eigentut.htm">Hessian 教程</a>。
-第一个特征值随后可在
+Applies powers of inverse shifted Hessian to a random subspace
+to calculate eigenvalues near the shift value.  First argument
+is the shift.  Second argument is the dimension of the subspace,
+which is the desired number of eigenvalues.
+It first prints out the number of eigenvalues less than, equal to,
+and greater than the shift value, as in the
+<a href="#eigenprobe" class="keyword">eigenprobe</a> command.
+Prints out eigenvalues as they converge to machine accuracy.
+This may happen slowly, so you can interrupt it by hitting
+whatever your interrupt key is, such as CTRL-C, and the current
+values of the remaining eigenvalues will be printed out.  Good
+for examining multiplicities of eigenvalues.  It is legal to 
+shift to an exact eigenvalue, but not wise, as they will not
+be printed.  See the <a href="eigentut.htm">Hessian tutorial</a>
+for more.
+The first eigenvalue is subsequently available in the
 <a href="syntax.htm#last_eigenvalue" class="keyword">last_eigenvalue</a>
-内部变量中取得。
-产生的完整特征值列表
-可在 <code>eigenvalues[]</code> 数组中取得。
-  示例：要得到你已知正定的 Hessian 的最低 5 个特征值：
+ internal variable.
+ The full list of eigenvalues produced is
+available in the <code>eigenvalues[]</code> array.
+  Example: To get the lowest 5 eigenvalues of a Hessian
+you know is positive definite:
 <pre>
    ritz(0,5)
 </pre>
+
 <hr>
-<a name="saddle"></a><h2 class="kw">SADDLE</h2>
-<a href="commands.htm#command-language">主提示命令</a>。
-沿 <a href="eigentut.htm">Hessian</a> 的最低负特征值
-对应的特征向量方向寻找能量最小值。
-如果没有负特征值，
-则表面保持不变。另一种形式
+<a id="renumber_all"></a><h2 class="kw">RENUMBER_ALL</h2>
+
+Reassigns element id numbers of all types of elements
+in accordance with order in storage, i.e.
+as printed with the <a href="#list" class="keyword">list</a>
+ commands.  Syntax:
+<pre>
+   RENUMBER_ALL
+</pre>
+Besides renumbering after massive
+topology changes, this can be used with the <a href="#reorder_storage"
+ class="keyword"> reorder_storage</a>
+command to number elements as you desire.  Do NOT use this command
+inside an element generator loop!
+
+<hr>
+<a id="reorder_storage"></a><h2 class="kw">REORDER_STORAGE</h2>
+
+Reorders the storage of element data structures, sorted by the
+extra attributes <code>vertex_order_key</code>, <code>edge_order_key</code>,
+<code>facet_order_key</code>,
+<code>body_order_key</code>, and <code>facetedge_order_key</code>. 
+ Originally written
+for testing dependence of execution speed on storage ordering, but
+could be useful for other purposes, particularly when 
+<a href="#renumber_all" class="keyword">renumber_all</a>
+is used afterwards.  Example:
+<pre>
+   define vertex attribute vertex_order_key real
+   define edge attribute edge_order_key real
+   define facet attribute facet_order_key real
+   define body attribute body_order_key real
+   define facetedge attribute facetedge_order_key real
+
+   reorder := {
+     set vertex vertex_order_key x+y+z;
+     set edge ee edge_order_key min(ee.vertex,vertex_order_key);
+     set facetedge fe facetedge_order_key fe.edge[1].edge_order_key;
+     set facet ff facet_order_key min(ff.vertex,vertex_order_key);
+     set body bb body_order_key min(bb.facet,facet_order_key);
+     reorder_storage;
+     }
+</pre>
+
+
+
+<hr>
+<a id="saddle"></a><h2 class="kw">SADDLE</h2>
+
+<a href="#command-language">Main prompt command</a>.
+Seek to minimum energy along the eigenvector of the lowest negative
+eigenvalue of the <a href="eigentut.htm">Hessian</a>. 
+If there is no negative eigenvalue,
+then the surface is unchanged. The alternate form 
 <pre>
    SADDLE <em>expr</em>
 </pre>
-将步长限制为 <em>expr</em>。运动向量
-之后可通过 <a href="#move" class="keyword">move</a> 命令取得。
-<hr>
-<a name="set"></a><h2 class="kw">SET</h2>
-<a href="commands.htm#command-language">主提示命令</a>。设置元素的属性值。
-<pre>
-  SET <i>generator attribute value</i>
-</pre>
-设置由生成器指定的元素的属性值。
-示例：
-<pre>
-  set facets where color == red color blue
-  set edges where on_constraint 1 no_refine
-  set vertex[5] fixed
-  set body[1] target 1.5
-</pre>
-另请参阅 <a href="#unset">unset</a>。
+will limit the step size to <em>expr</em>.  The motion vector is
+available afterwards through the <a href="#move" class="keyword">move</a> command.
 
 <hr>
-<a name="shell"></a><h2 class="kw">SHELL</h2>
-<a href="commands.htm#command-language">主提示命令</a>。
-   在可能的系统上为用户启动一个系统子 shell。无参数。语法：
+<a id="set"></a><h2 class="kw">SET</h2>
+<a href="#command-language">Main prompt command</a>.
+For  setting <a href="elements.htm#attributes">element attributes</a>
+ to values, or set boolean attributes to true. Syntax:
+<pre>
+   SET <a href="#generators"><em>generator</em></a> <em>attrib expr1</em> [ WHERE <em>expr2</em> ]
+ 
+   SET <em>generator attrib</em> [ WHERE <em>expr</em> ]
+
+   SET <em>quantityname attrib expr</em>
+
+   SET <em>quantityname attrib </em>
+
+   SET <em>instancename attrib expr</em>
+</pre>
+Here <em>generator</em> refers to an 
+<a href="#generators">element generator</a> without a
+<code>where</code> clause; I thought the commands read more naturally
+with the <code>where</code> clause last.
+The first form set the value of the attribute <i>attrib</i> to the
+value <i>expr1</i> for all elements of the given type that satisfy
+<i>expr2</i>. 
+The second form is used to set boolean attributes to true.
+ SET can change
+   the following attributes: constraint, coordinates, density, orientation,
+ user-defined extra attributes,
+    body target volume, body volconst, fixed, frontbody, backbody,
+    pressure, color, frontcolor, backcolor, etc.
+Boolean attributes include fixed, bare, no_refine, named quantities,  named
+    method instances, etc..
+
+ Setting the pressure on a body automatically unfixes
+    its target volume, and vice versa. 
+For constraint, the <i>expr</i> is the constraint number.
+    If using set to put a vertex on a parametric boundary, set the 
+    vertex's boundary parameters p1, p2, etc. first.
+Examples:
+<pre>
+  set facets density 0.3 where original == 2
+  set vertices x 3*x where id &lt; 5  // multiplies x coordinate by 3
+  set body target 5 where id == 1   // sets body 1 target volume to 5
+  set vertices constraint 1 where id == 4
+  set facet color clear where original &lt; 5
+  foreach facet ff do set ff color red
+  define vertex attribute weight real; set vertex weight 3
+  set vertex quantity my_quantity
+  set vertex[1].facet color red
+  set facet no_refine where color==red
+</pre>
+<p>
+ The last two forms set the value of a named quantity or named method instance attribute.
+ For a named quantity, the settable attributes are target, modulus, volconst, and
+ tolerance. For a named method instance, only modulus.  There is no implicit
+ reference to the quantity in the expression, so say
+<pre>
+   set myquant target myquant.value 
+</pre>
+ rather than  <code class="code">set myquant target value</code>.  Probably
+easier to use ordinary assignment syntax, for example
+<pre>
+  myquant.target := myquant.value
+</pre>
+But <code>set</code> is useful for setting quantity boolean attributes
+<a href="quants.htm#fixed-quantity" class="keyword">fixed</a>,
+<a href="quants.htm#energy-quantity" class="keyword">energy</a>,
+<a href="quants.htm#info_only-quantity" class="keyword">info_only</a>, and
+<a href="quants.htm#conserved-quantity" class="keyword">conserved</a>.
+Example:
+<pre>
+   set myquant info_only
+   set myquant fixed
+   set myquant energy
+   set myquant conserved
+</pre>
+
+
+
+<p>
+Also see <a href="#unset">unset</a>.
+<hr>
+<a id="shell"></a><h2 class="kw">SHELL</h2>
+
+<a href="#command-language">Main prompt command</a>.
+   Invokes a system subshell for the user on systems where this is 
+   possible.  No arguments.   Syntax:
 <pre>
    SHELL
 </pre>
- 要执行明确的 shell 命令，请参阅 <a href="#system" class="keyword">system</a>
-命令。
+ See the <a href="#system" class="keyword">system</a>
+command for execution of an explicit shell command.
+
 <hr>
-<a name="show"></a><h2 class="kw">SHOW</h2>
-<a href="commands.htm#command-language">主提示命令</a>。显示元素的详细信息。
+<a id="show"></a><h2 class="kw">SHOW</h2>
+<a href="#command-language">Main prompt command</a>.
+Which edges and facets are actually shown in graphics displays
+can be controlled by defining boolean expressions that edges or
+facets must satisfy in order to be passed to the graphics display.
+There are two expressions internally: one for edges and one for facets.
+They may be set with the syntax
 <pre>
-  SHOW <i>generator</i>
+   SHOW EDGES [<em>name</em>] WHERE <em>expr</em>
+   
+   SHOW FACETS [<em>name</em>] WHERE <em>expr</em>
 </pre>
-通过定义边或面片必须满足的布尔表达式来控制哪些边和面片显示在图形显示中。语法为 <code>SHOW EDGES [name] WHERE expr</code> 和 <code>SHOW FACETS [name] WHERE expr</code>。
-示例：
+The default is to show all facets, and to show all special edges:
+<a href="elements.htm#fixed,-edge">fixed</a> edges, 
+<a href="elements.htm#constraints,-edge">constraint</a> edges, 
+<a href="elements.htm#boundary,-edge">boundary</a> edges, and edges without
+exactly two adjacent facets.  The defaults can be restored with
+"<code>show facets</code>" and "<code>show edges</code>".  Some graphics
+modules (like geomview) can show edges of facets on their own initiative.
+This is separate from the edge show criterion here;  to show the colors
+of edges, the edges must satisfy the criterion.  <code>Show</code> causes
+graphics to be redrawn. If a graphics display
+is not active, <code>show</code> will start <a href="graphics.htm#screen-graphics">
+screen graphics</a>.  <a href="#show_expr"><code>Show_expr</code></a> is the same as
+<code>show</code> in setting the show expressions, except it does not start
+graphics.  <code>Show</code> alone will just start screen graphics.
+Examples:
+<pre> show facets where color == red
+ show edges where 1
+ show edges where color != black
+ show facets ff where sum(ff.edge,length) > 1
+</pre>
+The string model will show facets (default is not to show them) as
+the facet show expression specifies, but the triangulation algorithm
+is fairly simple.
+<p>
+As an edge or facet attribute, <code>show</code> is a Boolean read-only
+attribute giving the current status of the edge or facet. For
+example, to report the number of edges being shown, do
 <pre>
-  show vertex[1]
-  show edge where on_constraint 1
+   print sum(edge,show)
 </pre>
 
 <hr>
-<a name="show_expr"></a><h2 class="kw">SHOW_EXPR</h2>
-<a href="commands.htm#command-language">主提示命令</a>。显示表达式的值。
-<pre>
-  SHOW_EXPR <i>generator expr</i>
-</pre>
-显示由生成器指定的元素的表达式值。
-示例：
-<pre>
-  show_expr edges, length
-  show_expr facets, area
-</pre>
-
+<a id="show_expr"></a><h2 class="kw">SHOW_EXPR</h2>
+<a href="#command-language">Main prompt command</a>.
+This does the same as <a href="#show"><code>show</code></a>, except it does
+not start or redraw graphics; it just sets a show expression.  Good for
+use in the <a href="datafile.htm#read-section">read</a> section of the
+datafile for controlling which elements will be displayed without
+automatically starting a display.
 <hr>
-<a name="show_trans"></a><h2 class="kw">SHOW_TRANS</h2>
-<a href="commands.htm#command-language">主提示命令</a>。
-  将一串图形命令应用于图像变换矩阵而不
- 进行任何图形显示。语法：
+
+<a id="show_trans"></a><h2 class="kw">SHOW_TRANS</h2>
+<a href="#command-language">Main prompt command</a>.
+  Applies string of graphics commands to the image transformation
+   matrix without doing any graphic display.  Syntax:
 <pre>
    SHOW_TRANS <em>string</em>
 </pre>
- 该字符串必须放在双引号中或是一个字符串变量，并且
-     格式与常规图形命令
- 提示符所接受的相同。示例：
+ The string must be in  double quotes or be a string variable, and
+     is the same format as is accepted by the regular graphics command
+ prompt. Example:
 <pre>
   show_trans "rrdd5z" 
 </pre>
+
 <hr>
-<a name="showq"></a><h2 class="kw">SHOWQ</h2>
-<a href="commands.htm#command-language">主提示命令</a>。
-显示 <a href="graphics.htm#screen-graphics">屏幕图形</a>，
- 但立即返回主提示符并且
- 不进入图形命令模式。语法：
+<a id="showq"></a><h2 class="kw">SHOWQ</h2>
+<a href="#command-language">Main prompt command</a>.
+Displays <a href="graphics.htm#screen-graphics">screen graphics</a>,
+ but returns immediately to the main prompt and
+ does not go into graphics command mode.  Syntax:
 <pre>
    SHOWQ
 </pre>
- 适用于脚本，或
- 数据文件的 <a href="datafile.htm#read-section" class="keyword">read</a> 段
- 以自动启动图形。
-<hr>
-<a name="simplex_to_fe"></a><h2 class="kw">SIMPLEX_TO_FE</h2>
-<a href="commands.htm#command-language">主提示命令</a>。将单纯形网格转换为有限元网格。
-<pre>
-  SIMPLEX_TO_FE
-</pre>
-将单纯形网格（如从 <a href="elements.htm#tetrahedra">四面体</a> 数据文件加载的）转换为 Surface Evolver 的有限元格式。
+ Good for scripts, or
+ the <a href="datafile.htm#read-section" class="keyword">read</a> section
+ of the datafile to start graphics automatically.
+
+
 
 <hr>
-<a name="sobolev"></a><h2 class="kw">SOBOLEV</h2>
-<a href="commands.htm#command-language">主提示命令</a>。执行一步 Sobolev 梯度流最小化。
+<a id="simplex_to_fe"></a><h2 class="kw">SIMPLEX_TO_FE</h2>
+<a href="#command-language">Main prompt command</a>.
+Converts a 
+<a href="model.htm#simplex-model">simplex model</a>
+ surface to a <a href="model.htm#string-model">string</a>
+ or <a href="model.htm#soapfilm-model">soapfilm
+model</a> surface. Syntax:
 <pre>
-  SOBOLEV
+   SIMPLEX_TO_FE
 </pre>
-执行一步 Sobolev 梯度流最小化。这与 <a href="#hessian-command">hessian</a> 类似，但使用不同的度量。对于某些问题，这可能更有效。
+ Only works for dimension 1 or 2 surfaces,
+but works in any ambient dimension.
+
+
 
 <hr>
-<a name="sprintf"></a><h2 class="kw">SPRINTF</h2>
-<a href="commands.htm#command-language">主提示命令</a>。格式化字符串。
-<pre>
-  SPRINTF <i>var,formatstring,args...</i>
-</pre>
-将格式化输出存储到字符串变量中，而不是打印出来。
-示例：
-<pre>
-  sprintf message, "Area: %f", total_area
-</pre>
-另请参阅 <a href="#printf">printf</a>。
+<a id="sobolev_seek"></a>
+<a id="sobolev"></a><h2 class="kw">SOBOLEV</h2>
+
+<a href="#command-language">Main prompt command</a>.
+Uses a positive definite approximation to the area Hessian
+to do one Newton iteration, following a scheme due to
+Renka and Neuberger <a href="biblio.htm#ref[RN]">[RN]</a>. 
+Works only on area with fixed
+boundary; no volume constraints or anything else.  Seems to converge
+very slowly near minimum, so not a substitute for other iteration
+methods.  But if you have just a simple soap film far, far from
+the minimum, then this method can make a big first step.
+<code>sobolev_seek</code> will do an energy-minimizing search in the
+direction. 
 
 <hr>
-<a name="subcommand"></a><h2 class="kw">SUBCOMMAND</h2>
-<a href="commands.htm#command-language">主提示命令</a>。
-调用一个辅助命令解释器。语法：
+<a id="sprintf"></a><h2 class="kw">SPRINTF</h2>
+<a href="#command-language">Main prompt command</a>.
+  Prints to a formatted string  using the standard C sprintf function. May
+  be used whereever a <a href="syntax.htm#stringexpr"><em>stringexpr</em></a>
+ is called for in syntax.
+  Otherwise same as <a href="#printf" class="keyword">printf</a>.
+Syntax:
+<pre>
+   SPRINTF <em>stringexpr,expr,expr,...</em>
+</pre>
+Example:
+<pre>
+   dumpname := sprintf "file%04g.dmp",counter
+</pre>
+
+
+
+<hr>
+<a id="subcommand"></a><h2 class="kw">SUBCOMMAND</h2>
+<a href="#command-language">Main prompt command</a>.
+Invokes a subsidiary command interpreter. Syntax:
 <pre>
    SUBCOMMAND
 </pre>
-如果你希望在脚本中途暂停以
-给用户输入命令的机会，这很有用。
-子命令解释器给出提示符
-<code>Subcommand:</code> 而不是 <code>Enter command:</code>。
-子命令可以嵌套数层深，此时
-提示符将显示子命令层级。要
-退出子命令提示符，使用 <code>q</code>、<code>quit</code>
-或 <code>exit</code>。<a href="#abort" class="keyword">abort</a>
-命令将返回同一
-子命令层级的提示符。
-<hr>
-<a name="system"></a><h2 class="kw">SYSTEM</h2>
-<a href="commands.htm#command-language">主提示命令</a>。执行系统命令。
-<pre>
-  SYSTEM <i>stringexpr</i>
-</pre>
-将字符串发送到操作系统执行。
-示例：
-<pre>
-  system "ls -l"
-  system "gcc -o myprog myprog.c"
-</pre>
-另请参阅 <a href="#shell">shell</a>。
+Useful if you want to pause in the middle of a script to
+give the user the chance to enter commands.
+A subcommand interpreter gives the prompt
+<code>Subcommand:</code> instead of <code>Enter command:</code>.
+Subcommands may be nested several deep, in which case
+the prompt will display the subcommand level.  To 
+exit a subcommand prompt, use <code>q</code>, <code>quit</code>,
+or <code>exit</code>.  The <a href="#abort" class="keyword">abort</a>
+command will return to the prompt on the same
+subcommand level.
+
+
 
 <hr>
-<a name="transform_depth"></a><h2 class="kw">TRANSFORM_DEPTH</h2>
-<a href="commands.htm#command-language">主提示命令</a>。设置变换显示深度。
+<a id="system"></a><h2 class="kw">SYSTEM</h2>
+<a href="#command-language">Main prompt command</a>.
+For executing a program outside Evolver. Syntax:
 <pre>
-  TRANSFORM_DEPTH <i>expr</i>
+  SYSTEM <em>stringexpr</em>
 </pre>
-设置图形显示中的对称变换深度。这控制显示多少个变换后的表面副本。
-示例：
-<pre>
-  transform_depth 3
-</pre>
-另请参阅 <a href="#transform_expr">transform_expr</a>。
+   Invokes a subshell to execute the given command, on systems
+   where this is possible. Command must be
+   a quoted string or a string variable.  
+   Will wait for command to finish before resuming.
 
 <hr>
-<a name="transform_expr"></a><h2 class="kw">TRANSFORM_EXPR</h2>
-<a href="commands.htm#command-language">主提示命令</a>。设置变换表达式。
+<a id="transform_depth"></a><h2 class="kw">TRANSFORM_DEPTH</h2>
+<a href="#command-language">Main prompt command</a>.
+Quick way of generating all possible view transforms from
+<a href="datafile.htm#view-generators">view transform generators</a>,
+to a given depth <i>n</i>.  Syntax:
 <pre>
-  TRANSFORM_EXPR <i>stringexpr</i>
+  TRANSFORM_DEPTH n
 </pre>
-设置用于生成对称变换的表达式。这对于具有特殊对称性的表面很有用。
-另请参阅 <a href="#transform_depth">transform_depth</a>。
+where n is the maximum number of generators to multiply together.
+This will toggle immediate showing of 
+<a href="toggle.htm#transforms">transforms</a>, if they are
+not already being shown.
 
 <hr>
-<a name="t1_edgeswap"></a><h2 class="kw">T1_EDGESWAP</h2>
-<a href="commands.htm#command-language">主提示命令</a>。执行 T1 边交换。
+<a id="transform_expr"></a><h2 class="kw">TRANSFORM_EXPR</h2>
+<a href="#command-language">Main prompt command</a>.
+If <a href="datafile.htm#view-generators">view transform generators</a>
+were included in the datafile, then a set of view transforms may be
+generated by an expression with syntax much like a regular expression.
+Syntax:
 <pre>
-  T1_EDGESWAP <i>generator</i>
+   TRANSFORM_EXPR <em>stringexpr</em>
 </pre>
-在弦模型中执行 T1 拓扑变换。当应用于连接两个三重点的边时，它会重新连接边，使原本相邻的两个面不再相邻，而原本不相邻的两个面变为相邻。
-它会静默跳过不满足两个三重点条件的边，以及因固定性或约束不相容而不能翻转的边。
-语法：
+The expression in the string
+ generates a set of transform matrices, and are compounded
+by the following rules.  Here a lower-case letter stands for one of the
+generators, and an upper-case letter for an expression.  The expression
+syntax:
+<table>
+<tr><td>a</td><td>  Generates set {I,a}.</td></tr>
+<tr><td>!a</td><td>  Generates set {a}.</td></tr>
+<tr><td>AB</td><td>  Generates all ordered products of pairs from A and B.</td></tr>
+<tr><td>nA</td><td>  Generates all n-fold ordered products.</td></tr>
+<tr><td>A|B</td><td>  Generates union of sets A and B.</td></tr>
+<tr><td>(A)</td><td>  Grouping; generates same set as A.</td></tr>
+</table>
+The precedence order is that nA is higher than AB which is higher than A|B.
+The "!" character suppresses the identity matrix in the set of matrices
+generated so far.
+Note that the expression string must be enclosed in double quotes or be
+a string variable.  Examples:
+<pre>
+  transform_expr "3(a|b|c)"    //all products of 3 or fewer generators
+  transform_expr "abcd"  // generates 16 transforms
+  transform_expr "!a!a!a!a!"  // generates one transform
+</pre>
+All duplicate transforms are removed (see
+<a href="toggle.htm#view_transforms_use_unique_point" class="keyword">
+view_transforms_use_unique_point</a> for the definition of duplicate),
+ so the growth of the sets does not
+get out of hand.  Note the identity transform is always included.  The 
+letter denoting a single generator may be upper or lower case.  The order
+of generators is the same as in the datafile.  In the 
+<a href="model.htm#torus-model">torus model</a>,
+transforms along the three period vectors are always added to the end
+of the list of generators given in the datafile. If 26 generators are not
+enough for somebody, let me know.
+The current value of the expression may be accessed as a string
+variable <code>transform_expr</code>,
+ and the number of transformations generated can be
+accessed as <a href="syntax.htm#transform_count" class="keyword">transform_count</a>. 
+For example, 
+<pre>  print transform_expr
+  print transform_count
+</pre>
+
+<hr>
+<a id="t1_edgeswap"></a><h2 class="kw">T1_EDGESWAP</h2>
+<a href="#command-language">Main prompt command</a>.
+Does a T1 topological transition in the string model. 
+When applied to an edge joining two triple points, it reconnects edges
+so that opposite faces originally adjacent are no longer adjacent, but
+two originally non-adjacent faces become adjacent.  
+<pre>
+      \_/   =&gt;   \ /
+      / \         |
+                 / \
+</pre>
+It will silently
+skip edges it is applied to that don't fulfill the two triple endpoint
+criteria, or whose flipping is barred due to fixedness or constraint
+incompatibilities.  The number of edges flipped can be accessed through
+the <a href="syntax.htm#t1_edgeswap_count" class="keyword">t1_edgeswap_count</a> internal
+variable. Running with the <a href="toggle.htm#verbose" class="keyword">verbose</a>
+toggle on will print details of what it is doing.
+Syntax:
 <pre>
    T1_EDGESWAP <em>edge_generator</em>
 </pre>
-另请参阅 <a href="#edgeswap">edgeswap</a>。
+Examples:
+<pre>
+   t1_edgeswap edge[23]
+   t1_edgeswap edge where length &lt; 0.1
+</pre>
 
 <hr>
-<a name="unfix"></a><h2 class="kw">UNFIX</h2>
-<a href="commands.htm#command-language">主提示命令</a>。取消固定元素集。
+<a id="unfix"></a><h2 class="kw">UNFIX</h2>
+<a href="#command-language">Main prompt command</a>.
+   Removes the <a href="elements.htm#fixed" class="keyword">fixed</a> 
+attribute from a set of elements. Syntax:
 <pre>
-  UNFIX <i>generator</i>
+   UNFIX <em>generator</em>
 </pre>
-取消固定由生成器指定的元素。这与 <a href="#fix">fix</a> 相反。取消固定的元素在演化期间可以移动。
-示例：
+ Example:
+<pre>  unfix vertices where on_constraint 2
+</pre>
+Can also convert a parameter from non-optimizing to
+<a href="datafile.htm#optimizing_parameter">optimizing</a>.
+Example:
 <pre>
-  unfix vertices where on_constraint 1
-  unfix vertex[5]
+  unfix radius
 </pre>
-另请参阅 <a href="#fix">fix</a>。
+Can also convert a 
+<a href="quants.htm">named quantity</a> from 
+<a href="quants.htm#fixed-quantity" class="keyword">fixed</a>
+<a href="quants.htm#info_only-quantity" class="keyword">info_only</a>.
 
 <hr>
-<a name="unset"></a><h2 class="kw">UNSET</h2>
-<a href="commands.htm#command-language">主提示命令</a>。取消设置元素的属性。
+<a id="unset"></a><h2 class="kw">UNSET</h2>
+<a href="#command-language">Main prompt command</a>.
+Removes a boolean attribute from a set of elements. Syntax:
 <pre>
-  UNSET <i>generator attribute</i>
+   UNSET <em>elements</em> [<em>name</em>] <em>attrib where clause</em>
 </pre>
-取消设置由生成器指定的元素的属性。这与 <a href="#set">set</a> 相反。
-示例：
-<pre>
-  unset facets where color == red no_refine
-  unset edges where on_constraint 1 fixed
+ Unsettable attributes 
+   are fixed (<a href="elements.htm#fixed,-vertex">vertices</a>,
+   <a href="elements.htm#fixed,-edge">edges</a>, or
+   <a href="elements.htm#fixed,-facet">facets</a>)
+   , body <a href="elements.htm#target-volume">target volume</a>,
+   body <a href="elements.htm#pressure,-body">pressure</a>, body 
+   gravitational <a href="elements.htm#density,-body">density</a>,
+   non-global <a href="quants.htm">named quantities</a>,
+   non-global <a href="quants.htm">named methods</a>,
+   level-set <a href="constrnt.htm">constraints</a>, 
+   <a href="constrnt.htm#parametric-boundaries">parametric boundary</a>,
+   <a href="elements.htm#frontbody,-facet">frontbody</a>, or
+   <a href="elements.htm#backbody,-facet">backbody</a>.
+     A use for the
+   last is to use a boundary or constraint to define an initial
+   curve or surface, refine to get a decent triangulation, then
+   use "unset vertices boundary 1" and "unset edges boundary 1"
+   to free the curve or surface to evolve.  The form "unset
+   facet bodies ..." is also available to disassociate given
+   facets from their bodies. Examples:
+<pre>   unset body[1] target
+   unset vertices constraint 1; unset edges constraint 1
 </pre>
-另请参阅 <a href="#set">set</a>。
 
 <hr>
-<a name="vertex_average"></a><h2 class="kw">VERTEX_AVERAGE</h2>
-<a href="commands.htm#command-language">主提示命令</a>。执行顶点平均。
-<pre>
-  VERTEX_AVERAGE
+<a id="vertex_average"></a><h2 class="kw">VERTEX_AVERAGE</h2>
+<a href="#command-language">Main prompt command</a>.
+Does vertex averaging for one vertex at a time. Syntax:
+<pre>  VERTEX_AVERAGE <em>vertex_generator</em>
 </pre>
-执行顶点平均。这将每个顶点移动到其相邻顶点的加权质心。权重基于相邻边和面片的几何属性。这有助于平滑表面。
-另请参阅 <a href="#rawv">rawv</a>、<a href="#rawestv">rawestv</a>。
+The action is the same as the <a href="single.htm#V">V</a> command,
+except that each new vertex position is calculated sequentially,
+instead of simultaneously, and an arbitrary subset of vertices 
+may be specified. Fixed vertices do not move. Examples:
+<pre>  vertex_average vertex[2]
+  vertex_average vertex where id &lt; 10
+  vertex_average vertex vv where max(vv.facet,color==red) == 1
+</pre>
 
 <hr>
-<a name="vertex_merge"></a><h2 class="kw">VERTEX_MERGE</h2>
-<a href="commands.htm#command-language">主提示命令</a>。
-将两个 soapfilm 模型的顶点合并为一个。
-用于连接相互接触的表面。
-不应用于已经由一条边连接的顶点。
- 语法：
+<a id="vertex_merge"></a><h2 class="kw">VERTEX_MERGE</h2>
+<a href="#command-language">Main prompt command</a>.
+Merges two soapfilm-model vertices into one. 
+Meant for joining together surfaces that bump into each other. 
+Should not be used for vertices already joined by an edge.
+ Syntax:
 <pre>
   VERTEX_MERGE(expr,expr)
 </pre>
-注意语法是一个接受整数顶点 id 参数的函数，而不是元素
-生成器。执行后第一个顶点仍然存在。
-示例：
+Note the syntax is a function taking integer vertex id arguments, not element
+generators.  The first vertex exists after execution..
+Example:
 <pre>
    vertex_merge(3,12)
 </pre>
+
 <hr>
-<a name="whereami"></a><h2 class="kw">WHEREAMI</h2>
-<a href="commands.htm#command-language">主提示命令</a>。
-如果 Evolver 处于调试断点，
-那么 <code>whereami</code> 将打印
-为到达当前断点而调用的命令序列的堆栈跟踪。
-语法：
+<a id="whereami"></a><h2 class="kw">WHEREAMI</h2>
+<a href="#command-language">Main prompt command</a>.
+If Evolver is at a debugging breakpoint,
+then <code>whereami</code> will print a stack trace
+of the sequence of commands invoked to get to
+the current breakpoint.
+Syntax:
 <pre>
    WHEREAMI
 </pre>
-<hr>
-<a name="wrap_vertex"></a><h2 class="kw">WRAP_VERTEX</h2>
-<a href="commands.htm#command-language">主提示命令</a>。包裹顶点。
-<pre>
-  WRAP_VERTEX <i>v_id,transform</i>
-</pre>
-将顶点 <code>v_id</code> 应用指定的对称变换。这对于在具有对称性的表面上移动顶点很有用。
-示例：
-<pre>
-  wrap_vertex 1, 3
-</pre>
 
 <hr>
-<a name="zoom"></a><h2 class="kw">ZOOM</h2>
-<a href="commands.htm#command-language">主提示命令</a>。
-用于隔离表面的一个区域。语法：
+<a id="wrap_vertex"></a><h2 class="kw">WRAP_VERTEX</h2>
+<a href="#command-language">Main prompt command</a>.
+Syntax:
+<pre> 
+   WRAP_VERTEX(<em>vexpr</em>,<em>wexpr</em>)
+</pre>
+In a symmetry group model (usually the torus model), 
+transforms the coordinates of
+vertex number <em>vexpr</em> by symmetry group element <em>wexpr</em>
+and adjusts wraps of adjacent edges accordingly.
+Good for tidying up vertices that have wandered too far outside
+the unit cell during evolution.  See the file <code>rewrap.cmd</code>
+in the Evolver distribution for an example of its use.
+
+<hr>
+<a id="zoom"></a><h2 class="kw">ZOOM</h2>
+<a href="#command-language">Main prompt command</a>.
+For isolating a region of a surface. Syntax:
 <pre>
    ZOOM <em>integer expr</em>
 </pre>
-   放大 id 为给定 <em>integer</em> 的顶点，半径为
-   给定的 <em>expr</em>。与 '<a href="single.htm#Z" class="keyword">Z</a>' 命令
-   相同，但不是交互式的。
+   Zooms in on vertex whose id is the given <em>integer</em>, with radius the
+   given <em>expr</em>.  Same as the '<a href="single.htm#Z" class="keyword">Z</a>' command, 
+   but not interactive.  
+
 <hr>
-<a name="redirect"></a><h2>重定向</h2>
-<p>
-命令输出可以用 unix 风格的追加符号 '<code>&gt;&gt;</code>' 重定向到文件。这会将输出追加到
-文件；它不会擦除任何已存在的文件。语法：</p>
-<pre>
-   <em>command</em> &gt;&gt; <a href="syntax.htm#stringexpr"><em>stringexpr</em></a>
-</pre>
-<p>
-要从文件开头写入，覆盖任何已存在的文件，
-命令的输出可以用
-符号 '<code>&gt;&gt;&gt;</code>' 重定向。
-语法：</p>
-<pre>
-   <em>command</em> &gt;&gt;&gt; <a href="syntax.htm#stringexpr"><em>stringexpr</em></a>
-</pre>
- 由于
-     '<code>&gt;</code>' 被用作比较运算符，使用 '<code>&gt;</code>' 的重定向不可用。</p>
-<p>
-标准重定向不适用于错误消息，包括
-用 "errprintf" 做的输出，这是基于这样的假设：用户希望
-它们在脚本运行时可见地显示在屏幕上。然而，错误
-消息可以用 '<code>&gt;&gt;2</code>' 和 '<code>&gt;&gt;&gt;2</code>' 重定向。"2" 来源于
-这样的事实：在流行的操作系统中，标准
-错误输出内部是文件号 2。重定向错误
-消息例如可能对于保存
-"C" 或 "chack" 命令的输出很有用。</p>
-<p>
-命令的输出可以用
-unix 风格的管道符号 '<code>|</code>' 管道传输到系统命令。语法：</p>
-<pre>
-   <em>command</em> | <a href="syntax.htm#stringexpr"><em>stringexpr</em></a>
-</pre>
-  <em>stringexpr</em> 被解释为系统命令。
-  <p>
-
-      示例：</p>
-<pre>
-   list facets | "more"
-   list vertices | "tee vlist" ; g 10 | "tee g.out"
-   { {g 10; u } 20 } &gt;&gt; "logfile"
-   {foreach facet do print area} | "cat &gt; areafile"
-</pre>
-<hr>
-
-<h2>另请参阅</h2>
-<ul>
-<li><a href="syntax.htm">表达式语法</a> - 表达式和操作符的详细文档</li>
-<li><a href="elements.htm">元素</a> - 顶点、边、面片、体的属性和操作</li>
-<li><a href="constraints.htm">约束</a> - 约束的定义和使用</li>
-<li><a href="method.htm">方法</a> - 能量和体积方法的定义</li>
-<li><a href="single.htm">单字母命令</a> - 快捷命令</li>
-<li><a href="graphics.htm">图形命令</a> - 图形显示命令</li>
-</ul>
-
-<p>
-<a href="#doc_top">返回页面顶部</a></p>
-<p>
-<a href="index.htm">返回 Surface Evolver 主页</a></p>
-
-  <script src="nav-panel.js"></script>
+<a href="evolver.htm#doc_top">Back to top of Surface Evolver documentation.</a>
+<a href="index.htm">Index.</a>
 </body>
 </html>
+

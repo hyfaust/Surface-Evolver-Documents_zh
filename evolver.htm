@@ -1,102 +1,117 @@
-<!DOCTYPE html>
-<link rel="stylesheet" href="evdoc-style.css">
+<!DOCTYPE HTML>
+<head>
+   <title>Surface Evolver Documentation</title>
+<link rel="stylesheet" type="text/css" href="evdoc-style.css" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" >
+</head>
+<body>
 <a   id="doc-top"></a>
 <div class="center">
-<h1>Surface Evolver</h1>
+<h1>The Surface Evolver </h1>
 
 <a href="http://www.susqu.edu/brakke/">
 Kenneth A. Brakke</a><br>
-数学系 <br>
-萨斯奎哈纳大学 <br>
-宾夕法尼亚州塞林斯格罗夫，17870 <br>
+Mathematics Department <br> 
+Susquehanna University <br>
+Selinsgrove, PA, 17870 <br>
 brakke@susqu.edu<br>
 <p>
-曾获得以下机构的支持 <br>
-几何中心 <br>
-明尼苏达大学 <br>
-明尼苏达州明尼阿波利斯，55454<br>
+with past support from <br>
+The Geometry Center <br>
+University of Minnesota <br>
+Minneapolis, MN 55454<br>
 
-<h2>版本 2.70，2013年8月15日</h2>
+
+<h2>Version 2.70, August 15, 2013</h2>
 </div>
-<hr>
-<h2><a   id="table-of-contents">目录</a></h2>
+<hr style="width:100%">
+<h2><a   id="table-of-contents">Contents</a></h2>
 
 <table>
 <tr>
-<td>
+<td style="vertical-align:text-top">
 <ul>
-<li><a HREF="intro.htm#overview">概述</a> </li>
+<li><a HREF="intro.htm#overview">Overview</a> </li>
 
-<li><a HREF="install.htm">获取与安装</a> </li>
+<li><a HREF="install.htm">Acquisition and installation</a> </li>
 
-<li><a HREF="general.htm#options">命令行选项</a> </li>
+<li><a HREF="general.htm#options">Command line options</a> </li>
 
-<li><a HREF="tutorial.htm">教程与示例</a> </li>
+<li><a HREF="tutorial.htm">Tutorial and examples</a> </li>
 
-<li><a HREF="elements.htm">几何元素与属性</a> </li>
+<li><a HREF="elements.htm">Geometric elements and attributes</a> </li>
 
-<li><a HREF="model.htm">表面模型</a> </li>
+<li><a HREF="model.htm">Surface models</a> </li>
 
-<li><a HREF="energies.htm">能量</a> </li>
+<li><a HREF="energies.htm">Energies</a> </li>
 
-<li><a HREF="constrnt.htm">约束与边界</a> </li>
+<li><a HREF="constrnt.htm">Constraints and boundaries</a> </li>
 
-<li><a HREF="quants.htm">命名量与方法</a> </li>
+<li><a HREF="quants.htm">Named quantities and methods</a> </li>
 
-<li><a HREF="syntax.htm">语法</a> </li>
+<li><a HREF="syntax.htm">Syntax</a> </li>
 
-<li><a HREF="datafile.htm">数据文件</a> </li>
+<li><a HREF="datafile.htm">Datafile</a> </li>
 
-<li><a HREF="general.htm#initialization">表面初始化</a> </li>
+<li><a HREF="general.htm#initialization">Surface initialization</a> </li>
 
-<li><a HREF="graphics.htm">图形</a> </li>
+<li><a HREF="graphics.htm">Graphics</a> </li>
 
 </ul>
 </td>
 
-<td>
+<td style="vertical-align:text-top">
 <ul>
-<li><a HREF="commands.htm">命令语言</a> </li>
+<li><a HREF="commands.htm">Command language</a> </li>
 
-<li><a HREF="graphics.htm#graphics-commands">图形模式命令</a>
+<li><a HREF="graphics.htm#graphics-commands">Graphics mode commands</a>
 </li>
 
-<li><a HREF="eigentut.htm">Hessian 矩阵、特征值与特征向量</a> </li>
+<li><a HREF="eigentut.htm">Hessian, eigenvalues, and eigenvectors</a> </li>
 
-<li><a HREF="general.htm#error-handling">错误处理</a> </li>
+<li><a HREF="general.htm#error-handling">Error handling</a> </li>
 
-<li><a HREF="general.htm#interrupts">中断执行</a> </li>
+<li><a HREF="general.htm#interrupts">Interrupting execution</a> </li>
 
-<li><a HREF="scripts.htm">示例命令脚本</a> </li>
+<li><a HREF="scripts.htm">Sample command scripts</a> </li>
 
-<li><a HREF="debugging.htm">调试</a> </li>
+<li><a HREF="debugging.htm">Debugging</a> </li>
 
-<li><a HREF="profiling.htm">性能分析</a> </li>
+<li><a HREF="profiling.htm">Profiling</a> </li>
 
-<li><a HREF="hints.htm">提示与技巧</a> </li>
+<li><a HREF="hints.htm">Hints</a> </li>
 
-<li><a HREF="general.htm#bugs">已知问题</a> </li>
+<li><a HREF="general.htm#bugs">Bugs</a> </li>
 
-<li><a HREF="biblio.htm">参考文献</a> </li>
+<li><a HREF="biblio.htm">Bibliography</a> </li>
 
-<li><a HREF="index.htm">索引</a></li>
+<li><a HREF="index.htm">Index</a> </li>
 
-<li><a HREF="general.htm#newsletters">通讯简报</a> </li>
+<li><a HREF="general.htm#newsletters">Newsletters</a> </li>
 </ul>
 </td>
 </tr>
 </table>
 
-本 HTML 版本的 Evolver 文档包含了<a href="install.htm#documentation">印刷版手册</a>中的大部分内容，主要例外是包含大量数学公式的章节，例如更高级的示例和技术参考章节。目前尚未包含所有可能的链接，但您可以查阅索引来查找所需内容。
+This HTML version of the Evolver documentation contains most of what
+the <a href="install.htm#documentation">printed manual</a>
+ has, with the main exception of sections with a lot
+of mathematical formulas, such as the more advanced examples and the
+Techical Reference chapter.  Not all possible links are in yet, but
+you can consult the <a href="index.htm">Index</a> to find something.
 
-<h2> 网页主页 </h2>
+<h2> Web home page </h2>
 
-我的网页主页是 <a href="http://www.susqu.edu/brakke/">
-http://www.susqu.edu/brakke/</a>。
-与 Evolver 相关的材料和链接将在那里发布。特别是，那里有许多表面的示例。
+My Web home page is <a href="http://www.susqu.edu/brakke/">
+http://www.susqu.edu/brakke/</a>.
+Evolver-related material and links will be posted there.  In
+particular, there are many examples of surfaces.
 
-<hr><p>
+
+<hr><a HREF="evolver.htm#doc-top">Back to top of Surface Evolver documentation.</a>
+<p>
 <a href="http://www.susqu.edu/brakke/">
-作者主页。</a>
+Author's home page.</a>
 
-  <script src="nav-panel.js"></script>
+</body>
+</html>

@@ -1,330 +1,554 @@
-<a   id="3ds.cmd" class="name">3ds.cmd</a></h3>
+<!DOCTYPE HTML>
+<HEAD><TITLE>Surface Evolver Documentation - Script Examples</title>
+<link rel="stylesheet" type="text/css" href="evdoc-style.css" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" >
+</head>
 
-生成 Autodesk 3DS 格式文件的脚本。
+<BODY>
+<!--NewPage-->
+
+<h1 class="center">
+<a href="http://www.susqu.edu/brakke/evolver/evolver.htm" class="comic">
+Surface Evolver</a> Documentation</h1>
+
+<a href="evolver.htm#doc-top">Back to top of Surface Evolver documentation.</a>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="index.htm">Index.</a>
+
+<h1>Surface Evolver Script Examples</h1>
+
+This page lists some sample command script files.  Fuller descriptions are  below.
+The files are included in the Evolver distribution in the <code>fe</code> folder,
+and thus should be on the <a href="install.htm#evolverpath">EVOLVERPATH</a>
+so Evolver can find them.
 <p>
-   用法：<code>do_3ds >>> "filename.3ds"</code>
+You read a script file into Evolver with the <a href="commands.htm#read" class="code">read</a>
+command, for example
+<pre>
+   Enter command: read "3ds.cmd"
+</pre>
+In general, each script contains one main command, whose name is the same as 
+the file name, e.g. <code>adjoint.cmd</code> contains the <code>adjoint</code> command,
+except for when this would result in an illegal name or a conflict with an
+Evolver keyword.  Each file has usage instructions in the comments in the top
+of the file.
+
 <p>
-   假设条件：3D 肥皂膜（soapfilm）模型，线性模型，非环面（torus）或对称群
-    （如有必要，请使用 <a href="commands.htm#detorus">detorus</a>
-  命令将环面或对称群转换为展开表面，但请注意 detorus 会修改表面）。
-<br>限制为 65535 个面片（facet）。
-<br>    仅处理面片，不处理边。
-<br>    面片颜色：正面和背面均使用 frontcolor。
+A list of the script files:
+
+<table>
+<tr>
+<td>
+<ul>
+  <li>    <a href="#3ds.cmd">3ds.cmd</a>
+  <li>    <a href="#adjoint.cmd">adjoint.cmd</a>
+  <li>    <a href="#adjointc.cmd">adjointc.cmd</a>
+  <li>    <a href="#ansys.cmd">ansys.cmd</a>
+  <li>    <a href="#band.cmd">band.cmd</a>
+  <li>    <a href="#bonnet_movie.cmd">bonnet_movie.cmd</a>
+  <li>    <a href="#cmccousin.cmd">cmccousin.cmd</a>
+  <li>    <a href="#coff.cmd">coff.cmd</a>
+  <li>    <a href="#collada.cmd">collada.cmd</a>
+  <li>    <a href="#complex.cmd">complex.cmd</a>
+  <li>    <a href="#dirichlet_to_disk.cmd">dirichlet_to_disk.cmd</a>
+  <li>    <a href="#dxf.cmd">dxf.cmd</a>
+  <li>    <a href="#dxf_thick.cmd">dxf_thick.cmd</a>
+  <li>    <a href="#embox.cmd">embox.cmd</a>
+  <li>    <a href="#foamface.cmd">foamface.cmd</a>
+  <li>    <a href="#foamface_jvx.cmd">foamface_jvx.cmd</a>
+</ul>
+</td>
+<td>
+<ul>
+  <li>    <a href="#fourier.cmd">fourier.cmd</a>
+  <li>    <a href="#gaussequi.cmd">gaussequi.cmd</a>
+  <li>    <a href="#gaussmap.cmd">gaussmap.cmd</a>
+  <li>    <a href="#gaussref.cmd">gaussref.cmd</a>
+  <li>    <a href="#iges.cmd">iges.cmd</a>
+  <li>    <a href="#iges114.cmd">iges114.cmd</a>
+  <li>    <a href="#iges128.cmd">iges128.cmd</a>
+  <li>    <a href="#iges144.cmd">iges144.cmd</a>
+  <li>    <a href="#intersect.cmd">intersect.cmd</a>
+  <li>    <a href="#jvx.cmd">jvx.cmd</a>
+  <li>    <a href="#maya.cmd">maya.cmd</a>
+  <li>    <a href="#maya1.cmd">maya1.cmd</a>
+  <li>    <a href="#neville.cmd">neville.cmd</a>
+  <li>    <a href="#obj.cmd">obj.cmd</a>
+  <li>    <a href="#off.cmd">off.cmd</a>
+  <li>    <a href="#offn.cmd">offn.cmd</a>
+</ul>
+</td>
+<td>
+<ul>
+  <li>    <a href="#off_show.cmd">off_show.cmd</a>
+  <li>    <a href="#order.cmd">order.cmd</a>
+  <li>    <a href="#percolate.cmd">percolate.cmd</a>
+  <li>    <a href="#ply.cmd">ply.cmd</a>
+  <li>    <a href="#polyfilm.cmd">polyfilm.cmd</a>
+  <li>    <a href="#povray.cmd">povray.cmd</a>
+  <li>    <a href="#povrays.cmd">povrays.cmd</a>
+  <li>    <a href="#quadbbox.cmd">quadbbox.cmd</a>
+  <li>    <a href="#quadmeet.cmd">quadmeet.cmd</a>
+  <li>    <a href="#quadtbox.cmd">quadtbox.cmd</a>
+  <li>    <a href="#reorder.cmd">reorder.cmd</a>
+  <li>    <a href="#rewrap.cmd">rewrap.cmd</a>
+  <li>    <a href="#rgb.cmd">rgb.cmd</a>
+  <li>    <a href="#rib.cmd">rib.cmd</a>
+  <li>    <a href="#rotate.cmd">rotate.cmd</a>
+  <li>    <a href="#save_view.cmd">save_view.cmd</a>
+  <li>    <a href="#show_equi.cmd">show_equi.cmd</a>
+</ul>
+</td>
+<td>
+<ul>
+  <li>    <a href="#simply_connected.cmd">simply_connected.cmd</a>
+  <li>    <a href="#slice.cmd">slice.cmd</a>
+  <li>    <a href="#slice.cmd">slice2.cmd</a>
+  <li>    <a href="#slicer.cmd">slicer.cmd</a>
+  <li>    <a href="#stl.cmd">stl.cmd</a>
+  <li>    <a href="#strdup.cmd">strdup.cmd</a>
+  <li>    <a href="#strips.cmd">strips.cmd</a>
+  <li>    <a href="#tuber.cmd">tuber.cmd</a>
+  <li>    <a href="#unseam.cmd">unseam.cmd</a>
+  <li>    <a href="#unshear.cmd">unshear.cmd</a>
+  <li>    <a href="#vrml.cmd">vrml.cmd</a>
+  <li>    <a href="#vrml2.cmd">vrml2.cmd</a>
+  <li>    <a href="#wavefront.cmd">wavefront.cmd</a>
+  <li>    <a href="#wetfoam2.cmd">wetfoam2.cmd</a>
+  <li>    <a href="#x3d.cmd">x3d.cmd</a>
+  <li>    <a href="#xray.cmd">xray.cmd</a>
+  <li>    <a href="#zebra.cmd">zebra.cmd</a>
+</ul>
+</td>
+</tr>
+</table>
+
+<p>
+Of these, many people are particularly interested in scripts that
+can export files that other software can read, so here is a list
+of file export scripts.  These generally work by running the 
+command with the output re-directed to a file, for example
+<pre>
+   Enter command: read "collada.cmd"
+   Enter command: collada >>> "filename.cda"
+</pre>
+Note that <code>>>></code> results in over-writing any existing 
+file of the same name.
+<br>The export script files:
+<table>
+<tr>
+<td>
+<ul>
+  <li>    <a href="#3ds.cmd">3ds.cmd</a>
+  <li>    <a href="#ansys.cmd">ansys.cmd</a>
+  <li>    <a href="#coff.cmd">coff.cmd</a>
+  <li>    <a href="#collada.cmd">collada.cmd</a>
+  <li>    <a href="#dxf.cmd">dxf.cmd</a>
+  <li>    <a href="#dxf_thick.cmd">dxf_thick.cmd</a>
+  <li>    <a href="#iges.cmd">iges.cmd</a>
+  <li>    <a href="#iges114.cmd">iges114.cmd</a>
+  <li>    <a href="#iges128.cmd">iges128.cmd</a>
+  <li>    <a href="#iges144.cmd">iges144.cmd</a>
+  <li>    <a href="#jvx.cmd">jvx.cmd</a>
+  <li>    <a href="#maya.cmd">maya.cmd</a>
+  <li>    <a href="#maya1.cmd">maya1.cmd</a>
+</ul>
+</td>
+<td>
+<ul>
+  <li>    <a href="#obj.cmd">obj.cmd</a>
+  <li>    <a href="#off.cmd">off.cmd</a>
+  <li>    <a href="#offn.cmd">offn.cmd</a>
+  <li>    <a href="#off_show.cmd">off_show.cmd</a>
+  <li>    <a href="#ply.cmd">ply.cmd</a>
+  <li>    <a href="#polyfilm.cmd">polyfilm.cmd</a>
+  <li>    <a href="#povray.cmd">povray.cmd</a>
+  <li>    <a href="#povrays.cmd">povrays.cmd</a>
+  <li>    <a href="#rib.cmd">rib.cmd</a>
+  <li>    <a href="#stl.cmd">stl.cmd</a>
+  <li>    <a href="#vrml.cmd">vrml.cmd</a>
+  <li>    <a href="#vrml2.cmd">vrml2.cmd</a>
+  <li>    <a href="#wavefront.cmd">wavefront.cmd</a>
+  <li>    <a href="#x3d.cmd">x3d.cmd</a>
+</ul>
+</td>
+</tr>
+</table>
+
+
+  <hr> <h3>    <a   id="3ds.cmd" class="name">3ds.cmd</a></h3>
+
+ Script to produce Autodesk 3DS format file.
+<p>
+   Usage: <code>do_3ds >>> "filename.3ds"</code>
+<p>
+   Assumptions: 3D soapfilm model, linear model, not torus or symmetry group
+    (use the <a href="commands.htm#detorus">detorus</a>
+  command if necessary to convert torus or symmetry
+     to unwrapped surface, but remember that detorus alters the surface). 
+<br>Limited to 65535 facets.
+<br>    Does facets only, not edges.
+<br>    Facet color is frontcolor on both sides.
 
 <!--========================== adjoint.cmd ==============================-->
 
   <hr> <h3>    <a   id="adjoint.cmd" class="name">adjoint.cmd</a></h3>
 
-   使用 Konrad Polthier 的离散共轭方法进行 Bonnet 旋转来计算伴随最小表面（adjoint minimal surface）的脚本。参见
+   Script for the calculation of the adjoint minimal surface
+   using Konrad Polthier's discrete conjugate method of Bonnet rotation.  See
 <p class="indent">
-      Ulrich Pinkall and Konrad Polthier,
+      Ulrich Pinkall and Konrad Polthier, 
    <a href="http://page.mi.fu-berlin.de/polthier/articles/diri/diri_jem.pdf">
-     Computing Discrete Minimal Surfacee and Their Conjugates</a>,
+     Computing Discrete Minimal Surfacee and Their Conjugates</a>, 
      Experim. Math. 2(1) (1993) 15-36
 </p>
-   以及
+   and
 <p class="indent">
-Konrad Polthier,
+Konrad Polthier, 
 <a href="http://page.mi.fu-berlin.de/polthier/articles/harmonic/Harmonic_preprint.pdf">
 Conjugate Harmonic Maps and Minimal Surfaces</a>.
 </p>
-   光滑最小表面的"伴随"（adjoint）是另一个与之等距的最小表面，
-   在每个点处法线方向相同，但无穷小面元绕法线旋转了 90 度。
-   Schwartz 的 P 表面和 D 表面互为伴随。
+   The "adjoint" of a smooth minimal surface is another minimal surface
+   isometric to the first that has normals in the same direction at each
+   point but the infinitesimal surface element rotated 90 degrees about
+   the normal.  Schwartz' P and D surfaces are adjoints of each other.
 <p>
-   "离散最小表面"由平面三角形组成。如果相邻三角形的顶点重合，
-   则称为"协调的"（conforming）；如果相邻三角形仅在其中点处相交，
-   则称为"非协调的"（nonconforming）。Polthier 证明了如果一个协调的
-   离散最小表面最小化面积，那么它有一个精确的非协调伴随。
+   A "discrete minimal surface" is made up of flat triangles.  It is called
+   "conforming" if the vertices of adjacent triangles coincide, and
+   "nonconforming" if adjacent triangles only meet at their midpoints.
+   Polthier shows that if a conforming discrete minimal surface minimizes
+   area, then it has an exact nonconforming adjoint.
 <p>
-  本文件中的 <code>adjoint</code> 命令接收一个协调表面，计算非协调伴随，
-  然后调整顶点使其协调，从而成为一个合法的 Surface Evolver 表面。
+  The <code>adjoint</code> command in this file takes a conforming surface and
+  calculates the nonconforming adjoint, then tweaks vertices to make it
+  conforming, so it is a legal Surface Evolver surface.
 <p>
-  假设条件：
+  Assumptions: 
 <ul>
-<li> 3D 肥皂膜模型。
-<li> 线性模型。
-<li> 无环面或对称群。
-<li> 每条边只有一到两个相邻面片。
-<li>  所有面片具有相同的朝向。
-  原始表面在执行 "adjoint" 之前应清除所有水平集约束和边界；
-  <a href="elements.htm#fixed">fixed</a>（固定）顶点和边是可以的。
+<li> 3D soapfilm model.
+<li> Linear model.
+<li> No torus or symmetry group.
+<li> Each edge has only one or two adjacent facets. 
+<li>  All facets have the same orientation. 
+  The original surface should be free of all level set constraints and
+  boundaries before doing "adjoint"; <a href="elements.htm#fixed">fixed</a>
+  vertices and edges are ok.
 </ul>
 <p>
-  用法：<code>adjoint</code>
+  Usage:  <code>adjoint</code> 
 <p>
-  运行 <code>adjoint</code> 后，您可以使用 <code>flip</code> 命令在原始表面和伴随表面之间来回切换。
+  After <code>adjoint</code> has been run, you can flip back and forth between the
+  original and the adjoint with the <code>flip</code> command.
 <p>
-  用法：<code>flip</code>
-<p>
-
-  在运行 <code>adjoint</code> 之前，您可以将变量 <code>starte</code> 设置为
-  其中点将保持固定不动的边的编号；默认值为 edge[1]。
-
-<p>
-  Bonnet 旋转的角度由变量 <code>bangle</code> 设置，您可以在执行 <code>adjoint</code>
-  之前将其设置为任意角度值。bangle 的默认值为 90 度。
+  Usage: <code>flip</code>
 <p>
 
-   此外，本文件还包含命令 <code>write_conjugate</code>，用于将非协调离散伴随
-   的数据文件写入标准输出，顶点是分离的。用此可以看到 Polthier 想法的真实形式。
+  Before running <code>adjoint</code>, you can set the variable <code>starte</code> to the number
+  of the edge whose midpoint will remain fixed in place; default is edge[1].
+
 <p>
-   用法：<code>write_conjugate >>> "filename.fe"</code>
+  The angle of the Bonnet rotation is set by the variable <code>bangle</code>, which
+  you may set to any degree value before doing <code>adjoint</code>.  The default
+  value of bangle is 90 degrees.
 <p>
-   如需使用复数进行伴随坐标的更精细方法（对于多次任意旋转更快），
-   请参见 adjointc.cmd。本文件和
-   <a href="#adjointc.cmd">adjointc.cmd</a> 的命名空间不重叠，
-   因此可以同时加载。
+
+   Also this file has the command <code>write_conjugate</code> to write a datafile to
+   stdout that is the nonconforming discrete adjoint, with separated vertices.
+   Use this to see Polthier's idea in its true form.
 <p>
-   参见我关于<a href="http://www.susqu.edu/brakke/evolver/examples/periodic/periodic.html">
-三周期最小表面</a>的页面，了解使用 <code>adjoint</code> 创建的示例。
+   Usage: <code>write_conjugate >>> "filename.fe"</code>
+<p>
+   For a slightly more elaborate approach using complex numbers for the
+   adjoint coordinates, which is faster for doing multiple arbitrary
+   rotations, see adjointc.cmd.  This file and 
+   <a href="#adjointc.cmd">adjointc.cmd</a> have
+   non-overlapping namespaces, so both can be loaded simultaneously.
+<p>
+   See my page on <a href="http://www.susqu.edu/brakke/evolver/examples/periodic/periodic.html">
+triply periodic minimal surface</a> for examples created with <code>adjoint</code>.
 
 <!--========================== adjointc.cmd ==============================-->
 
   <hr> <h3>    <a   id="adjointc.cmd" class="name">adjointc.cmd</a></h3>
 
-   另一个使用 Konrad Polthier 的离散共轭方法进行 Bonnet 旋转来计算
-   伴随最小表面的脚本。参见
+   Another script for the calculation of the adjoint minimal surface
+   using Konrad Polthier's discrete conjugate method of Bonnet rotation.  See
 <p class="indent">
-      Ulrich Pinkall and Konrad Polthier,
+      Ulrich Pinkall and Konrad Polthier, 
    <a href="http://page.mi.fu-berlin.de/polthier/articles/diri/diri_jem.pdf">
-     Computing Discrete Minimal Surfacee and Their Conjugates</a>,
+     Computing Discrete Minimal Surfacee and Their Conjugates</a>, 
      Experim. Math. 2(1) (1993) 15-36
 </p>
-   以及
+   and
 <p class="indent">
-Konrad Polthier,
+Konrad Polthier, 
 <a href="http://page.mi.fu-berlin.de/polthier/articles/harmonic/Harmonic_preprint.pdf">
 Conjugate Harmonic Maps and Minimal Surfaces</a>.
 </p>
-   光滑最小表面的"伴随"是另一个与之等距的最小表面，
-   在每个点处法线方向相同，但无穷小面元绕法线旋转了 90 度。
-   Schwartz 的 P 表面和 D 表面互为伴随。
+   The "adjoint" of a smooth minimal surface is another minimal surface
+   isometric to the first that has normals in the same direction at each
+   point but the infinitesimal surface element rotated 90 degrees about
+   the normal.  Schwartz' P and D surfaces are adjoints of each other.
 <p>
-   "离散最小表面"由平面三角形组成。如果相邻三角形的顶点重合，
-   则称为"协调的"；如果相邻三角形仅在其中点处相交，
-   则称为"非协调的"。Polthier 证明了如果一个协调的离散最小表面
-   最小化面积，那么它有一个精确的非协调伴随。
+   A "discrete minimal surface" is made up of flat triangles.  It is called
+   "conforming" if the vertices of adjacent triangles coincide, and
+   "nonconforming" if adjacent triangles only meet at their midpoints.
+   Polthier shows that if a conforming discrete minimal surface minimizes
+   area, then it has an exact nonconforming adjoint.
 <p>
-  本文件中的 <code>adjointc</code> 过程接收一个协调表面，计算非协调伴随，
-  然后调整顶点使其协调，从而成为一个合法的 Surface Evolver 表面。
+  The <code>adjointc</code> procedure in this file takes a conforming surface and
+  calculates the nonconforming adjoint, then tweaks vertices to make it
+  conforming, so it is a legal Surface Evolver surface.
 <p>
-  假设条件：
+  Assumptions:
 <ul>
-<li> 3D 肥皂膜模型。
-<li> 线性模型。
-<li> 无环面或对称群。
-<li>  每条边只有一到两个相邻面片。
-<li>  所有面片具有相同的朝向。
-<li>  原始表面在执行 <code>adjointc</code> 之前应清除所有水平集约束和边界；
-  但 <a href="elements.htm#fixed">fixed</a>（固定）顶点和边是可以的。
+<li> 3D soapfilm model.
+<li> Linear model.
+<li> No torus or symmetry group.
+<li>  Each edge has only one or two adjacent facets. 
+<li>  All facets have the same orientation. 
+<li>  The original surface should be free of all level set constraints and
+  boundaries before doing <code>adjointc</code>; but 
+  <a href="elements.htm#fixed">fixed</a> vertices and edges are ok.
 </ul>
 <p>
-  用法：<code>adjointc( real bangle, integer origin_vertex )</code> <br>
-    参数：
+  Usage:  <code>adjointc( real bangle, integer origin_vertex )</code> <br>
+    Arguments: 
 <ul class="arglist">
-<li>   <code>bangle</code> - Bonnet 旋转角度（度）。
-<li>   <code>origin_vertex</code> - 要保持固定的顶点的 id。
+<li>   <code>bangle</code> - Bonnet rotation angle in degrees.
+<li>   <code>origin_vertex</code> - id of the vertex to be kept fixed.
 </ul>
 
 <p>
-运行 <code>adjointc</code> 后，可以通过调用 <code>bonnet_rotation()</code>
-更快地执行其他 Bonnet 旋转。
-<p>  用法：<code> bonnet_rotation(real bangle, integer origin_vertex )</code>
-<br>    参数：
+After <code>adjointc</code> has been run, one may do other Bonnet rotations more 
+quickly by calling <code>bonnet_rotation()</code>
+<p>  Usage: <code> bonnet_rotation(real bangle, integer origin_vertex )</code>
+<br>    Arguments:
 <ul class="arglist">
-<li>   <code>bangle</code> - Bonnet 旋转角度（度）。
-<li>   <code>origin_vertex</code> - 要保持固定的顶点。
+<li>   <code>bangle</code> - Bonnet rotation angle in degrees.
+<li>   <code>origin_vertex</code> - vertex to be kept fixed. 
 </ul>
 <p>
 
-   此外，本文件还包含命令 "write_conj"，用于将非协调离散伴随
-   的数据文件写入标准输出，顶点是分离的。用此可以看到 Polthier 想法的真实形式。
+   Also this file has the command "write_conj" to write a datafile to
+   stdout that is the nonconforming discrete adjoint, with separated vertices.
+   Use this to see Polthier's idea in its true form.
 <p>
-   用法：<code>write_conj >>> "filename.fe"</code>
+   Usage: <code>write_conj >>> "filename.fe"</code>
 <p>
-   如需仅使用实数进行伴随坐标的更简单方法，请参见
-   <a href="#adjoint.cmd">adjoint.cmd</a>。本文件和 adjoint.cmd 的命名空间不重叠，
-   因此可以同时加载。
+   For a slightly simpler approach using just real numbers for the
+   adjoint coordinates, see 
+   <a href="#adjoint.cmd">adjoint.cmd</a>.  This file and adjoint.cmd have
+   non-overlapping namespaces, so both can be loaded simultaneously.
 
 <p>
-   参见我关于<a href="http://www.susqu.edu/brakke/evolver/examples/periodic/periodic.html">
-三周期最小表面</a>的页面，了解可以使用 <code>adjointc</code> 的文件示例。<!--========================== ansys.cmd  =============================-->
+   See my page on <a href="http://www.susqu.edu/brakke/evolver/examples/periodic/periodic.html">
+triply periodic minimal surfaces</a> for examples of files <code>adjointc</code> can be used with.
+
+<!--========================== ansys.cmd  =============================-->
 
   <hr> <h3>    <a   id="ansys.cmd" class="name">ansys.cmd</a></h3>
 
-生成 ANSYS 输入文件的命令，用于生成顶点、边和面的表面以供 ANSYS 网格划分。
-请注意这是一个非常简单的 ANSYS 格式转换。
+ Command to produce file of ANSYS input for
+  vertices, edges,  and faces to produce a surface
+  for ANSYS meshing.  Beware this is a very simple-minded
+   translation to ANSYS format.
 <p>
-假设条件和限制：
+ Assumptions and limitations:
 <ul>
-<li>   3D 肥皂膜模型。
-<li>   线性或二次模型。
-<li>   无环面或对称群。
-<li>   不处理颜色。
-<li>   处理所有边和面片，不考虑 <a href="commands.htm#show">show</a> 状态。
-<li>  不假设元素编号连续。
+<li>   3D soapfilm model.
+<li>   Linear or quadratic model.
+<li>   No torus or symmetry group.
+<li>   Does not do color.
+<li>   Does all edges and facets, regardless of <a href="commands.htm#show">show</a> status.
+<li>  Does not assume consecutive numbering of elements.
 </ul>
 <p>
-   用法：<code>ansys >>> "filename"</code>
+   Usage:  <code>ansys >>> "filename"</code>
 
 <!--========================== band.cmd  =============================-->
 
   <hr> <h3>    <a   id="band.cmd" class="name">band.cmd</a></h3>
 
-在指定边和顶点周围创建三角化带状区域的命令脚本。
-目的是在 PostScript 文件中为表面创建极其精确的边界，
-因为仅绘制粗边在内部面片随后绘制时会导致缺口。
+Command script to create triangulated bands bordering
+deisgnated edges and vertices.  The purpose is to make extremely
+accurate borders on surfaces in PostScript files, since just drawing
+thick edges can lead to notching where interior facets are drawn
+afterwards.
 <p>
-警告：此命令通过创建大量微小面片来修改表面。
-您应该仅在表面的临时副本上使用。
+WARNING: This command modifies the surface by creating a lot of
+tiny facets.  You should use only on a disposable copy of your surface.
 <p>
-假设条件：
+Assumptions:
 <ul>
-<li>  3D 肥皂膜模型。
-<li>  线性模型。
+<li>  3D soapfilm model.
+<li>  Linear model.
 </ul>
 <p>
-用法：
+Usage:
 <ol>
-<li> 将 <code>bandcolor</code> 和 <code>bandwidth</code> 设置为所需值；
-     <code>bandwidth</code> 是带状区域在边的一侧的表面坐标宽度。
-<li> 将边属性 <code>inband</code> 设置为非零值，以在这些边周围绘制带状区域。
-<li>   运行 <code>makeband</code>。
+<li> Set <code>bandcolor</code> and <code>bandwidth</code> to desired values; 
+     <code>bandwidth</code> is
+          the width of the band in surface coordinates on one
+          side of an edge.
+<li> Set the edge attribute <code>inband</code> to nonzero for those edges
+          to have band drawn along them.
+<li>   Run <code>makeband</code>.
 </ol>
-示例：
+Example:
 <pre>
-read "band.cmd";
-bandwidth := 0.003;
-bandcolor := black;
-set edge inband on_constraint topcon;
-makeband
-set edge inband on_constraint leftcon;
-makeband
-set edge inband original==1;
-makeband
+   read "band.cmd";
+   bandwidth := 0.003;
+   bandcolor := black;
+   set edge inband on_constraint topcon;
+   makeband
+   set edge inband on_constraint leftcon;
+   makeband
+   set edge inband original==1;
+   makeband
 </pre>
-注意：如果 <code>makeband</code> 在角落和其他棘手位置出现问题，
-请对不同的边集多次运行 <code>makeband</code>。
-在为后续运行设置 <code>inband</code> 时，请确保将前一次运行的边的
-<code>inband</code> 清零。注意示例中的条件是布尔值，应用于所有边。
+Note: If <code>makeband</code> has problems in corners and other tricky spots,
+ run <code>makeband</code> several times on separate sets of edges.
+ When setting <code>inband</code> for the later runs, make sure you 
+ zero out <code>inband</code> on the edges of the previous run.
+ Notice the conditions in the example are Boolean, applied to all edges.
+ 
 
 <!--========================== bonnet_movie.cmd  =============================-->
 
   <hr> <h3>    <a   id="bonnet_movie.cmd" class="name">bonnet_movie.cmd</a></h3>
 
-在内存中创建最小表面 Bonnet 旋转的电影，每度一帧，共 360 度。
-使用 <a href="#adjoint.cmd">adjoint.cmd</a>，因此具有相同的假设条件。
+
+Makes in-memory movie of Bonnet rotation of minimal surface,
+one frame per degree for 360 degrees.  Uses <a href="#adjoint.cmd">adjoint.cmd</a>,
+so has the same assumptions.
 <p>
-用法：
+Usage: 
 <ol>
-<li>演化初始最小表面，移除所有水平集约束和边界，在图形窗口中获得良好的视图。
-<li>   运行 <code>make_movie</code> 计算旋转。
-<li>   运行 <code>show_movie</code> 查看 Bonnet 旋转的屏幕显示。
-<li>   运行 <code>movie</code> 查看无限循环的 Bonnet 旋转显示。
-<li>   运行 <code>postscript_movie</code> 创建 PostScript 文件序列。
-       PostScript 文件的名称将是数据文件名后附加帧号。
+<li>Evolve initial minimal surface, remove all level-set constraints
+       and boundaries, get nice view in graphics window.
+<li>   Run <code>make_movie</code> to calculate rotations.
+<li>   Run <code>show_movie</code> to see screen display of Bonnet rotation.
+<li>   Run <code>movie</code> to see endlessly repeating display of Bonnet rotation.
+<li>   Run <code>postscript_movie</code> to create sequence of PostScript files.
+       The names of the PostScript files will be the datafilename with
+       the frame number appended.
 </ol>
 
 <!--========================== cmccousin.cmd  =============================-->
 
   <hr> <h3>    <a   id="cmccousin.cmd" class="name">cmccousin.cmd</a></h3>
 
-R^3 中的常平均曲率（CMC，Constant Mean Curvature）表面在 S^3 中有一个"表亲"
-（cousin）最小表面，它与之等距且切平面旋转了 90 度。
-在 S^3 中，平移通过四元数群完成。
+A constant mean curvature (CMC) surface in R^3 has a "cousin" minimal
+surface in S^3, which is isometric to it and has tangent planes
+rotated by 90 degrees.  In S^3, the translation is done through
+the quaternion group.
 <p>
-此表示使用第 4 个坐标作为四元数标量分量，以获得 R^3 和 S^3 之间在四元数单位处的更好映射。
+This representation uses the 4th coordinate as the quaternion
+scalar component, for better mapping between R^3 and S^3 at quaternion unit.
 <p>
-数据文件应在 4 维中设置，S^3 实现为水平集约束 x^2 + y^2 + z^2 + w^2 = 1。
+Datafiles should be set up in 4 dimensions, with S^3 implemented as
+the level set constraint x^2 + y^2 + z^2 + w^2 = 1
 <p>
-如果起始边 starte 位于表面中心附近而非外部，效果最佳。
+Works best if starting edge starte is toward the center of the surface
+rather than on the outside.
 <p>
-本文件包含：
+Contained in this file:
 <dl>
 <dt>
 <code>s3_to_r3</code>:
-          <p>将 S^3 中的最小表面转换为 R^3 中的 CMC 1 表面。
-          调用前请移除所有约束和边界。</p>
+          <dd> Converts minimal surface in S^3 to CMC 1 surface in R^3.
+          Remove all constraints and boundaries before invoking.</dd>
 <dt>
-<code>r3_to_s3</code>: <p>将 R^3 中的 CMC 1 表面转换为 S^3 中的最小表面。
-          调用前请移除所有约束和边界。 </p>
+<code>r3_to_s3</code>: <dd> Converts CMC 1 surface in R^3 to minimal surface in S^3.
+          Remove all constraints and boundaries before invoking. </dd>
 <dt>
-<code>centralize(integer v_id)</code>: <p>将 S^3 平移使给定顶点位于 (0,0,0,1) 的过程。 </p>
+<code>centralize(integer v_id)</code>: <dd> Procedure that translates S^3 so given vertex
+          is at (0,0,0,1). </dd>
 </dl>
 
 <!--========================== coff.cmd  =============================-->
 
   <hr> <h3>    <a   id="coff.cmd" class="name">coff.cmd</a></h3>
 
-以 ASCII 格式打印 Geomview 彩色 OFF 文件的命令脚本。
+Command script to print a Geomview color OFF file in ascii format.
 <p>
- 假设条件和限制：
+ Assumptions and limitations:
 <ul>
-<li>   3D 肥皂膜模型。
-<li>   线性模型。
-<li>   无环面或对称群。如有必要，请先使用 <a href="commands.htm#detorus">detorus</a>。
-<li>   处理面片颜色，但必须是常规颜色，而非 <a href="toggle.htm#rgb_colors">
-    rgb_colors</a>。
-<li>  使用面片 frontcolor；忽略 backcolor。
-<li> 仅列出符合当前 <a href="commands.htm#show">show facets</a> 准则的面片。
-<li>  不处理边，因为 OFF 格式不包含边。
-<li>  不假设元素编号连续。
+<li>   3D soapfilm model.
+<li>   Linear model.
+<li>   No torus or symmetry group.  Use <a href="commands.htm#detorus">detorus</a>
+first if necessary.
+<li>   Does facet color, but must be regular color, not <a href="toggle.htm#rgb_colors">
+    rgb_colors</a>.
+<li>  Facet frontcolor is used; backcolor ignored.
+<li> Only facets that qualify under the current 
+<a href="commands.htm#show">show facets</a> criterion
+are listed. 
+<li>  Edges are not done, since the OFF format does not include them.
+<li>  Does not assume consecutive numbering of elements.
 </ul>
 <p>
 <p>
-用法：
+Usage:
 <ol>
-<li> 读取命令文件。
-<li> 设置 "<a href="commands.htm#show">show facets</a>" 准则（可选）。
-<li> 运行 <code>coff</code> 并将输出重定向到文件。
+<li> Read in the command file.
+<li> Set the "<a href="commands.htm#show">show facets</a>" criterion (optional).
+<li> Run <code>coff</code> and redirect output to a file.
 </ol>
-示例：
+Example:
 <pre>
-Enter command: read "coff.cmd"
-Enter command: show facet where not fixed
-Enter command: coff >>> "filename.coff"
+  Enter command: read "coff.cmd"
+  Enter command: show facet where not fixed
+  Enter command: coff >>> "filename.coff"
 </pre>
 
 <!--========================== collada.cmd  =============================-->
 
   <hr> <h3>    <a   id="collada.cmd" class="name">collada.cmd</a></h3>
 
-创建 Collada 格式表面文件的命令脚本。
+ Command script for creating Collada format file for a surface.
 <p>
- 假设条件和限制：
+ Assumptions and limitations:
 <ul>
-<li>   3D 肥皂膜模型。
-<li>   线性模型。
-<li>   无环面或对称群。如有必要，请先使用 <a href="commands.htm#detorus">detorus</a>。
-<li>   处理面片颜色，但必须是常规颜色，而非 <a href="toggle.htm#rgb_colors">
-    rgb_colors</a>。
-<li>  使用面片 frontcolor 和 backcolor。
-<li> 仅列出符合当前 <a href="commands.htm#show">show facets</a> 准则的面片。
-<li>  不处理边。
-<li>  不假设元素编号连续。
+<li>   3D soapfilm model.
+<li>   Linear model.
+<li>   No torus or symmetry group.  Use <a href="commands.htm#detorus">detorus</a>
+first if necessary.
+<li>   Does facet color, but must be regular color, not <a href="toggle.htm#rgb_colors">
+    rgb_colors</a>.
+<li>  Facet frontcolor and backcolor are used.
+<li> Only facets that qualify under the current 
+<a href="commands.htm#show">show facets</a> criterion
+are listed. 
+<li>  Edges are not done.
+<li>  Does not assume consecutive numbering of elements.
 </ul>
 <p>
 <p>
-用法：
+Usage:
 <ol>
-<li> 读取命令文件。
-<li> 设置 <a href="commands.htm#show">show facets</a> 表达式（可选）。
-<li> 运行 <code>collada</code> 并将输出重定向到文件。
+<li> Read in the command file.
+<li> Set the <a href="commands.htm#show">show facets</a> expression (optional).
+<li> Run <code>collada</code> and redirect output to a file.
 </ol>
-示例：
+Example:
 <pre>
-Enter command: read "collada.cmd"
-Enter command: show facet where not fixed
-Enter command: collada >>> "filename.col"
-</pre><!--==========================   =============================-->
+  Enter command: read "collada.cmd"
+  Enter command: show facet where not fixed
+  Enter command: collada >>> "filename.col"
+</pre>
+
+
+<!--==========================   =============================-->
 
   <hr> <h3>    <a   id="complex.cmd" class="name">complex.cmd</a></h3>
 
-一些复数参数的复函数，主要用于最小表面的 Weierstrass 表示。
-每个函数有两个版本，分别返回实部和虚部。
+Some complex functions of complex arguments, mostly for use with 
+   Weierstrass representation of minimal surfaces.  Each function
+has two versions, for returning the real and imaginary parts.
 <p>
-   内容：
+   Contents:
 <ul>
  <li><code>re_sqrt(real rex,real imx), im_sqrt(real rex, real imx)</code>
  <li><code>re_sin(real rex,real imx), im_sin(real rex, real imx)</code>
@@ -335,133 +559,153 @@ Enter command: collada >>> "filename.col"
    real nbr_value,integer nbr_test)</code>
 </ul>
 <p>
-   参数：<br>
-     <code>rex</code>、<code>imx</code>：复数参数的实部和虚部。<br>
-关于 <code>incompleteEllipticF</code> 的附加信息：
-需要注意 +/- arcsin(1/sqrt(m)) + 2*pi*k 处的分支点，
-因此 <code>nbr_value</code> 输入参数用于通过连续性选择正确的分支；
-如果为 0，则选择主分支。分支值相差 2*ellipticK(m)。
-<code>nbr_test</code> 是一个布尔标志，表示是否应用上述连续性测试。<br>
-参考：Abramowitz and Stegun 17.4.11
+   Arguments: <br>
+     <code>rex</code>,<code>imx</code>: real and imaginary parts of the complex argument. <br>
+Additional information on <code>incompleteEllipticF</code>:
+Have to beware branch points at +/- arcsin(1/sqrt(m)) + 2*pi*k,
+ so the <code>nbr_value</code> input argument is for picking the
+proper branch by continuity; if 0, then the principle branch
+ is picked.  Branch values differ by 2*ellipticK(m).
+<code>nbr_test</code> is a boolean flag for whether to apply the
+aforementioned  continuity test.<br>
+Reference: Abramowitz and Stegun 17.4.11
+
 
 <!--========================== dirichlet_to_disk.cmd========================-->
 
   <hr> <h3>    <a   id="dirichlet_to_disk.cmd" class="name">dirichlet_to_disk.cmd</a></h3>
 
-将单连通区域映射到单位圆盘的命令脚本，
-通过最小化 Dirichlet 能量来获得共形映射（conformal mapping）。
+Command script for mapping simply connected regions to 
+unit disk minimizing Dirichlet energy to get conformal mappings.
 <p>
-前提条件：具有单连通表面的 2D 肥皂膜模型。
-使用命名量定义 Dirichlet_elastic 能量，但不定义其他量，
-即所有面片张力设为 0。
+Prerequisites: 2D soapfilm model with simply connected surface.  
+Dirichlet_elastic energy defined using a named quantity,  but no others,
+i.e. all facets given tension 0.
 <p>
-用法：移除所有约束和边界。运行 to_disk 或 to_triangle。
-然后演化。
-<p> 示例数据文件：dirichlet_E.fe
+Usage: Remove all constraints and boundaries.  Run to_disk or to_triangle.  
+Then evolve.
+<p> Sample datafile: dirichlet_E.fe
 
 <!--========================== dxf.cmd  =============================-->
 
   <hr> <h3>    <a   id="dxf.cmd" class="name">dxf.cmd</a></h3>
 
-生成 AutoCad DXF 文件的命令脚本。
+Command script to produce AutoCad DXF files.
 <p>
-假设条件和功能：
+Assumptions and features:
 <ul>
-<li> 3D 肥皂膜线性模型。
-<li> 无环面或对称群；如有必要，请先使用 <a href="commands.htm#detorus">
-     detorus</a>。
-<li> 处理面片颜色，但仅使用 frontcolor；参见 <a href="#dxf_thick.cmd">
-  dxf_thick.cmd</a> 了解 backcolor。
-<li> 不处理边。
-<li> 不需要元素编号连续。
+<li> 3D soapfilm linear model.
+<li> No torus or symmetry group; use <a href="commands.htm#detorus">
+     detorus</a> first if necessary.
+<li> Does facet color, but just uses frontcolor; see <a href="#dxf_thick.cmd">
+  dxf_thick.cmd</a> for backcolor.
+<li> Does not do edges.
+<li> Does not need consecutive element numbering.
 </ul>
 <p>
-用法：<code>dxf >>> "filename.dxf"</code>
+Usage: <code>dxf >>> "filename.dxf"</code>
 
 <!--==========================   =============================-->
 
   <hr> <h3>    <a   id="dxf_thick.cmd" class="name">dxf_thick.cmd</a></h3>
 
-生成具有分离面片 frontcolor 和 backcolor 的 AutoCad DXF 文件的命令脚本。
+
+Command script to produce AutoCad DXF files with separate facet
+frontcolor and backcolor.
 <p>
-假设条件和功能：
+Assumptions and features:
 <ul>
-<li> 3D 肥皂膜线性模型。
-<li> 无环面或对称群；如有必要，请先使用 <a href="commands.htm#detorus">
-     detorus</a>。
-<li> 通过在 frontcolor 和 backcolor 不同时创建两个略有偏移的面片来处理面片 frontcolor 和 backcolor。
-<li> 不处理边。
-<li> 不需要元素编号连续。
+<li> 3D soapfilm linear model.
+<li> No torus or symmetry group; use <a href="commands.htm#detorus">
+     detorus</a> first if necessary.
+<li> Does facet frontcolor and backcolor by creating two slightly
+   displaced facets if frontcolor and backcolor are different.
+<li> Does not do edges.
+<li> Does not need consecutive element numbering.
 </ul>
 <p>
-用法：<code>dxf_thick >>> "filename.dxf"</code>
+Usage: <code>dxf_thick >>> "filename.dxf"</code>
 
 <!--==========================   =============================-->
 
   <hr> <h3>    <a   id="embox.cmd" class="name">embox.cmd</a></h3>
 
- 创建包围泡沫截面外部的体包围面片的命令脚本，
-通过使用 <a href="commands.htm#detorus">detorus</a> 命令
-对以 <a href="toggle.htm#clipped">clipped</a> 模式显示的泡沫进行处理。
+
+ Command script to create body-enclosing facets around
+ outside of a foam section created by using the 
+<a href="commands.htm#detorus">detorus</a> command
+on a foam that's being displayed in 
+<a href="toggle.htm#clipped">clipped</a>  mode.
 <br>
- 假设条件：
+ Assumptions:
 <ul>
-<li>   3D 肥皂膜环面模型。
-<li>   泡沫填充单位晶胞。
-<li>   detorus 后无价数为 1 的内部边。
- <li>  torus_periods 和 inverse_periods 仍保持有效值，
-     因此 embox 不能在 detorus 完成后创建的转储文件上运行。
+<li>   3D soapfilm torus model. 
+<li>   Foam fills unit cell.
+<li>   No interior edges with valence 1 after detorus..
+ <li>  torus_periods and inverse_periods still hold valid values, so
+     embox cannot be run on a dump file made after detorus is done.
 </ul>
 <p>
- 用法：将 torus mode view 设置为
-<a href="toggle.htm#clipped">clipped</a>，运行
-<a href="commands.htm#detorus">detorus</a>，
-然后运行 <code>embox</code>。
+ Usage: set torus mode view to 
+<a href="toggle.htm#clipped">clipped</a>, run 
+<a href="commands.htm#detorus">detorus</a>,
+ then <code>embox</code>.
 <p>
 
- 警告：embox 不能很好地处理恰好位于边界框壁上的面片，
-因此如果存在此类面片，建议在执行 detorus 之前移动表面，即：
+ WARNING: embox does not nicely handle facets that are exactly on the
+ bounding box walls, so if there are any such facets, it is advised
+ to move the surface BEFORE doing detorus, i.e.
 <pre>
-clipped;
-set vertex x x+0.1;
-set vertex y y+0.1;
-set vertex z z+0.1;
-detorus;
-embox;
+     clipped;
+     set vertex x x+0.1;
+     set vertex y y+0.1;
+     set vertex z z+0.1;
+     detorus;
+     embox;
 </pre>
 
 <!--========================== foamface.cmd  =============================-->
 
   <hr> <h3>    <a   id="foamface.cmd" class="name">foamface.cmd</a></h3>
 
- 本文件包含几个命令脚本，用于以完整泡沫面（而非 Evolver 面片）的形式分析 3D 泡沫。
+
+ This file contains several command scripts useful in analyzing 3D foams
+ in terms of full foam faces rather than Evolver facets.
 <p>
-假设条件：
+Assumptions:
 <ul>
-<li> 3D 肥皂膜模型。
-<li> 用于环面模型，但也适用于线性、二次和 Lagrange 模型。
-</ul><p>
- 有五个有用的命令：
+<li> 3D soapfilm model.
+<li> Meant for torus model, but works without it just fine.
+<li> Works with linear, quadratic, and Lagrange models.
+</ul>
+<p>
+ There are five useful commands:
 <ul>
-<li> <code>foamface_mark</code>：查找连续面，并用面片属性 <code>fmark</code>
-    的相同值标记每个连续面的面片，其值范围从 1 到完整面的数量，
-     保存在变量 <code>foamface_count</code> 中。
-<li> <code>foamface_min</code>：查找面积最小的连续面。
-    会自行运行 <code>foamface_mark</code>，因此您不必手动运行。
-<li> <code>foamedge_mark</code>：查找连续三重边，并用边属性 <code>emark</code>
-   的相同值标记每个连续三重边的边，其值从 1 到 <code>foamedge_count</code>。
-<li> <code>foamedge_min</code>：查找长度最小的连续三重边。
-    会自行运行 <code>foamedge_mark</code>，因此您不必手动运行。
-<li> <code>foam_signature</code>：查找每个体上每种类型的多边形数量。
-    完成后，数组 <code>body_poly_counts</code> 保存每个体的给定边数的面数。
-    foam_signature 之后，您可以执行
+<li> <code>foamface_mark</code>: finds contiguous faces, and marks the facets of
+    each contiguous face with the same value of the
+    facet attribute <code>fmark</code>, whose value value ranges
+    from 1 up to the number of full faces, which is kept in 
+     the variable <code>foamface_count</code>.
+<li> <code>foamface_min</code>: finds the minimum area contiguous face.  Runs
+    <code>foamface_mark</code> itself, so you don't have to.
+<li> <code>foamedge_mark</code>: finds contiguous triple edges, and marks the 
+   edges of
+    each contiguous triple edge with the same values of the
+   edge attribute <code>emark</code>, whose values
+    from 1 up to <code>foamedge_count</code>.
+<li> <code>foamedge_min</code>: finds the minimum length contiguous triple edge. 
+    Runs <code>foamedge_mark</code> itself, so you don't have to.
+<li> <code>foam_signature</code>: finds number of polygons of each type on each body.
+    When done, the array <code>body_poly_counts</code> holds number of faces
+    of given sides for each body.  After foam_signature,
+    you can do
 <pre>
-print body_poly_counts
+       print body_poly_counts
 </pre>
-    来查看结果。例如，对于有两个体的 twointor.fe，结果为：
+    to see the results.  For example, for twointor.fe, which has two bodies, the result is
 <pre>
-{{0,0,0,6,0,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
- {0,0,0,6,0,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0}}
+       {{0,0,0,6,0,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
+        {0,0,0,6,0,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0}}
 </pre>
 </ul>
 
@@ -469,365 +713,415 @@ print body_poly_counts
 
   <hr> <h3>    <a   id="foamface_jvx.cmd" class="name">foamface_jvx.cmd</a></h3>
 
- 生成 JavaView jvx 文件，泡沫单元面作为单个 jvx 面。
+
+ Produces JavaView jvx file with foam cell faces as single jvx faces.
 <p>
-假设条件和功能：
+Assumptions and features:
 <ul>
-<li> 3D 肥皂膜线性模型。
-<li> 无环面或对称群；如有必要，请先使用 <a href="commands.htm#detorus">
-     detorus</a>。
-<li> 使用面片 frontcolor 和 backcolor 的平均值。
-<li> 处理透明度；在运行 <code>foamface_jvx</code> 之前将变量 <code>jvx_transparency</code>
-设置为所需的透明度（0 到 1 之间）。
-<li> 不处理边本身，但面边会显示。
-<li> 不需要元素编号连续。
+<li> 3D soapfilm linear model.
+<li> No torus or symmetry group; use <a href="commands.htm#detorus">
+     detorus</a> first if necessary.
+<li> Does average of facet frontcolor and backcolor.
+<li> Does transparency; set the variable <code>jvx_transparency</code> 
+to the desired transparency, between 0 and 1, before running <code>foamface_jvx</code>.
+<li> Does not do edges as such, but face edges do display.
+<li> Does not need consecutive element numbering.
 </ul>
- 用法：<code>foamface_jvx >>> "filename.jvx"</code>
+ Usage: <code>foamface_jvx >>> "filename.jvx"</code>
 
 <!--========================== fourier.cmd  =============================-->
 
   <hr> <h3>    <a   id="fourier.cmd" class="name">fourier.cmd</a></h3>
 
-  打印闭合曲线的傅里叶分量的过程。该曲线被视为单位圆到 3D 的映像，
-顶点是均匀分布在圆上的点的映像。计算并打印给定阶数的正弦和余弦傅里叶系数。
-结果也存储在变量
-<code>x_sin_coeff</code>、
-<code>y_sin_coeff</code>、
-<code>z_sin_coeff</code>、
-<code>x_sin_coeff</code>、
-<code>y_sin_coeff</code> 和
-<code>z_sin_coeff</code> 中，方便您使用。
+  Procedure to print Fourier components for a closed curve.  The curve is 
+deemed to be the image of a unit circle into 3D, with the vertices being
+images of points uniformly spread around the circle. The sin and cos Fourier
+coefficients of the given order are computed and printed.  
+The results are also stored in the variables 
+<code>x_sin_coeff</code>,
+<code>y_sin_coeff</code>,
+<code>z_sin_coeff</code>,
+<code>x_sin_coeff</code>,
+<code>y_sin_coeff</code>, and
+<code>z_sin_coeff</code>
+for your convenience.
 <p>
-假设条件：
+Assumptions:
 <ul>
-<li>  3D 线性弦模型（string model）。
-<li>  非环面或对称模型。
-<li>  边形成闭合曲线。
+<li>  3D linear string model.
+<li>  Not torus or symmetry model.
+<li>  The edges form a closed curve.
 </ul>
 
-用法：<code>f_component(integer order)</code>
+Usage: <code>f_component(integer order)</code>
 <br>
 <!--========================== gaussequi.cmd  =============================-->
 
   <hr> <h3>    <a   id="gaussequi.cmd" class="name">gaussequi.cmd</a></h3>
 
-使用高斯映射（Gauss map）作为交换准则进行边等角化（equiangulation）的命令脚本。
-高斯映射将表面映射到单位球面，每个点映射到其单位法向量。
-原始表面的面片在高斯球面上诱导出三角剖分，可以对球面三角剖分进行等角化计算。
-此命令执行该计算并进行指定的边交换。
-目的是使面片更好地跟随曲率。
-但它可能存在问题；它可能产生零面积的面片。此外，交换一条边会改变高斯映射，
-因此可能不会改善情况。
+ Command script to do edge equiangulation using the  Gauss map for swap criterion.
+ The Gauss map maps a surface to the unit sphere, each point being mapped to its
+ unit normal vector.  The facets of the original surface induce a triangulation
+ of the Gauss sphere, and equiangulation can be calculated for the sphere
+ triangulation.  This command does that and does the indicated edge swaps.
+ The idea is to make facets better follow curvature.
+ But it has potential problems; it can produce zero area facets.  Also, swapping an
+ edge changes the Gauss map, so maybe things don't improve.
 <p>
-假设条件：
+Assumptions:
 <ul>
-<li>  3D 线性肥皂膜模型。
-<li>  允许环面模型。
+<li>  3D linear soapfilm model.
+<li>  Torus model is allowed.
 </ul>
-用法：<code>gaussequi</code>
+Usage: <code>gaussequi</code>
 
 <!--========================== gaussmap.cmd  =============================-->
 
   <hr> <h3>    <a   id="gaussmap.cmd" class="name">gaussmap.cmd</a></h3>
 
- 高斯映射将表面映射到单位球面，每个点映射到其单位法向量。
-此命令脚本将表面物理转换为球面。它将每个顶点坐标转换为其单位法线。
-原始坐标保存在顶点向量属性 <code>oldx</code> 中，
-因此本文件定义的 <code>revert</code> 命令可以恢复原始表面。
+ The Gauss map maps a surface to the unit sphere, each point being mapped to its
+ unit normal vector.  This command script physically converts a surface to  
+ a spherical surface. It converts each vertex coordinate to its unit normal.
+ The original coordinates are saved in the vertex vector attribute <code>oldx</code>
+ so the <code>revert</code> command defined herein restores the original surface.
 
 <p>
-假设条件：
+Assumptions:
 <ul>
-<li>  3D 线性肥皂膜模型。
-<li>  无环面模型或对称群。
-<li>  不应有顶点位于约束、边界上或被固定。
+<li>  3D linear soapfilm model.
+<li>  No torus model or symmetry group.
+<li>  No vertices should be on constraints or boundaries or be fixed.
 </ul>
-用法：<code>gaussmap</code>
+Usage: <code>gaussmap</code>
 
 <!--========================== gaussref.cmd  =============================-->
 
   <hr> <h3>    <a   id="gaussref.cmd" class="name">gaussref.cmd</a></h3>
 
- 使用高斯映射作为细化准则来细化边的过程。
-高斯映射将表面映射到单位球面，每个点映射到其单位法向量。
-原始表面的面片在高斯球面上诱导出三角剖分，可以计算球面三角剖分的边长度。
-其思想是基于曲率而非长度来细化边，并将所需边数保持在最低。
+ Procedure to refine edges using the  Gauss map for the refinement criterion.
+ The Gauss map maps a surface to the unit sphere, each point being mapped to its
+ unit normal vector.  The facets of the original surface induce a triangulation
+ of the Gauss sphere, and edge length can be calculated for the sphere
+ triangulation.  The idea is to refine edges on the basis of curvature rather
+ than length, and keep the number of edges needed to a minimum.
 <p>
-假设条件：
+Assumptions:
 <ul>
-<li>  3D 线性肥皂膜模型。
-<li>  允许环面模型。
+<li>  3D linear soapfilm model.
+<li>  Torus model is allowed.
+  criterion arc length, in radians. Default 
 </ul>
-用法：<code>gaussequi(real maxarc)</code>
-<br> 其中 <code>maxarc</code> 是细化的截断弧长（弧度）。
+Usage: <code>gaussequi(real maxarc)</code>
+<br> where <code>maxarc</code> is the cutoff arclength for refinement, in radians.
+
 
 <!--========================== iges.cmd  =============================-->
 
   <hr> <h3>    <a   id="iges.cmd" class="name">iges.cmd</a></h3>
 
-使用 IGES 参数化表面片实体（类型 114）为表面写入 IGES 文件的命令脚本。
+Command script to write IGES file for surface, using IGES
+parametric patch entity (type 114).
 <p>
-假设条件和功能：
+Assumptions and features:
 <ul>
-<li> 3D 肥皂膜线性模型。
-<li> 无环面或对称群；如有必要，请先使用 <a href="commands.htm#detorus">
-     detorus</a>。
-<li> 面片颜色仅作为 frontcolor。
-<li> 不处理边。
-<li> 不需要元素编号连续。
+<li> 3D soapfilm linear model.
+<li> No torus or symmetry group; use <a href="commands.htm#detorus">
+     detorus</a> first if necessary.
+<li> Does facet color as frontcolor only.
+<li> Does not do edges.
+<li> Does not need consecutive element numbering.
 </ul>
 <p>
-用法：<code>iges >>> "filename.igs"</code>
+Usage: <code>iges >>> "filename.igs"</code>
 
 <!--==========================  iges114.cmd  =============================-->
 
   <hr> <h3>    <a   id="iges114.cmd" class="name">iges114.cmd</a></h3>
 
-使用 IGES 参数化表面片实体（类型 114）为表面写入 IGES 文件的命令脚本。
-与 <a href="#iges.cmd">iges.cmd</a> 的不同之处在于它遵循
-<a href="commands.htm#show">show facets</a> 准则，
-并且还处理二次和三次模型。
+Command script to write IGES file for surface, using IGES
+parametric patch entity (type 114).  Different from <a href="#iges.cmd">
+iges.cmd</a> in that it obeys the
+<a href="commands.htm#show">show facets</a> criterion and
+ also does quadratic and cubic models.
 <p>
-假设条件和功能：
+Assumptions and features:
 <ul>
-<li> 3D 肥皂膜线性、二次或 Lagrange 阶数 3 模型。
-<li> 无环面或对称群；如有必要，请先使用 <a href="commands.htm#detorus">
-     detorus</a>。
-<li> 面片颜色仅作为 frontcolor。
-<li> 显示遵循 <a href="commands.htm#show">show facets</a> 准则的面片。
-<li> 不处理边。
-<li> 不需要元素编号连续。
+<li> 3D soapfilm linear, quadratic, or Lagrange order 3 model.
+<li> No torus or symmetry group; use <a href="commands.htm#detorus">
+     detorus</a> first if necessary.
+<li> Does facet color as frontcolor only.
+<li> Displays facets obeying the
+<a href="commands.htm#show">show facets</a> criterion.
+<li> Does not do edges.
+<li> Does not need consecutive element numbering.
 </ul>
 <p>
-用法：<code>iges114 >>> "filename.igs"</code><!--========================== iges128.cmd  =============================-->
+Usage: <code>iges114 >>> "filename.igs"</code>
+
+<!--========================== iges128.cmd  =============================-->
 
   <hr> <h3>    <a   id="iges128.cmd" class="name">iges128.cmd</a></h3>
 
-使用 IGES 有理 B 样条实体（类型 128）为表面写入 IGES 文件的命令脚本。
+Command script to write IGES file for surface, using IGES
+rational B-spline entity (type 128).  
 <p>
-假设条件和功能：
+Assumptions and features:
 <ul>
-<li> 3D 肥皂膜线性模型。
-<li> 无环面或对称群；如有必要，请先使用 <a href="commands.htm#detorus">
-     detorus</a>。
-<li> 面片颜色作为 frontcolor，但如果您将变量
- <code>iges_double_sided</code> 设置为 1，则将为每个面片创建正面和背面版本。
-<li> 显示遵循 <a href="commands.htm#show">show facets</a> 准则的面片。
-<li> 不处理边本身，但如果您将变量
- <code>iges_edge_tubes</code> 设置为 1，则每条边将显示为细长管。
-<li> 不需要元素编号连续。
+<li> 3D soapfilm linear model.
+<li> No torus or symmetry group; use <a href="commands.htm#detorus">
+     detorus</a> first if necessary.
+<li> Does facet color as frontcolor, but if you set the variable
+ <code>iges_double_sided</code> to 1, then it will do front and back
+   versions of each facet.
+<li> Displays facets obeying the
+<a href="commands.htm#show">show facets</a> criterion.
+<li> Does not do edges as such, but if you set the variable
+ <code>iges_edge_tubes</code> to 1, then each edge will be
+  displayed as a long thin tube..
+<li> Does not need consecutive element numbering.
 </ul>
 <p>
-用法：<code>iges128 >>> "filename.igs"</code>
+Usage: <code>iges128 >>> "filename.igs"</code>
 
 <!--==========================   =============================-->
 
   <hr> <h3>    <a   id="iges144.cmd" class="name">iges144.cmd</a></h3>
 
-使用 IGES 修剪参数化表面实体（类型 144）为表面写入 IGES 文件的命令脚本。
+Command script to write IGES file for surface, using IGES
+trimmed parametric surface entity (type 144). 
 <p>
-假设条件和功能：
+Assumptions and features:
 <ul>
-<li> 3D 肥皂膜线性、二次或 Lagrange 阶数 3 模型。
-<li> 无环面或对称群；如有必要，请先使用 <a href="commands.htm#detorus">
-     detorus</a>。
-<li> 面片颜色仅作为 frontcolor。
-<li> 显示遵循 <a href="commands.htm#show">show facets</a> 准则的面片。
-<li> 不处理边。
-<li> 不需要元素编号连续。
+<li> 3D soapfilm linear, quadratic, or Lagrange order 3 model.
+<li> No torus or symmetry group; use <a href="commands.htm#detorus">
+     detorus</a> first if necessary.
+<li> Does facet color as frontcolor only.
+<li> Displays facets obeying the
+<a href="commands.htm#show">show facets</a> criterion.
+<li> Does not do edges.
+<li> Does not need consecutive element numbering.
 </ul>
 <p>
-用法：<code>iges144 >>> "filename.igs"</code>
+Usage: <code>iges144 >>> "filename.igs"</code>
+
 
 <!--========================== intersect.cmd  =============================-->
 
   <hr> <h3>    <a   id="intersect.cmd" class="name">intersect.cmd</a></h3>
 
-检测线性边和面片相交的命令脚本。
-对于每个面片，查找是否有任何边在其内部相交。
+Command script to detect intersection of linear edges and facets.
+For each facet, finds if any edge intersects in its interior.
 <p>
-假设条件和功能：
+Assumptions and features:
 <ul>
-<li> 3D 肥皂膜线性、二次模型。但在二次模型中，将边和面片视为简单的线性。
-<li> 无环面或对称群。
-<li> 对于大型表面较慢，因为它测试所有边与所有面片的交集。
-<li> 变量 <code>intersect_eps</code> 是被视为等于零的容差，
-   即用于检测平行或边界相交的面片。
+<li> 3D soapfilm linear, quadratic model. But in the quadratic model, treats edges and facets as simply linear.
+<li> No torus or symmetry group.
+<li> Slow for large surfaces, since it tests all edges each against all facets.
+<li> Variable <code>intersect_eps</code> is the tolerance for being considered
+equal to zero, i.e. for detecting parallel or border-intersecting facets.
 </ul>
 <p>
-用法：<code>detect</code>
-<br>输出：打印相交的面片和边的 id。
-       在 Lagrange 模型中不工作。
+Usage:  <code>detect</code>
+<br>
+Output: prints ids of facets and edges that intersect.
+       Will not work in Lagrange model.
 
 <!--========================== jvx.cmd  =============================-->
 
   <hr> <h3>    <a   id="jvx.cmd" class="name">jvx.cmd</a></h3>
 
-创建 JavaView jvx 文件的命令脚本。
+Command script to create a JavaView jvx file. 
 <p>
-假设条件和功能：
+Assumptions and features:
 <ul>
-<li> 3D 肥皂膜线性模型。
-<li> 无环面或对称群；如有必要，请先使用 <a href="commands.htm#detorus">
-     detorus</a>。
-<li> 面片颜色仅作为 frontcolor。
-<li> 显示遵循 <a href="commands.htm#show">show facets</a> 准则的面片。
-<li> 显示遵循 <a href="commands.htm#show">show edges</a> 准则的边。
-<li> 不需要元素编号连续。
+<li> 3D soapfilm linear model.
+<li> No torus or symmetry group; use <a href="commands.htm#detorus">
+     detorus</a> first if necessary.
+<li> Does facet color as frontcolor only.
+<li> Displays facets obeying the
+<a href="commands.htm#show">show facets</a> criterion.
+<li> Displays edges obeying the
+<a href="commands.htm#show">show edges</a> criterion.
+<li> Does not need consecutive element numbering.
 </ul>
 <p>
-用法：<code>jvx >>> "filename.jvx"</code>
+Usage: <code>jvx >>> "filename.jvx"</code>
+
 
 <!--========================== maya.cmd  =============================-->
 
   <hr> <h3>    <a   id="maya.cmd" class="name">maya.cmd</a></h3>
 
-使用整个表面的一个网格创建 Maya ASCII 文件的命令脚本。
-参考：http://caad.arch.ethz.ch/info/maya/manual/FileFormats/index.html
-以及 Maya 文档：
-   Developer Resources > File Formats > Maya ASCII file format >
+
+Command script to write Maya ASCII file using one mesh for the whole surface.
+Reference: http://caad.arch.ethz.ch/info/maya/manual/FileFormats/index.html
+Also in Maya documentation:
+   Developer Resources > File Formats > Maya ASCII file format > 
 Maya ASCII f format > Organizationof Maya Ascii files
 <p>
-假设条件和功能：
+Assumptions and features:
 <ul>
-<li> 目前似乎还不能正常工作。请暂时使用 <a href="#maya1.cmd">maya1.cmd</a>。
-<li> 3D 肥皂膜线性模型。
-<li> 无环面或对称群；如有必要，请先使用 <a href="commands.htm#detorus">
-     detorus</a>。
-<li> 面片颜色仅作为 frontcolor。
-<li> 按 <a href="commands.htm#show">show</a> 准则显示边和面。
-<li> 不需要元素编号连续。
+<li> Doesn't seem to work properly yet.  Use <a href="#maya1.cmd">maya1.cmd</a> for now.
+<li> 3D soapfilm linear model.
+<li> No torus or symmetry group; use <a href="commands.htm#detorus">
+     detorus</a> first if necessary.
+<li> Does facet color as frontcolor only.
+<li> Doesn't obey the
+<a href="commands.htm#show">show facets</a> criterion.
+<li> 
+<a href="commands.htm#show">show edges</a> criterion.
+<li> Does not need consecutive element numbering.
 </ul>
 <p>
-用法：<code>maya >>> "filename.ma"</code>
+Usage: <code>maya >>> "filename.ma"</code>
 <p>
-注意：默认长度单位是厘米（cm），但如果您想使用不同的单位，
-请在加载 maya.cmd 之后、运行 <code>maya</code> 命令之前将 <code>maya_length_unit</code>
-变量设置为相应的字符串，例如：
+Note: The default length unit is cm, but if you want to use something
+different, then set the <code>maya_length_unit</code> variable to the appropriate string
+after loading maya.cmd and before running the <code>maya</code> command,
+e.g.
 <pre>
-maya_length_unit := "in"
-maya >>> "filename.ma"
+   maya_length_unit := "in"
+   maya >>> "filename.ma"
 </pre>
-有效的长度单位字符串为：
- "mm"、"millimeter"、"cm"、"centimeter"、"m"、"meter"、"km"、"kilometer"、
- "in"、"inch"、"ft"、"foot"、"yd"、"yard"、"mi"、"mile"。
+Valid length unit strings are:
+ "mm", "millimeter", "cm", "centimeter", "m", "meter", "km", "kilometer",
+ "in", "inch", "ft", "foot", "yd", "yard", "mi", "mile".
 <p>
-注意：为防止此脚本生成的名称与现有 maya 名称或其他数据文件的名称冲突，
-有一个字符串变量 <code>maya_name</code> 会被添加到此脚本生成的所有名称前面。
-有一个 maya 命名空间功能可能可以替代此方法，但我还不了解它。
-<code>maya_name</code> 的默认值是 "AAA"；我没有使用数据文件名，
-因为它可能包含非法字符，并且会阻止从同一数据文件生成多个 maya 对象。
-因此，如果您要同时使用多个表面，请在执行 maya 命令之前更改 <code>maya_name</code>。
+Note: To prevent names generated by this script from conflicting with 
+  existing maya names or names from another datafile, there is a string variable
+  <code>maya_name</code> that is prepended to all names generated by this script.
+  There is a maya namespace feature that probably could be used in place
+  of this, but I do not understand it yet.  The <code>maya_name</code> default is "AAA";
+  I didn't use the datafilename since this may contain illegal characters
+  and also would prevent generating multiple maya objects from the same datafile.
+  So if you are going to use multiple surfaces simultaneously, change
+  <code>maya_name</code> before executing the maya command.
 
 <!--========================== maya1.cmd  =============================-->
 
   <hr> <h3>    <a   id="maya1.cmd" class="name">maya1.cmd</a></h3>
 
-为每个面片使用单独的网格对象创建 Maya ASCII 文件的命令脚本。
-参考：http://caad.arch.ethz.ch/info/maya/manual/FileFormats/index.html
-以及 Maya 文档：
-   Developer Resources > File Formats > Maya ASCII file format >
+Command script to write Maya ASCII file using separate mesh object for each facet.
+Reference: http://caad.arch.ethz.ch/info/maya/manual/FileFormats/index.html
+Also in Maya documentation:
+   Developer Resources > File Formats > Maya ASCII file format > 
 Maya ASCII f format > Organizationof Maya Ascii files
 <p>
-假设条件和功能：
+Assumptions and features:
 <ul>
-<li> 3D 肥皂膜线性模型。
-<li> 无环面或对称群；如有必要，请先使用 <a href="commands.htm#detorus">
-     detorus</a>。
-<li> 面片颜色仅作为 frontcolor。
-<li> 按 <a href="commands.htm#show">show</a> 准则显示边和面。
-<li> 不需要元素编号连续。
+<li> 3D soapfilm linear model.
+<li> No torus or symmetry group; use <a href="commands.htm#detorus">
+     detorus</a> first if necessary.
+<li> Does facet color as frontcolor only.
+<li> Doesn't obey the
+<a href="commands.htm#show">show facets</a> criterion.
+<li> 
+<a href="commands.htm#show">show edges</a> criterion.
+<li> Does not need consecutive element numbering.
 </ul>
 <p>
-用法：<code>maya1 >>> "filename.ma"</code>
+Usage: <code>maya1 >>> "filename.ma"</code>
 <p>
-注意：默认长度单位是厘米（cm），但如果您想使用不同的单位，
-请在加载 maya.cmd 之后、运行 <code>maya</code> 命令之前将 <code>maya_length_unit</code>
-变量设置为相应的字符串，例如：
+Note: The default length unit is cm, but if you want to use something
+different, then set the <code>maya_length_unit</code> variable to the appropriate string
+after loading maya.cmd and before running the <code>maya</code> command,
+e.g.
 <pre>
-maya_length_unit := "in"
-maya >>> "filename.ma"
+   maya_length_unit := "in"
+   maya >>> "filename.ma"
 </pre>
-有效的长度单位字符串为：
- "mm"、"millimeter"、"cm"、"centimeter"、"m"、"meter"、"km"、"kilometer"、
- "in"、"inch"、"ft"、"foot"、"yd"、"yard"、"mi"、"mile"。
+Valid length unit strings are:
+ "mm", "millimeter", "cm", "centimeter", "m", "meter", "km", "kilometer",
+ "in", "inch", "ft", "foot", "yd", "yard", "mi", "mile".
 <p>
-注意：为防止此脚本生成的名称与现有 maya 名称或其他数据文件的名称冲突，
-有一个字符串变量 <code>maya_name</code> 会被添加到此脚本生成的所有名称前面。
-有一个 maya 命名空间功能可能可以替代此方法，但我还不了解它。
-<code>maya_name</code> 的默认值是 "AAA"；我没有使用数据文件名，
-因为它可能包含非法字符，并且会阻止从同一数据文件生成多个 maya 对象。
-因此，如果您要同时使用多个表面，请在执行 maya 命令之前更改 <code>maya_name</code>。<!--========================== neville.cmd  =============================-->
+Note: To prevent names generated by this script from conflicting with 
+  existing maya names or names from another datafile, there is a string variable
+  <code>maya_name</code> that is prepended to all names generated by this script.
+  There is a maya namespace feature that probably could be used in place
+  of this, but I do not understand it yet.  The <code>maya_name</code> default is "AAA";
+  I didn't use the datafilename since this may contain illegal characters
+  and also would prevent generating multiple maya objects from the same datafile.
+  So if you are going to use multiple surfaces simultaneously, change
+  <code>maya_name</code> before executing the maya command.
+
+<!--========================== neville.cmd  =============================-->
 
   <hr> <h3>    <a   id="neville.cmd" class="name">neville.cmd</a></h3>
 
-  用于计算 B 样条值的 Neville 算法的过程。
-可以在一次调用中对不同的数据进行多次插值。
+  Procedures for Neville's algorithm for computing B-spline values.
+ Several interpolations of distinct data can be done in one call.
 <p>
- 内容：
+ Contents:
 <ul>
-<li>   <code>neville1</code>  - 一维插值和导数
-<li>   <code>neville2</code>  - 二维插值和导数。
+<li>   <code>neville1</code>  - interpolation and derivatives in one dimension
+<li>   <code>neville2</code>  - interpolation and derivatives in two dimensions.
 </ul>
 
-neville1 的用法：
-全局数组 <code>neville1_data</code> 应由调用者设置，必要时重新调整维度。
+Usage of neville1:
+ The global array <code>neville1_data</code>  should be set up by caller, redimensioning if necessary.
 <pre>
-define neville1_data real[order+1][dim];
-// 在 neville1_data 中填充节点数据
-...
-neville1(order,dim,u);
+  define neville1_data real[order+1][dim];
+  // fill in node data in neville1_data
+  ...
+  neville1(order,dim,u);
 </pre>
-其中 <code>u</code> 是需要插值的 0 到 1 之间的值。
-输入数组 neville1_data 不会被修改。插值值和
-关于 <code>u</code> 的导数返回在一维数组
-<code>neville1_value[dim]</code> 和 <code>neville1_deriv[dim]</code> 中。
+where <code>u</code> is the value between 0 and 1 where the interpolation is desired.
+The input array neville1_data is not modified. The interpolated values and 
+derivatives with respect to <code>u</code> are returned in the one-dimensional arrays
+<code>neville1_value[dim]</code> and <code>neville1_deriv[dim]</code>.
 <p>
-neville2 的用法：
-全局数组 <code>neville2_data</code> 应由调用者设置，必要时重新调整维度。
+Usage of neville2:
+ The global array <code>neville2_data</code>  should be set up by caller, redimensioning if necessary.
 <pre>
-define neville2_data real[order+1][order+1][dim];
-// 在 neville2_data 中填充节点数据
-...
-// 用插值点的坐标填充数组 nevill2_u[2]
-neville2_u[1] := 0.3;
-neville2_u[2] := 0.56;
-neville2(order,dim);
+  define neville2_data real[order+1][order+1][dim];
+  // fill in node data in neville2_data
+  ...
+  // fille in the array nevill2_u[2] with the coordinates of the interpolation spot
+  neville2_u[1] := 0.3;
+  neville2_u[2] := 0.56;
+  neville2(order,dim);
 </pre>
-输入数组 neville2_data 不会被修改。插值值和关于 <code>u</code> 的偏导数
-返回在一维数组 <code>neville1_value[dim]</code> 和二维数组
-<code>neville1_deriv[dim][2]</code> 中。
+The input array neville2_data is not modified. The interpolated values and partial
+derivatives with respect to <code>u</code> are returned in the one-dimensional array
+<code>neville1_value[dim]</code> and the two-dimensional array
+<code>neville1_deriv[dim][2]</code>.
 
 <!--========================== obj.cmd  =============================-->
 
   <hr> <h3>    <a   id="obj.cmd" class="name">obj.cmd</a></h3>
 
-创建 OBJ 格式 3D 图形文件的命令脚本。
-生成的 OBJ 文件需要 EvolverOBJcolors.mtl 文件（包含在 Evolver 发行版 fe 文件夹中）
-在同一文件夹中以提供颜色信息。
+Command script for creating OBJ format 3D graphics file.
+The resulting OBJ file requires the file EvolverOBJcolors.mtl (included
+in the Evolver distribution fe folder) to be in the same folder to 
+provide color information in same directory.
 <p>
-假设条件和功能：
+Assumptions and features:
 <ul>
-<li> 3D 肥皂膜线性模型。
-<li> 无环面或对称群；如有必要，请先使用 <a href="commands.htm#detorus">
-     detorus</a>。
-<li> 面片颜色仅作为 frontcolor，除非变量
-<code>obj_double_sided</code> 设置为 1，此时每个面片将绘制两次，略有偏移。
-<li> 遵循 <a href="commands.htm#show">show facets</a> 准则。
-<li> 遵循 <a href="commands.htm#show">show edges</a> 准则。
-<li> 边显示为线，除非变量 <code>obj_edge_flag</code> 设置为 1（默认值）。
-边显示为 4 面管。管的相对大小可以通过变量 <code>tube_radius</code> 设置，
-默认值为 0.002。
+<li> 3D soapfilm linear model.
+<li> No torus or symmetry group; use <a href="commands.htm#detorus">
+     detorus</a> first if necessary.
+<li> Does facet color as frontcolor only, unless the variable
+<code>obj_double_sided</code> is set to 1, in which case each 
+facet will be drawn twice slightly apart.
+<li> Obeys the
+<a href="commands.htm#show">show facets</a> criterion.
+<li> Obeys the
+<a href="commands.htm#show">show edges</a> criterion.
+<li> Edges are shown as lines, unless the variable
+<code>obj_edge_flag</code> is set to 1 (which is the default value). 
+Edges are shown as 4-sided tubes.  The relative size of the 
+tubes can be set with the variable <code>tube_radius</code>, whose
+default value is 0.002.
 </ul>
 <p>
 
-用法：
+Usage:
 <ol>
-<li>  使用 "<code>show edge where ...</code>" 和 "<code>show facet where ...</code>"
-   命令设置要显示的边和面片。
-<li>  如果需要面片背面，请将 <code>obj_double_sided</code> 设置为 1。
-<li>  如果不显示边，请将 <code>obj_edge_flag</code> 设置为 0。
-<li>  运行 <code>obj</code> 并将输出重定向到文件，例如：<br>
+<li>  Set which edges and facets you want to show with the
+  "<code>show edge where ...</code>" and "<code>show facet where ...</code>" commands.
+<li>  Set <code>obj_double_sided</code> to 1 if you want back sides of facets.
+<li>  Set <code>obj_edge_flag</code> to 0 if you want no edges shown.
+<li>  Run <code>obj</code> and redirect output to file, for example<br>
       <code>obj >>> "filename.obj"</code>
 </ol>
 
@@ -835,171 +1129,814 @@ neville2(order,dim);
 
   <hr> <h3>    <a   id="off.cmd" class="name">off.cmd</a></h3>
 
-以 ASCII 格式打印 Geomview OFF 文件的命令脚本。
+Command script to print a Geomview OFF file in ascii format.
 <p>
- 假设条件和限制：
+ Assumptions and limitations:
 <ul>
-<li>   3D 肥皂膜模型。
-<li>   线性模型。
-<li>   无环面或对称群。如有必要，请先使用 <a href="commands.htm#detorus">detorus</a>。
-<li>   不处理面片颜色。
-<li>  处理所有面片。参见 <a href="#off_show.cmd">off_show</a> 了解
-   遵循面片 <a href="commands.htm#show">show</a> 准则的等效命令。
-<li>  不处理边，因为 OFF 格式不包含边。
-<li>  不假设元素编号连续。
+<li>   3D soapfilm model.
+<li>   Linear model.
+<li>   No torus or symmetry group.  Use <a href="commands.htm#detorus">detorus</a>
+first if necessary.
+<li>   Does not do facet color. 
+<li>  Does all facets.  See <a href="#off_show.cmd">off_show</a> for 
+   the equivalent command obeying the facet <a href="commands.htm#show">
+   show</a> criterion.
+<li>  Edges are not done, since the OFF format does not include them.
+<li>  Does not assume consecutive numbering of elements.
 </ul>
 <p>
-用法：<code> do_off >>> "filename.off"</code>
+Usage: <code> do_off >>> "filename.off"</code>
 
 <!--========================== offn.cmd  =============================-->
 
   <hr> <h3>    <a   id="offn.cmd" class="name">offn.cmd</a></h3>
 
-写入带法线的 Geomview OFF 文件的命令脚本。为了合理处理角落和连接处，
-在这些点创建多个 OFF 顶点，每个顶点具有不同的法线。
-判断表面弯曲是否需要单独法线的标准是变量 <code>cosine_cutoff</code>（默认 0.8）。
-法线之间夹角余弦小于截断值的相邻面片将获得单独的顶点。
+Command script to write a Geomview OFF file with normals.  To permit sane
+handling of corners and junctions, multiple OFF vertices are created at
+such points, each with their different normals.
+The criterion for deciding whether a bend in the surface merits
+separate normals is the variable <code>cosine_cutoff</code> (default 0.8).
+Adjacent facets with normals whose angle between them has cosine less
+than the cutoff get separate vertices.
 <p>
- 假设条件和限制：
+ Assumptions and limitations:
 <ul>
-<li>   3D 肥皂膜模型。
-<li>   线性模型。
-<li>   无环面或对称群。如有必要，请先使用 <a href="commands.htm#detorus">detorus</a>。
-<li>   不处理面片颜色。
-<li>  处理所有面片。
-<li>  不处理边，因为 OFF 格式不包含边。
-<li>  不假设元素编号连续。
+<li>   3D soapfilm model.
+<li>   Linear model.
+<li>   No torus or symmetry group.  Use <a href="commands.htm#detorus">detorus</a>
+first if necessary.
+<li>   Does not do facet color. 
+<li>  Does all facets.
+<li>  Edges are not done, since the OFF format does not include them.
+<li>  Does not assume consecutive numbering of elements.
 </ul>
 <p>
-用法：<code> offn >>> "filename.off"</code>
+Usage: <code> offn >>> "filename.off"</code>
+
 
 <!--========================== off_show.cmd  =============================-->
 
   <hr> <h3>    <a   id="off_show.cmd" class="name">off_show.cmd</a></h3>
 
-以 ASCII 格式打印 Geomview OFF 文件的命令脚本。
-与 <a href="#off.cmd">off.cmd</a> 的不同之处在于遵循面片
-<a href="commands.htm#show">show</a> 准则。
+Command script to print a Geomview OFF file in ascii format.  Different from
+<a href="#off.cmd">off.cmd</a> in obeying the facet 
+<a href="commands.htm#show">show</a> criterion.
 <p>
- 假设条件和限制：
+ Assumptions and limitations:
 <ul>
-<li>   3D 肥皂膜模型。
-<li>   线性模型。
-<li>   无环面或对称群。如有必要，请先使用 <a href="commands.htm#detorus">detorus</a>。
-<li>   不处理面片颜色。
-<li>  处理遵循面片 <a href="commands.htm#show">show</a> 准则的面片。
-<li>  不处理边，因为 OFF 格式不包含边。
-<li>  不假设元素编号连续。
+<li>   3D soapfilm model.
+<li>   Linear model.
+<li>   No torus or symmetry group.  Use <a href="commands.htm#detorus">detorus</a>
+first if necessary.
+<li>   Does not do facet color. 
+<li>  Does facets that obey the facet <a href="commands.htm#show">show</a> criterion.
+<li>  Edges are not done, since the OFF format does not include them.
+<li>  Does not assume consecutive numbering of elements.
 </ul>
 <p>
-用法：<code> do_off >>> "filename.off"</code>
+Usage: <code> do_off >>> "filename.off"</code>
 
 <!--========================== order.cmd  =============================-->
 
   <hr> <h3>    <a   id="order.cmd" class="name">order.cmd</a></h3>
 
-将弦模型（string model）顶点连续编号的命令脚本。
-结果是每个顶点的顺序号存储在顶点额外属性 <code>order_number</code> 中，
-该属性由脚本自行创建。它不修改顶点或边的 <a href="elements.htm#id">id</a> 编号。
+Ccommand script to number string-model vertices consecutively.
+The result is an order number for each vertex in the
+ vertex extra attribute <code>order_number</code>, which the script creates
+itself.  It does not modify vertex or edge <a href="elements.htm#id">id</a> numbers.
 <p>
-假设条件：
+Assumptions:
 <ul>
-<li> 弦线性模型。
-<li> 所有边在一个环中。
+<li> String linear model.
+<li> All edges in a loop.
 </ul>
-用法：<code>order</code>
+Usage: <code>order</code>
 <br>
-使用 order 和 <a href="commands.htm#reorder_storage">reorder_storage</a>
-以及 <a href="commands.htm#renumber_all">renumber_all</a> 使 <code>id</code>
-编号围绕环连续的示例：
+Example to use order and <a href="commands.htm#reorder_storage">reorder_storage</a>
+and <a href="commands.htm#renumber_all">renumber_all</a> to get <code>id</code>
+numbering consecutive around a loop:
 <pre>
-define vertex attribute vertex_order_key real;
-define edge attribute edge_order_key real;
-define facet attribute facet_order_key real;
-define body attribute body_order_key real;
-define facetedge attribute facetedge_order_key real;
 
-read "order.cmd";
+   define vertex attribute vertex_order_key real;
+   define edge attribute edge_order_key real;
+   define facet attribute facet_order_key real;
+   define body attribute body_order_key real;
+   define facetedge attribute facetedge_order_key real;
 
-renumber := {
-  order;
-  set vertex vertex_order_key order_number;
-  set edge ee edge_order_key ee.vertex[1].vertex_order_key;
-  set facetedge fe facetedge_order_key fe.edge[1].edge_order_key;
-  set facet ff facet_order_key min(ff.vertex,vertex_order_key);
-  set body bb body_order_key min(bb.facet,facet_order_key);
-  reorder_storage;
-  renumber_all;
-  }
-</pre><!--========================== ovito.cmd  =============================-->
+   read "order.cmd";
+
+   renumber := {
+     order;
+     set vertex vertex_order_key order_number;
+     set edge ee edge_order_key ee.vertex[1].vertex_order_key;
+     set facetedge fe facetedge_order_key fe.edge[1].edge_order_key;
+     set facet ff facet_order_key min(ff.vertex,vertex_order_key);
+     set body bb body_order_key min(bb.facet,facet_order_key);
+     reorder_storage;
+     renumber_all;
+     }
+</pre>
+
+<!--========================== percolate.cmd  =============================-->
+
+  <hr> <h3>    <a   id="percolate.cmd" class="name">percolate.cmd</a></h3>
+
+ Command scripts for percolation calculation on surfaces.
+ "Percolation" refers to the connected of subnets of a network, as
+ in water percolating through porous stone.  Each edge of the network
+ is deemed to be in an "on" or "off" state.  A set of nodes that
+ can be connected together with "on" edges is called a "cluster".
+ Thus a particular choice of "on" edges partitions the original
+ network into a set of disjoint clusters.  The interesting phenomenon
+ is that when edges are set "on" at random with a particular
+ probability, there is a critical probability above which most of
+ the network falls in one big cluster.
+
+<p>
+ Assumptions and features:
+<ul>
+<li> This file considers facets to be the "nodes".
+<li> Works in both string and soapfilm models.
+<li> Works in string and soapfilm models.
+<li> Works in torus and symmetry models.
+<li> Only edges with two adjacent facets are considered.  In particular,
+     triple edges in foams will not percolate.
+</ul>
+ Contents:
+<ul>
+<li><code> percolate</code> - calculates clusters of facets, and numbers each
+   facet with a cluster number in the attribute "cluster_number".
+<li><code> slow_percolate</code> - slower, alternate algorithm for checking.
+<li><code> color_clusters</code> - colors facets according to cluster number (mod 16),
+    with internal cluster edges the same color as the cluster and
+    edges between clusters black.
+</ul>
+
+ Usage:
+<ol>
+<li> Set the <code>state</code> attribute
+   of each edge to 0 for "off" or 1 for "on", for example
+        <br><code>set edge state (random > 0.3)</code>.
+<li> Do <code>percolate</code> or <code>slow_percolate</code>.
+<li> Do <code>color_clusters</code> to see the clusters. In the string model, you
+    should do "<code>show facets where 1</code>" to see the facets.
+</ol>
+
+
+<!--========================== ply.cmd  =============================-->
 
   <hr> <h3>    <a   id="ply.cmd" class="name">ply.cmd</a></h3>
 
- 以 ASCII 格式打印 PLY（Polygon）文件的命令脚本。
-假设不使用对称群，面片颜色仅作为 frontcolor。
-假设条件：
+Command script to create PLY file (Stanford Polygon File Format) in 
+ASCII ply format; does only front color of each facet.
+Format documentation: 
+<a href="http://local.wasp.uwa.edu.au/~pbourke/dataformats/ply/">
+http://local.wasp.uwa.edu.au/~pbourke/dataformats/ply/</a>
+<p>
+Assumptions and features:
 <ul>
-<li> 3D 肥皂膜线性模型。
-<li> 无环面或对称群。
+<li> 3D soapfilm linear model.
+<li> No torus or symmetry group; use <a href="commands.htm#detorus">
+     detorus</a> first if necessary.
+<li> Does facet frontcolor only.
+<li> Does edges and facets according to <a href="commands.htm#show">
+  show</a> criteria.
+<li> Does not need consecutive element numbering.
 </ul>
 <p>
-用法：  ply >>> "filename.ply"
+Usage:
+<ol>
+<li>   Set the edges and facets you want to output using the
+   "<code>show edges where ... </code>" and "<code>show facets where ... </code>" 
+    commands.
+<li>   Run ply and redirect to a file, like this: <br>
+      <code>ply >>> "filename.ply"</code>
+</ol>
 
-<!--========================== poisson.cmd  =============================-->
+<!--========================== polyfilm.cmd  =============================-->
+
+  <hr> <h3>    <a   id="polyfilm.cmd" class="name">polyfilm.cmd</a></h3>
+
+Command script to produce a
+<a href="http://www.susqu.edu/brakke/polycut/polycut.htm">
+Polycut</a> format file.
+<p>
+Assumptions and features:
+<ul>
+<li> 3D soapfilm linear model.
+<li> No torus or symmetry group; use <a href="commands.htm#detorus">
+     detorus</a> first if necessary.
+<li> Does not do color.
+<li> Doesn't obey edges and facets <a href="commands.htm#show">
+  show</a> criteria.
+<li> Does not need consecutive element numbering.
+</ul>
+<p>
+
+Usage: <code>polyfilm >>> "filename.poly"</code>
+
+<!--========================== povray.cmd  =============================-->
+
+  <hr> <h3>    <a   id="povray.cmd" class="name">povray.cmd</a></h3>
+
+Command script for producing POV-Ray input file.
+<p>
+Assumptions and features:
+<ul>
+<li> 3D soapfilm linear model.
+<li> No torus or symmetry group; use <a href="commands.htm#detorus">
+     detorus</a> first if necessary.
+<li> Does facet frontcolor only.
+<li> Does edges and facets according to <a href="commands.htm#show">
+  show</a> criteria.
+<li> Edges are implemented as cylinders.
+<li> Does not need consecutive element numbering.
+</ul>
+<p>
+Usage:
+<ol>
+<li> Use the "<code>show edge where ...</code>" command to declare which
+       edges are to be depicted as thin cylinders.
+<li>       Set <code>edge_radius</code> to the desired radius of edge cylinders.
+<li>    Use the "<code>show facet where ...</code>" command to set which facets to do.
+<li>       Run <code>povray</code> and redirect to desired file, e.g. <br>
+          <code>  povray >>> "something.pov" </code>
+</ol>
+
+<!--========================== povrays.cmd  =============================-->
+
+  <hr> <h3>    <a   id="povrays.cmd" class="name">povrays.cmd</a></h3>
+
+
+Command script for producing POV-Ray input file.
+Like <a href="#povray.cmd">povray.cmd</a> but with vertex normals
+for a smooth surface.
+<p>
+Assumptions and features:
+<ul>
+<li> 3D soapfilm linear model.
+<li> No torus or symmetry group; use <a href="commands.htm#detorus">
+     detorus</a> first if necessary.
+<li> Does facet frontcolor only.
+<li> Does edges and facets according to <a href="commands.htm#show">
+  show</a> criteria.
+<li> Edges are implemented as cylinders.
+<li> Does not need consecutive element numbering.
+</ul>
+<p>
+Usage:
+<ol>
+<li> Use the "<code>show edge where ...</code>" command to declare which
+       edges are to be depicted as thin cylinders.
+<li>       Set <code>edge_radius</code> to the desired radius of edge cylinders.
+<li>    Use the "<code>show facet where ...</code>" command to set which facets to do.
+<li>     Set <code>critcos</code> to the cosine of the critical angle
+   between normals  for facets to be regarded as smoothly joined.
+<li>       Run <code>povray</code> and redirect to desired file, e.g. <br>
+          <code> povray >>> "something.pov" </code>
+</ol>
+
+<!--========================== quadbbox.cmd  =============================-->
+
+  <hr> <h3>    <a   id="quadbbox.cmd" class="name">quadbbox.cmd</a></h3>
+
+Command scripts <code>eboxes</code> and <code>fboxes</code>
+ for finding the bounding box for each facet or edge in 
+the quadratic model.  This is useful since quadratic facets and edges
+may extend beyond the vertices.
+<p>
+Assumptions and features:
+<ul>
+<li> Quadratic model.  Soapfilm model for <code>fboxes</code>.
+<li> Any ambient dimension.
+<li> No torus or symmetry group.
+<li> Results left in the edge <code>ebox</code> or facet <code>fbox</code> 
+array attributes. These have dimension [space_dimension][2], with
+minimum being the first and maximum the second entry in each dimension.
+<li> <code>fboxes</code> automatically calls <code>eboxes</code>.
+</ul>
+
+Usage:  <code>fboxes</code>  
+
+<!--========================== quadmeet.cmd  =============================-->
+
+  <hr> <h3>    <a   id="quadmeet.cmd" class="name">quadmeet.cmd</a></h3>
+
+ Command script for detecting intersection of quadratic facets in 3D.
+<p>
+Assumptions and features:
+<ul>
+<li> Quadratic model. 
+<li> Space dimension 3.
+<li> No torus or symmetry group.
+<li> Runs in quadratic time, since it compares each pair of facets.
+<li> Prints id numbers of pairs of intersecting facets.
+</ul>
+Usage: <code>quadmeet</code>
+<!--========================== quadtbox.cmd  =============================-->
+
+  <hr> <h3>    <a   id="quadtbox.cmd" class="name">quadtbox.cmd</a></h3>
+
+Command scripts <code>eboxes</code> and <code>fboxes</code>
+ for finding the bounding box for each facet or edge in 
+the quadratic torus model.  
+ This is useful since quadratic facets and edges
+may extend beyond the vertices.
+The bounding box is calculated in terms
+of normalized unit cell coordinates, i.e. the edge vectors of the
+unit cell are the basis vectors for the normalized coordinates.
+<p>
+Assumptions and features:
+<ul>
+<li> Quadratic model.  Soapfilm model for <code>fboxes</code>.
+<li> Any ambient dimension.
+<li> Torus model.
+<li> Results left in the edge <code>ebox</code> or facet <code>fbox</code> 
+array attributes. These have dimension [space_dimension][2], with
+minimum being the first and maximum the second entry in each dimension.
+<li> <code>fboxes</code> automatically calls <code>eboxes</code>.
+</ul>
+
+Usage:  <code>fboxes</code>  
+
+<!--========================== reorder.cmd  =============================-->
+
+  <hr> <h3>    <a   id="reorder.cmd" class="name">reorder.cmd</a></h3>
+
+Command script illustrating how to re-order
+element storage in memory, using the <a href="commands.htm#reorder_storage">
+reorder_storage</a> command, to test the effect of memory
+storage on execution speed.  Also, in preparation for
+using the <a href="commands.htm#renumber_all">renumber_all</a>
+ command to re-number elements.
+<p>
+This example reorders vertices in diagonal order, by their
+distance along the (1,1,1) direction.  Other elements are
+reordered according to their vertices.
+<p>
+Usage: reorder
+
+<!--==========================  rewrap.cmd  =============================-->
+
+  <hr> <h3>    <a   id="rewrap.cmd" class="name">rewrap.cmd</a></h3>
+
+Command to rewrap torus vertices and edges to get them nicely
+within unit cell.  This version does 3D and 2D.
+Moves vertices at most one period at a time, so you may have to
+repeat if things are very bad to start with. Uses the
+<a href="commands.htm#wrap_vertex">wrap_vertex</a> builtin command.
+<p>
+Usage: <code>rewrap</code>
+
+<!--========================== rgb.cmd  =============================-->
+
+  <hr> <h3>    <a   id="rgb.cmd" class="name">rgb.cmd</a></h3>
+
+Handy array <code>rgb_values[16][4]</code>
+ of Surface Evolver's color RGB values in array form.
+Values are between 0 and 1.  Fourth coordinate is alpha,
+value always 1.
+
+<!--========================== rib.cmd  =============================-->
+
+  <hr> <h3>    <a   id="rib.cmd" class="name">rib.cmd</a></h3>
+
+ Command script to write RenderMan RIB file for surface
+ This version does facets only, on a light blue background.
+ Viewpoint is the same as 's' command.  Orthogonal projection.
+<p>
+Assumptions and features:
+<ul>
+<li> 3D soapfilm linear model.
+<li> No torus or symmetry group; use <a href="commands.htm#detorus">
+     detorus</a> first if necessary.
+<li> Does facets only, not edges.
+<li> Does facet frontcolor only.
+<li> Obeys edges and facets <a href="commands.htm#show">
+  show</a> criteria.
+<li> Does not need consecutive element numbering.
+</ul>
+<p>
+ Usage: rib >>> "filename.rib"
+
+
+<!--========================== rotate.cmd  =============================-->
+
+  <hr> <h3>    <a   id="rotate.cmd" class="name">rotate.cmd</a></h3>
+
+Procedure to rotate unfixed vertices by angle about z axis.
+<p>
+Usage: <code>rotate(angle)</code> <br>
+ where angle is in radians.
+
+<!--========================== save_view.cmd  =============================-->
+
+  <hr> <h3>    <a   id="save_view.cmd" class="name">save_view.cmd</a></h3>
+
+Command to save the view matrix in a form from which
+it can be read in to restore the view.
+Requires Evolver version 2.40 or later, since it uses array initialization
+syntax.  Replaces saveview.cmd.
+<p>
+Usage:
+<pre>
+Enter command: read "save_view.cmd"
+Enter command: save_view >>> "something.view"
+...
+Enter command: read "something.view"
+</pre>
+<!--========================== show_equi.cmd  =============================-->
+
+  <hr> <h3>    <a   id="show_equi.cmd" class="name">show_equi.cmd</a></h3>
+
+Command script to color green those edges that satisfy the equiangulation criterion.
+<p>
+Usage: <code>show_equi</code>
+
+<!--========================== simply_connected.cmd  =============================-->
+
+  <hr> <h3>    <a   id="simply_connected.cmd" class="name">simply_connected.cmd</a></h3>
+
+Command script to find seams for splitting a multiply-connected
+surface into a simply connected surface.  Meant for setting up Bonnet
+rotations of triply-periodic minimal surfaces.
+<p>
+Usage: <code>mark_simply_connected</code>
+
+<!--========================== slice.cmd  =============================-->
+
+  <hr> <h3>    <a   id="slice.cmd" class="name">slice.cmd</a></h3>
+
+Command script that calculates the length of intersection of a plane with the surface.
+See <a href="#slice2.cmd">slice2.cmd</a> for slicing a particular body.
+Does not modify the surface.  The equation of the slice plane is
+<pre>
+    slice_aa*x + slice_bb*y + slice_cc*z = slice_dd
+</pre>
+where <code>slice_aa</code>, <code>slice_bb</code>, <code>slice_cc</code> and
+<code>slice_dd</code> are global variables the user should set before
+calling <code>slice</code>.
+<p>
+Usage: <code>slice</code>
+<p>
+Output: prints the length of slice, and  the area inside  the slice.
+<p>
+Note all area inside slice is counted as positive!
+Try not to slice exactly through vertices!!
+
+<!--========================== slice2.cmd  =============================-->
+
+  <hr> <h3>    <a   id="slice2.cmd" class="name">slice2.cmd</a></h3>
+
+
+Procedure that calculates  the length of intersection of plane with the
+surface of a particular body.
+Does not modify the surface.  The equation of the slice plane is
+<pre>
+    slice_aa*x + slice_bb*y + slice_cc*z = slice_dd
+</pre>
+where <code>slice_aa</code>, <code>slice_bb</code>, <code>slice_cc</code> and
+<code>slice_dd</code> are global variables the user should set before
+calling <code>slice</code>.
+<p>
+Usage: <code>slice2(integer body_id) </code>
+<p>
+Output: prints the length of slice, and  the area inside  the slice.
+The length is saved in the global variable <code>lensum</code>, and the
+area is saved in <code>areasum</code>.
+
+<p>
+Note all area inside slice is counted as positive!
+Try not to slice exactly through vertices!!
+
+<!--========================== slicer.cmd  =============================-->
+
+  <hr> <h3>    <a   id="slicer.cmd" class="name">slicer.cmd</a></h3>
+
+Command scripts to physically remove the surface on one side of a plane.
+<p>
+Commands included:
+<ul>
+<li> <code> drawslice</code> - make new edges across facets along plane.
+<li> <code> slicer</code> - make slice and dissolve all facets, edges, and vertices
+           on negative side of the plane. Calls <code>drawslice</code>.
+</ul>
+Usage:
+Set <code>slice_a</code>,<code>slice_b</code>,<code>slice_c</code>,<code>slice_d</code> variables so
+<pre>
+    slice_a*x + slice_b*y + slice_c*z >= slice_d
+</pre>
+is the side you want, and do <code>slicer</code>.
+The default plane is <code>slice_a</code> := 0, <code>slice_b</code> := 0, 
+<code>slice_c</code> := 1, <code>slice_d</code> := .1
+<p>
+Output: truncated surface on positive side of the plane.
+<p>
+Try not to slice exactly through vertices!!
+<p>
+To mark the vertices and edges created by the current slicing,
+there are a vertex attribute <code>v_timestamp</code> and an edge attribute
+<code>e_timestamp</code> that are set to <code>slice_timestamp</code>, which is incremented
+each time slicer is called.  This is to permit doing multiple slices in 
+various directions and being able to identify which vertices and which
+edges are on which slice planes.
+<p>
+Works in the torus model by rewrapping wrapped edges that would be cut
+so unwrapped part is on positive side of cut plane.
+
+<!--========================== stl.cmd  =============================-->
 
   <hr> <h3>    <a   id="stl.cmd" class="name">stl.cmd</a></h3>
 
-以 ASCII 格式打印 STL 文件的命令脚本。
+Command script to create an STL file of the surface.
 <p>
-假设条件：
+Assumptions and features:
 <ul>
-<li> 3D 肥皂膜线性模型。
-<li> 无环面或对称群。
-</ul>
-用法：<code> stl >>> "filename.stl"</code>
-
-<!--========================== stl_binary.cmd  =============================-->
-
-  <hr> <h3>    <a   id="tovtk.cmd" class="name">tovtk.cmd</a></h3>
-
-将表面写入 VTK 文件的命令脚本。
-<p>
-假设条件和功能：
-<ul>
-<li> 3D 肥皂膜线性模型。
-<li> 无环面或对称群；如有必要，请先使用 <a href="commands.htm#detorus">
-     detorus</a>。
-<li> 不需要元素编号连续。
+<li> 3D soapfilm linear model.
+<li> No torus or symmetry group; use <a href="commands.htm#detorus">
+     detorus</a> first if necessary.
+<li> Does not do facet color. 
+<li> Does not do edges.
+<li> Does not need consecutive element numbering.
 </ul>
 <p>
-用法：<code> vtk >>> "filename.vtk"</code>
+Usage: <code>stl >>> "filename.stl"</code>
 
-<!--========================== translat.cmd  =============================-->
+<!--========================== strdup.cmd  =============================-->
+
+  <hr> <h3>    <a   id="strdup.cmd" class="name">strdup.cmd</a></h3>
+
+Command script to write a datafile that is an n-fold
+covering of a string.  Meant to generate multiple coverings
+of elastic figure 8's.
+<p>
+Assumptions:
+<ul>
+<li> String linear model.
+<li> Does not do torus model.
+<li> All edges connected in one loop.
+<li> The number of coverings is determined by the 
+variable <code>dupnum</code>.
+</ul>
+<p>
+Usage: <code>dupnum := something; strdup >>> "filename.fe"</code>
+<!--========================== strips  =============================-->
+
+  <hr> <h3>    <a   id="strips.cmd" class="name">strips.cmd</a></h3>
+
+Command scripts to color the surface facets in triangle strips, as
+would be done for graphics displays using triangle strips.  In a 
+triangle strip, each successive triangle is made by adding one
+more vertex, so the last three vertices form the last triangle.
+But see also the graphics window <a href="graphics.htm#Y-graphics-key">Y key</a>.
+<br>
+Contents:
+<ul>
+<li> <code>strips</code> - quick algorithm for coloring strips.
+<li> <code>strips2</code> - slower algorithm that aims for longer strips
+       by trying multiple possibilities for strip directions from 
+        starting triangle.
+</ul>
+Assumptions:
+<ul>
+<li> Soapfilm linear or quadratic model.
+<li> Does torus model and symmetry models.
+</ul>
+<p>
+Usage: <code>strips</code> <br>
+Usage: <code>strips2</code>
+<!--==========================   =============================-->
+
+  <hr> <h3>    <a   id="tuber.cmd" class="name">tuber.cmd</a></h3>
+
+Procedure to put tubes around certain edges, for more
+reliable display of chosen edges.  Note that this procedure does
+modify the current surface, rather than write a datafile.
+Also note the tubes created are just separate tubes for each
+edge; they are not connected to each other in any way,  so
+they are really meant just for display.
+<p>
+<code>tuber</code> also works in the torus model; a new body is created for all
+the tube facets to be on, so they will display when "connected"
+display mode is in effect.  However, the tubes are displayed
+independently of the other bodies, and tend to stick out in
+various directions.
+<p>
+The edges to be tubed should have their <code>intube</code> attribute set positive. 
+<p>
+Usage: <code>tuber(real tube_radius,integer tube_sides, integer tube_caps)</code> <br>
+where  <br>
+<code>tube_radius</code> is the radius of the tubes,
+<code>tube_sides</code> is how many sides on each tube, at least 3, and
+<code>tube_caps</code> is 0 for no caps, 1 for cone caps.
+<p>
+Example:
+<pre>
+   set edge intube (on_constraint 1)
+   tuber(0.01,6,0);
+</pre>
+<!--========================== unseam.cmd  =============================-->
+
+  <hr> <h3>    <a   id="unseam.cmd" class="name">unseam.cmd</a></h3>
+
+Command script to split a surface along marked edges.
+ These edges should divide the surface.
+The algorithm splits each edge into two edges with the same endpoints,
+then pops the vertices that have two gaps on either side.
+<p>
+Usage:
+<ol>
+<li> Set the edge attribute <code>unseam_mark</code> to nonzero for those
+edges you want to be split. 
+<li> <code>unseam</code>
+</ol>
+<p>
+
+<!--========================== unshear.cmd  =============================-->
+
+  <hr> <h3>    <a   id="unshear.cmd" class="name">unshear.cmd</a></h3>
+
+Command script to get the torus fundamental region closer to rectangular.
+Works in either 2 or 3 dimensions. (eventually, just 2D now)
+<p>
+NOTE: <code>unshear</code> needs to change the torus periods, but can't directly
+since <code>torus_periods</code> is a read-only array (because it is remembered
+as a formula).  So the assumption is that the shear entries of the
+<code>torus_periods</code> array are variables of particular names, <code>shearij</code> for
+<code>torus_periods[i][j]</code>.  (remember indexing starts with 1)
+<p>
+Usage: <code>unshear</code>
+
+<!--========================== vrml.cmd  =============================-->
 
   <hr> <h3>    <a   id="vrml.cmd" class="name">vrml.cmd</a></h3>
 
- 创建 VRML 文件（Virtual Reality Modeling Language 文件）的命令脚本。
+Command script to make VRML version 1 file for surface.
 <p>
-假设条件和功能：
+Assumptions and features:
 <ul>
-<li> 3D 肥皂膜线性模型。
-<li> 无环面或对称群；如有必要，请先使用 <a href="commands.htm#detorus">
-     detorus</a>。
-<li> 面片颜色仅作为 frontcolor。
-<li> 不遵循 <a href="commands.htm#show">show facets</a> 准则。
-<li> 不需要元素编号连续。
+<li> 3D soapfilm linear model.
+<li> No torus or symmetry group; use <a href="commands.htm#detorus">
+     detorus</a> first if necessary.
+<li> Does facet frontcolor as facet color. 
+<li> Does edges and facets according to  <a href="commands.htm#show">show</a> status.
+<li> Does not need consecutive element numbering.
 </ul>
 <p>
-用法：<code> vrml >>> "filename.wrl"</code>
+Usage:
+<ul>
+<li> "<code>show edge where ...</code>" to show desired edges. 
+<li>       Run <code>vrml</code> and re-direct output to file, e.g. <br>
+          <code>Enter command: vrml >>> "myfile.wrl"; </code>
+</ul>
 
-<!--========================== vrml1.cmd  =============================-->
+<!--========================== vrml2.cmd  =============================-->
+
+  <hr> <h3>    <a   id="vrml2.cmd" class="name">vrml2.cmd</a></h3>
+
+Command script to make VRML version 2 file for surface.
+<p>
+Assumptions and features:
+<ul>
+<li> 3D soapfilm linear model.
+<li> No torus or symmetry group; use <a href="commands.htm#detorus">
+     detorus</a> first if necessary.
+<li> Does facet frontcolor as facet color. 
+<li> Does edges and facets according to  <a href="commands.htm#show">show</a> status.
+<li> Does not need consecutive element numbering.
+</ul>
+<p>
+Usage:
+<ul>
+<li> "<code>show edge where ...</code>" to show desired edges. 
+<li>       Run <code>vrml2</code> and re-direct output to file, e.g. <br>
+          <code>Enter command: vrml2 >>> "myfile.wrl"; </code>
+</ul>
+
+
+<!--========================== wavefront.cmd  =============================-->
+
+  <hr> <h3>    <a   id="wavefront.cmd" class="name">wavefront.cmd</a></h3>
+
+ Command script for producing a Wavefront format file 
+ for the surface, suitable for feeding to JavaView.
+<br>
+Contents:
+<ul>
+<li> <code>wavefront</code> - Produces wavefront file without normals.
+<li> <code>wavefrontn</code> - Produces wavefront file with normals.
+</ul>
+<p>
+Assumptions and features:
+<ul>
+<li> 3D soapfilm linear model.
+<li> No torus or symmetry group; use <a href="commands.htm#detorus">
+     detorus</a> first if necessary.
+<li> Does not do colors.
+<li> Does facets according to their <a href="commands.htm#show">show</a> status.
+<li> Does not do edges.
+<li> Does not need consecutive element numbering.
+</ul>
+<p>
+ Usage:
+<ol>
+<li> Do "<code>show facet where ...</code>" to show desired facets.
+<li>    <code>wavefront >>> "filename.obj"</code>
+</ol>
+
+<!--========================== wetfoam2.cmd  =============================-->
+
+  <hr> <h3>    <a   id="wetfoam2.cmd" class="name">wetfoam2.cmd</a></h3>
+
+Command script to convert a dry foam (no Plateau borders) to a  wet foam.
+It can convert a foam in a torus, or a bubble cluster in Euclidean space.
+<br>
+Dry foam assumptions:
+<ul>
+<li>   Linear soapfilm model in 3D ambient space.
+<li>   Works with or without torus model.  But no other symmetry than torus.
+<li>   Edge valences should all be 2 or 3.
+<li>   All triple edges are in chains between tetrahedral vertices.
+<li>   Only one high valence edge per facet (will refine if finds more )
+<li>   Facet tension assumed to be uniformly 1.
+</ul>
+Usage:
+<ol>
+<li> Set <code>spread</code> to the relative size of the border (default 0.2)
+<li> Run <code>wetfoam</code> with output redirected to desired file, e.g.
+<br>  <code>     Enter command: wetfoam >>> "wetfile.fe" </code>
+</ol>
+
+The resulting file has a Plateau border body, whose number is recorded
+in the variable <code>border_body</code>.
+<p>
+This file replaces <code>wetfoam.cmd</code>, which is now obsolete.
+
+<!--==========================   =============================-->
+
+  <hr> <h3>    <a   id="x3d.cmd" class="name">x3d.cmd</a></h3>
+
+Command script to make a x3d file for a surface.
+
+<p>
+Assumptions and features:
+<ul>
+<li> 3D soapfilm linear model.
+<li> No torus or symmetry group; use <a href="commands.htm#detorus">
+     detorus</a> first if necessary.
+<li> Obeys edges and facets <a href="commands.htm#show">
+  show</a> criteria.
+<li> Does both facet frontcolor and backcolor, with two copies
+ of a facet if they are different. 
+<li> Does not do edges.
+<li> Does not need consecutive element numbering.
+</ul>
+Usage:
+<ol>
+<li> Use the edge and facet "show" commands to control which are done.
+<li>       Run <code>x3d</code> and re-direct output to file, e.g.
+    <br> <code>   Enter command: x3d >>> "myfile.x3d"; </code>
+</ol>
+
+<!--========================== xray.cmd  =============================-->
+
+  <hr> <h3>    <a   id="xray.cmd" class="name">xray.cmd</a></h3>
+
+ Command script to produce an xray image of a 3D wet foam.  Calculates liquid content on
+ grid of probe lines.  Plateau borders are detected as bounded by
+ facets with less than 2/3 of the maximum facet tension.
+ Outputs a PostScript file to stdout with a grid of grayscale pixels.
+<p>
+ Usage:
+<ol>
+<li> Set <code>xgridsize</code> and <code>ygridsize</code> to the desired resolution,
+ i.e. pixels across and down.
+<li>  <code> xray >>> "filename.ps" </code>
+</ol>
+ The <code>xray</code> command will calculate the bounding box of the surface itself.
+ Works in torus or non-torus mode.  In torus mode, everything will
+ automatically be wrapped back to the unit cell, so you don't have
+ to worry about that.
+
+<!--========================== zebra.cmd  =============================-->
 
   <hr> <h3>    <a   id="zebra.cmd" class="name">zebra.cmd</a></h3>
 
-该命令脚本以黑白交替的方式给弦模型的边着色。
-用法：如果默认的黑白两色不合适，可将 color1 和 color2 设为所需的两种颜色。
+Command script to alternately color string edges black and white.
 <p>
-用法：<code>zebra</code>
-<hr>
-  <script src="nav-panel.js"></script>
+Usage:
+<ol>
+<li> Set <code>color1</code> and <code>color2</code> to the two colors you want, if the
+       default black and white are not suitable.
+<li>  <code>zebra</code>
+</ol>
 
+<hr>
+
+<a href="evolver.htm#doc-top">Back to top of Evolver documentation.</a>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="index.htm">Index.</a>
+
+
+</body>
+</html>

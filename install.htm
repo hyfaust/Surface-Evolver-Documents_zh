@@ -1,257 +1,372 @@
-<!DOCTYPE html>
-<link rel="stylesheet" href="evdoc-style.css">
+<!DOCTYPE HTML>
+<HEAD><TITLE>Surface Evolver Documentation - Installation</title>
+<link rel="stylesheet" type="text/css" href="evdoc-style.css" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" >
+</head>
+
+<BODY>
 <!--NewPage-->
 
-<h1>Surface Evolver 获取与安装</h1>
+<h1 class="center">
+<a href="http://www.susqu.edu/brakke/evolver/evolver.htm" class="comic">
+Surface Evolver</a> Documentation</h1>
 
-本章介绍如何获取和安装Evolver。
-Evolver被设计为可在不同系统间移植。有Windows和Macintosh的预编译版本；对于unix/Linux系统，提供了源文件和Makefile。
+<a href="evolver.htm#doc-top">Back to top of Surface Evolver documentation.</a>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="index.htm">Index.</a>
 
-各种系统的发行包可从 <a href="http://www.susqu.edu/brakke/evolver/evolver.htm">Evolver主页</a> 获取。
-每个包还包含文档、示例数据文件和脚本。文档子目录名为<code>doc</code>，
-包含PDF格式的手册、文档的HTML版本（数学部分除外）以及简要的unix手册页evolver.1。
-HTML文件也被Evolver的help命令使用。
-示例位于子目录<code>fe</code>（这是我用于数据文件的文件扩展名；它代表"facet-edge"，指的是Evolver中表面的内部结构）。
+<h1>Surface Evolver Acquisition and Installation</h1>
 
-以下是标准包的安装说明：
+This chapter explains how to get and install the Evolver.
+Evolver is written to be portable between systems. There
+are pre-compiled versions for Windows and Macintosh; source
+files and a Makefile are provided for unix/Linux systems.
+
+
+  The distribution packages for various systems are available from the 
+ <a href="http://www.susqu.edu/brakke/evolver/evolver.htm">Evolver homepage</a>.
+ Each package also contains documentation and sample datafiles and
+ scripts.  The documentation subdirectory is named <code>doc</code>, and
+ contains the manual in PDF format, an HTML version of
+ the documentation (except for the mathematical parts), and a brief
+ unix man page evolver.1.  The HTML
+ files are also used by the Evolver help command.
+ The samples are in the subdirectory <code>fe</code> (which is the
+file extension I use for datafiles; it stands for
+ "facet-edge," referring to the internal structure of surfaces
+ in the Evolver).
+
+Below are instructions for standard packages:
 <ul>
 <li><a href="#unix-version">UNIX/Linux</a>
 <li><a href="#windows-version">Microsoft Windows</a>
 <li><a href="#macOSX-version">Macintosh OS X</a>
 </ul>
 <a   id="documentation"></a>
-PDF格式的完整手册可单独从 <a href="http://www.susqu.edu/brakke/aux/downloads/manual270.pdf">
-manual270.pdf</a> 获取。
+The complete manual in PDF format is separately available as 
+ <a href="http://www.susqu.edu/brakke/aux/downloads/manual270.pdf">
+manual270.pdf</a>.
 <hr>
 
 <a   id="unix-version"></a>
-<h2>Unix版本</h2>
+<h2>Unix version</h2>
 
-在unix风格系统上安装Surface Evolver的说明。
-Evolver可在64位系统和32位系统上编译。
+Instructions for installing the Surface Evolver on unix-style systems.
+Evolver compiles on 64 bit systems as well as 32 bit systems.
 <p>
-快速开始：
+Quick start:
 <br>
-1. 下载 <a href="http://www.susqu.edu/brakke/aux/downloads/evolver-2.70.tar.gz">evolver-2.70.tar.gz</a>。 <br>
-2. 解压Evolver归档文件。
+1. Download <a href="http://www.susqu.edu/brakke/aux/downloads/evolver-2.70.tar.gz">evolver-2.70.tar.gz</a>. <br>
+2. Unpack the Evolver archive.
 <br>
-3. 在<code>src</code>子目录中，编辑Makefile，取消注释适用于您系统的行。
+3. In the <code>src</code> subdirectory, edit Makefile to uncomment the lines for
+   your system.
 <br>
-4. 运行"make"。
+4. Run "make".
 <br>
-5. 通过运行"./evolver ../fe/cube.fe"进行测试。
-<p>
-
-详细说明：
-<p>
-1. Evolver以压缩tar归档文件 <a href="http://www.susqu.edu/brakke/aux/downloads/evolver-2.70.tar.gz">evolver-2.70.tar.gz</a> 的形式分发，
-   可从http://www.susqu.edu/brakke/evolver获取。将此文件下载到工作目录。
-   打包的归档文件约2MB，解压后约5MB。
-   您可能还需要另外3或4MB的空间来编译。
+5. Test by running "./evolver ../fe/cube.fe"
 <p>
 
-2. 使用以下命令解压缩归档文件：<pre>
-gunzip evolver-2.70.tar.gz </pre>
-   提取文件：<pre>
-tar xvf evolver.tar  </pre>
-   这将解压到三个子目录：<code>src</code>（源代码）、
-   <code>doc</code>（手册的html版本）和<code>fe</code>（示例数据文件和脚本）。
-   工作目录还将包含手册的PDF版本和手册页evolver.1。
+Detailed instructions:
+<p>
+1. The Evolver is distributed in a compressed tar archive
+   <a href="http://www.susqu.edu/brakke/aux/downloads/evolver-2.70.tar.gz">evolver-2.70.tar.gz</a>,
+   available from http://www.susqu.edu/brakke/evolver. Get this file into a 
+   working directory.  The packed archive is about 2MB, unpacks to about 5MB.  
+   You will probably need another 3 or 4 MB to compile.  
 <p>
 
-3. 安装手册页：将evolver.1复制到manpath上的适当位置，例如<code class="shortcode">/usr/local/share/man/man1</code>。
-   您可能需要成为root才能获得执行此操作的权限。
+2. Uncompress the archive with <pre>
+      gunzip evolver-2.70.tar.gz </pre>
+   Extract the files with <pre>
+      tar xvf evolver.tar  </pre>
+   This will unpack into three subdirectories: <code>src</code> (source code),
+   <code>doc</code> (the html version of the manual), and <code>fe</code>
+   (sample datafiles and scripts).  
+   The working directory will also contain a PDF version of the manual,
+   and a man page, evolver.1.
+<p>
+
+3. Install the man page: copy evolver.1 to some appropriate place on your
+   manpath, such as <code class="shortcode">/usr/local/share/man/man1</code>.
+  You may have to become root to have permission to do this.
 <p>
 
 <a   id="EVOLVERPATH"></a>
-4. 设置<code>EVOLVERPATH</code>环境变量：
-   Evolver需要找到初始数据文件，有时还需要其他文件（例如 <a href="commands.htm#read" class="keyword">read</a> 命令的命令文件和帮助文档文件）。如果指定的文件不在当前目录中，则会查询名为<code>EVOLVERPATH</code>的环境变量以获取目录搜索列表。数据文件目录和包含HTML文档文件的目录务必包含在内。格式与通常的<code>PATH</code>环境变量相同。像往常一样在您的系统中设置它，在<code>.profile</code>或<code>.login</code>或<code>.cshrc</code>或其他地方：
+4. Set the <code>EVOLVERPATH</code> environment variable: 
+   Evolver needs to find the initial 
+   datafile and sometimes other files (e.g. command files for the
+   <a href="commands.htm#read" class="keyword">read</a> 
+   command and the help documentation files). If the named file is not in the 
+   current directory, then an  environment variable called 
+   <code>EVOLVERPATH</code> will be 
+   consulted for a directory search list. The datafile directory and the 
+   directory with the HTML documentation files should definitely be included.
+   The format is the same as the usual <code>PATH</code> environment variable.  
+   Set it up  as usual in your system, in <code>.profile</code> or 
+   <code>.login</code> or <code>.cshrc</code> or wherever:
 <p>
 
-   Unix C shell：<pre>
-setenv EVOLVERPATH /usr/you/evolver/fe:/usr/you/evolver/doc
+   Unix C shell:<pre>
+     setenv EVOLVERPATH /usr/you/evolver/fe:/usr/you/evolver/doc 
 </pre>
 <p>
-   Bourne shell：  <pre>
-EVOLVERPATH=/usr/you/evolver/fe:/usr/you/evolver/doc
-export EVOLVERPATH
+   Bourne shell:  <pre>
+     EVOLVERPATH=/usr/you/evolver/fe:/usr/you/evolver/doc
+     export EVOLVERPATH 
 </pre>
 <p>
 
-5. 切换到Evolver目录的<code>src</code>子目录。
+5. Change to the <code>src</code> subdirectory of your Evolver directory.
 
 <p>
-6. 为您的系统修改Makefile。Makefile以各种系统的宏定义集开始。如果您的系统已列出，请从适当行的开头删除注释符号'#'。如果您的系统不在那里，请使用<code>GENERIC</code>行，或设置您自己的。如果您自己定义，请确保在include.h中包含相应的部分。
+6. Modify Makefile for your system. Makefile begins with sets of macro 
+   definitions for various systems.   If your system is listed, remove the 
+   comment symbols '#' from start of the appropriate lines. If your system 
+   is not there, use the <code>GENERIC</code> lines, or set up your own. If you do define 
+   your own, be sure to put a corresponding section in include.h.
 <p>
 
-7. 在Makefile中，编辑<code>CFLAGS</code>行以包含适当的选项（优化、浮点选项等）。
+7. In Makefile, edit the <code>CFLAGS</code> line to have the proper options (optimization, 
+   floating point option, etc.).
 <p>
 
-8. 在Makefile中，<code>GRAPH</code>应该是屏幕图形接口文件的名称。
-   如果可能，请使用glutgraph.o；现在大多数系统都有OpenGL/GLUT图形。
-   GLUT图形使用单独的线程来显示图形，因此如果您使用GLUT，必须在<code>CFLAGS</code>中放入<code class="shortcode">-DPTHREADS</code>，并在<code>GRAPHLIB</code>中放入<code class="shortcode">-lpthread</code>。
-   如果不使用GLUT，对于基本的X窗口图形，可以使用xgraph.o。
-   对于完全没有内置屏幕图形，可以使用nulgraph.o。
-   <code>GRAPHLIB</code>应该是适当的图形库加上任何其他需要的库。
+8. In Makefile, <code>GRAPH</code> should be the name of a screen graphics interface file.  
+   Use glutgraph.o if possible; most systems have OpenGL/GLUT graphics now.  
+   GLUT graphics uses a separate thread to display graphics, so if you use 
+   GLUT, you must put <code class="shortcode">-DPTHREADS</code> 
+  in <code>CFLAGS</code> and put 
+   <code class="shortcode">-lpthread</code> in <code>GRAPHLIB</code>.
+   If not using GLUT, for primitive X windows graphics you can use xgraph.o.  
+   For no built-in screen graphics at all you can use nulgraph.o. 
+   <code>GRAPHLIB</code> 
+   should be the appropriate graphics library plus any other libraries needed.
 <p>
 
-9. 如果您想在多处理器机器上使用并行进程，
-   请在<code>CFLAGS</code>中放入<code class="shortcode">-DPTHREADS</code>，并在<code>GRAPHLIB</code>中放入<code class="shortcode">-lpthread</code>。目前，唯一并行完成的计算是基本能量和命名量。实际并行完成的进程数可以通过<span class="nobr"><code>-p</code> <em>n</em></span>命令行选项控制。
+9. If you want to use parallel processes on a multiprocessor machine, 
+   put <code class="shortcode">-DPTHREADS</code> in <code>CFLAGS</code>
+   and put <code class="shortcode">-lpthread</code>  
+   in <code>GRAPHLIB</code>. Currently, the
+   only calculations done in parallel are basic energies and named quantities.
+   The number of processes actually done in parallel can be controlled
+   with the <span class="nobr"><code>-p</code> <em>n</em></span>
+   command line option.
 <p>
 
-10. 如果您希望Evolver能够使用geomview，
-    请在<code>CFLAGS</code>中包含<code class="shortcode">-DOOGL</code>。
+10. If you want Evolver to be able to use geomview, 
+    include <code class="shortcode">-DOOGL</code> in <code>CFLAGS</code>.
 <p>
 
-11. 如果您希望Evolver在高于默认最大值4的空间维度中操作，请在<code>CFLAGS</code>中包含<span class="nobr"><code>-DMAXCOORD=</code><em>n</em></span>，其中<em>n</em>是最大空间维度。这设置了维度的上限，用于在数据结构中分配空间。
+11. If you want Evolver to operate in a higher space dimension than the
+    the default maximum of 4, include 
+    <span class="nobr"><code>-DMAXCOORD=</code><em>n</em></span> 
+    in <code>CFLAGS</code>, 
+    where <em>n</em> is
+    the maximum space dimension. This sets the upper limit of dimensionality, 
+    and is used for allocating space in data structures. 
 <p>
 
-12. 如果您的系统支持long double数据类型，您可以通过在<code>CFLAGS</code>中编译<code class="shortcode">-DLONGDOUBLE</code>来以更高精度计算和打印值。但这会稍微减慢计算速度，应仅由精度狂热者使用。而且在Intel芯片上，它只进行80位精度，即使分配了128位存储，因为这是8087数学协处理器的硬件精度。对于128位精度（在软件中，因此慢得多），请使用-DFLOAT128编译并链接quadmath库（您必须自己找到）。
+12. If your system supports the long double data type, you can compute and
+    print values in higher precision by compiling with 
+    <code class="shortcode">-DLONGDOUBLE</code> in <code>CFLAGS</code>. 
+    But this slows computations somewhat, and should be used only by precision
+    fanatics. And on Intel chips, it only does 80 bit precision, even if it
+    allocates 128 bits of storage, since that is the hardware precision of 
+    the 8087 math coprocessor.  For 128 bit precision (in software, so 
+    much slower), compile with -DFLOAT128 and link with the quadmath
+    library (which you have to find on your own).
 <p>
 <a   id="metis-install"></a>
-13. 如果您希望使用基于METIS分区软件的命令（<a href="commands.htm#metis" class="keyword">metis</a>、<a href="commands.htm#metis" class="keyword">kmetis</a>、<a href="commands.htm#metis" class="keyword">body_metis</a>和<a href="toggle.htm#metis_factor" class="keyword">metis_factor</a>），那么您应该从<code><a href="http://www-users.cs.umn.edu/~karypis/metis/">
-      http://www-users.cs.umn.edu/~karypis/metis/</a></code>下载METIS包并"make"库<code>libmetis.a</code>（在某些系统上，make会抱怨找不到ranlib，但生成的<code>libmetis.a</code>仍然有效）。在Evolver的<code>Makefile</code>中，将<code class="shortcode">-DMETIS</code>添加到<code>CFLAGS</code>，并将<code class="shortcode">-lmetis</code>添加到<code>GRAPHLIB</code>。您可能还需要将<code class="shortcode">-L metispath</code>添加到<code>GRAPHLIB</code>以告诉链接器在哪里找到libmetis.a。请注意，METIS已包含在Windows可执行文件中。如果您在非常大的表面上使用<a href="commands.htm#hessian-command" class="keyword">hessian</a> 命令，那么 <a href="toggle.htm#metis_factor" class="keyword">metis_factor</a> 可能比 Evolver 中其他稀疏矩阵分解方案快得多，我强烈推荐使用它。
+13. If you wish to use the commands based on the METIS partitioning
+    software (<a href="commands.htm#metis" class="keyword">metis</a>, 
+    <a href="commands.htm#metis" class="keyword">kmetis</a>, 
+    <a href="commands.htm#metis" class="keyword">body_metis</a>, and 
+    <a href="toggle.htm#metis_factor" class="keyword">metis_factor</a>), then
+    you should download the METIS package from,
+    <code><a href="http://www-users.cs.umn.edu/~karypis/metis/">
+      http://www-users.cs.umn.edu/~karypis/metis/</a></code>
+    and "make" the library <code>libmetis.a</code>
+    (on some systems, make complains it
+    cannot find ranlib, but the resulting <code>libmetis.a</code> still works).
+    In Evolver's <code>Makefile</code>, add 
+    <code class="shortcode">-DMETIS</code>
+    to <code>CFLAGS</code>, and 
+    add <code class="shortcode">-lmetis</code> to <code>GRAPHLIB</code>. 
+    You will probably also have to add 
+    <code class="shortcode">-L metispath</code>
+    to <code>GRAPHLIB</code> to tell
+    the linker where to find libmetis.a.  Note that METIS is incorporated
+    in the Windows executable.  If you are using 
+    <a href="commands.htm#hessian-command" class="keyword">hessian</a>
+    commands on very 
+    large surfaces, then 
+    <a href="toggle.htm#metis_factor" class="keyword">metis_factor</a>
+    can be much faster than the other 
+    sparse matrix factoring schemes in Evolver, and I highly recommend it.
 <p>
 
-14. 在 <code>src</code> 目录下的 shell 命令提示符中运行 "make"。这将在 <code>src</code> 目录中生成名为 "evolver" 的 Evolver 可执行文件。如果出现错误，希望您只需要修改 Makefile 和 include.h 中与系统相关的部分就能解决问题。如果需要对其他文件进行重大修改，请通过 brakke@susqu.edu 告诉我。
+14. From the shell command prompt in the <code>src</code> directory, run "make".  
+    This will produce the Evolver executable file named "evolver" in the 
+    <code>src</code>
+    directory.  If there are errors, hopefully you will only have to change 
+    the system-specific parts of Makefile and include.h to get things to work.  
+    If significant changes to other files are needed, let me know at
+    brakke@susqu.edu.
 <p>
 
-15. 将 evolver 可执行文件复制到您 <code>PATH</code> 中的某个位置，例如
-    <code class="shortcode">$HOME/bin</code>
-    或 <code class="shortcode">/usr/local/bin</code>，
-    或者在您 <code>PATH</code> 中的某个位置为 evolver 可执行文件创建一个链接。
+15. Copy the evolver executable to someplace on your <code>PATH</code>, such as
+    <code class="shortcode">$HOME/bin</code> 
+    or <code class="shortcode">/usr/local/bin</code>, 
+    or make a link someplace on your <code>PATH</code> to 
+    the evolver executable.
 <p>
  
-16. 通过打开一个新 shell 并运行 "evolver cube" 进行测试。现在您应该可以按照 HTML 手册或印刷版手册中的教程进行操作。
+16. Test by opening a new shell and running "evolver cube".  Now you
+    should be able to follow the tutorials in the HTML manual
+    or the printed manual.
 
 <p>
 
 <p>
-<a   id="geomview-install"></a><h4>安装 geomview</h4>
-如果您的系统没有 OpenGL/GLUT，我建议您获取它（例如 freeglut 开发包）。
-否则您可以从几何中心获取
+<a   id="geomview-install"></a><h4>Installing geomview</h4>
+If your system does not have OpenGL/GLUT, I suggest you
+get it (the freeglut developer package, for instance).
+Otherwise you might get the 
 <a href="http://www.geomview.org/download/">
-geomview 软件包</a>。这里有许多 unix 系统的预编译二进制文件。
-请按照 geomview 的安装说明操作，并确保 geomview 可以通过您的 <code>PATH</code> 访问。注意：geomview 的 X windows 版本在加载新数据文件后似乎需要窗口中发生某个事件才会重绘。因此，如果 geomview 看起来卡住了，只需让鼠标在窗口上移动，给它一个事件来唤醒它。
+geomview package</a> from The Geometry
+Center. There are pre-compiled binaries for many unix systems here.
+Follow geomview's installation directions, and make sure that geomview
+is accessible through your <code>PATH</code>.  NOTE: The X windows versions
+of geomview seem to require some event to occur in the geomview display
+window  before it will redraw after loading a new datafile.  So if 
+geomview seems hung, just run the mouse over the window to give it an
+event to wake it up.
 
 
 <hr><a   id="windows-version"></a>
-<h2>Microsoft Windows 版本</h2>
+<h2>Microsoft Windows version</h2>
 
- 此处提供的发行包同时包含 32 位版本的 Evolver
- (evolver.exe) 和 64 位版本 (evolver64.exe)。64 位版本
- 适用于非常大的模型（数十万个面片）。除非
- 您有这样大的表面，否则请使用 32 位版本，因为它需要移动的数据更少，速度快 10 到 20
- 个百分点。
+ The distributions available here include both the 32-bit version of Evolver
+ (evolver.exe) and the 64-bit version (evolver64.exe).  The 64-bit version
+ is meant for very large models (hundreds of thousands of facets).  Unless
+ you have such a large surface, use the 32-bit version since it is 10 to 20
+ percent faster, having less data to move around.
 <p>
- 现在有两种替代方式安装 Evolver：
+ There are now two alternative ways to install Evolver:
  
- <h3>I. 下载 <a href="http://www.susqu.edu/brakke/aux/downloads/Evolver-2.70-Win32.msi">
- <code>Evolver-2.70-Win32.msi</code></a> 并运行它。</h3>
- 这是一个安装程序，将引导您完成安装过程中的所有步骤
- 和选项。它会
- 自动设置下面描述的环境变量并
- 将文件复制到文件夹。将 Evolver 可执行文件放到您的 PATH 上，并
- 将 .fe 扩展名与 Evolver 关联，因此点击数据文件
- 就会启动它。同时包含 32 位版本 (evolver.exe) 和
- 64 位版本 (evolver64.exe)。
+ <h3>I. Download <a href="http://www.susqu.edu/brakke/aux/downloads/Evolver-2.70-Win32.msi">
+ <code>Evolver-2.70-Win32.msi</code></a>   and run it.</h3>
+ This is an installation program that will lead you through all steps 
+ and options in the installation procedure.  It will
+ automatically set up the environment variables described below and 
+ copy files to folders. Puts the Evolver executables on your PATH, and
+ associates the .fe extension with Evolver, so clicking on a datafile
+ launches it. Includes both the 32-bit version (evolver.exe) and the
+ 64-bit version (evolver64.exe).
  <p>
- <h3>II. 下载 
+ <h3>II. Download 
  <a href="http://www.susqu.edu/brakke/aux/downloads/evolver2.70-Win32.zip">
- <code>evolver2.70-Win32.zip</code></a>。</h3> 
- 对于老式的自己动手安装，此文件
- 包含可执行文件 evolver.exe 和 evolver64.exe
- 以及文档和示例
- 数据文件子目录。下载后要遵循的步骤：
+ <code>evolver2.70-Win32.zip</code></a>.</h3> 
+ For an old-fashioned do-it-yourself installation, this file
+ has the executable files evolver.exe and evolver64.exe
+ along with the documentation and sample
+ datafile subdirectories.  Steps to follow after downloading:
  <ol>
- <li> 创建一个目录（例如 <code>C:\evolver</code>），
- 并将发行包解压到那里。
- <li> 将您的安装目录添加到您的 <code>PATH</code>
- 中（控制面板/系统/高级系统设置/环境
- 变量/系统变量/PATH/编辑）
- 或者您可以将 evolver.exe
- 复制到您 <code>PATH</code> 中的某个位置，例如 <code>C:\windows\system32</code>。
+ <li> Create a directory (such as <code>C:\evolver</code>),
+ and unzip the distribution package there. 
+ <li> Add your installation directory ro your <code>PATH</code>
+  (Control Panel/System/Advanced System Settings/Environment
+    Variables/System Variables/PATH/Edit)
+ or you can copy evolver.exe
+ to someplace in your <code>PATH</code>, such as <code>C:\windows\system32</code>.
  <li>
  <a   id="EVOLVERPATH-(Windows)"></a>
- 您还应该
- 创建一个环境变量 <code>EVOLVERPATH</code>，告诉 Evolver 在哪里
- 搜索各种文件。方法是打开
- 控制面板/系统/高级/环境变量，在系统变量下单击新建，
- 在变量名中输入 <code>EVOLVERPATH</code>，
- 在变量值中输入 <code>c:\evolver\fe;c:\evolver\doc</code>。如果您愿意，
- 可以在此列表中添加您自己的更多路径。
- <li>要使 Evolver 在您点击 *.fe 文件时自动启动，
- 您可以通过打开
- 我的电脑/工具/文件夹选项/文件类型/新建，输入
- 文件扩展名 fe，单击确定，单击更改，然后浏览
- 查找 evolver.exe 程序，将 Evolver 与文件扩展名 .fe 关联。（此操作序列在
- 不同的 Windows 版本上可能有所不同。）
+ You should
+ also create an environment variable <code>EVOLVERPATH</code> telling Evolver where
+ to search for various files.  Do this by opening
+ Control Panel/System/Advanced/Environment Variables, clicking New
+ under System Variables, entering <code>EVOLVERPATH</code> for the Variable name,
+ and <code>c:\evolver\fe;c:\evolver\doc</code> for the Variable value.  You may
+ add further paths of your own to this list if you wish.
+ <li>To make Evolver start automatically when you click on a *.fe file,
+ you can associate Evolver with the file extension .fe by opening
+ My Computer/Tools/Folder Options/File Types/New, entering the
+ File Extension fe, clicking OK, clicking Change, and browsing
+ for the evolver.exe program. (This sequence of actions may vary
+ on different Windows versions.)
 </ol>
 <p>
- Windows 版本
- 使用 OpenGL/GLUT 图形。OpenGL 是 Windows 的标准配置，并且
- 所有必要的 GLUT 组件都包含在可执行文件中，
- 因此您无需安装任何东西。
+ The Windows version
+ uses OpenGL/GLUT graphics.  OpenGL is standard in Windows, and
+ all the necessary GLUT components are included in the executable,
+ so you don't have to install anything.
 
 <hr>
 <a   id="macOSX-version"></a>
-<h2>Macintosh OSX 版本</h2>
+<h2>Macintosh OSX version</h2>
 
- 我不是 Mac 用户，Mac OSX 版本只是 unix 版本的移植，
- 因此没有 Mac 的花哨功能。
+ I am not a Mac person, and the Mac OSX version is just a port
+ of the unix version, so there are no Mac bells and whistles.
 <p>
- 快速开始：<br>
- 1. 下载
+ Quick start: <br>
+ 1.  Download
  <a href="http://www.susqu.edu/brakke/aux/downloads/Evolver270-OSX.tar.gz">
- Evolver270-OSX.tar.gz</a>。
+ Evolver270-OSX.tar.gz</a>.
  <br>
- 2. 打开 Evolver270-OSX 文件夹并双击 evolver 文件。
+ 2. Open the Evolver270-OSX folder and double-click on the evolver file.
  <br>
- 3. Evolver 会提示输入文件；告诉它 fe/cube
+ 3. Evolver prompts for a file; tell it fe/cube
  <br>
- 4. 现在您应该可以按照手册中的教程进行操作。
+ 4. You should now be able to follow the tutorial in the manual.
  <br>
  <p>
- 详细说明：<p>
- 1. 下载
+ Detailed instructions: <p>
+ 1.  Download
  <a href="http://www.susqu.edu/brakke/aux/downloads/Evolver270-OSX.tar.gz">
- Evolver270-OSX.tar.gz</a>。
+ Evolver270-OSX.tar.gz</a>.
  <p>
- 2. 下载可能会在您的桌面上创建一个文件夹 Evolver270-OSX。此文件夹实际上有一个类似
- /Users/yourname/Evolver270-OSX 的 unix 路径。这些说明大多会提到
- 终端命令行，因此您应该能够打开
- 终端并使用命令行提示符。
+ 2. The download probably created a folder Evolver270-OSX on your
+ desktop.  This folder really has a unix path something like
+ /Users/yourname/Evolver270-OSX.  These notes will mostly refer
+ to the terminal command line, so you should be able to open a
+ terminal and use a command line prompt.
 <p>
- 3. Evolver270-OSX 文件夹包含可执行文件 evolver、
- 示例文件夹 fe、文档文件夹 doc、手册的 PDF 版本
- 以及手册页 evolver.1。
+ 3. The Evolver270-OSX folder has the executable file evolver, the
+ samples folder fe, the documentation folder doc, a PDF version
+ of the manual, and a man page evolver.1.  
 <p>
- 4. 将可执行文件移动到您 <code>PATH</code> 中的某个位置，例如
+ 4. Move the executable to some place on your <code>PATH</code>, e.g.
  <pre>   cp evolver /Users/yourname/bin </pre>
- 或将 Evolver 文件夹添加到您的 <code>PATH</code>。
+ or add the Evolver folder to your <code>PATH</code>. 
  <p>
  5.
- 您还应该创建一个环境变量 <code>EVOLVERPATH</code>，
- 其中包含指向 <code>fe</code> 和 <code>doc</code> 文件夹的路径，方法是将下面一行放入您的 shell 初始化文件，
- 并进行适当的修改。您可以通过在命令提示符下运行 ps 命令
- 来判断您正在运行哪个 shell。
- <p> C Shell (csh, tcsh)：将以下内容放入 /Users/yourname/.cshrc 或
-  /Users/yourname/.tcshrc：
+ You should also create an environment variable <code>EVOLVERPATH</code> 
+ containing paths to the <code>fe</code> and <code>doc</code> folders by
+ placing the following line in your shell initialization file, with
+ appropriate modifications.  You can tell which shell you are running
+ by running the ps command at the command prompt.
+ <p> C Shell (csh, tcsh): put the following in /Users/yourname/.cshrc or
+  /Users/yourname/.tcshrc:
  <pre> setenv EVOLVERPATH /Users/yourname/Evolver270-OSX/fe:/Users/yourname/Evolver270-OSX/doc </pre>
-   Bourne shell (sh,bash)：将以下内容放入 /Users/yourname/.profile
-  或 /Users/yourname/.bashrc：<pre>
+   Bourne shell (sh,bash): put the following in /Users/yourname/.profile
+  or /Users/yourname/.bashrc:  <pre>
      EVOLVERPATH=/usr/you/evolver/fe:/usr/you/evolver/doc
      export EVOLVERPATH </pre>
 <p>
-  6. 通过将 evolver.1 复制到您 manpath 上的某个位置来安装手册页，例如<pre>
+  6. Install the man page by copying evolver.1 to some place on your
+  manpath, e.g. <pre>
      cp evolver.1 /usr/share/man/man1 </pre>
-  您可能需要成为 root 才能获得执行此操作的权限。
+  You may have to become root to have permission to do this.
 <p>
-  7. 通过打开一个新 shell 并运行 "evolver cube" 进行测试。现在您
-应该可以按照 HTML 手册或印刷版手册中的教程进行操作。
+  7. Test by opening a new shell and running "evolver cube".  Now you
+ should be able to follow the tutorials in the HTML manual or printed
+ manual.
 <p>
-  8. 如果您希望编译自己的 Evolver 版本，并且有
-  C 编译器，那么请按照 <a href="#unix-version">unix 说明</a> 操作。
-
-  <script src="nav-panel.js"></script>
-
+  8. If you wish to compile your own version of the Evolver, and have
+  a C compiler, then follow the <a href="#unix-version">unix instructions</a>.
+<hr>
+<a href="evolver.htm#doc-top">Back to top of Surface Evolver documentation.</a>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="index.htm">Index.</a>
+</body>
+</html>

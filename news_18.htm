@@ -1,167 +1,186 @@
-<!DOCTYPE html>
-<link rel="stylesheet" href="evdoc-style.css">
+<!DOCTYPE HTML>
+<HEAD><TITLE>Surface Evolver Documentation - Newsletter 18</title>
+<link rel="stylesheet" type="text/css" href="evdoc-style.css" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" >
+</head>
+
+<BODY>
 <a   id="newsletter-18"></a>
-<h1>Surface Evolver 简报 第 18 期</h1>
+<h1>Surface Evolver Newsletter no. 18</h1>
+<a href="evolver.htm#doc-top">Back to top of Surface Evolver documentation.</a>
 <hr><pre>
-                         Surface Evolver 简报 第 18 期
-                              2004年10月13日
-                     作者：Ken Brakke, brakke@susqu.edu
 
-Surface Evolver 版本 2.24 现已可在以下地址下载：
-http://www.susqu.edu/brakke/evolver。
-这是自 2003 年 8 月版本 2.20 以来的首次发布（尽管 2.23 版本
-曾在六月未经公告发布）。
+                         Surface Evolver Newsletter 18
+                              October 13, 2004 
+                     by Ken Brakke, brakke@susqu.edu
 
-对于自行编译 Evolver 的用户，可以使用相同的 makefile，
-只是增加了一个源文件 method5.c。
 
-都柏林三一学院研讨会——在都柏林三一学院（Trinity College）休假期间，
-我举办了一个为期六次的 Evolver 研讨会。网页和数据文件可在以下地址
-获取：http://www.susqu.edu/brakke/evolver/workshop。
+Surface Evolver version 2.24 is available for download at
+http://www.susqu.edu/brakke/evolver.
+This is the first release since version 2.20 in August, 2003 (although
+version 2.23 was posted unannounced in June).
 
-版本 2.24 的新功能：
+For those who compile Evolver themselves, the same makefile may
+be used, except there is an additional source file method5.c.
 
- 新增了 on_quantity（在量上）和 on_method_instance（在方法实例上）
- 元素属性，例如 "list vertex where on_quantity bigvol"。
+Trinity College Workshop - While on sabbatical at Trinity College, Dublin,
+I gave a six-session Evolver workshop.  The web pages and datafiles are
+available at http://www.susqu.edu/brakke/evolver/workshop.
 
- 命名量和方法实例、约束和边界可以在运行时通过使用 "define" 加上
- 数据文件顶部格式的定义来定义。
+New features in version 2.24:
 
- 新增了可读的量属性 fixed、energy、info_only、conserved。
+ Added on_quantity and on_method_instance element attributes,
+ e.g. "list vertex where on_quantity bigvol".
 
- 新增了 t1_edgeswap 命令。弦模型 T1 拓扑变化；翻转连接两个
- 三重交点的边。
+ Named quantities and method instances, constraints and boundaries can
+ be defined at runtime by using "define" followed by the definition
+ as in the top of a datafile.   
 
- 肥皂膜模型中的新拓扑变化命令：
+ Added readable quantity attributes fixed, energy, info_only, conserved.
+
+ New t1_edgeswap command. String model T1 topology change; flips an edge
+ joining two triple points.
+
+ New topology changing commands in soapfilm model:
   pop_quad_to_quad
   pop_tri_to_edge
   pop_edge_to_tri
 
- 弹出控制开关：
-  pop_disjoin —— 膜分离且不在其间生成新膜
-  pop_to_face —— 强制六重三边交点顶点弹出为三角形
-  pop_to_edge —— 强制六重三边交点顶点弹出为边
+ Pop control toggles:
+  pop_disjoin - films separate with no new film generated between
+  pop_to_face - forces six-triple edge vertex pop to triangle
+  pop_to_edge - forces six-triple edge vertex pop to edge
 
- 新增了 vertex_merge(v1,v2)、edge_merge(e1,e2) 和 facet_merge(f1,f2)
- 用于将表面碎片粘合在一起。配对中保留第一个。张力不会叠加；
-  如有需要应自行设置。
+ Added vertex_merge(v1,v2), edge_merge(e1,e2), and facet_merge(f1,f2)
+ for gluing bits of surface together.  The first of the pair is the 
+ one kept.  Tensions do not add; you should set them yourself if needed.
 
- 新增了 matrix_multiply（矩阵乘法）和 matrix_inverse（矩阵求逆）
- 命令，以帮助处理数组。
+ Added commands matrix_multiply and matrix_inverse to help working with
+ arrays.
 
- 新增了用于在球面上处理弦网络的命名方法：
- spherical_arc_length、spherical_arc_area_n、spherical_arc_area_s
- 这些方法适用于线性弦模型。
+ New named methods for working with a string network on a sphere:
+ spherical_arc_length, spherical_arc_area_n, spherical_arc_area_s
+ These work in the linear string model.
 
- Circular_arc 模式实现精确的 PostScript 弧线绘制。
+ Circular_arc mode does exact postscript arc drawing.
 
- 新增了用于平均曲率平方积分的命名方法：
+ New named method for integral of squared mean curvature:
  star_perp_sq_mean_curvature
- 设计使其零点在启用了 normal_motion 的梯度下降和启用了
- hessian_normal 的 Hessian 计算中是平衡点。现在是推荐的
- 平均曲率平方方法。
+ Designed so that its zeros are the equilibria of gradient descent with
+ normal_motion in effect and hessian with hessian_normal. Now the 
+ recommended method for squared mean curvature.
 
- 所有 "star_..." 类型的平均曲率平方现在支持部分星形，
- 即可以用镜像对称平面约束表面，曲率将在侧面和角落处
- 正确计算。
+ All the "star_..." varieties of squared mean curvature now work with 
+ partial stars, i.e. you can bound the surface with mirror symmetry
+ planes, and the curvature will be correctly calculated on the sides
+ and in the corners.
 
- hessian_menu 现在有一个子 shell 命令 "="，使在查看特征模态等
- 内容时更容易执行其他操作。适用于制作扰动的 PostScript 文件
- 然后返回原始状态。
+ hessian_menu now has a subshell command, "=", to make it easier to do
+ things in the middle of looking at eigenmodes and stuff. Good for
+ making postscript files of perturbations and then returning to the
+ original.
 
- 新增了 ps_labelsize 读写变量，用于控制 PostScript 文件中
- 标签的相对大小。默认值为 3。
+ Added ps_labelsize read-write variable to control the relative size
+ of labels in PostScript files. Default value 3.
 
- full_bounding_box（完整边界框）开关在 PostScript 文件中
- 将边界框写为图形窗口边界，而非表面的实际边界框。适用于
- 创建具有相同边界框的一系列图像。
+ full_bounding_box toggle writes the bounding box in a postscript file
+ as the grapics window boundary rather than the actual bounding box
+ of the surface.  Good for creating a series of images with the same
+ bounding box.
 
- 新增了 list quantity、list constraint、list boundary、
- list method_instance 命令，使您可以在运行时查看这些内容，
- 而无需执行完整的 list topinfo。
+ Added list quantity, list constraint, list boundary, list method_instance,
+ so you can see what one of these is at runtime without doing a whole
+ list topinfo.
 
- 为了获得真正高精度的计时，现在有 cpu_counter 变量，
- 报告 CPU 周期计数器的值。目前仅在 x86 架构上实现。
+ For really high-resolution timing, there is now the cpu_counter variable,
+ which reports the value of the CPU cycle counter.  Currently implemented
+ only on x86 architecture.
 
- valid_element(etype[index]) 函数用于查询给定编号的元素
- 是否存在。
+ valid_element(etype[index]) function to query whether an element of
+ a given number exists.
 
- Windows 版本现在编译为使用 3GB 地址空间（如果系统支持）。
- Windows 默认每个进程仅 2GB 用户地址空间，但您可以通过在
- boot.ini 的启动行中添加 /3GB 选项来提高到 3GB。（如果您
- 不知道这意味着什么，就不要去动它。）如果您的物理内存为 1GB
- 或以上，建议您这样做，因为虚拟内存空间容易变得碎片化。
+ The Windows version is now compiled to use a 3GB address space, if 
+ the system supports it.  Windows defaults to only 2GB user address 
+ space per process, but you can up that to 3GB by adding the /3GB option 
+ to the boot line in your boot.ini. (if you don't know what this means, 
+ you shouldn't be fiddling with it.) If your physical memory is 1GB or 
+ above, I advise you to do this, since virtual memory space tends to
+ get fragmented.
+ 
+ The "set" command can now be used to put vertices, edges, and facets
+ on parametric boundaries.  Set the vertex boundary parameters p1, p2, etc. 
+ as needed first.
 
- "set" 命令现在可以用于将顶点、边和面设置到参数化边界上。
- 先根据需要设置顶点边界参数 p1、p2 等。
+ Added display_periods for controlling display of sheared torus
+ unit cells.  
 
- 新增了 display_periods，用于控制剪切环面（sheared torus）
- 单元格的显示。
+ Added window_aspect_ratio variable to lock graphics window aspect ratio; 
+ GLUT version only.
+ 
+ Added stokes2d method for doing 2D viscous flow.
+ Added stokes2d_laplacian info only method to extract stream function
+   laplacian conveniently.
 
- 新增了 window_aspect_ratio 变量，用于锁定图形窗口宽高比；
- 仅限 GLUT 版本。
+ Added general_linear_elastic method for doing non-isotropic elastic surfaces.
 
- 新增了 stokes2d 方法，用于二维粘性流（Stokes 流）计算。
- 新增了 stokes2d_laplacian 仅信息方法，用于方便地提取
- 流函数的拉普拉斯算子。
+ New sample command files (see the top of each file for more information):
+    wetfoam2.cmd - create Plateau borders on a dry foam; update of wetfoam.cmd
+    rewrap.cmd - adjust vertices in 3D torus model back to unit cell
+    rewrap2.cmd - adjust vertices in 2D torus model back to unit cell
+    gaussmap.cmd - convert surface to its Gauss map
+    gaussref.cmd - refine according to area on Gauss map
+    multiplicate.cmd - print datafile for full surface shown by view transforms
+    band.cmd - draw colored bands along designated edges
+    unshear.cmd - adjust a 2D sheared torus unit cell back toward squareness
+    xray.cmd - make xray image of the Plateau borders of a wet foam
 
- 新增了 general_linear_elastic 方法，用于处理非各向同性弹性表面。
+Changed features:
 
- 新的示例命令文件（有关更多信息，请参见每个文件的顶部）：
-    wetfoam2.cmd - 在干泡沫上创建 Plateau 边界；wetfoam.cmd 的更新版
-    rewrap.cmd - 将三维环面模型中的顶点调整回单元格
-    rewrap2.cmd - 将二维环面模型中的顶点调整回单元格
-    gaussmap.cmd - 将表面转换为其高斯映射
-    gaussref.cmd - 根据高斯映射上的面积进行细分
-    multiplicate.cmd - 打印由视图变换显示的完整表面的数据文件
-    band.cmd - 沿指定边绘制彩色带
-    unshear.cmd - 将二维剪切环面单元格调整回接近方形
-    xray.cmd - 制作湿泡沫 Plateau 边界的 X 射线图像
+  torus mode connected bodies changed to keep bodies in same places
+  when topological changes made. May be some initial differences in
+  display; old way technically had a bug in it anyway.
 
-更改的功能：
+  is_defined() now runtime evaluation.  Be careful in using this to
+  detect previously defined variables, since the complete command is
+  parsed before is_defined() is executed.  Try  "define variablename type"
+  and then testing for the default initial value.
 
-  环面模式连接体（torus mode connected bodies）更改为在拓扑变化
-  时保持体在相同位置。显示时可能有一些初始差异；旧方式在技术上
-  本来就有错误。
+  10 argument limit on printf and sprintf removed.
 
-  is_defined() 现在是运行时求值。在使用它检测先前定义的变量时
-  要小心，因为完整命令在 is_defined() 执行之前就已解析。尝试
-  "define variablename type" 然后测试默认初始值。
+  pop vertex modified for touching cones to do merging instead of
+  splitting if cones wide enough.  Septum depends on body agreement.
 
-  移除了 printf 和 sprintf 的 10 个参数限制。
+  Added ! in transform_expr to indicate single transform necessary.
+  ! after single transform means use it, not alternate with identity.
+  ! at start of transform string means do not include identity transform.
 
-  修改了 pop vertex，当接触的锥体足够宽时进行合并而非分裂。
-  隔膜取决于体的一致性。
+  Changed semantics of autorecalc.  Now controls doing of recalc at
+  end of exec() when recalc_flag has been set.  Default changed to ON.
+  Old uses of SURFACE_PARAMETER recalculation causing recalc() when
+  autorecalc on now sets recalc_flag.
 
-  在 transform_expr 中添加了 ! 表示需要单一变换。单一变换后的
-  ! 表示使用它，而非与恒等变换交替。变换字符串开头的 ! 表示
-  不包含恒等变换。
+  Bezier_basis mode now changes control points to maintain curve image
+  during refinement and order change.  Note this means old control points
+  move, so have to be careful with alignment constraints.  And facets.
 
-  更改了 autorecalc 的语义。现在控制在 exec() 结束时设置了
-  recalc_flag 时是否执行 recalc。默认更改为 ON。旧的使用
-  SURFACE_PARAMETER 重新计算在 autorecalc 开启时导致 recalc()
-  的情况现在设置 recalc_flag。
+  "smooth_graph" toggles smoother segmented drawing of Lagrange model.
+  And in bezier_basis. And quadratic string mode. 
+  But not in torus connected mode, nor quadratic soapfilm mode.
 
-  Bezier_basis 模式现在在细分和阶次更改时更改控制点以保持曲线
-  图像。请注意这意味着旧控制点会移动，因此需要注意对齐约束
-  以及面。
+  Made current state of quiet_flag propagate to read files, but reverts
+  when file done.
 
-  "smooth_graph" 开关使拉格朗日模型的分段绘制更平滑。在
-  bezier_basis 和二次弦模式中也是如此。但在环面连接模式
-  和二次肥皂膜模式中不是。
+  The vertexnormals vertex attribute now projects the normal to constraints.
 
-  使 quiet_flag 的当前状态传播到读取的文件，但文件完成后恢复。
+  Limited vertex averaging in Lagrange model added; internal to facets
+  and edges only.
 
-  vertexnormals 顶点属性现在将法线投影到约束上。
+  Individual facet areas in string model.
 
-  添加了拉格朗日模型中有限的顶点平均；仅限于面和边内部。
-
-  弦模型中的单个面面积。
-
-  使 vertex.facet 在弦模型中可用。报告的面具有正方向。
-  且每条边只报告一个面。
-
-  全面改进计数报告。现在约有 20 个计数变量：
+  Got vertex.facet working for string model.  Facets reported as having
+  positive orientation.  And only one reported per edge.
+  
+  Overhaul of count reporting.  About 20 count variables now:
   equi_count;
   edge_delete_count;
   facet_delete_count;
@@ -184,20 +203,23 @@ http://www.susqu.edu/brakke/evolver。
   unfix_count;
   skinny_refine_count;
   notch_count;
+  
+  "list procedures" lists prototypes but not bodies of procedures.
+  
+  'o' reports edge and vertex pop counts seperately; was adding edge pops
+  to vertex pops.
+  
+  "pop vertices" has special consideration for vertices on constraints.
+  Put in special pop handlers for cube cone and tri-prism cone (formerly
+  kraynikpop).
+  
+  "delete facet" really works in string model now.
+  
+  augmented_hessian default state on for at least 50 constraints, off for less.
 
-  "list procedures" 列出原型但不列出过程体。
-
-  'o' 分别报告边和顶点的弹出计数；之前是将边弹出加到顶点弹出中。
-
-  "pop vertices" 对约束上的顶点有特殊考虑。为立方锥体和三棱柱锥体
-  （以前称为 kraynikpop）添加了特殊的弹出处理器。
-
-  "delete facet" 现在在弦模型中真正起作用了。
-
-  augmented_hessian 默认状态在至少 50 个约束时开启，少于 50 个时关闭。
-
-简报 18 期结束
+End of Newsletter 18
 
 </pre>
-  <script src="nav-panel.js"></script>
+</body>
+</html>
 

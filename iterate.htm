@@ -1,202 +1,284 @@
-<!DOCTYPE html>
-<link rel="stylesheet" href="evdoc-style.css">
+<!DOCTYPE HTML>
+<HEAD><TITLE>Surface Evolver Documentation: iteration </title>
+<link rel="stylesheet" type="text/css" href="evdoc-style.css" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" >
+</head>
+
+<BODY>
 <!--NewPage-->
 
+<h1 class="center">
+<a href="http://www.susqu.edu/brakke/evolver/evolver.htm" class="comic">
+Surface Evolver</a> Documentation</h1>
+
+<a href="evolver.htm#doc-top">Back to top of Surface Evolver documentation.</a>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="index.htm">Index.</a>
+
+
 <hr><a   id="gradient-descent-iteration"> </a>
-<h2>梯度下降迭代</h2>
+<h2>Gradient Descent Iteration</h2>
 
-基本的表面演化通过梯度下降迭代来完成。
-相关主题如下：
+Basic surface evolution is done by gradient descent iteration.
+Relevant topics are:
 <ul>
-<li><a href="#iteration-step">迭代步</a>
-<li><a href="#scale-factor">比例因子</a>
-<li><a href="#optimizing-scale">优化比例因子</a>
-<li><a href="#conjugate-gradient">共轭梯度</a>
-<li><a href="#diffusion">扩散</a>
-<li><a href="#stability">稳定性</a>
+<li><a href="#iteration-step">Iteration step</a>
+<li><a href="#scale-factor">Scale factor</a>
+<li><a href="#optimizing-scale">Optimizing scale factor</a>
+<li><a href="#conjugate-gradient">Conjugate gradient</a>
+<li><a href="#diffusion">Diffusion</a>
+<li><a href="#stability">Stability</a>
 </ul>
 <hr>
-<a   id="iteration-step"></a><h2>梯度下降迭代步</h2>
-每次 <a href="single.htm#g">g</a> 命令迭代执行以下操作：
+<a   id="iteration-step"></a><h2>Gradient descent iteration step</h2>
+Each <a href="single.htm#g">g</a> command iteration does the following:
 <ul>
-<li> 计算每个顶点处的力向量，即总<a href="energies.htm">能量</a>的梯度。
-<li> 计算受约束的<a href="elements.htm#body-volume">物体体积</a>和
-<a href="quants.htm#fixed-quantity">命名量</a>在每个顶点处的梯度。
-同时计算恢复约束目标值所需的梯度运动的倍数。
-<li> 将力投影到与<a href="constrnt.htm#level-set-constraints">水平集约束</a>、
-体积约束（此处计算压力）和固定量约束相切的方向。
-<li> 如果启用了任何 <a href="model.htm#mobility">迁移率</a>选项，
-则进行相应的力到速度的转换。
-<li> 如果 <a href="toggle.htm#normal_motion">normal_motion</a> 开关处于开启状态，
-则将速度投影到表面法线方向。
-<li> 如果共轭梯度处于启用状态，则进行
-<a href="#conjugate-gradient">共轭梯度</a>投影。
-<li> 保存当前顶点位置。
-<li> 如果优化模式处于开启状态，则进行试探性运动以寻找最优比例因子。
-<li> 比例因子乘以 <a href="syntax.htm#scale_scale">scale_scale</a> 内部变量的值。
-（仅当您出于某种特殊原因想要修改最优比例因子时才有用。）
-<li> 每个顶点按照比例因子乘以速度进行移动，
-再加上体积和固定量的恢复运动。如果
+<li> Calculates the force vector at each vertex as the gradient
+of the total <a href="energies.htm">energy</a>.
+<li> Calculates the gradients at each vertex of constrained 
+<a href="elements.htm#body-volume">body
+volumes</a> and 
+<a href="quants.htm#fixed-quantity">named quantities</a>.  
+Also calculates the multiple of
+gradient motion needed to restore target values of the constraints.
+<li> Projects the forces to be tangent to 
+<a href="constrnt.htm#level-set-constraints">level set constraints</a>,
+volume constraints (pressure is calculated here), 
+and fixed quantity constraints.
+<li> If any <a href="model.htm#mobility">mobility</a> options are in effect,
+the proper force to velocity conversion is done.
+<li> If the <a href="toggle.htm#normal_motion">normal_motion</a> toggle is
+on, then velocities are projected to the surface normal.
+<li> Does the 
+<a href="#conjugate-gradient">conjugate gradient</a>
+ projection, if conjugate gradient is in effect.
+<li> The current vertex positions are saved.
+<li> If the optimizing mode is on, then trial motions are made to
+find the optimal scale factor.
+<li> The scale factor is multiplied by the value of the 
+<a href="syntax.htm#scale_scale">scale_scale</a> internal variable.
+(Useful only if you want to muck around with modifying the optimal
+scale factor for some strange reason.)
+<li> Each vertex is moved by the scale factor times the velocity,
+plus the volume and fixed quantity restoring motions.  If 
 <a href="toggle.htm#runge_kutta">runge_kutta</a>
-处于启用状态，则执行四阶 Runge-Kutta 步进，而非简单的 Euler 步进。
-<li> 强制执行所有水平集约束。
-	 违反不等式或等式约束的顶点将被投影到约束面上（牛顿法）。可能需要进行多次投影步骤，
-	 直到违反量小于某个容差或达到某个步数上限（此时会产生警告消息）。
-	 默认约束容差为 1e-12，但可以通过数据文件中的
+is in effect, then a fourth-order Runge-Kutta step is done instead of
+a simple Euler step.
+<li>  All level set constraints are enforced.  
+	 Vertices 
+         violating an inequality or equality constraint are
+         projected to the constraint (Newton's method).  Several
+         projection steps may be needed, until the violation
+         is less that a certain tolerance or a certain number
+         of steps are done (which generates a warning message).
+         The default constraint tolerance is 1e-12, but it can
+         be set with the  
 <a href="datafile.htm#constraint_tolerance-decl">CONSTRAINT_TOLERANCE</a>
-选项来设置，
-	 或者通过设置
-<a href="syntax.htm#constraint_tolerance">constraint_tolerance</a> 变量来修改。
-<li> 如果 <a href="toggle.htm#jiggle">jiggling</a>（抖动）处于开启状态，
-则对表面施加随机扰动。
-<li> 如果 <a href="toggle.htm#autopop">autopop</a>（自动弹出）或
-<a href="toggle.htm#autochop">autochop</a>（自动切割）处于开启状态，
-则执行相应的边删除或分割操作。
-<li> 计算新的能量、体积和量。
-<li> 如果 <a href="toggle.htm#check_increase">check_increase</a> 处于开启状态
-且表面能量增加，则将顶点恢复到旧值。
-<li> 如果 <a href="toggle.htm#estimate">estimating</a>（估计）处于开启状态，
-则打印能量变化的线性估计值。该值由速度、梯度和比例因子计算得出。
-<li> 打印剩余迭代次数、新的面积、能量和比例因子。
-<li> 如果图形显示处于活动状态且设置为
-<a href="toggle.htm#autodisplay">autodisplay</a>（自动显示），
-则重新绘制图形。
+ option in the datafile,
+	 or setting the 
+<a href="syntax.htm#constraint_tolerance">constraint_tolerance</a> variable. 
+<li> If <a href="toggle.htm#jiggle">jiggling</a> is on, the
+surface is randomly perturbed.
+<li> If <a href="toggle.htm#autopop">autopop</a> or 
+<a href="toggle.htm#autochop">autochop</a> are on, then the 
+appropriate edge deletion or division is done.
+<li> New energies, volumes, and quantities are calculated.
+<li> If <a href="toggle.htm#check_increase">check_increase</a> is
+on and the surface energy has increased, then the vertices are 
+restored to their old values.
+<li> If <a href="toggle.htm#estimate">estimating</a> is on, then
+a linear estimate of the energy change is printed.  This is calculated
+from the velocities, gradients, and scale factor.
+<li> The number of iterations left, the new area, energy, and scale factor
+ are printed.
+<li> If a graphics display is active and set to 
+<a href="toggle.htm#autodisplay">autodisplay</a>, then graphics
+are redrawn.
 </ul>
 <hr>
-<a   id="scale-factor"></a><h2>比例因子</h2>
-一旦确定了运动方向，必须将该方向乘以一个比例因子来计算实际运动量。
-如果将运动方向解释为速度（如平均曲率流中的运动），则比例因子就变成了时间步长。
-比例因子可以通过 <a href="single.htm#m">m</a> 命令固定，
-也可以处于<a href="#optimizing-scale">优化</a>模式。
-默认设置为启动时处于优化模式。
+<a   id="scale-factor"></a><h2>Scale factor</h2>
+Once a direction of motion is found, the direction must be
+multiplied by a scale factor to compute the actual motion.
+If one interprets the direction of motion as a velocity
+(as in motion by mean curvature), then the scale factor becomes
+a time step.  The scale factor may be fixed with the 
+<a href="single.htm#m">m</a> command, or it may be in
+<a href="#optimizing-scale">optimizing</a> mode.  The default
+is to start in optimizing mode.
 <hr>
-<a   id="optimizing-scale"></a><h2>优化比例</h2>
-在使用梯度下降法寻求最小能量时，首先找到一个运动方向，然后沿该方向进行线搜索以找到最小能量。
-Evolver 在优化比例模式下会执行此操作。
-线搜索包括对当前<a href="#scale-factor">比例因子</a>进行折半或加倍，
-直到能量最小值被包围；然后使用二次插法来估计最优比例。
-优化比例是默认模式；也可以通过 <a href="single.htm#m">m</a>
-命令或 <a href="commands.htm#optimizing">optimizing</a> 命令来开启。
+<a   id="optimizing-scale"></a><h2>Optimizing scale</h2>
+In using gradient descent to seek a minimum energy, one finds
+a direction of motion and does a line search along that direction
+to find the minimum energy.  Evolver will do that in optimizing
+scale mode.  The line search consists of halving  or doubling
+the current <a href="#scale-factor">scale factor</a> until an
+energy minimum is bracketed; then quadratic interpolation is
+used to estimate the optimum scale.  Optimizing scale is the
+default; it also may be turned on with the <a href="single.htm#m">m</a>
+command or the <a href="commands.htm#optimizing">optimizing</a> command.
 
 <p>
-为安全起见，比例因子有一个上界；默认值为 1，
-但可以通过 <a href="commands.htm#optimizing">optimizing</a> 命令来更改。
-还有一个下界；如果 Evolver 在尝试寻找最小值时，
-比例因子低于比例界限的 1e-12，则会放弃并使用比例 0。
-比例 0 并非空操作，因为它仍然会向约束面投影（如果约束未被精确满足的话）。
+For safety, there is an upper bound to the scale; it defaults to 1
+but may be changed with the <a href="commands.htm#optimizing">optimizing</a>
+command.  There is also a lower bound; if Evolver gets a scale
+below 1e-12 of the scale bound when attempting to find a minimum,
+it gives up and just uses scale 0.  Scale 0 is not a null operation
+since it still projects to constraints, if they are not exactly
+satisfied.
 <p>
 
-一般来说，一个好的比例因子取决于所最小化的能量类型和细化级别。
-然而，对于最小化面积而言，当三角剖分表现良好且
-<a href="model.htm#area-normalization">面积归一化</a>关闭时，
-最优比例因子通常在 0.2 左右，与细化程度无关。
-在优化模式下，比例因子变小（例如低于 0.01）表明存在三角剖分问题。
-过大的固定比例因子会表现为总能量增加。
-如果您开启了面积归一化运动，请使用较小的比例因子（如 0.001），
-直到您对合适的值有所了解。
+In general, a good scale factor depends on the type of energy being
+minimized and the level of refinement.  However, for minimizing area,
+ when the triangulation is well-behaved and 
+<a href="model.htm#area-normalization">area normalization</a> is off,
+the best scale factor is usually around 0.2, independent of refinement.
+ In optimizing
+ mode, a scale factor getting small, say below 0.01, indicates
+ triangulation problems.  Too large a fixed scale factor will show up as
+ total energy increasing.  If you have motion by area normalization ON
+ use a small scale factor, like 0.001, until you get a
+ feel for what works.  
  <p>
- 如果 <a href="toggle.htm#check_increase">check_increase</a> 被切换为开启状态，
-则如果运动会增加能量，则不执行该运动。
-但请注意，为了满足约束条件，能量有时可能必须增加。
+ If <a href="toggle.htm#check_increase">check_increase</a> is toggled
+ on, then the motion is not done if it would increase energy.  But
+ be aware that energy sometimes may have to increase in order to
+ satisfy constraints.
 <hr>
 
-<a   id="conjugate-gradient"></a><h2>共轭梯度</h2>
-"共轭梯度"是一种加速梯度下降的方法。
-在普通梯度下降中，使用能量梯度来找到最陡下降方向，
-然后沿该方向移动到该方向上的能量最小点。
-因此，连续的步骤是相互垂直的。
-然而，这可能非常低效，因为您可能会花费大量时间在能量"山谷"中来回锯齿运动，
-而没有沿"下游"方向取得多少进展。
-使用共轭梯度时，搜索方向被选择为与前一个方向"共轭"的方向。
-有关数学解释，请参阅任何优秀的数值分析教材，
-例如 <a href="biblio.htm#refP">[P]</a>。
-在实践中，共轭梯度方法会记住一个累积的"历史向量"，
-将其与普通梯度组合以计算共轭梯度方向。
-最终结果是，共轭梯度可以比普通梯度下降收敛得更快。
+<a   id="conjugate-gradient"></a><h2>Conjugate gradient</h2>
+"Conjugate gradient" is a method of accelerating gradient descent.
+In ordinary  gradient descent, one uses the gradient of energy to
+find the steepest downhill direction, then moves along that line
+to the minimum energy in that direction.  Hence successive steps
+are at right angles.  However, this can be very inefficient, as
+you can spend a lot of time zigzagging across an energy "valley"
+without making much progress "downstream".  With conjugate gradient,
+the search direction is chosen to be in a "conjugate" direction to
+the previous direction.  For a mathematical explanation, see any
+decent book in numerical analysis, such as <a href="biblio.htm#refP">[P]</a>.
+In practice, the conjugate gradient method remembers a cumulative
+"history vector", which it combines with the ordinary gradient to
+figure out the conjugate gradient direction.  The upshot is that
+conjugate gradient can converge much faster than ordinary gradient
+descent.
 <p>
-共轭梯度可以通过 <a href="single.htm#U">U</a> 命令切换，
-或通过 <a href="toggle.htm#conj_grad">conj_grad</a> 开关切换。
-应始终与<a href="#optimizing-scale">优化比例</a>一起使用。
+Conjugate gradient can be toggled with the <a href="single.htm#U">U</a>
+command, or with the <a href="toggle.htm#conj_grad">conj_grad</a> toggle.
+It should always be used with <a href="#optimizing-scale">optimizing scale</a>.
 <p>
-注意：共轭梯度方法是为二次能量函数设计的。
-只要能量函数接近二次形式（在能量最小值附近应该如此），
-共轭梯度就能很好地工作。
-否则，它可能表现异常，要么步长过大，要么停滞不前。
-这两种情况都是由于历史向量产生误导所致。
-为防止步长过大，在对表面进行重大更改（细化、更改约束等）后，
-应先不使用共轭梯度进行几次迭代。
-另一方面，如果看起来共轭梯度正在收敛，
-它可能只是被自己的历史弄混淆了。
-请参阅<a href="catenoid.htm">悬链面</a>示例中的具体案例。
-一个危险信号是比例因子变为零。
-如果您有所怀疑，请关闭并重新开启共轭梯度
-（"<code>U 2</code>"即可）以清除历史向量并重新开始。
+Notes: The conjugate gradient method is designed for quadratic energy
+functions.  As long as the energy function is nearly quadratic, as it
+should be near an energy minimum, conjugate gradient works well.
+Otherwise, it may misbehave, either by taking too big steps or by
+getting stalled.  Both effects are due to the history vector being
+misleading. To prevent too big steps, one should iterate without 
+conjugate gradient for a few steps whenever significant changes are
+made to the surface (refining, changing a constraint, etc.).
+On the other hand, if it looks like conjugate gradient is converging,
+it may have simply become confused by its own history. See the
+<a href="catenoid.htm">catenoid</a> example for a case in point.
+A danger signal is the scale factor going to zero.  If you are suspicious,
+toggle conjugate gradient off and on ("<code>U 2</code>" does nicely)
+to erase the history vector and start over.
+
+
 
 <hr>
-<a   id="diffusion"></a><h2>扩散</h2>
+<a   id="diffusion"></a><h2>Diffusion</h2>
 <a   id="diffusion_coeff"></a>
 <a   id="edge_diffusion"></a>
 <a   id="facet_diffusion"></a>
-         Evolver 可以模拟相邻气泡之间气体扩散的现实物理现象。
-         这种扩散由穿过表面的压力差驱动。
-         通过在数据文件的第一部分使用关键字 DIFFUSION
-         后跟扩散常数的值来启用此功能。
-         在一次迭代中穿过一个面片的扩散量计算公式为：
-    scale*diffusion_constant*facet_area*pressure_difference。
-         比例因子作为迭代的时间步长包含在内。
-         该量会被加到面片两侧物体的规定体积上，
-         或从其中减去。
-         扩散常数在运行时可通过可读写的内部变量
-         <code>diffusion_coeff</code> 来访问。
-<p>  如果您想要更精细地控制穿过各种表面的扩散速率，
-您可以在弦模型中定义 edge_diffusion 边属性，
-或在肥皂膜模型中定义 facet_diffusion 面片属性，
-并根据需要为各个边或面片设置单独的值。
-如果定义了该属性，则使用其值代替全局扩散常数。
+         The Evolver can simulate the real-life phenomenon
+         of gas diffusion between neighboring bubbles.  This
+         diffusion is driven by the pressure difference across
+         a surface.  This is invoked by the keyword  DIFFUSION
+         in the first part of the datafile, followed by the
+         value of the diffusion constant. The amount diffused
+         across a facet during an iteration is calculated as
+    scale*diffusion_constant*facet_area*pressure_difference.
+         The scale factor is included as the time step of 
+         an iteration.  The amount is added to or subtracted
+         from the prescribed volumes of the bodies on either
+         side of the facet.  The diffusion constant can be
+         accessible at runtime through the read-write 
+         internal variable <code>diffusion_coeff</code>. 
+<p>  If you want finer control over the rate of diffusion across
+various surfaces, you can define the edge_diffusion edge attribute
+in the string model or the facet_diffusion facet attribute in
+the soapfilm model and give individual values for edges or facets
+as you desire.  If the attribute is defined, then its value is
+used instead of the global diffusion constant.
 
 <hr>
-<a   id="stability"></a><h2>稳定性</h2>
+<a   id="stability"></a><h2>Stability</h2>
 
-迭代的时间步长不应大到足以放大表面的扰动。
-短波长扰动最容易被放大。
-本节概述了各种迁移率模式的稳定性特征，
-足以让用户将最大时间步长与最小面片或边的尺寸联系起来。
-讨论了两个示例：锯齿形弦线和具有等边三角剖分的近平坦表面。
-有效面积未包含在内，因为它对近平坦表面来说是一个不显著的修正。
-本节的总体结论是：迭代中的最大时间步长受限于最短边的长度或最小面片的面积，
-但有一种情况例外。
+The timestep of an iteration should not be so large as to amplify
+perturbations of the surface. Short wavelength perturbations
+are most prone to amplification. This section contains a sketch of
+the stability characteristics of the various mobility modes, enough
+to let the user relate the maximum timestep to the minimum facet or
+edge size.  Two examples are discussed: a zigzag string and a
+nearly flat surface with equilateral triangulation.  Effective
+area is not included, as it is an insignificant correction for nearly
+flat surfaces.  The general moral of this section is that the
+maximum time step in iteration is limited by the length of the
+shortest edge or the area of the smallest facet, except in one case.
 
-<h3>锯齿形弦线</h3>
+<h3>Zigzag string</h3>
 
-设扰动相对于中线的振幅为 Y，边长度为 L。则当 Y 较小时，顶点上的力为$ \textstyle F = -4Y/L$。设时间步长（Evolver 比例因子）为 $\textstyle\Delta t$，设 V 为顶点速度。则扰动放大的临界时间步长由$\textstyle V\Delta t = -2Y$ 给出，即 $\textstyle\Delta t = -2Y/V$。
- 顶点迁移率。此处 $\textstyle V = F $，因此 $\textstyle\Delta t = L/2$。 
- 面积归一化。此处顶点星的长度为 2L，因此 $\textstyle V = F/L$，$\textstyle\Delta t = L^2/2$。
+Let the amplitude of the perturbation about the midline be Y and
+the edge length L.  Then the force on a vertex is F = -4Y/L
+for small Y.  Let the timestep (the Evolver scale factor) be
+\Delta t.  Let V be the vertex velocity.  Then the critical
+timestep for amplification of the perturbation is given by
+V\Delta t = -2Y, or \Delta t = -2Y/V.
 <p>
- 近似曲率。事实证明，锯齿形是迁移率矩阵 M 的一个特征向量，对应于最大特征值 3/L，因此 $\textstyle V = 3F/L$，$\textstyle\Delta t = L^{2/6}$。这是近似曲率的一个主要缺点。如果扰动不稳定性是时间步长的限制因素，则与面积归一化相比，需要三倍的迭代次数才能完成相同的演化。
-<h3> 具有等边三角剖分的受扰动平面。</h3>
-考虑一个以面积为 A 的等边三角形进行三角剖分的平面。扰动由六边形凹坑的拼贴组成，其中心高度为 Y，高于其边缘。中心顶点处的力为 $\textstyle -\sqrt{3}Y$，边缘顶点处的力为 $\textstyle\sqrt{3}Y/2$。
+ Vertex mobility.  Here V = F, so \Delta t = L/2.
 <p>
-顶点迁移率。临界时间步长由以下公式给出：
+ Area normalization. Here the vertex star has length 2L,
+so V = F/L and \Delta t = L^2/2.
+<p>
+ Approximate curvature. It turns out that the zigzag is
+an eigenvector of the mobility matrix M for the largest eigenvalue 3/L,
+so V = 3F/L and \Delta t = L^2/6.  This is a major disadvantage
+of approximate curvature.  If perturbation instability is the
+limitation on the timestep, it will take three times as many iterations
+as with area normalization to do the same evolution.  
 
-$$(\sqrt{3}Y + \sqrt{3}Y/2)\Delta t = 2Y$$
+<h3> Perturbed sheet with equilateral triangulation.</h3>
 
-因此 $\textstyle \Delta t = 4/3\sqrt{3}$。注意这与三角形大小无关。
-这与使用优化比例因子进行演化的经验一致，
-其中最优时间步长在 0.2 - 0.3 的范围内，与三角形大小无关。
-这是此版本迁移率的一个明显优势，
-因为表面的不同部分可以具有不同大小的三角剖分，
-而同一大小的时间步长可以适用于所有部分。
+Consider a plane surface triangulated with equilateral triangles
+of area A. 
+The perturbation consists of a tiling of hexagonal dimples with their centers
+of height Y above their peripheries. The force at a central vertex turns
+out to be -sqrt(3)Y and the force at a peripheral vertex sqrt(3)Y/2.
 <p>
-面积归一化。每个顶点的星面积为 6A，
-因此速度变为 $\textstyle -\sqrt{3}Y/2A $和 $\textstyle \sqrt{3}Y/4A$
-临界时间步长 $\textstyle \Delta t = 4/6 \times \sqrt{3}A$。
-因此在具有不同大小三角形的表面上，时间步长受限于最小三角形的面积。
+Vertex mobility.  The critical time step is given by
+<br>
+(\sqrt(3)Y + sqrt(3)Y/2)\Delta t = 2Y,
+<br>
+so \Delta t = 4/3*sqrt(3).  Note that this is independent of the triangle
+size.  This is consistent with experience in evolving with optimizing
+scale factor, where the optimum time step is in the range 0.2 - 0.3
+indenpendent of triangle size.  This is a definite advantage of this
+version of mobility, since different parts of the surface can have
+different size triangulations and one size time step can work for all.
 <p>
-近似面积。此力是迁移率矩阵的特征向量，
-对应特征值为 2/A。因此速度是面积归一化的四倍，
-临界时间步长缩短为四分之一。
+Area normalization. The star area of each vertex is 6A, so
+the velocities become -sqrt(3)Y/2A and sqrt(3)Y/4A, and the 
+critical time step \Delta t = 4/6*sqrt(3)A.  Hence on a surface
+with varying size triangles, the timestep is limited by the area of
+the smallest triangles.
+<p>
+Approximate area.  This force turns out to be an eigenvector
+of the mobility matrix with eigenvalue 2/A.  Hence the velocity
+is four times that of the area normalization, and the critical
+time step four times shorter.
 
 <hr>
 
-<script src="nav-panel.js"></script>
-
+<a href="evolver.htm#doc-top">Back to top of Surface Evolver documentation.</a>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="index.htm">Index.</a>
+</body>
+</html>
